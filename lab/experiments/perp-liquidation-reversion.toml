@@ -1,0 +1,119 @@
+# Pre-registered 2026-11-22 (#3255), QUEUE row 95, before any liquidation message was recorded or read (no recorder
+# exists yet) and before the study module exists. Owner's go: relayed 2026-11-22 in #3255, recorded verbatim in
+# docs/decisions/LEDGER.md on 2026-11-23 (#3359): a forward-only shadow with no orders. Forward only, like ADR 0023's
+# maker shadow: no free event-level archive of the Bybit feed exists (Coinalyze's free API, which the desk reads,
+# serves keyed per-market liquidation bars with only a short intraday history, not the 5-minute Bybit buckets this
+# rule needs over a trailing week back to 2020), so there is no development window and no trial before the one look.
+# Family, disclosed: paid liquidity provision to forced sellers is the closed mean-reversion family's explanation
+# (QUEUE.md header); the 2026-11-15 note under the queue weighed an inferred liquidation-cascade rebound and did not
+# add it, and crypto-weekend-reversal and rsi-divergence-crypto failed. What is new here: the venue's own liquidation
+# feed measures the forced flow directly instead of inferring it from price or open interest, and the owner chose to
+# test it (#3255). It is deflated with both failed rows and crypto-funding-contrarian (whose 3-day hold was its
+# liquidation-cascade arm); a FAIL closes the liquidation line.
+# Amended 2026-11-23, before any data exists, answering the research-review on PR #3275: one primary rule fixed now,
+# the deflation family, the feed's side and price fields, the coverage edge. The review's blocker, the owner's go
+# recorded verbatim in docs/decisions/LEDGER.md, is the owner's to give; the recorder is not built before it is.
+# Owner's go recorded 2026-11-23 in docs/decisions/LEDGER.md (#3359): the family reopens for this study only. No
+# parameter, window, cost or bar changed; still before any liquidation message is recorded.
+# Ruled 2026-11-25 by the research review of PR #3640 (the study module), blind (no recorded liquidation or outcome
+# loaded), before the window opens: what the notes left open, as lab/research/studies/perp_liquidation_reversion.py
+# implements it. (1) The quantile is numpy's linear interpolation over the recorded trailing buckets; a burst is
+# strictly above it. (2) A bucket is recorded when one heartbeat span covers it whole; the burst bucket itself must
+# be recorded. (3) An hour is covered when the heartbeat covers it whole and all 12 of its buckets can signal.
+# (4) A valid bucket trades even when its hour is not covered (a covered-hour filter would read the rest of the hour).
+# (5) Every recorded item counts; exact duplicates across pushes are reported as a data-quality count only. (6) A
+# missing entry or exit kline takes the first kline open within 5 minutes after it; with none the trade is dropped
+# and counted as unpriced; the daily series uses the same prices. (7) The daily sleeve series is marked at each
+# 00:00 UTC kline open, costs on the entry and exit days, funding on the print's day. (8) The sleeve return the
+# T-bill bar reads is the lower of the mean daily return x 365 and the compounded return annualised by 365, against
+# the window's mean ^IRX + 3%. (9) Funding is charged on the notional at the print (entry notional x the print
+# minute's open / the entry open), stressed as before. (10) Net per trade: equal weight per trade, t CR1-clustered by
+# the entry's UTC date. (11) fixed.recorder_commit pins the recorder (the last develop commit to
+# lab/marketdata/liquidations.py, PR #3405) and fixed.study_commit the study module; the look refuses code that
+# differs from them, and stays refused until a follow-up PR fills study_commit before 2026-12-07. (12) A bucket counts
+# only items received (the recorder's rx) by its end + entry_latency_minutes; later ones are excluded and counted.
+# The look reads a copy of the recording checked against a manifest of sha256 hashes written where it is recorded.
+# No window, cost, threshold or bar value changed; (8) and (12) can only lower a result.
+# 2026-11-25 (#3653, found by the review of #3651): the frozen check compared only the [fixed] values but the two pins,
+# so an edit to [grid], the windows or the universe would have passed it; it now compares the whole toml but
+# fixed.study_commit, and study_commit is re-pinned to the commit that made that fix. No window, cost, threshold or bar
+# value changed; no recorded liquidation or outcome was read.
+hypothesis = "Forced sellers pay for immediacy (Grossman & Miller 1988, 'Liquidity and market structure', JF 43(3); Nagel 2012, 'Evaporating liquidity', RFS 25(7); Brunnermeier & Pedersen 2009, 'Market liquidity and funding liquidity', RFS 22(6)), so after a burst of liquidations on one side of a major coin's USDT perp, measured from Bybit's public liquidation feed, taking the other side for 1 or 4 hours earns a positive return net of stressed taker costs and actual funding, and beats the 13-week T-bill by 3%/yr."
+kind = "crypto_study"
+study = "perp_liquidation_reversion"
+strategy = "perp_liquidation_reversion"
+universe = ["BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "LTC", "BCH", "DOT", "AVAX"]
+benchmark = "BTC"
+instrument = "perp"
+dev = ["none", "none"]
+holdout = ["2026-12-07", "2027-03-07"]
+live = false
+notes = """QUEUE row 95, issue #3255. Study (python -m lab.research.studies.perp_liquidation_reversion, a later PR with
+no-lookahead unit tests), run once at the look with ops/pc/research_local.sh. A directional perps rule: a PASS trades
+nothing; it makes the idea eligible for a gate experiment and the owner's go.
+
+Data: a keyless, read-only recorder (its own issue, live with a heartbeat by 2026-11-30) of Bybit mainnet public
+websocket topic `allLiquidation.<COIN>USDT` (fields T, s, S, v, p; S is the side of the position liquidated, per
+Bybit's v5 docs, checked against a known move in the recorder PR before the window opens), with OKX
+`liquidation-orders` recorded beside it as a cross-check only. Bybit pushes every 500 ms; T is the push time; S = Buy
+means a long position was liquidated (a forced sell), S = Sell a short (a forced buy), a mapping the recorder PR's
+unit test checks against a known move; p is the bankruptcy price, not the fill, so v x p is an approximate notional
+(a fine scale for a quantile, and min_burst_usd is in that unit). Prices: Bybit v5 public 1-minute linear klines;
+funding: Bybit v5 funding history; both fetched at the look. Universe: crypto-funding-contrarian's 11 coins (frozen
+there), as Bybit <COIN>USDT linear perps.
+Coverage: an hour counts as recorded when the recorder's heartbeat shows it connected for all of it. If fewer than
+fixed.min_coverage of the window's hours are recorded, the row is FAIL (not extended, not re-run). The window never
+moves: an hour with no valid signal because the trailing 7 days are under-recorded counts as not recorded, and trades
+count from the first valid bucket.
+Clock: UTC, 5-minute buckets [T - 5m, T). Burst on (coin, side) at T: that bucket's liquidated notional (sum of v x p)
+is above the fixed.quantile_window_days trailing q-quantile of the same coin and side's recorded buckets ending at
+T - 5m (zeros included; at least 80% of them recorded, else no signal) and at least fixed.min_burst_usd. Warm-up:
+the recorder starts by 2026-11-30, so the first window day has its 7 days. A bucket where both sides burst trades
+nothing (counted).
+Trade: long liquidations burst (forced sells) -> buy the perp; short liquidations burst -> sell it. Entered at the
+open of the 1-minute kline starting T + 1 minute (a minute of feed and decision latency), exited at the open of the
+kline starting H hours later. One position per coin: a burst while that coin is open is ignored (counted). Each
+position is 1/11 of the sleeve, 1x, fully collateralised.
+Costs (stressed): 8 bp/side base, stressed to 15 bp/side for every bar; funding on every Bybit print stamped in
+(entry, exit] at its actual rate with backtest.FUNDING_STRESS (paying x1.5, receiving x0.5).
+Trials: q x H = 4, all appended to trials.jsonl at the look. With no development window, the rule judged is fixed
+now, not chosen on the window: fixed.primary (q 0.99, 1 hour: the more frequent burst and the shorter hold, where
+immediacy is paid); the other three are reported as secondary and cannot pass. Its DSR uses the Sharpe of the daily
+sleeve series (UTC days, 0 on days with no position, 365 a year), deflated over these 4 plus crypto-weekend-reversal's
+4, rsi-divergence-crypto's 8 and crypto-funding-contrarian's 8 (fixed.deflation_family), 24 trials.
+Bar (one look on or after fixed.look_after, HOLDOUT_REVIEW required; earlier only with --force as early_look, which
+fails), the primary rule: >= fixed.min_trades trades; net per trade > 0 with date-clustered t >= 2.0; sleeve
+return >= the mean 13-week T-bill + 3%/yr (an intraday taker rule clears more than the daily rules' 2%, row 27's
+bar); DSR >= registry.DEFAULT_PROMOTION min_dsr (0.90) over the 24 trials; max drawdown better than -20%.
+Worth trading only above that bar.
+Expected outcome, stated before any data: likely FAIL; three months is short and the reversion family failed twice.
+Secondary, not trials: a no-burst control (the same coin and direction at the first bucket at least an hour away
+with no burst on either side), reported beside each rule; entry at T + 5 minutes; long and short bursts apart;
+per-coin tables; the primary rule on BTC and ETH only (the small coins' minute after a cascade may cost more than
+15 bp); the entry minute's high-low range as a slippage gauge; Bybit against OKX liquidation notional per hour; the
+zero-cost gross."""
+
+[fixed]
+bucket_minutes = 5
+quantile_window_days = 7
+min_burst_usd = 250000
+entry_latency_minutes = 1
+position_share = "1/11 of the sleeve per coin, 1x"
+cost_bps = 8
+stress_cost_bps = 15
+funding_stress = "backtest.FUNDING_STRESS"
+deflation_family = ["crypto-weekend-reversal", "rsi-divergence-crypto", "crypto-funding-contrarian"]
+primary = {q = 0.99, hold_hours = 1}
+min_coverage = 0.80
+min_excess_over_cash = 0.03
+holdout_t = 2.0
+min_trades = 50
+holdout_max_dd = -0.20
+recorder_live_by = "2026-11-30"
+look_after = "2027-03-09"
+recorder_commit = "1ab2a9275cd1d302f929c571f3de117890ab9ea7"
+study_commit = "b349f51e13fca9df550203cc13df773231f41ded"  # re-pinned 2026-11-25: the frozen-check fix (#3653)
+
+[grid]
+q = [0.99, 0.999]
+hold_hours = [1, 4]

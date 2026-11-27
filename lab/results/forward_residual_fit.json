@@ -1,0 +1,120 @@
+{
+ "study": "forward_residual",
+ "preregistration": "lab/research/studies/forward_residual_preregistration.md",
+ "fitted_at": "2026-11-23",
+ "e1": {
+  "mode": "interim",
+  "as_of": "2026-11-15",
+  "through": "2026-11-14"
+ },
+ "sleeves": {
+  "ai-ideas": {
+   "reading": "no fit",
+   "reason": "no holdout"
+  },
+  "ai-ratings": {
+   "reading": "no fit",
+   "reason": "no holdout"
+  },
+  "credit-spread-equity-filter": {
+   "benchmark": "SPY",
+   "a": 6.844082020951316e-05,
+   "b_m": 0.21416284669539765,
+   "b_t": 0.5621683071740993,
+   "se_m": 0.009595726592461431,
+   "se_t": 0.017162583076353124,
+   "signal_on_share": 0.7695086705202312,
+   "window": [
+    "2007-01-03",
+    "2017-12-29"
+   ],
+   "spans": 2768,
+   "sessions_per_return": 1,
+   "source": "baseline",
+   "residual_ir_per_span": 0.012993985137709486,
+   "variance_share_in_fit": 0.5567342866009259,
+   "inputs_sha256": "adbe2fdc64372d40462a6e7138ba172fa10fd7f680232d06693ba6b8617c6e14",
+   "data_version": 2,
+   "e1_pin": {
+    "hash": "610963ab2864",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+   }
+  },
+  "crypto-trend": {
+   "benchmark": "BTC/USD",
+   "a": -0.0006550281280554018,
+   "b_m": 0.18545281601190566,
+   "b_t": 0.5720984200705946,
+   "se_m": 0.02621314563726121,
+   "se_t": 0.03923129688572906,
+   "signal_on_share": 0.515625,
+   "window": [
+    "2022-01-01",
+    "2026-09-25"
+   ],
+   "spans": 432,
+   "sessions_per_return": 4,
+   "source": "equity_curve",
+   "residual_ir_per_span": -0.030109204254841603,
+   "variance_share_in_fit": 0.6392301368390328,
+   "inputs_sha256": "5399945c683ac0bf0608be2fff7c5bbaaaf6f939adbba2555051828251b4a600",
+   "data_version": 2,
+   "e1_pin": {
+    "hash": "8c6ca1c0386b",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+   }
+  },
+  "crypto-trend-basket": {
+   "benchmark": "BTC/USD",
+   "a": 0.0008977253066122181,
+   "b_m": 0.16188304217311206,
+   "b_t": 0.33854105278297375,
+   "se_m": 0.04961947094584823,
+   "se_t": 0.06346395760583,
+   "signal_on_share": 0.6542124542124541,
+   "window": [
+    "2023-01-01",
+    "2026-09-25"
+   ],
+   "spans": 455,
+   "sessions_per_return": 3,
+   "source": "equity_curve",
+   "residual_ir_per_span": 0.03124726125072315,
+   "variance_share_in_fit": 0.2807771605364753,
+   "inputs_sha256": "92baa27d1404595ede713651668663d70b6b7e9002b4fa429d1f4e425d4f64e4",
+   "data_version": 2,
+   "e1_pin": {
+    "hash": "6a2c06aeb17c",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+   }
+  },
+  "etf-sma-trend": {
+   "benchmark": "SPY",
+   "a": 0.00013750051156226017,
+   "b_m": 0.13901104573699688,
+   "b_t": 0.2238203027009919,
+   "se_m": 0.0204379122239874,
+   "se_t": 0.029353073934614546,
+   "signal_on_share": 0.8173120728929384,
+   "window": [
+    "2018-01-02",
+    "2026-09-24"
+   ],
+   "spans": 439,
+   "sessions_per_return": 5,
+   "source": "equity_curve",
+   "residual_ir_per_span": 0.018416007213246783,
+   "variance_share_in_fit": 0.44268507769571763,
+   "inputs_sha256": "c37b402cd39ece725973df8e41053422bd0be5c1f5476fcf8a45188eadae9068",
+   "data_version": 2,
+   "e1_pin": {
+    "hash": "da217780b078",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+   }
+  },
+  "tokenized-gap": {
+   "reading": "no fit",
+   "reason": "no holdout"
+  }
+ }
+}

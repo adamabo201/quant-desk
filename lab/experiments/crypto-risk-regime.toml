@@ -1,0 +1,18 @@
+hypothesis = "Crypto risk-on/risk-off rotation: an equal-weight alt basket when BTC is above its SMA and most coins are too (broad alt season), BTC alone when the uptrend is narrow, cash when BTC is below its SMA; weekly/biweekly decisions keep turnover low enough to survive 30-40 bp/side costs."
+strategy = "crypto_risk_regime"
+universe = ["AAVE/USD", "ADA/USD", "ARB/USD", "AVAX/USD", "BAT/USD", "BCH/USD", "BONK/USD", "BTC/USD", "CRV/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "FIL/USD", "GRT/USD", "HYPE/USD", "LDO/USD", "LINK/USD", "LTC/USD", "ONDO/USD", "PEPE/USD", "POL/USD", "RENDER/USD", "SHIB/USD", "SKY/USD", "SOL/USD", "SUSHI/USD", "TRUMP/USD", "UNI/USD", "WIF/USD", "XRP/USD", "XTZ/USD", "YFI/USD"]
+benchmark = "BTC/USD"
+dev = ["2019-10-01", "2022-12-31"]
+holdout = ["2023-01-01"]
+cost_bps = 30
+stress_cost_bps = 40
+notes = "Universe = Alpaca-tradable USD coins as of Sept 2026 (PAXG excluded: tokenized gold, not a crypto risk asset). Binance USDT daily history; dev starts once 9 coins have data. Survivorship caveat: coins delisted before 2026 (LUNA, FTT, ...) are absent, which flatters dev results."
+live = false
+[fixed]
+min_history = 90
+[grid]
+window = [50, 100, 200]
+breadth_min = [0.5, 0.65]
+rebalance = [7, 14]
+[promotion]
+max_holdout_dd = -0.45

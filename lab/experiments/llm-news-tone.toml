@@ -1,0 +1,20 @@
+hypothesis = "Investors under-react to the information in firm-specific news text (Tetlock, Saar-Tsechansky & Macskassy 2008, 'More than words: quantifying language to measure firms' fundamentals', JF; Lopez-Lira & Tang 2023, 'Can ChatGPT forecast stock price movements? Return predictability and large language models', SSRN 4412788), so holding, long only, the big liquid US names whose material single-ticker headlines a local LLM (qwen3:14b) reads as net good news beats the equal-weight universe after stressed costs."
+strategy = "llm_news_tone"
+universe = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "JPM", "V", "MA", "LLY", "UNH", "XOM", "CVX", "JNJ", "PG", "HD", "COST", "WMT", "ABBV", "MRK", "KO", "PEP", "BAC", "WFC", "GS", "MS", "ORCL", "CRM", "ADBE", "AMD", "INTC", "QCOM", "TXN", "MU", "AMAT", "LRCX", "NFLX", "DIS", "CMCSA", "T", "VZ", "TMUS", "CSCO", "IBM", "NOW", "UBER", "PLTR", "PANW", "CRWD", "ANET", "MCD", "SBUX", "NKE", "LOW", "TJX", "BKNG", "CAT", "DE", "GE", "RTX", "BA", "LMT", "HON", "UPS", "UNP", "LIN", "NEE", "DUK", "SO", "PLD", "AMT", "TMO", "DHR", "ABT", "ISRG", "AMGN", "GILD", "PFE", "BMY", "CVS", "CI", "BLK", "SCHW", "AXP", "C", "SPGI", "COIN", "MSTR", "HOOD", "SMCI", "DELL", "ARM", "SNOW", "SHOP", "PYPL"]
+signal_symbols = ["SPY"]
+benchmark = "EW"
+report_benchmarks = ["SPY"]
+trial_family = ["news-drift-big-names"]
+dev = ["2022-01-03", "2025-04-30"]
+holdout = ["2025-06-02"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Look-ahead: qwen3:14b's training cutoff is not documented (Qwen3 Technical Report, arXiv 2505.09388, gives none); the open weights were released 2025-04-29, the latest date the model can know, so the holdout starts 2025-06-02, a month after release, and only the holdout counts as evidence for an LLM feature (docs/LOCAL_PC.md 'Rules'). The dev window 2022-01..2025-04 is before the release and may be flattered by what the model learned about later prices; a develop FAIL is informative, a develop pass is not. Labels: lab/news_labels.py, label set qwen3-14b-43a376eb (prompt hash 43a376eb), temperature 0, batches of 25, single-ticker Alpaca/Benzinga headlines only (tagged with exactly one ticker), cached under data/cache/alt/news_llm/ with a manifest; the strategy fails closed without them, so develop and holdout run on the owner's PC (ops/research_local.sh), not the hosted runner. Signal: on each decision day (news after the previous 16:00 ET close and before this one) the net direction of headlines labelled at or above min_materiality; a name with net good news is bought at the next open with 1/20 of capital and held for 'hold' sessions (gross capped at 1). Long only: single-stock long-short is a closed family (QUEUE.md). Universe: news-drift-big-names' ~100 names, survivorship- and hindsight-biased (see that toml); the equal-weight benchmark shares the bias. Deflated with news-drift-big-names (same names and news). Worth trading only if the holdout beats the equal-weight universe's Sharpe and earns >= +3%/yr over the 13-week T-bill after stressed costs, plus the registry bar. Research only: trading it needs a nightly labelling job, which production cannot run (the VM cannot reach the PC)."
+[fixed]
+label_set = "qwen3-14b-43a376eb"
+max_positions = 20
+market = "SPY"
+[grid]
+hold = [1, 5, 20]
+min_materiality = [2, 3]

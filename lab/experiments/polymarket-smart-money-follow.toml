@@ -1,0 +1,38 @@
+# Pre-registered 2026-10-23, before any wallet ranking or follower P&L was computed. Data only: Polymarket is a data
+# source for this desk, never a venue (docs/LIVE_ROADMAP.md section 6), and a study kind never trades. Nothing is built
+# beyond the study unless the holdout passes, and a pass leads only to an ADR and a forward shadow.
+hypothesis = "Skill persists among prediction-market traders (Rothschild & Sethi 2016 on trader heterogeneity on Intrade; the concentration of Polymarket profits in a few limit-order accounts, docs/LIVE_ROADMAP.md section 8.1): wallets whose past resolved Polymarket trades earned a statistically significant profit keep beating the price, so buying the same outcome a few minutes after such a wallet buys, at the next public print plus a stressed taker fee and 1c slippage, earns a positive return per $1 contract at resolution."
+kind = "kalshi_study"   # the registry's prediction-market study kind; this one reads Polymarket data only
+study = "polymarket_smart_money"
+strategy = "smart_money_follow"
+universe = ["Polymarket binary markets resolved 2024-07-01..2026-09-30, 300 drawn per resolution month with a fixed seed (gamma-api closed markets, data-api trades with wallets)"]
+benchmark = "polymarket_trade_price"
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-09-30"]
+live = false
+notes = "Study (python -m lab.studies.polymarket_smart_money). Step 0, feasibility, written before step 1 and run first: data-api /trades serves at most about 10,500 fills per market (offset cap 10,000), so the study first measures, on the drawn markets, the share whose full tape is retrievable and the share of drawn volume they hold. Feasible only if >= 80% of drawn markets and >= 50% of their volume are complete; otherwise the verdict is NOT FEASIBLE, nothing is scored, no trial is appended, and a full-tape source (the Polymarket order-filled subgraph or the pma archive) is the next step. Windows split on the signal time. Wallet skill is point-in-time: only markets resolved before the signal count, from the drawn sample (2024-07 onward), so the ranking never sees the outcome it bets on. Seen-data caveat: kalshi_polymarket and kalshi_poly_gap read Polymarket price histories on sports games in 2025-26, never wallet-level trades. Bar (fixed in advance): the dev-selected rule's holdout net > 0 per $1 contract after the stressed fee and slippage, >= 50 independent markets, market- and date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. 2026-11-23 (#2949): data-api v1 /trades was retired on 2026-11-15; a tape not cached by then is read from /v2/trades (condition cursor walk, same fields), cached tapes unchanged. No rule, window, cost or bar changes."
+
+[fixed]
+markets_per_month = 300
+seed = 20261023
+markets = "closed binary markets (two outcomes, one resolved to 1 and one to 0) with volume >= $10,000; drawn per resolution month before any trade is read"
+fills = "data-api /trades?market=<conditionId>&takerOnly=false, every fill with its proxyWallet, side, outcome, price, size and time"
+wallet_record = "per wallet and resolved market: net cash flow of its buys and sells plus the payout of the shares it still held at resolution, divided by its gross buy notional in that market (return per $ bought)"
+eligible_wallet = "at least min_markets resolved markets and $1,000 bought before the signal time"
+skill = "t-stat of the wallet's per-market returns (mean / (sd / sqrt(n))) over markets resolved before the signal time"
+smart = "wallets whose skill t-stat is in the top skill_quantile of eligible wallets at the signal's month start, and >= 2"
+signal = "a smart wallet's first BUY of an outcome in a market, notional >= $100, at least 24 hours before the market's end date"
+entry = "the follower buys the same outcome at the price of the first public print at or after signal time + delay_minutes, + 1c slippage; skip if no print within 6 hours or the price > 0.97"
+fee = "stressed taker fee 0.07 x P x (1 - P) per $1 contract on every category (Polymarket charges 4-7% of P(1-P) by category)"
+pnl = "per $1 contract: 1 if the outcome resolved yes else 0, minus the entry price and the fee; one trade per market and wallet"
+capital = "the entry price, locked from entry to the market's resolution time"
+clusters = "market (conditionId) and the signal's UTC date"
+min_trades = 200
+min_events = 50
+selection = "highest dev market-clustered t among rules with >= min_trades trades and >= min_events markets; one holdout look for that rule only"
+diagnostics = "the same rules for the bottom skill_quantile (the 'dumb money' mirror), and with no delay; per category; not trials"
+
+[grid]
+skill_quantile = [0.01, 0.05]
+delay_minutes = [5, 60]
+min_markets = [20]

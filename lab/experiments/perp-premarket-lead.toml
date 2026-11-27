@@ -1,0 +1,38 @@
+hypothesis = "The 24/7 equity perp is the deeper overnight market and the stock's own pre-market is thin, so where the perp has moved further than the stock's pre-market price, the stock closes that gap by the 09:30 open (Barclay & Hendershott 2003, 'Price Discovery and Trading After Hours', RFS: thin off-hours markets discover prices slowly): buying or selling the stock in Alpaca's pre-market in the perp's direction and exiting at the open beats the 13-week T-bill by at least 2%/yr after stressed pre-market costs."
+kind = "alpha_study"
+study = "perp_premarket_lead"
+strategy = "perp_premarket_lead"
+universe = ["QQQ", "SPY", "NVDA", "TSLA", "AAPL", "MSFT", "META", "GOOGL", "AMZN", "AMD", "MU", "ORCL", "PLTR", "COIN", "HOOD", "MSTR", "INTC", "CRCL", "TSM", "NFLX", "LLY", "SNDK", "CRWV", "BABA"]
+benchmark = "SPY"
+instrument = "spot"
+dev = ["2025-10-14", "2026-07-31"]
+holdout = ["2026-08-01", "2026-11-12"]
+live = false
+notes = """QUEUE row 78. Pre-registered 2026-11-13 after rows 76 and 77 failed, before any outcome of this rule was
+computed (only bar counts were read to confirm SIP pre-market coverage). The owner keeps the tokenized line trading
+and asked whether the perp leads Alpaca's pre-market (2026-11-13).
+Data: Hyperliquid trade.xyz 4h candles (row 76's cache; xyz:XYZ100 for QQQ, xyz:SP500 for SPY) and Alpaca SIP
+1-hour bars including extended hours (free historical feed); the stock price at a clock time is the close of the
+hourly bar that ends then (its last trade before it). Daily opens from lab.data.loaders.
+For session d, on one UTC clock for both legs: perp move = perp(12:00 UTC d) / perp(20:00 UTC prior session) - 1;
+stock move = stock(12:00 UTC d) / stock(20:00 UTC prior session) - 1; residual = perp move - stock move.
+12:00 UTC is 08:00 ET in summer, 07:00 ET in winter, inside Alpaca's 04:00-09:30 ET extended session.
+Trade: when |residual| >= threshold, buy (residual > 0) or sell short the stock at its 12:00 UTC price and exit at
+the 09:30 open of d. A name with no pre-market trade in the hour before 12:00 UTC is skipped that day.
+Costs: 10 bp/side stressed 2x (20 bp/side; pre-market spreads are wide, and a pre-market order is a limit order
+that may not fill at that price).
+Book: equal weight across active names, gross 1, cash otherwise.
+Develop bar: t >= 2.0 on the daily series, >= 2%/yr over the 13-week T-bill, at least 30 active sessions.
+"""
+
+[fixed]
+family = "overnight_lead"
+deflation_family = ["tokenized-equity-weekend-lead", "overnight-perp-lead", "overnight-perp-session"]
+min_excess_over_cash = 0.02
+cost_bps = 10
+cost_stress = 2.0
+min_active_sessions = 30
+signal_clock_utc = ["20:00 prior session", "12:00 session day"]
+
+[grid]
+threshold_bp = [25, 50]

@@ -1,0 +1,100 @@
+{
+ "experiment": "etf-sma-trend-replication",
+ "hypothesis": "SMA-based trend following works across asset classes (Liu and Teng, 2017); this effect should hold in commodities ETFs after costs.",
+ "strategy": "vol_managed",
+ "universe": [
+  "SLB",
+  "PFE"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1997-01-02",
+  "2001-12-31"
+ ],
+ "holdout_window": [
+  "2002-01-02",
+  "2006-05-31"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-12T00:31:19+00:00",
+ "trials": 136,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.1,
+  "vol_window": 21
+ },
+ "dev_stats": {
+  "start": "1997-01-02",
+  "end": "2001-12-31",
+  "days": 1257,
+  "cagr": 0.053937,
+  "vol": 0.05822,
+  "sharpe": 0.931444,
+  "sortino": 1.228757,
+  "max_dd": -0.062537,
+  "t_stat": 2.074937,
+  "psr": 0.982398,
+  "hit_rate": 0.520428,
+  "sr_per_period": 0.058675,
+  "calmar": 0.862481,
+  "turnover_per_year": 2.287966,
+  "cost_drag_per_year": 0.00183,
+  "avg_long": 0.148915,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.056186,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.148915
+ },
+ "dev_dsr": 0.6973,
+ "dev_benchmark": {
+  "start": "1997-01-02",
+  "end": "2001-12-31",
+  "days": 1257,
+  "cagr": 0.105208,
+  "vol": 0.213697,
+  "sharpe": 0.575075,
+  "sortino": 0.853883,
+  "max_dd": -0.355523,
+  "t_stat": 1.477548,
+  "psr": 0.899755,
+  "hit_rate": 0.516413,
+  "sr_per_period": 0.036226,
+  "calmar": 0.295923
+ },
+ "grid_sharpes": [
+  0.931
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.047331,
+  "rf_days": 1257,
+  "sharpe": 0.118507,
+  "t_stat": 0.264397,
+  "alpha_ann": 0.000648,
+  "beta": 0.082711,
+  "alpha_t": 0.025747
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend",
+   "etf-sma-trend-volmanaged",
+   "etf-sma-trend-presample-replication",
+   "etf-sma-trend-atr-stop",
+   "etf-sma-trend-ls",
+   "sma-trend-broad-replication",
+   "etf-sma-trend-volmanaged-presample-replication"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 136,
+  "n_trials": 136,
+  "var_floor": null
+ }
+}

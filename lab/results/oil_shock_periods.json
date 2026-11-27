@@ -1,0 +1,82 @@
+{
+ "dev": [
+  "1986-07-01",
+  "2026-10-22"
+ ],
+ "experiment": "oil-shock-equity-timing",
+ "periods": {
+  "in_paper": {
+   "benchmark": {
+    "cagr": 0.108,
+    "days": 4418,
+    "end": "2003-12-31",
+    "max_dd": -0.4752,
+    "over_tbill": 0.0603,
+    "sharpe": 0.6518,
+    "start": "1986-07-01"
+   },
+   "median": {
+    "cagr": 0.0831,
+    "days": 4418,
+    "end": "2003-12-31",
+    "max_dd": -0.3325,
+    "over_tbill": 0.0354,
+    "sharpe": 0.6677,
+    "start": "1986-07-01"
+   },
+   "tbill_mean": 0.0477,
+   "tbill_reason": null,
+   "window": [
+    "1986-07-01",
+    "2003-12-31"
+   ],
+   "zero": {
+    "cagr": 0.0967,
+    "days": 4418,
+    "end": "2003-12-31",
+    "max_dd": -0.3325,
+    "over_tbill": 0.049,
+    "sharpe": 0.7623,
+    "start": "1986-07-01"
+   }
+  },
+  "post_publication": {
+   "benchmark": {
+    "cagr": 0.1083,
+    "days": 5738,
+    "end": "2026-10-22",
+    "max_dd": -0.5519,
+    "over_tbill": 0.0908,
+    "sharpe": 0.6462,
+    "start": "2004-01-02"
+   },
+   "median": {
+    "cagr": 0.0423,
+    "days": 5738,
+    "end": "2026-10-22",
+    "max_dd": -0.5106,
+    "over_tbill": 0.0248,
+    "sharpe": 0.3466,
+    "start": "2004-01-02"
+   },
+   "tbill_mean": 0.0175,
+   "tbill_reason": null,
+   "window": [
+    "2004-01-02",
+    "2026-10-22"
+   ],
+   "zero": {
+    "cagr": 0.0222,
+    "days": 5738,
+    "end": "2026-10-22",
+    "max_dd": -0.5233,
+    "over_tbill": 0.0047,
+    "sharpe": 0.2213,
+    "start": "2004-01-02"
+   }
+  }
+ },
+ "stress_cost_bps": 8,
+ "tbill_mean_dev": 0.0306,
+ "tbill_reason": null
+}

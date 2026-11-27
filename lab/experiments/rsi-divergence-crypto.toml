@@ -1,0 +1,21 @@
+hypothesis = "Regular RSI divergence (Wilder 1978) marks momentum exhaustion ahead of a short-horizon reversal (the technical-rule evidence of Brock, Lakonishok & LeBaron 1992), so on liquid crypto majors traded both ways as USDT perpetual futures a confirmed bullish divergence bought and a confirmed bearish one sold short earns a positive return after stressed taker fees, spread and historical funding, despite the 1-4 week time-series momentum Liu & Tsyvinski (2021) document in crypto."
+strategy = "rsi_divergence"
+universe = ["BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD", "ADA/USD", "DOGE/USD", "LTC/USD", "LINK/USD"]
+instrument = "perp"
+benchmark = "BTC/USD"
+dev = ["2018-01-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 8
+stress_cost_bps = 15
+live = false
+notes = "Issue #606 (owner request, 2026-10-07). Same pre-registered signal and grid as rsi-divergence-etf (lab/strategies_divergence.py; 8 trials counted for this experiment alone), traded both ways as USDT perps. Intended vehicle: OKX demo perps (lab/perps.py; Bybit demo the alternate); nothing trades it (live = false) and a PASS would also need a directional perps trader through risk review. Prices are Binance spot daily bars (UTC days); each coin joins at its Binance listing (SOL from 2020-08) and signals after 60 days. Funding is Binance USDT-perp history per coin (from each perp listing, Sept 2019 for BTC; the 0.01%/8h base rate before), paid by longs and earned by shorts when positive. next_open: the 00:00 UTC close signal fills at the same instant's open; live crypto acts from 00:10 UTC. Costs 8 bp/side (5 bp taker plus alt spread), stressed to 15 bp. The holdout runs once, only if the selected dev DSR >= 0.90; default bars, no [promotion] override. Prior is weak: crypto shows continuation, not reversal, at 1-4 weeks, and divergence evidence is mostly practitioner lore. The 2022+ BTC/ETH holdout was seen by the crypto trend experiments, never with this signal."
+[fixed]
+rsi_n = 14
+min_gap = 10
+max_gap = 60
+exit_level = 50.0
+min_history = 60
+[grid]
+pivot = [3, 5]
+max_hold = [10, 20]
+trend_window = [0, 200]

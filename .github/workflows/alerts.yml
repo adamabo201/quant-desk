@@ -1,0 +1,74 @@
+# Production alerts as GitHub issues (user decision 2026-09-26: "GitHub issues only", no new service). Every hour
+# ops/jobs/alerts.py reads production read-only (/healthz; /api/system, /api/desk and the activity list with the analyst
+# token) and keeps ONE issue per alert class, labelled `alert` + `alert:<class>`: it opens it, comments at most once per
+# class per 6 h while the condition lasts, and closes it with a comment once the condition has cleared and 6 h have
+# passed since its last notification, so a flapping condition stays open and quiet. Details and the
+# conditions are in the script's docstring and docs/process/process.md ("Production alerts").
+#
+# Since #454 (the owner's decision 2026-09-28) the service runs the check itself every hour (terminal/scheduler.py
+# `alerts_job`, with the service variable ALERTS_GITHUB_TOKEN) and this workflow is the external watchdog, since the
+# service cannot report its own death (`--watchdog`, ops/jobs/alerts.py `in_service`):
+# - it reads /healthz (`alerts_last_run`) and /api/system (the `alerts` job's row). While the service's job had a good
+#   run within 90 min (or, just after a restart, has not run yet), it checks only `healthz` and `alerts-stale`;
+# - otherwise (the job disabled, failing, late or stale, or the service unreachable) it runs the full check as before,
+#   plus `alerts-stale`, which opens once the job has had no good run for 150 min (one failed run opens nothing). It
+#   reports the service's classes in its own `watchdog` issue.
+# One writer per issue (#514 RISK): this workflow writes only `healthz`, `alerts-stale` and `watchdog`, never the
+# service's per-class issues, so neither can overwrite or close the other's newer state. Its runs are serial (the
+# concurrency group below). Its issues are written by github-actions[bot] and @-mention ALERTS_NOTIFY (default
+# example-user); the service's are written by ALERTS_GITHUB_TOKEN's account, which decides who is notified
+# (docs/process/process.md, Production alerts).
+#
+# The script reads production read-only (GET only, redirects refused). The token itself is NOT read-only: it can
+# also post analyst inbox items (POST /api/inbox: briefs, AI-sleeve ideas and exit reviews). So ops/jobs/alerts.py is a
+# money path (ops/review_gates.py MONEY_PATHS), and this workflow already is one (.github/*). A GET-only token is
+# planned to replace it in a separate backend PR.
+#
+# Schedules run only from the default branch (main), so the watchdog starts with the release that ships #454.
+# GitHub starts scheduled runs late and drops some: #454 observed 3 to 9 h between runs. A stopped job's classes are
+# therefore unwatched for 90 min plus that gap (ops/jobs/alerts.py `in_service`), not about 2.5 h.
+# Hourly, not every 30 min (orchestrator decision 2026-09-26, Actions budget); the script's clear-after and activity
+# windows assume this cadence (ops/jobs/alerts.py, checked by ops/tests/test_alerts.py). Budget: each run is well under a minute
+# of runner time, and Actions bills each job rounded up to a whole minute: 24 runs a day = 24 billed minutes a day,
+# about 720 a month of the Team plan's 3,000 included Linux minutes.
+name: alerts
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # hourly, off the top of the hour, when GitHub's scheduler is busiest
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read production and the issues, print the plan, change nothing"
+        type: boolean
+        default: false
+
+# issues: write is what the script needs. contents: read is only for the checkout of this private repo (without it
+# actions/checkout cannot fetch ops/jobs/alerts.py); the credential is not persisted.
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-24.04-arm   # ADR 0021: off x64; it holds issues: write, so never the self-hosted runner
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: ops/jobs/alerts.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      # Stdlib only, with the runner's python3: no setup or install step.
+      - name: Watch the service's alerts job; reconcile the alert issues it does not cover
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DESK_ANALYST_TOKEN: ${{ secrets.DESK_ANALYST_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python3 ops/jobs/alerts.py --watchdog $DRY_RUN

@@ -1,0 +1,20 @@
+# What an editor does before git sees the file: .gitattributes (`* text=auto eol=lf`) fixes line endings at commit, this
+# fixes them in the working tree, so a Windows editor on /mnt/c writes what the repo keeps (AGENTS.md "Never again").
+root = true
+
+[*]
+end_of_line = lf
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{js,mjs,css,html,json,yml,yaml,toml,md}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab

@@ -1,0 +1,88 @@
+{
+ "experiment": "macro-momentum-duration",
+ "hypothesis": "Bonds rally when growth and inflation trends turn down, and those trends persist because macro data is slow (Brooks 2017 'A half century of macro momentum', AQR; Hurst, Ooi & Pedersen 2017 'A century of evidence on trend-following investing', Journal of Portfolio Management; Ilmanen 2011 'Expected Returns'), so holding IEF when unemployment's 12-month average is above its level a year earlier and/or CPI inflation year on year is below its level a year earlier (trial either or both), else BIL, checked monthly with each print used only after its release, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold IEF.",
+ "strategy": "macro_momentum_duration",
+ "universe": [
+  "IEF",
+  "BIL"
+ ],
+ "benchmark": "IEF",
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T20:31:58+00:00",
+ "trials": 5,
+ "selected": {
+  "growth_series": "UNRATENSA",
+  "inflation_series": "CPIAUCNS",
+  "growth_release_day": 12,
+  "inflation_release_day": 20,
+  "rebalance": 21,
+  "need": "both"
+ },
+ "dev_stats": {
+  "start": "1992-01-02",
+  "end": "2026-10-22",
+  "days": 8764,
+  "cagr": 0.02669,
+  "vol": 0.033375,
+  "sharpe": 0.805935,
+  "sortino": 0.832808,
+  "max_dd": -0.109184,
+  "t_stat": 4.989923,
+  "psr": 0.999999,
+  "hit_rate": 0.562651,
+  "sr_per_period": 0.050769,
+  "calmar": 0.244448,
+  "turnover_per_year": 1.322684,
+  "cost_drag_per_year": 0.001058,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.027975,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9998,
+ "dev_benchmark": {
+  "start": "1992-01-02",
+  "end": "2026-10-22",
+  "days": 8764,
+  "cagr": 0.045491,
+  "vol": 0.064202,
+  "sharpe": 0.725075,
+  "sortino": 1.081834,
+  "max_dd": -0.239248,
+  "t_stat": 4.523634,
+  "psr": 0.99999,
+  "hit_rate": 0.526537,
+  "sr_per_period": 0.045675,
+  "calmar": 0.190143
+ },
+ "grid_sharpes": [
+  0.806,
+  0.687
+ ],
+ "deflation": {
+  "trial_family": [
+   "treasury-curve-duration"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 5,
+  "n_trials": 5,
+  "var_floor": 2.814000200000001e-05
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "selected trial (both): +0.2%/yr over the mean T-bill, under the +1% bar (FAIL-cash); the other trial (either) clears cash (+1.1%) but not buy-and-hold IEF's Sharpe (0.69 vs 0.73)",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-23, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 26 (ADR 0042 B, #3587)"
+ ]
+}

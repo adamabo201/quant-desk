@@ -1,0 +1,1720 @@
+{
+ "experiment": "perp-funding-carry",
+ "run_at": "2026-09-25T20:41:40+00:00",
+ "verdict": "edge",
+ "reasons": [
+  "dev DSR 0.94 vs 0.9 (36 trials)",
+  "holdout Sharpe 8.46 vs 0.4",
+  "holdout t 7.29 vs 1.0",
+  "holdout max DD -1.2% vs -35%",
+  "holdout days 998 vs 250",
+  "holdout alpha t 7.28 vs 1.0 (beta -0.00)"
+ ],
+ "contaminated": false,
+ "previous_holdouts": [],
+ "summary": {
+  "verdict_reason": "hyperliquid:L14/in0.00/long-only (dev-selected of 36): dev DSR 0.94 vs 0.9 (36 trials); holdout Sharpe 8.46 vs 0.4; holdout t 7.29 vs 1.0; holdout max DD -1.2% vs -35%; holdout days 998 vs 250; holdout alpha t 7.28 vs 1.0 (beta -0.00)",
+  "bar": "registry DEFAULT_PROMOTION (dev DSR >= 0.90, holdout Sharpe >= 0.4, t >= 1, alpha t >= 1, max DD >= -35%, >= 250 days)"
+ },
+ "selected": {
+  "venue": "hyperliquid",
+  "rule": "filter",
+  "lookback_days": 14,
+  "enter_apr": 0.0,
+  "reverse": false
+ },
+ "rules": {
+  "selected": "hyperliquid:L14/in0.00/long-only"
+ },
+ "trials": {
+  "this_run": 36,
+  "total": 36
+ },
+ "dev_dsr": 0.9411,
+ "dev": {
+  "selected": {
+   "start": "2023-05-12",
+   "end": "2023-12-31",
+   "days": 234,
+   "cagr": 0.120491,
+   "vol": 0.010468,
+   "sharpe": 10.87485,
+   "sortino": 22.041863,
+   "max_dd": -0.003729,
+   "t_stat": 5.144518,
+   "psr": 1.0,
+   "hit_rate": 0.777202,
+   "sr_per_period": 0.569216,
+   "calmar": 32.312412,
+   "alpha_ann": 0.113255,
+   "beta": 0.000752,
+   "alpha_t": 5.121909,
+   "corr": 0.027904,
+   "ann_return": 0.113839,
+   "funding_per_year": 0.13009,
+   "basis_per_year": -0.00121,
+   "cost_per_year": 0.01504,
+   "borrow_per_year": 0.0,
+   "time_in_market": 0.209,
+   "time_reverse": 0.0,
+   "rebalances": 9,
+   "worst_day": -0.00102,
+   "worst_day_date": "2023-10-03",
+   "drawdowns": [
+    {
+     "start": "2023-08-03",
+     "trough": "2023-10-04",
+     "recovered": "2023-10-29",
+     "depth": -0.0037
+    },
+    {
+     "start": "2023-06-09",
+     "trough": "2023-06-10",
+     "recovered": "2023-06-11",
+     "depth": -0.0009
+    },
+    {
+     "start": "2023-05-12",
+     "trough": "2023-06-08",
+     "recovered": "2023-06-09",
+     "depth": -0.0007
+    }
+   ]
+  },
+  "all": {
+   "binance:always": {
+    "ann_return": -0.029921,
+    "sharpe": -0.620936,
+    "t_stat": -0.757721,
+    "max_dd": -0.107554,
+    "days": 730
+   },
+   "binance:L3/in0.00/long-only": {
+    "ann_return": -0.020132,
+    "sharpe": -2.672139,
+    "t_stat": -2.466364,
+    "max_dd": -0.061596,
+    "days": 730
+   },
+   "binance:L3/in0.00/rev": {
+    "ann_return": 0.018093,
+    "sharpe": 0.390073,
+    "t_stat": 0.488468,
+    "max_dd": -0.070802,
+    "days": 730
+   },
+   "binance:L3/in0.10/long-only": {
+    "ann_return": 0.008703,
+    "sharpe": 1.666024,
+    "t_stat": 1.705498,
+    "max_dd": -0.016122,
+    "days": 730
+   },
+   "binance:L3/in0.10/rev": {
+    "ann_return": 0.053924,
+    "sharpe": 1.169616,
+    "t_stat": 1.487585,
+    "max_dd": -0.019438,
+    "days": 730
+   },
+   "binance:L14/in0.00/long-only": {
+    "ann_return": 0.017515,
+    "sharpe": 3.569108,
+    "t_stat": 3.599002,
+    "max_dd": -0.008981,
+    "days": 730
+   },
+   "binance:L14/in0.00/rev": {
+    "ann_return": 0.063335,
+    "sharpe": 1.373165,
+    "t_stat": 1.709818,
+    "max_dd": -0.011847,
+    "days": 730
+   },
+   "binance:L14/in0.10/long-only": {
+    "ann_return": 0.0173,
+    "sharpe": 5.231637,
+    "t_stat": 4.516944,
+    "max_dd": -0.002959,
+    "days": 730
+   },
+   "binance:L14/in0.10/rev": {
+    "ann_return": 0.065078,
+    "sharpe": 1.405851,
+    "t_stat": 1.687076,
+    "max_dd": -0.003881,
+    "days": 730
+   },
+   "okx:always": {
+    "ann_return": -0.044905,
+    "sharpe": -1.086092,
+    "t_stat": -1.265723,
+    "max_dd": -0.113022,
+    "days": 714
+   },
+   "okx:L3/in0.00/long-only": {
+    "ann_return": -0.090497,
+    "sharpe": -8.65219,
+    "t_stat": -8.270817,
+    "max_dd": -0.180122,
+    "days": 714
+   },
+   "okx:L3/in0.00/rev": {
+    "ann_return": -0.077828,
+    "sharpe": -1.963298,
+    "t_stat": -2.369599,
+    "max_dd": -0.160706,
+    "days": 714
+   },
+   "okx:L3/in0.10/long-only": {
+    "ann_return": -0.014428,
+    "sharpe": -2.428196,
+    "t_stat": -2.208321,
+    "max_dd": -0.048056,
+    "days": 714
+   },
+   "okx:L3/in0.10/rev": {
+    "ann_return": 0.016,
+    "sharpe": 0.409406,
+    "t_stat": 0.524548,
+    "max_dd": -0.039586,
+    "days": 714
+   },
+   "okx:L14/in0.00/long-only": {
+    "ann_return": -0.01463,
+    "sharpe": -2.091242,
+    "t_stat": -1.984649,
+    "max_dd": -0.049951,
+    "days": 714
+   },
+   "okx:L14/in0.00/rev": {
+    "ann_return": 0.022223,
+    "sharpe": 0.581351,
+    "t_stat": 0.723438,
+    "max_dd": -0.042294,
+    "days": 714
+   },
+   "okx:L14/in0.10/long-only": {
+    "ann_return": 0.006687,
+    "sharpe": 2.037185,
+    "t_stat": 1.59938,
+    "max_dd": -0.007249,
+    "days": 714
+   },
+   "okx:L14/in0.10/rev": {
+    "ann_return": 0.044497,
+    "sharpe": 1.150926,
+    "t_stat": 1.46167,
+    "max_dd": -0.009792,
+    "days": 714
+   },
+   "bybit:always": {
+    "ann_return": -0.027023,
+    "sharpe": -0.484909,
+    "t_stat": -0.688669,
+    "max_dd": -0.129595,
+    "days": 730
+   },
+   "bybit:L3/in0.00/long-only": {
+    "ann_return": -0.016811,
+    "sharpe": -2.004734,
+    "t_stat": -1.736416,
+    "max_dd": -0.069495,
+    "days": 730
+   },
+   "bybit:L3/in0.00/rev": {
+    "ann_return": 0.014457,
+    "sharpe": 0.266046,
+    "t_stat": 0.405829,
+    "max_dd": -0.091891,
+    "days": 730
+   },
+   "bybit:L3/in0.10/long-only": {
+    "ann_return": 0.014119,
+    "sharpe": 2.400469,
+    "t_stat": 2.374225,
+    "max_dd": -0.019516,
+    "days": 730
+   },
+   "bybit:L3/in0.10/rev": {
+    "ann_return": 0.05574,
+    "sharpe": 1.024337,
+    "t_stat": 1.589244,
+    "max_dd": -0.0416,
+    "days": 730
+   },
+   "bybit:L14/in0.00/long-only": {
+    "ann_return": 0.019446,
+    "sharpe": 3.184293,
+    "t_stat": 3.30144,
+    "max_dd": -0.013168,
+    "days": 730
+   },
+   "bybit:L14/in0.00/rev": {
+    "ann_return": 0.063621,
+    "sharpe": 1.173918,
+    "t_stat": 1.78071,
+    "max_dd": -0.029847,
+    "days": 730
+   },
+   "bybit:L14/in0.10/long-only": {
+    "ann_return": 0.022662,
+    "sharpe": 4.966806,
+    "t_stat": 4.939929,
+    "max_dd": -0.004793,
+    "days": 730
+   },
+   "bybit:L14/in0.10/rev": {
+    "ann_return": 0.079383,
+    "sharpe": 1.54465,
+    "t_stat": 1.780079,
+    "max_dd": -0.005712,
+    "days": 730
+   },
+   "hyperliquid:always": {
+    "ann_return": 0.097066,
+    "sharpe": 8.22076,
+    "t_stat": 3.815056,
+    "max_dd": -0.007841,
+    "days": 234
+   },
+   "hyperliquid:L3/in0.00/long-only": {
+    "ann_return": 0.080111,
+    "sharpe": 6.609293,
+    "t_stat": 3.030344,
+    "max_dd": -0.011697,
+    "days": 234
+   },
+   "hyperliquid:L3/in0.00/rev": {
+    "ann_return": 0.055116,
+    "sharpe": 3.923328,
+    "t_stat": 1.816446,
+    "max_dd": -0.021666,
+    "days": 234
+   },
+   "hyperliquid:L3/in0.10/long-only": {
+    "ann_return": 0.102086,
+    "sharpe": 9.482362,
+    "t_stat": 4.359618,
+    "max_dd": -0.006702,
+    "days": 234
+   },
+   "hyperliquid:L3/in0.10/rev": {
+    "ann_return": 0.081747,
+    "sharpe": 6.585265,
+    "t_stat": 3.049352,
+    "max_dd": -0.014139,
+    "days": 234
+   },
+   "hyperliquid:L14/in0.00/long-only": {
+    "ann_return": 0.113839,
+    "sharpe": 10.87485,
+    "t_stat": 5.144518,
+    "max_dd": -0.003729,
+    "days": 234
+   },
+   "hyperliquid:L14/in0.00/rev": {
+    "ann_return": 0.092971,
+    "sharpe": 7.900482,
+    "t_stat": 3.751232,
+    "max_dd": -0.0101,
+    "days": 234
+   },
+   "hyperliquid:L14/in0.10/long-only": {
+    "ann_return": 0.104946,
+    "sharpe": 10.479571,
+    "t_stat": 4.841016,
+    "max_dd": -0.003832,
+    "days": 234
+   },
+   "hyperliquid:L14/in0.10/rev": {
+    "ann_return": 0.100855,
+    "sharpe": 9.904338,
+    "t_stat": 4.605686,
+    "max_dd": -0.005217,
+    "days": 234
+   }
+  }
+ },
+ "holdout": {
+  "selected": {
+   "start": "2024-01-01",
+   "end": "2026-09-24",
+   "days": 998,
+   "cagr": 0.077911,
+   "vol": 0.008877,
+   "sharpe": 8.456715,
+   "sortino": 14.557286,
+   "max_dd": -0.012289,
+   "t_stat": 7.287756,
+   "psr": 1.0,
+   "hit_rate": 0.724798,
+   "sr_per_period": 0.442645,
+   "calmar": 6.340064,
+   "alpha_ann": 0.075239,
+   "beta": -0.000458,
+   "alpha_t": 7.283988,
+   "corr": -0.024453,
+   "ann_return": 0.075072,
+   "funding_per_year": 0.09032,
+   "basis_per_year": 0.00028,
+   "cost_per_year": 0.01553,
+   "borrow_per_year": 0.0,
+   "time_in_market": 0.899,
+   "time_reverse": 0.0,
+   "rebalances": 57,
+   "worst_day": -0.00137,
+   "worst_day_date": "2026-04-19",
+   "drawdowns": [
+    {
+     "start": "2025-02-16",
+     "trough": "2025-05-08",
+     "recovered": "2025-07-14",
+     "depth": -0.0123
+    },
+    {
+     "start": "2026-01-29",
+     "trough": "2026-07-02",
+     "recovered": "2026-09-05",
+     "depth": -0.0101
+    },
+    {
+     "start": "2024-08-16",
+     "trough": "2024-08-22",
+     "recovered": "2024-08-27",
+     "depth": -0.0011
+    }
+   ],
+   "config": "hyperliquid:L14/in0.00/long-only",
+   "summary_line": "holdout hyperliquid:L14/in0.00/long-only: 7.5%/yr net, Sharpe 8.46, t 7.29, max DD -1.2%"
+  },
+  "per_coin": {
+   "BTC": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.092498,
+    "vol": 0.009681,
+    "sharpe": 9.144491,
+    "sortino": 12.413508,
+    "max_dd": -0.012672,
+    "t_stat": 8.870899,
+    "psr": 1.0,
+    "hit_rate": 0.745568,
+    "sr_per_period": 0.478645,
+    "calmar": 7.299277,
+    "ann_return": 0.088525
+   },
+   "ETH": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.073099,
+    "vol": 0.009899,
+    "sharpe": 7.132699,
+    "sortino": 8.258273,
+    "max_dd": -0.021354,
+    "t_stat": 7.374014,
+    "psr": 1.0,
+    "hit_rate": 0.706933,
+    "sr_per_period": 0.373343,
+    "calmar": 3.423225,
+    "ann_return": 0.070607
+   },
+   "SOL": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.068216,
+    "vol": 0.013289,
+    "sharpe": 4.972817,
+    "sortino": 5.851568,
+    "max_dd": -0.022976,
+    "t_stat": 4.84601,
+    "psr": 1.0,
+    "hit_rate": 0.673292,
+    "sr_per_period": 0.260289,
+    "calmar": 2.969058,
+    "ann_return": 0.066084
+   }
+  },
+  "grid_diagnostic": {
+   "note": "every trial on the holdout, NOT used for selection",
+   "rules": {
+    "binance:always": {
+     "ann_return": 0.03803,
+     "sharpe": 8.701793,
+     "t_stat": 7.040152,
+     "max_dd": -0.007056
+    },
+    "binance:L3/in0.00/long-only": {
+     "ann_return": -0.004767,
+     "sharpe": -0.615699,
+     "t_stat": -0.568682,
+     "max_dd": -0.083436
+    },
+    "binance:L3/in0.00/rev": {
+     "ann_return": -0.007407,
+     "sharpe": -0.930827,
+     "t_stat": -0.854319,
+     "max_dd": -0.090033
+    },
+    "binance:L3/in0.10/long-only": {
+     "ann_return": 0.028044,
+     "sharpe": 6.132377,
+     "t_stat": 5.05241,
+     "max_dd": -0.004305
+    },
+    "binance:L3/in0.10/rev": {
+     "ann_return": 0.027604,
+     "sharpe": 5.879066,
+     "t_stat": 4.924796,
+     "max_dd": -0.006533
+    },
+    "binance:L14/in0.00/long-only": {
+     "ann_return": 0.026362,
+     "sharpe": 4.837325,
+     "t_stat": 4.218794,
+     "max_dd": -0.01566
+    },
+    "binance:L14/in0.00/rev": {
+     "ann_return": 0.025511,
+     "sharpe": 4.644639,
+     "t_stat": 4.026127,
+     "max_dd": -0.017948
+    },
+    "binance:L14/in0.10/long-only": {
+     "ann_return": 0.033062,
+     "sharpe": 7.994608,
+     "t_stat": 6.228407,
+     "max_dd": -0.001396
+    },
+    "binance:L14/in0.10/rev": {
+     "ann_return": 0.033062,
+     "sharpe": 7.994608,
+     "t_stat": 6.228407,
+     "max_dd": -0.001396
+    },
+    "okx:always": {
+     "ann_return": 0.038832,
+     "sharpe": 6.957386,
+     "t_stat": 6.631578,
+     "max_dd": -0.004564
+    },
+    "okx:L3/in0.00/long-only": {
+     "ann_return": -0.029654,
+     "sharpe": -3.103096,
+     "t_stat": -2.957139,
+     "max_dd": -0.11743
+    },
+    "okx:L3/in0.00/rev": {
+     "ann_return": -0.033093,
+     "sharpe": -3.362273,
+     "t_stat": -3.200729,
+     "max_dd": -0.125697
+    },
+    "okx:L3/in0.10/long-only": {
+     "ann_return": 0.019171,
+     "sharpe": 3.430802,
+     "t_stat": 3.032823,
+     "max_dd": -0.008242
+    },
+    "okx:L3/in0.10/rev": {
+     "ann_return": 0.017523,
+     "sharpe": 3.05432,
+     "t_stat": 2.707621,
+     "max_dd": -0.009889
+    },
+    "okx:L14/in0.00/long-only": {
+     "ann_return": 0.024524,
+     "sharpe": 3.784159,
+     "t_stat": 3.520486,
+     "max_dd": -0.030359
+    },
+    "okx:L14/in0.00/rev": {
+     "ann_return": 0.02344,
+     "sharpe": 3.590213,
+     "t_stat": 3.31265,
+     "max_dd": -0.033229
+    },
+    "okx:L14/in0.10/long-only": {
+     "ann_return": 0.031569,
+     "sharpe": 6.931295,
+     "t_stat": 5.468355,
+     "max_dd": -0.002981
+    },
+    "okx:L14/in0.10/rev": {
+     "ann_return": 0.031569,
+     "sharpe": 6.931295,
+     "t_stat": 5.468355,
+     "max_dd": -0.002981
+    },
+    "bybit:always": {
+     "ann_return": 0.039863,
+     "sharpe": 8.574164,
+     "t_stat": 7.123963,
+     "max_dd": -0.003237
+    },
+    "bybit:L3/in0.00/long-only": {
+     "ann_return": -0.034348,
+     "sharpe": -3.599226,
+     "t_stat": -3.317701,
+     "max_dd": -0.133339
+    },
+    "bybit:L3/in0.00/rev": {
+     "ann_return": -0.035998,
+     "sharpe": -3.734169,
+     "t_stat": -3.412703,
+     "max_dd": -0.137244
+    },
+    "bybit:L3/in0.10/long-only": {
+     "ann_return": 0.018475,
+     "sharpe": 3.22754,
+     "t_stat": 2.849798,
+     "max_dd": -0.016039
+    },
+    "bybit:L3/in0.10/rev": {
+     "ann_return": 0.018032,
+     "sharpe": 3.097085,
+     "t_stat": 2.754346,
+     "max_dd": -0.017231
+    },
+    "bybit:L14/in0.00/long-only": {
+     "ann_return": 0.026231,
+     "sharpe": 4.507166,
+     "t_stat": 3.971603,
+     "max_dd": -0.022033
+    },
+    "bybit:L14/in0.00/rev": {
+     "ann_return": 0.025173,
+     "sharpe": 4.266328,
+     "t_stat": 3.7493,
+     "max_dd": -0.02486
+    },
+    "bybit:L14/in0.10/long-only": {
+     "ann_return": 0.031665,
+     "sharpe": 6.650472,
+     "t_stat": 5.425214,
+     "max_dd": -0.003731
+    },
+    "bybit:L14/in0.10/rev": {
+     "ann_return": 0.031665,
+     "sharpe": 6.650472,
+     "t_stat": 5.425214,
+     "max_dd": -0.003731
+    },
+    "hyperliquid:always": {
+     "ann_return": 0.083371,
+     "sharpe": 10.020613,
+     "t_stat": 8.693406,
+     "max_dd": -0.005617
+    },
+    "hyperliquid:L3/in0.00/long-only": {
+     "ann_return": 0.046835,
+     "sharpe": 4.359596,
+     "t_stat": 3.773545,
+     "max_dd": -0.042743
+    },
+    "hyperliquid:L3/in0.00/rev": {
+     "ann_return": 0.041165,
+     "sharpe": 3.713564,
+     "t_stat": 3.156167,
+     "max_dd": -0.053165
+    },
+    "hyperliquid:L3/in0.10/long-only": {
+     "ann_return": 0.068393,
+     "sharpe": 7.733173,
+     "t_stat": 6.79551,
+     "max_dd": -0.0095
+    },
+    "hyperliquid:L3/in0.10/rev": {
+     "ann_return": 0.067912,
+     "sharpe": 7.659072,
+     "t_stat": 6.722578,
+     "max_dd": -0.010722
+    },
+    "hyperliquid:L14/in0.00/long-only": {
+     "ann_return": 0.075072,
+     "sharpe": 8.456715,
+     "t_stat": 7.287756,
+     "max_dd": -0.012289
+    },
+    "hyperliquid:L14/in0.00/rev": {
+     "ann_return": 0.073661,
+     "sharpe": 8.239418,
+     "t_stat": 7.087684,
+     "max_dd": -0.012289
+    },
+    "hyperliquid:L14/in0.10/long-only": {
+     "ann_return": 0.080288,
+     "sharpe": 9.824111,
+     "t_stat": 8.375325,
+     "max_dd": -0.003203
+    },
+    "hyperliquid:L14/in0.10/rev": {
+     "ann_return": 0.080288,
+     "sharpe": 9.824111,
+     "t_stat": 8.375325,
+     "max_dd": -0.003203
+    }
+   }
+  }
+ },
+ "per_venue": {
+  "binance": {
+   "dev_best": "binance:L14/in0.10/long-only",
+   "dev_sharpe": 5.231637,
+   "dev": {
+    "start": "2022-01-01",
+    "end": "2023-12-31",
+    "days": 730,
+    "cagr": 0.017444,
+    "vol": 0.003307,
+    "sharpe": 5.231637,
+    "sortino": 4.536424,
+    "max_dd": -0.002959,
+    "t_stat": 4.516944,
+    "psr": 1.0,
+    "hit_rate": 0.754202,
+    "sr_per_period": 0.273836,
+    "calmar": 5.894322,
+    "alpha_ann": 0.017338,
+    "beta": -0.000356,
+    "alpha_t": 4.526756,
+    "corr": -0.059111,
+    "ann_return": 0.0173,
+    "funding_per_year": 0.02408,
+    "basis_per_year": -2e-05,
+    "cost_per_year": 0.00676,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.445,
+    "time_reverse": 0.0,
+    "rebalances": 19,
+    "worst_day": -0.00082,
+    "worst_day_date": "2022-02-02",
+    "drawdowns": [
+     {
+      "start": "2022-01-21",
+      "trough": "2023-01-25",
+      "recovered": "2023-02-08",
+      "depth": -0.003
+     },
+     {
+      "start": "2023-02-11",
+      "trough": "2023-02-15",
+      "recovered": "2023-02-21",
+      "depth": -0.0011
+     },
+     {
+      "start": "2023-06-09",
+      "trough": "2023-06-16",
+      "recovered": "2023-06-28",
+      "depth": -0.0011
+     }
+    ]
+   },
+   "holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.033604,
+    "vol": 0.004136,
+    "sharpe": 7.994608,
+    "sortino": 9.73978,
+    "max_dd": -0.001396,
+    "t_stat": 6.228407,
+    "psr": 1.0,
+    "hit_rate": 0.82376,
+    "sr_per_period": 0.418457,
+    "calmar": 24.079279,
+    "alpha_ann": 0.033145,
+    "beta": -0.000227,
+    "alpha_t": 6.230295,
+    "corr": -0.02606,
+    "ann_return": 0.033062,
+    "funding_per_year": 0.03789,
+    "basis_per_year": 0.00021,
+    "cost_per_year": 0.00504,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.549,
+    "time_reverse": 0.0,
+    "rebalances": 34,
+    "worst_day": -0.00075,
+    "worst_day_date": "2025-05-02",
+    "drawdowns": [
+     {
+      "start": "2024-08-13",
+      "trough": "2024-08-20",
+      "recovered": "2024-11-01",
+      "depth": -0.0014
+     },
+     {
+      "start": "2025-10-10",
+      "trough": "2025-10-22",
+      "recovered": "2025-12-05",
+      "depth": -0.0011
+     },
+     {
+      "start": "2026-01-29",
+      "trough": "2026-02-04",
+      "recovered": null,
+      "depth": -0.001
+     }
+    ]
+   },
+   "always_holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.03875,
+    "vol": 0.00437,
+    "sharpe": 8.701793,
+    "sortino": 12.204905,
+    "max_dd": -0.007056,
+    "t_stat": 7.040152,
+    "psr": 1.0,
+    "hit_rate": 0.756513,
+    "sr_per_period": 0.455473,
+    "calmar": 5.492114,
+    "alpha_ann": 0.038095,
+    "beta": -0.000179,
+    "alpha_t": 7.034979,
+    "corr": -0.019452,
+    "ann_return": 0.03803,
+    "funding_per_year": 0.04252,
+    "basis_per_year": -6e-05,
+    "cost_per_year": 0.00443,
+    "borrow_per_year": 0.0,
+    "time_in_market": 1.0,
+    "time_reverse": 0.0,
+    "rebalances": 70,
+    "worst_day": -0.00165,
+    "worst_day_date": "2025-10-11",
+    "drawdowns": [
+     {
+      "start": "2026-01-29",
+      "trough": "2026-05-07",
+      "recovered": "2026-09-15",
+      "depth": -0.0071
+     },
+     {
+      "start": "2025-10-10",
+      "trough": "2025-10-17",
+      "recovered": "2025-12-21",
+      "depth": -0.0029
+     },
+     {
+      "start": "2025-02-28",
+      "trough": "2025-05-09",
+      "recovered": "2025-05-16",
+      "depth": -0.0009
+     }
+    ]
+   },
+   "window_start": "2021-12-01",
+   "capacity": {
+    "perp_oi_usd": 15165850566,
+    "perp_vol_24h_usd": 23053996264,
+    "spot_vol_24h_usd": 2680310123,
+    "capacity_usd": 151658506
+   }
+  },
+  "okx": {
+   "dev_best": "okx:L14/in0.10/long-only",
+   "dev_sharpe": 2.037185,
+   "dev": {
+    "start": "2022-01-17",
+    "end": "2023-12-31",
+    "days": 714,
+    "cagr": 0.006704,
+    "vol": 0.003283,
+    "sharpe": 2.037185,
+    "sortino": 1.307042,
+    "max_dd": -0.007249,
+    "t_stat": 1.59938,
+    "psr": 0.997753,
+    "hit_rate": 0.629834,
+    "sr_per_period": 0.106631,
+    "calmar": 0.924829,
+    "alpha_ann": 0.006755,
+    "beta": -0.000474,
+    "alpha_t": 1.61476,
+    "corr": -0.079715,
+    "ann_return": 0.006687,
+    "funding_per_year": 0.01245,
+    "basis_per_year": -8e-05,
+    "cost_per_year": 0.00568,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.142,
+    "time_reverse": 0.0,
+    "rebalances": 8,
+    "worst_day": -0.00115,
+    "worst_day_date": "2023-03-11",
+    "drawdowns": [
+     {
+      "start": "2023-02-07",
+      "trough": "2023-11-07",
+      "recovered": "2023-12-04",
+      "depth": -0.0072
+     },
+     {
+      "start": "2022-01-17",
+      "trough": "2023-01-20",
+      "recovered": "2023-01-30",
+      "depth": -0.0008
+     },
+     {
+      "start": "2023-02-01",
+      "trough": "2023-02-02",
+      "recovered": "2023-02-07",
+      "depth": -0.0007
+     }
+    ]
+   },
+   "holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.032061,
+    "vol": 0.004555,
+    "sharpe": 6.931295,
+    "sortino": 10.355128,
+    "max_dd": -0.002981,
+    "t_stat": 5.468355,
+    "psr": 1.0,
+    "hit_rate": 0.78098,
+    "sr_per_period": 0.362801,
+    "calmar": 10.755113,
+    "alpha_ann": 0.031589,
+    "beta": -5.4e-05,
+    "alpha_t": 5.468162,
+    "corr": -0.005625,
+    "ann_return": 0.031569,
+    "funding_per_year": 0.03585,
+    "basis_per_year": 9e-05,
+    "cost_per_year": 0.00437,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.49,
+    "time_reverse": 0.0,
+    "rebalances": 33,
+    "worst_day": -0.00084,
+    "worst_day_date": "2024-08-16",
+    "drawdowns": [
+     {
+      "start": "2025-02-21",
+      "trough": "2025-07-24",
+      "recovered": "2025-08-21",
+      "depth": -0.003
+     },
+     {
+      "start": "2024-08-03",
+      "trough": "2024-08-23",
+      "recovered": "2024-09-23",
+      "depth": -0.0012
+     },
+     {
+      "start": "2025-09-21",
+      "trough": "2025-09-28",
+      "recovered": "2025-10-31",
+      "depth": -0.0008
+     }
+    ]
+   },
+   "always_holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.039577,
+    "vol": 0.005581,
+    "sharpe": 6.957386,
+    "sortino": 8.508337,
+    "max_dd": -0.004564,
+    "t_stat": 6.631578,
+    "psr": 1.0,
+    "hit_rate": 0.719439,
+    "sr_per_period": 0.364166,
+    "calmar": 8.671664,
+    "alpha_ann": 0.038864,
+    "beta": -8.8e-05,
+    "alpha_t": 6.627632,
+    "corr": -0.007496,
+    "ann_return": 0.038832,
+    "funding_per_year": 0.04323,
+    "basis_per_year": 4e-05,
+    "cost_per_year": 0.00443,
+    "borrow_per_year": 0.0,
+    "time_in_market": 1.0,
+    "time_reverse": 0.0,
+    "rebalances": 70,
+    "worst_day": -0.00332,
+    "worst_day_date": "2025-01-20",
+    "drawdowns": [
+     {
+      "start": "2025-01-19",
+      "trough": "2025-04-07",
+      "recovered": "2025-05-31",
+      "depth": -0.0046
+     },
+     {
+      "start": "2025-10-08",
+      "trough": "2026-03-30",
+      "recovered": "2026-07-10",
+      "depth": -0.0026
+     },
+     {
+      "start": "2024-08-03",
+      "trough": "2024-08-08",
+      "recovered": "2024-08-27",
+      "depth": -0.0005
+     }
+    ]
+   },
+   "window_start": "2022-01-17",
+   "capacity": {
+    "perp_oi_usd": 4359102024,
+    "perp_vol_24h_usd": 15273730547,
+    "spot_vol_24h_usd": 1012525704,
+    "capacity_usd": 43591020
+   }
+  },
+  "bybit": {
+   "dev_best": "bybit:L14/in0.10/long-only",
+   "dev_sharpe": 4.966806,
+   "dev": {
+    "start": "2022-01-01",
+    "end": "2023-12-31",
+    "days": 730,
+    "cagr": 0.022909,
+    "vol": 0.004563,
+    "sharpe": 4.966806,
+    "sortino": 4.605194,
+    "max_dd": -0.004793,
+    "t_stat": 4.939929,
+    "psr": 1.0,
+    "hit_rate": 0.700201,
+    "sr_per_period": 0.259974,
+    "calmar": 4.779484,
+    "alpha_ann": 0.022739,
+    "beta": -0.000718,
+    "alpha_t": 4.972289,
+    "corr": -0.086555,
+    "ann_return": 0.022662,
+    "funding_per_year": 0.03061,
+    "basis_per_year": 0.00097,
+    "cost_per_year": 0.00892,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.51,
+    "time_reverse": 0.0,
+    "rebalances": 25,
+    "worst_day": -0.00156,
+    "worst_day_date": "2022-02-03",
+    "drawdowns": [
+     {
+      "start": "2022-05-01",
+      "trough": "2023-01-29",
+      "recovered": "2023-03-01",
+      "depth": -0.0048
+     },
+     {
+      "start": "2022-01-31",
+      "trough": "2022-02-03",
+      "recovered": "2022-04-21",
+      "depth": -0.0032
+     },
+     {
+      "start": "2023-09-04",
+      "trough": "2023-09-13",
+      "recovered": "2023-11-10",
+      "depth": -0.0016
+     }
+    ]
+   },
+   "holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.032159,
+    "vol": 0.004761,
+    "sharpe": 6.650472,
+    "sortino": 6.361991,
+    "max_dd": -0.003731,
+    "t_stat": 5.425214,
+    "psr": 1.0,
+    "hit_rate": 0.801136,
+    "sr_per_period": 0.348102,
+    "calmar": 8.619188,
+    "alpha_ann": 0.031637,
+    "beta": 7.8e-05,
+    "alpha_t": 5.424208,
+    "corr": 0.00778,
+    "ann_return": 0.031665,
+    "funding_per_year": 0.03726,
+    "basis_per_year": 0.00014,
+    "cost_per_year": 0.00573,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.518,
+    "time_reverse": 0.0,
+    "rebalances": 29,
+    "worst_day": -0.00175,
+    "worst_day_date": "2025-10-10",
+    "drawdowns": [
+     {
+      "start": "2024-08-03",
+      "trough": "2024-10-25",
+      "recovered": "2024-11-13",
+      "depth": -0.0037
+     },
+     {
+      "start": "2025-10-09",
+      "trough": "2025-10-22",
+      "recovered": null,
+      "depth": -0.0024
+     },
+     {
+      "start": "2025-02-26",
+      "trough": "2025-03-22",
+      "recovered": "2025-06-16",
+      "depth": -0.0017
+     }
+    ]
+   },
+   "always_holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.040654,
+    "vol": 0.004649,
+    "sharpe": 8.574164,
+    "sortino": 13.982832,
+    "max_dd": -0.003237,
+    "t_stat": 7.123963,
+    "psr": 1.0,
+    "hit_rate": 0.740481,
+    "sr_per_period": 0.448792,
+    "calmar": 12.56091,
+    "alpha_ann": 0.039825,
+    "beta": 0.000104,
+    "alpha_t": 7.126899,
+    "corr": 0.010581,
+    "ann_return": 0.039863,
+    "funding_per_year": 0.04452,
+    "basis_per_year": -9e-05,
+    "cost_per_year": 0.00457,
+    "borrow_per_year": 0.0,
+    "time_in_market": 1.0,
+    "time_reverse": 0.0,
+    "rebalances": 70,
+    "worst_day": -0.00174,
+    "worst_day_date": "2025-10-10",
+    "drawdowns": [
+     {
+      "start": "2026-01-28",
+      "trough": "2026-04-05",
+      "recovered": "2026-08-11",
+      "depth": -0.0032
+     },
+     {
+      "start": "2025-10-09",
+      "trough": "2025-10-15",
+      "recovered": "2026-01-08",
+      "depth": -0.0027
+     },
+     {
+      "start": "2024-08-27",
+      "trough": "2024-09-06",
+      "recovered": "2024-09-21",
+      "depth": -0.0008
+     }
+    ]
+   },
+   "window_start": "2021-12-01",
+   "capacity": {
+    "perp_oi_usd": 7775310373,
+    "perp_vol_24h_usd": 9260282853,
+    "spot_vol_24h_usd": 736692343,
+    "capacity_usd": 77753104
+   }
+  },
+  "hyperliquid": {
+   "dev_best": "hyperliquid:L14/in0.00/long-only",
+   "dev_sharpe": 10.87485,
+   "dev": {
+    "start": "2023-05-12",
+    "end": "2023-12-31",
+    "days": 234,
+    "cagr": 0.120491,
+    "vol": 0.010468,
+    "sharpe": 10.87485,
+    "sortino": 22.041863,
+    "max_dd": -0.003729,
+    "t_stat": 5.144518,
+    "psr": 1.0,
+    "hit_rate": 0.777202,
+    "sr_per_period": 0.569216,
+    "calmar": 32.312412,
+    "alpha_ann": 0.113255,
+    "beta": 0.000752,
+    "alpha_t": 5.121909,
+    "corr": 0.027904,
+    "ann_return": 0.113839,
+    "funding_per_year": 0.13009,
+    "basis_per_year": -0.00121,
+    "cost_per_year": 0.01504,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.209,
+    "time_reverse": 0.0,
+    "rebalances": 9,
+    "worst_day": -0.00102,
+    "worst_day_date": "2023-10-03",
+    "drawdowns": [
+     {
+      "start": "2023-08-03",
+      "trough": "2023-10-04",
+      "recovered": "2023-10-29",
+      "depth": -0.0037
+     },
+     {
+      "start": "2023-06-09",
+      "trough": "2023-06-10",
+      "recovered": "2023-06-11",
+      "depth": -0.0009
+     },
+     {
+      "start": "2023-05-12",
+      "trough": "2023-06-08",
+      "recovered": "2023-06-09",
+      "depth": -0.0007
+     }
+    ]
+   },
+   "holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.077911,
+    "vol": 0.008877,
+    "sharpe": 8.456715,
+    "sortino": 14.557286,
+    "max_dd": -0.012289,
+    "t_stat": 7.287756,
+    "psr": 1.0,
+    "hit_rate": 0.724798,
+    "sr_per_period": 0.442645,
+    "calmar": 6.340064,
+    "alpha_ann": 0.075239,
+    "beta": -0.000458,
+    "alpha_t": 7.283988,
+    "corr": -0.024453,
+    "ann_return": 0.075072,
+    "funding_per_year": 0.09032,
+    "basis_per_year": 0.00028,
+    "cost_per_year": 0.01553,
+    "borrow_per_year": 0.0,
+    "time_in_market": 0.899,
+    "time_reverse": 0.0,
+    "rebalances": 57,
+    "worst_day": -0.00137,
+    "worst_day_date": "2026-04-19",
+    "drawdowns": [
+     {
+      "start": "2025-02-16",
+      "trough": "2025-05-08",
+      "recovered": "2025-07-14",
+      "depth": -0.0123
+     },
+     {
+      "start": "2026-01-29",
+      "trough": "2026-07-02",
+      "recovered": "2026-09-05",
+      "depth": -0.0101
+     },
+     {
+      "start": "2024-08-16",
+      "trough": "2024-08-22",
+      "recovered": "2024-08-27",
+      "depth": -0.0011
+     }
+    ]
+   },
+   "always_holdout": {
+    "start": "2024-01-01",
+    "end": "2026-09-24",
+    "days": 998,
+    "cagr": 0.086898,
+    "vol": 0.00832,
+    "sharpe": 10.020613,
+    "sortino": 25.019092,
+    "max_dd": -0.005617,
+    "t_stat": 8.693406,
+    "psr": 1.0,
+    "hit_rate": 0.726453,
+    "sr_per_period": 0.524503,
+    "calmar": 15.471744,
+    "alpha_ann": 0.083638,
+    "beta": -0.000732,
+    "alpha_t": 8.67641,
+    "corr": -0.041718,
+    "ann_return": 0.083371,
+    "funding_per_year": 0.08813,
+    "basis_per_year": -0.00055,
+    "cost_per_year": 0.00421,
+    "borrow_per_year": 0.0,
+    "time_in_market": 1.0,
+    "time_reverse": 0.0,
+    "rebalances": 69,
+    "worst_day": -0.00123,
+    "worst_day_date": "2025-10-11",
+    "drawdowns": [
+     {
+      "start": "2026-01-31",
+      "trough": "2026-04-21",
+      "recovered": "2026-07-13",
+      "depth": -0.0056
+     },
+     {
+      "start": "2025-10-10",
+      "trough": "2025-10-14",
+      "recovered": "2025-10-31",
+      "depth": -0.0023
+     },
+     {
+      "start": "2025-04-03",
+      "trough": "2025-04-30",
+      "recovered": "2025-05-12",
+      "depth": -0.0021
+     }
+    ]
+   },
+   "window_start": "2023-05-12",
+   "capacity": {
+    "perp_oi_usd": 6990987485,
+    "perp_vol_24h_usd": 4428627116,
+    "spot_vol_24h_usd": 2680310123,
+    "capacity_usd": 69909875
+   }
+  }
+ },
+ "funding_table": {
+  "binance:BTC": {
+   "2021": {
+    "apr": 0.1073,
+    "neg_days": 0.0
+   },
+   "2022": {
+    "apr": 0.0416,
+    "neg_days": 0.184
+   },
+   "2023": {
+    "apr": 0.0789,
+    "neg_days": 0.063
+   },
+   "2024": {
+    "apr": 0.119,
+    "neg_days": 0.066
+   },
+   "2025": {
+    "apr": 0.0513,
+    "neg_days": 0.077
+   },
+   "2026": {
+    "apr": 0.0292,
+    "neg_days": 0.255
+   }
+  },
+  "binance:ETH": {
+   "2021": {
+    "apr": 0.0955,
+    "neg_days": 0.032
+   },
+   "2022": {
+    "apr": 0.0079,
+    "neg_days": 0.342
+   },
+   "2023": {
+    "apr": 0.0828,
+    "neg_days": 0.055
+   },
+   "2024": {
+    "apr": 0.1294,
+    "neg_days": 0.033
+   },
+   "2025": {
+    "apr": 0.0493,
+    "neg_days": 0.088
+   },
+   "2026": {
+    "apr": 0.0184,
+    "neg_days": 0.296
+   }
+  },
+  "binance:SOL": {
+   "2021": {
+    "apr": 0.1026,
+    "neg_days": 0.0
+   },
+   "2022": {
+    "apr": -0.381,
+    "neg_days": 0.441
+   },
+   "2023": {
+    "apr": 0.0141,
+    "neg_days": 0.282
+   },
+   "2024": {
+    "apr": 0.1359,
+    "neg_days": 0.077
+   },
+   "2025": {
+    "apr": 0.0036,
+    "neg_days": 0.364
+   },
+   "2026": {
+    "apr": -0.0122,
+    "neg_days": 0.502
+   }
+  },
+  "okx:BTC": {
+   "2022": {
+    "apr": 0.0162,
+    "neg_days": 0.335
+   },
+   "2023": {
+    "apr": 0.0604,
+    "neg_days": 0.222
+   },
+   "2024": {
+    "apr": 0.1147,
+    "neg_days": 0.134
+   },
+   "2025": {
+    "apr": 0.0485,
+    "neg_days": 0.115
+   },
+   "2026": {
+    "apr": 0.0341,
+    "neg_days": 0.202
+   }
+  },
+  "okx:ETH": {
+   "2022": {
+    "apr": -0.0421,
+    "neg_days": 0.616
+   },
+   "2023": {
+    "apr": 0.066,
+    "neg_days": 0.247
+   },
+   "2024": {
+    "apr": 0.1217,
+    "neg_days": 0.098
+   },
+   "2025": {
+    "apr": 0.0342,
+    "neg_days": 0.23
+   },
+   "2026": {
+    "apr": 0.0263,
+    "neg_days": 0.243
+   }
+  },
+  "okx:SOL": {
+   "2022": {
+    "apr": -0.4115,
+    "neg_days": 0.653
+   },
+   "2023": {
+    "apr": -0.0008,
+    "neg_days": 0.403
+   },
+   "2024": {
+    "apr": 0.1492,
+    "neg_days": 0.137
+   },
+   "2025": {
+    "apr": 0.004,
+    "neg_days": 0.367
+   },
+   "2026": {
+    "apr": -0.0026,
+    "neg_days": 0.464
+   }
+  },
+  "bybit:BTC": {
+   "2021": {
+    "apr": 0.1184,
+    "neg_days": 0.032
+   },
+   "2022": {
+    "apr": 0.0296,
+    "neg_days": 0.268
+   },
+   "2023": {
+    "apr": 0.089,
+    "neg_days": 0.058
+   },
+   "2024": {
+    "apr": 0.1195,
+    "neg_days": 0.079
+   },
+   "2025": {
+    "apr": 0.0511,
+    "neg_days": 0.118
+   },
+   "2026": {
+    "apr": 0.0244,
+    "neg_days": 0.288
+   }
+  },
+  "bybit:ETH": {
+   "2021": {
+    "apr": 0.1105,
+    "neg_days": 0.0
+   },
+   "2022": {
+    "apr": 0.0194,
+    "neg_days": 0.321
+   },
+   "2023": {
+    "apr": 0.0862,
+    "neg_days": 0.096
+   },
+   "2024": {
+    "apr": 0.1245,
+    "neg_days": 0.098
+   },
+   "2025": {
+    "apr": 0.0483,
+    "neg_days": 0.178
+   },
+   "2026": {
+    "apr": 0.0236,
+    "neg_days": 0.27
+   }
+  },
+  "bybit:SOL": {
+   "2021": {
+    "apr": 0.1154,
+    "neg_days": 0.0
+   },
+   "2022": {
+    "apr": -0.3639,
+    "neg_days": 0.392
+   },
+   "2023": {
+    "apr": 0.0469,
+    "neg_days": 0.181
+   },
+   "2024": {
+    "apr": 0.1396,
+    "neg_days": 0.128
+   },
+   "2025": {
+    "apr": 0.0195,
+    "neg_days": 0.315
+   },
+   "2026": {
+    "apr": -0.003,
+    "neg_days": 0.457
+   }
+  },
+  "hyperliquid:BTC": {
+   "2023": {
+    "apr": 0.1364,
+    "neg_days": 0.295
+   },
+   "2024": {
+    "apr": 0.2413,
+    "neg_days": 0.033
+   },
+   "2025": {
+    "apr": 0.1063,
+    "neg_days": 0.049
+   },
+   "2026": {
+    "apr": 0.0499,
+    "neg_days": 0.202
+   }
+  },
+  "hyperliquid:ETH": {
+   "2023": {
+    "apr": 0.201,
+    "neg_days": 0.141
+   },
+   "2024": {
+    "apr": 0.2204,
+    "neg_days": 0.057
+   },
+   "2025": {
+    "apr": 0.0853,
+    "neg_days": 0.159
+   },
+   "2026": {
+    "apr": 0.0565,
+    "neg_days": 0.165
+   }
+  },
+  "hyperliquid:SOL": {
+   "2023": {
+    "apr": 0.1178,
+    "neg_days": 0.419
+   },
+   "2024": {
+    "apr": 0.2813,
+    "neg_days": 0.071
+   },
+   "2025": {
+    "apr": 0.0531,
+    "neg_days": 0.247
+   },
+   "2026": {
+    "apr": -0.0026,
+    "neg_days": 0.412
+   }
+  }
+ },
+ "cash_rate_dev": 0.0352,
+ "cash_rate_holdout": 0.0428,
+ "costs": {
+  "fill_cost_stressed": {
+   "binance:spot:BTC": 0.0021,
+   "binance:spot:ETH": 0.0021,
+   "binance:spot:SOL": 0.0022,
+   "binance:perp:BTC": 0.0011,
+   "binance:perp:ETH": 0.0011,
+   "binance:perp:SOL": 0.0012,
+   "okx:spot:BTC": 0.0021,
+   "okx:spot:ETH": 0.0021,
+   "okx:spot:SOL": 0.0022,
+   "okx:perp:BTC": 0.0011,
+   "okx:perp:ETH": 0.0011,
+   "okx:perp:SOL": 0.0012,
+   "bybit:spot:BTC": 0.0021,
+   "bybit:spot:ETH": 0.0021,
+   "bybit:spot:SOL": 0.0022,
+   "bybit:perp:BTC": 0.0012,
+   "bybit:perp:ETH": 0.0012,
+   "bybit:perp:SOL": 0.0013,
+   "hyperliquid:perp:BTC": 0.001,
+   "hyperliquid:perp:ETH": 0.001,
+   "hyperliquid:perp:SOL": 0.0011
+  },
+  "fees_as_of": "2026-09-25",
+  "borrow_apr": {
+   "BTC": 0.1,
+   "ETH": 0.1,
+   "SOL": 0.2
+  },
+  "capital_per_notional": 1.5
+ },
+ "snapshot": {
+  "at": "2026-09-25T20:41:29+00:00",
+  "BTC": {
+   "binance": {
+    "oi_usd": 8015479093.975599,
+    "perp_vol_usd": 11290819460.11,
+    "spot_vol_usd": 1537061109.044742
+   },
+   "okx": {
+    "oi_usd": 2387058230.2337885,
+    "perp_vol_usd": 6697930184.884379,
+    "spot_vol_usd": 431339142.8395693
+   },
+   "bybit": {
+    "oi_usd": 4863638624.93,
+    "perp_vol_usd": 5182956548.6216,
+    "spot_vol_usd": 414568508.5005106
+   },
+   "hyperliquid": {
+    "oi_usd": 3256399624.3968287,
+    "perp_vol_usd": 2973347423.8931174
+   }
+  },
+  "ETH": {
+   "binance": {
+    "oi_usd": 6104730217.51866,
+    "perp_vol_usd": 8504094098.88,
+    "spot_vol_usd": 658167834.174896
+   },
+   "okx": {
+    "oi_usd": 1594486892.160184,
+    "perp_vol_usd": 6781470916.16685,
+    "spot_vol_usd": 377564190.1443671
+   },
+   "bybit": {
+    "oi_usd": 2099548279.37,
+    "perp_vol_usd": 2773116262.9021,
+    "spot_vol_usd": 186649644.8255289
+   },
+   "hyperliquid": {
+    "oi_usd": 2979006227.127479,
+    "perp_vol_usd": 918354931.0652106
+   }
+  },
+  "SOL": {
+   "binance": {
+    "oi_usd": 1045641254.5018001,
+    "perp_vol_usd": 3259082704.9638,
+    "spot_vol_usd": 485081179.69843
+   },
+   "okx": {
+    "oi_usd": 377556902.00579995,
+    "perp_vol_usd": 1794329445.7296,
+    "spot_vol_usd": 203622370.78788975
+   },
+   "bybit": {
+    "oi_usd": 812123468.69,
+    "perp_vol_usd": 1304210041.093,
+    "spot_vol_usd": 135474189.614089
+   },
+   "hyperliquid": {
+    "oi_usd": 755581633.5053998,
+    "perp_vol_usd": 536924760.5643998
+   }
+  }
+ },
+ "caveats": [
+  "Daily 00:00 UTC closes cannot see intraday wicks: the perp leg is posted at 2x, so an adverse move above ~50% within a day before re-margining would liquidate it. Largest daily perp move in the window: {'BTC': 0.154, 'ETH': 0.219, 'SOL': 0.509}.",
+  "Funding is the realized print; the position is decided on prints already published (trailing mean), never on the rate that will be paid. Funding is paid on the perp notional at the D 00:00 price (approximation).",
+  "Spot and perp sit in separate margin pools (no unified/portfolio margin), which is stressed: unified accounts on OKX, Bybit and Binance let the spot leg collateralize the perp and would lower capital per notional from 1.5 toward ~1.1.",
+  "Hyperliquid pays hourly funding in USDC and its spot leg is on Binance: moving margin crosses chains (Arbitrum USDC <-> USDT), charged at 1 bp per transfer plus the stressed fills.",
+  "Coin borrow for the reverse carry is charged at a flat stressed rate; real margin borrow rates spike when funding is deeply negative (everyone wants to short spot), so reverse-carry results are optimistic in those episodes.",
+  "The USDT stablecoin is treated as $1 (the carry is USDT-margined); a USDT depeg is an unmodelled tail risk.",
+  "Capacity uses one public snapshot at 2026-09-25T20:41:29+00:00 (1% of open interest, capped at 2% of 24h perp volume), not history.",
+  "OKX funding history before 2022-01-16 is not public (monthly CDN files start there), so OKX starts two weeks later."
+ ],
+ "runtime_seconds": 12,
+ "data": {
+  "binance": {
+   "window_start": "2021-12-01",
+   "prints": {
+    "BTC": 5278,
+    "ETH": 5278,
+    "SOL": 5353
+   }
+  },
+  "okx": {
+   "window_start": "2022-01-17",
+   "prints": {
+    "BTC": 5137,
+    "ETH": 5137,
+    "SOL": 5128
+   }
+  },
+  "bybit": {
+   "window_start": "2021-12-01",
+   "prints": {
+    "BTC": 5278,
+    "ETH": 5278,
+    "SOL": 5638
+   }
+  },
+  "hyperliquid": {
+   "window_start": "2023-05-12",
+   "prints": {
+    "BTC": 29004,
+    "ETH": 29004,
+    "SOL": 29004
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "finance": {
+  "result": {
+   "earnings": [
+    {
+     "timestamp": 1795496400000,
+     "timestampString": "2026-11-24",
+     "timezone": "America/New_York",
+     "count": 2,
+     "totalCount": 643,
+     "records": [
+      {
+       "earnings": true,
+       "ticker": "DELL",
+       "companyShortName": "Dell Technologies Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795554000000,
+       "startDateTimeType": "AMC",
+       "fiscalYear": "2027",
+       "quarter": "Q3",
+       "epsEstimate": 6.55,
+       "rank": 131536,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "ADI",
+       "companyShortName": "Analog Devices, Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795527000000,
+       "startDateTimeType": "BMO",
+       "fiscalYear": "2026",
+       "quarter": "Q4",
+       "epsEstimate": 3.88,
+       "rank": 27759,
+       "gmtOffsetMilliSeconds": -18000000
+      }
+     ]
+    }
+   ]
+  },
+  "error": null
+ }
+}

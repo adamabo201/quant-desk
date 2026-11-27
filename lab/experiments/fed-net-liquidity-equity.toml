@@ -1,0 +1,54 @@
+# Research queue row 48 (lab/experiments/QUEUE.md, #1326), pre-registered 2026-10-24 and committed alone, before any
+# FRED series below, code, trial row or result for this file exists. No rule in the lab has read WALCL, WTREGEN or
+# RRPONTSYD.
+#
+# Signal data (FRED, snapshotted in a data-only commit after this file): WALCL (Fed total assets, Wednesday level,
+# millions of dollars), WTREGEN (Treasury General Account, week ending Wednesday, billions), RRPONTSYD (overnight reverse
+# repo, daily, billions). Net liquidity on Wednesday W = WALCL/1000 - WTREGEN - RRPONTSYD on W, in billions; an RRPONTSYD
+# with no value on W counts as 0 (no operations; the facility was near zero before 2013); a W where WALCL or WTREGEN
+# has no value has no net liquidity. FRED serves the latest vintage; the H.4.1 is rarely revised after release, and that
+# small lead is disclosed, not corrected after seeing results.
+#
+# Point in time: the H.4.1 for Wednesday W is released Thursday W+1 after 16:30 ET, after the close; RRPONTSYD for W is
+# published on W. So W's net liquidity is used from the first NYSE session strictly after W+1 (normally Friday), decided
+# at that close and executed at the next open (the engine's convention).
+#
+# Windows (ADR 0019 OD2, decided here before any data is read). SPY's whole history has been seen by many rows, so the
+# holdout is a pinned forward window nobody has seen. WALCL starts 2002-12-18; dev runs from 2003-07-01 (after the
+# 26-week trial's warm-up) to the last close before registration (2026-10-23). BIL lists 2007-05-30, so VFISX stands in
+# before then.
+#
+# Overlap kill-check, run before develop (a study on the dev window only, no returns of this rule): at each weekly check
+# inside dev, each trial's state (SPY held or not) is compared with SPY's own trend state (its close above its 200-session
+# simple moving average). If every trial agrees with it on more than 80% of dev checks, the row stops as a re-run of
+# equity trend and develop is not run. The study records the mean 13-week T-bill over the dev dates too.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows the outline of the Fed's balance sheet (QE1-QE3 in
+# 2008-2014, the 2017-2019 run-off, the 2020 expansion, quantitative tightening from 2022, the 2021-2023 reverse repo
+# surge and drain) and that the rule became popular for fitting 2020-2022. SPY's dev path is known. Dev is a check that
+# the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "Equities rise when the Fed adds dollar liquidity (the net-liquidity rule widely shared on finance X since 2020; no peer-reviewed test), so holding SPY while Fed net liquidity (total assets minus the Treasury General Account minus overnight reverse repo) is above its level 13 (or 26) weeks earlier, else BIL, checked weekly, earns a higher stressed Sharpe than buy-and-hold SPY with a shallower max drawdown and at least 2%/yr over the 13-week T-bill."
+strategy = "net_liquidity"
+universe = ["SPY", "BIL"]
+proxies = {BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["2003-07-01", "2026-10-23"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["credit-spread-equity-filter", "growth-trend-equity-timing", "oil-shock-equity-timing",
+                "fed-policy-stance-equity", "consumer-sentiment-contrarian"]
+cost_bps = 3
+# Stressed: SPY and BIL trade hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the desk's stress
+# for liquid ETFs. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Rule: SPY at 1.0 while the latest usable net liquidity is strictly above the net liquidity of the Wednesday `lookback` weeks before it (both must have a value; else the state is off), else BIL at 1.0; before the first comparison can be formed: BIL; a fund without a price that day gets 0 (cash). Checked every 5 sessions, held in between. Grid: lookback = 13 or 26 weeks (2 trials). DSR deflation: trial_family = the macro equity-timing rows (credit-spread-equity-filter, growth-trend-equity-timing, oil-shock-equity-timing, fed-policy-stance-equity, consumer-sentiment-contrarian). Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets, on the dev window, stressed CAGR minus the mean 13-week T-bill over the dev dates (cash_hurdle.cash_rate on Yahoo ^IRX) >= +0.02, stressed Sharpe above buy-and-hold SPY's (registry dev_benchmark) and a max drawdown shallower than SPY's; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's and above a fixed 60/40 SPY/IEF's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-SPY and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the balance sheet grew through most of 2008-2014 and 2020-2021 while SPY rose, so dev will flatter the rule, and it sat in stocks through the 2008 crash while QE1 expanded the balance sheet: expected FAIL at the drawdown bar. Capacity is not a constraint at paper size."
+
+[fixed]
+release_lag_days = 1
+rebalance = 5
+
+[grid]
+lookback = [13, 26]

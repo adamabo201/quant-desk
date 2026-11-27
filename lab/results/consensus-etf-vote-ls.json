@@ -1,0 +1,157 @@
+{
+ "experiment": "consensus-etf-vote-ls",
+ "hypothesis": "Trend shorts pay in crises (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017), but always-on short legs lost to whipsaw (etf-sma-trend-ls dev DSR 0.74), so adding a short in an ETF only when the consensus votes are all bearish to the 3-of-4 long side captures the crisis payoff net of stressed borrow and costs.",
+ "strategy": "consensus_vote",
+ "universe": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "EFA",
+  "EEM",
+  "TLT",
+  "IEF",
+  "LQD",
+  "GLD",
+  "DBC",
+  "VNQ"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2008-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 10,
+ "developed_at": "2026-10-08T06:49:04+00:00",
+ "trials": 3,
+ "selected": {
+  "assets": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "TLT",
+   "IEF",
+   "LQD",
+   "GLD",
+   "DBC",
+   "VNQ"
+  ],
+  "rule": "3of4",
+  "sma_window": 200,
+  "mom_lookback": 252,
+  "mom_skip": 21,
+  "value_lookback": 1260,
+  "regime_threshold": 25,
+  "regime_signs": {
+   "SPY": 1,
+   "QQQ": 1,
+   "IWM": 1,
+   "EFA": 1,
+   "EEM": 1,
+   "VNQ": 1,
+   "DBC": 1,
+   "TLT": -1,
+   "IEF": -1,
+   "LQD": 0,
+   "GLD": 0
+  },
+  "vix": "cboe:VIX",
+  "vix3m": "cboe:VIX3M",
+  "target_vol": 0.1,
+  "vol_window": 63,
+  "max_gross": 1.0,
+  "rebalance": 21,
+  "short_rule": "4of4"
+ },
+ "dev_stats": {
+  "start": "2008-06-02",
+  "end": "2017-12-29",
+  "days": 2414,
+  "cagr": 0.007003,
+  "vol": 0.077665,
+  "sharpe": 0.128807,
+  "sortino": 0.110162,
+  "max_dd": -0.148151,
+  "t_stat": 0.458326,
+  "psr": 0.654305,
+  "hit_rate": 0.560935,
+  "sr_per_period": 0.008114,
+  "calmar": 0.047272,
+  "turnover_per_year": 6.108682,
+  "cost_drag_per_year": 0.006109,
+  "avg_long": 0.330138,
+  "avg_short": 0.006233,
+  "borrow_drag_per_year": 0.000144,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.0118,
+  "short_gross_per_year": 0.004291,
+  "avg_exposure": 0.336372
+ },
+ "dev_dsr": 0.5585,
+ "dev_benchmark": {
+  "start": "2008-06-02",
+  "end": "2017-12-29",
+  "days": 2414,
+  "cagr": 0.092414,
+  "vol": 0.203402,
+  "sharpe": 0.536214,
+  "sortino": 0.645764,
+  "max_dd": -0.506991,
+  "t_stat": 1.96264,
+  "psr": 0.951645,
+  "hit_rate": 0.552369,
+  "sr_per_period": 0.033778,
+  "calmar": 0.18228
+ },
+ "grid_sharpes": [
+  0.129,
+  -0.022
+ ],
+ "verdict": "FAIL",
+ "reasons": [
+  "registry dev DSR 0.5585 (needs >= 0.9)",
+  "family DSR 0.0069 (needs >= 0.9)",
+  "paired HAC t vs the mean vote -1.9917 (needs >= 1.0)",
+  "short leg paired contribution (mean > 0, HAC t) 0.476 (needs >= 1.0, mean > 0)",
+  "dev conditions (pre-registered, #613): stopped at development, holdout not run"
+ ],
+ "dev_conditions": [
+  {
+   "condition": "registry dev DSR",
+   "value": 0.5585,
+   "bar": ">= 0.9",
+   "ok": false
+  },
+  {
+   "condition": "family DSR",
+   "value": 0.0069,
+   "bar": ">= 0.9",
+   "ok": false
+  },
+  {
+   "condition": "paired HAC t vs the mean vote",
+   "value": -1.9917,
+   "bar": ">= 1.0",
+   "ok": false
+  },
+  {
+   "condition": "CPCV PBO",
+   "value": 0.2889,
+   "bar": "< 0.5",
+   "ok": true
+  },
+  {
+   "condition": "short leg paired contribution (mean > 0, HAC t)",
+   "value": 0.476,
+   "bar": ">= 1.0, mean > 0",
+   "ok": false
+  }
+ ],
+ "dev_report_identity": "4cf788ab0135a1cde0bcc624e6efd873956b13d1afc836e83ed3a949d2a7f9eb"
+}

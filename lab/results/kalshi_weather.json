@@ -1,0 +1,2775 @@
+{
+ "verdict": "no edge",
+ "summary": {
+  "verdict_reason": "The discovery-selected rule loses money net of taker fees on the holdout. The Kalshi mid has a lower Brier score than the forecast model in 4 of 4 decision \u00d7 half cells, i.e. the market already prices more information than the free forecast.",
+  "forecast": {
+   "chosen": {
+    "d1_14": "ncep_nbm_conus",
+    "d0_08": "ncep_nbm_conus"
+   },
+   "skill_discovery": [
+    {
+     "decision": "d1_14",
+     "forecast": "ncep_nbm_conus",
+     "lead_days": 2,
+     "n": 7734,
+     "bias": 1.746,
+     "sd_raw": 2.761,
+     "mae_city_bias_corrected": 2.028,
+     "rmse_city_bias_corrected": 2.733
+    },
+    {
+     "decision": "d1_14",
+     "forecast": "gfs_seamless",
+     "lead_days": 2,
+     "n": 7734,
+     "bias": 0.243,
+     "sd_raw": 3.969,
+     "mae_city_bias_corrected": 2.727,
+     "rmse_city_bias_corrected": 3.643
+    },
+    {
+     "decision": "d1_14",
+     "forecast": "ecmwf_ifs025",
+     "lead_days": 2,
+     "n": 7734,
+     "bias": 1.229,
+     "sd_raw": 4.526,
+     "mae_city_bias_corrected": 2.777,
+     "rmse_city_bias_corrected": 3.71
+    },
+    {
+     "decision": "d1_14",
+     "forecast": "mean3",
+     "lead_days": 2,
+     "n": 7734,
+     "bias": 1.073,
+     "sd_raw": 3.13,
+     "mae_city_bias_corrected": 2.166,
+     "rmse_city_bias_corrected": 2.902
+    },
+    {
+     "decision": "d0_08",
+     "forecast": "ncep_nbm_conus",
+     "lead_days": 1,
+     "n": 7734,
+     "bias": 1.579,
+     "sd_raw": 2.412,
+     "mae_city_bias_corrected": 1.769,
+     "rmse_city_bias_corrected": 2.381
+    },
+    {
+     "decision": "d0_08",
+     "forecast": "gfs_seamless",
+     "lead_days": 1,
+     "n": 7734,
+     "bias": 1.053,
+     "sd_raw": 3.134,
+     "mae_city_bias_corrected": 2.274,
+     "rmse_city_bias_corrected": 3.034
+    },
+    {
+     "decision": "d0_08",
+     "forecast": "ecmwf_ifs025",
+     "lead_days": 1,
+     "n": 7734,
+     "bias": 1.26,
+     "sd_raw": 4.154,
+     "mae_city_bias_corrected": 2.45,
+     "rmse_city_bias_corrected": 3.31
+    },
+    {
+     "decision": "d0_08",
+     "forecast": "mean3",
+     "lead_days": 1,
+     "n": 7734,
+     "bias": 1.297,
+     "sd_raw": 2.638,
+     "mae_city_bias_corrected": 1.835,
+     "rmse_city_bias_corrected": 2.449
+    }
+   ],
+   "configs_evaluated": 8,
+   "median_sd": 2.56,
+   "params": {
+    "KXHIGHAUS|d1_14": {
+     "bias": 2.012,
+     "sd": 2.822,
+     "n": 324
+    },
+    "KXHIGHCHI|d1_14": {
+     "bias": 1.7,
+     "sd": 2.975,
+     "n": 324
+    },
+    "KXHIGHDEN|d1_14": {
+     "bias": 2.6,
+     "sd": 3.025,
+     "n": 324
+    },
+    "KXHIGHLAX|d1_14": {
+     "bias": 1.985,
+     "sd": 2.788,
+     "n": 322
+    },
+    "KXHIGHMIA|d1_14": {
+     "bias": 2.377,
+     "sd": 1.823,
+     "n": 319
+    },
+    "KXHIGHNY|d1_14": {
+     "bias": 1.806,
+     "sd": 2.303,
+     "n": 322
+    },
+    "KXHIGHPHIL|d1_14": {
+     "bias": 2.104,
+     "sd": 2.676,
+     "n": 324
+    },
+    "KXHIGHTATL|d1_14": {
+     "bias": 2.0,
+     "sd": 2.924,
+     "n": 321
+    },
+    "KXHIGHTBOS|d1_14": {
+     "bias": 2.017,
+     "sd": 3.054,
+     "n": 322
+    },
+    "KXHIGHTDAL|d1_14": {
+     "bias": 1.131,
+     "sd": 3.148,
+     "n": 320
+    },
+    "KXHIGHTDC|d1_14": {
+     "bias": 1.274,
+     "sd": 2.886,
+     "n": 320
+    },
+    "KXHIGHTEWR|d1_14": {
+     "bias": 1.82,
+     "sd": 2.786,
+     "n": 322
+    },
+    "KXHIGHTHOU|d1_14": {
+     "bias": 2.038,
+     "sd": 2.446,
+     "n": 321
+    },
+    "KXHIGHTLV|d1_14": {
+     "bias": 1.272,
+     "sd": 1.972,
+     "n": 322
+    },
+    "KXHIGHTMIN|d1_14": {
+     "bias": 1.495,
+     "sd": 3.077,
+     "n": 324
+    },
+    "KXHIGHTNOLA|d1_14": {
+     "bias": 2.189,
+     "sd": 2.523,
+     "n": 324
+    },
+    "KXHIGHTOKC|d1_14": {
+     "bias": 1.668,
+     "sd": 2.965,
+     "n": 321
+    },
+    "KXHIGHTPHX|d1_14": {
+     "bias": 1.859,
+     "sd": 1.816,
+     "n": 324
+    },
+    "KXHIGHTSAN|d1_14": {
+     "bias": 1.125,
+     "sd": 2.743,
+     "n": 323
+    },
+    "KXHIGHTSATX|d1_14": {
+     "bias": 1.581,
+     "sd": 2.69,
+     "n": 324
+    },
+    "KXHIGHTSDF|d1_14": {
+     "bias": 1.175,
+     "sd": 3.297,
+     "n": 322
+    },
+    "KXHIGHTSEA|d1_14": {
+     "bias": 1.409,
+     "sd": 2.478,
+     "n": 322
+    },
+    "KXHIGHTSFO|d1_14": {
+     "bias": 1.626,
+     "sd": 3.19,
+     "n": 320
+    },
+    "KXHIGHTTTN|d1_14": {
+     "bias": 1.633,
+     "sd": 2.588,
+     "n": 323
+    },
+    "KXHIGHAUS|d0_08": {
+     "bias": 1.663,
+     "sd": 2.6,
+     "n": 324
+    },
+    "KXHIGHCHI|d0_08": {
+     "bias": 1.53,
+     "sd": 2.393,
+     "n": 324
+    },
+    "KXHIGHDEN|d0_08": {
+     "bias": 2.294,
+     "sd": 2.667,
+     "n": 324
+    },
+    "KXHIGHLAX|d0_08": {
+     "bias": 1.816,
+     "sd": 2.387,
+     "n": 322
+    },
+    "KXHIGHMIA|d0_08": {
+     "bias": 2.213,
+     "sd": 1.614,
+     "n": 319
+    },
+    "KXHIGHNY|d0_08": {
+     "bias": 1.664,
+     "sd": 1.963,
+     "n": 322
+    },
+    "KXHIGHPHIL|d0_08": {
+     "bias": 2.108,
+     "sd": 2.41,
+     "n": 324
+    },
+    "KXHIGHTATL|d0_08": {
+     "bias": 1.867,
+     "sd": 2.523,
+     "n": 321
+    },
+    "KXHIGHTBOS|d0_08": {
+     "bias": 1.932,
+     "sd": 2.826,
+     "n": 322
+    },
+    "KXHIGHTDAL|d0_08": {
+     "bias": 0.936,
+     "sd": 2.67,
+     "n": 320
+    },
+    "KXHIGHTDC|d0_08": {
+     "bias": 1.132,
+     "sd": 2.612,
+     "n": 320
+    },
+    "KXHIGHTEWR|d0_08": {
+     "bias": 1.676,
+     "sd": 2.415,
+     "n": 322
+    },
+    "KXHIGHTHOU|d0_08": {
+     "bias": 1.868,
+     "sd": 2.207,
+     "n": 321
+    },
+    "KXHIGHTLV|d0_08": {
+     "bias": 1.116,
+     "sd": 1.697,
+     "n": 322
+    },
+    "KXHIGHTMIN|d0_08": {
+     "bias": 1.404,
+     "sd": 2.521,
+     "n": 324
+    },
+    "KXHIGHTNOLA|d0_08": {
+     "bias": 2.038,
+     "sd": 2.177,
+     "n": 324
+    },
+    "KXHIGHTOKC|d0_08": {
+     "bias": 1.421,
+     "sd": 2.411,
+     "n": 321
+    },
+    "KXHIGHTPHX|d0_08": {
+     "bias": 1.687,
+     "sd": 1.68,
+     "n": 324
+    },
+    "KXHIGHTSAN|d0_08": {
+     "bias": 1.008,
+     "sd": 2.375,
+     "n": 323
+    },
+    "KXHIGHTSATX|d0_08": {
+     "bias": 1.263,
+     "sd": 2.484,
+     "n": 324
+    },
+    "KXHIGHTSDF|d0_08": {
+     "bias": 1.102,
+     "sd": 2.72,
+     "n": 322
+    },
+    "KXHIGHTSEA|d0_08": {
+     "bias": 1.211,
+     "sd": 2.179,
+     "n": 322
+    },
+    "KXHIGHTSFO|d0_08": {
+     "bias": 1.38,
+     "sd": 2.895,
+     "n": 320
+    },
+    "KXHIGHTTTN|d0_08": {
+     "bias": 1.552,
+     "sd": 2.236,
+     "n": 323
+    }
+   },
+   "vintage": {
+    "d1_14": "previous_day2, decision D-1 14:00 local",
+    "d0_08": "previous_day1, decision D+0 08:00 local"
+   }
+  },
+  "runtime_seconds": 41,
+  "download_seconds": 13,
+  "kalshi_requests": 70,
+  "kalshi_throttled": 0,
+  "openmeteo_requests": 0,
+  "order_size_for_fees": 100,
+  "caveats": [
+   "Forecasts are deliberately stale: the D-1 14:00 decision uses runs initialised by D-1 00:00 local daylight time and the D 08:00 decision runs initialised by D 00:00 local daylight time (Open-Meteo `previous_dayN`, verified to be the latest run with init \u2264 valid hour \u2212 24N). A trader with the newest runs, HRRR updates and morning observations would do better; this tests only what free archived forecasts can do.",
+   "Forecast high = max of hourly 2 m temperature over the NWS climate day (local standard time); hourly sampling under-reads the true max, which the per-city bias absorbs. Error model is Normal per city \u00d7 decision, fitted on discovery-period NWS CLI highs from the IEM archive (also for cities listed on Kalshi only after the split).",
+   "Settlement source changed from the NWS Daily Climate Report to The Weather Company in Aug 2026 (2,896 of 23,266 quotes). CLI archive vs Kalshi settled value agreement: nws_cli 1860/1862, weather_company 297/297.",
+   "Quotes are hourly candle closes (top of book, no size); median staleness 0.0h, 90th pct 0.0h. Fills at the quoted ask/bid for 1 contract per market are assumed; no slippage, no queue.",
+   "Fees are Kalshi taker fees 0.07\u00b7C\u00b7P\u00b7(1\u2212P) for one 100-contract fill, rounded up as lab.kalshi.taker_fee does (to $0.0001 per fill at the time of this run); P&L is per contract with 1 contract per market assumed fillable at the quoted touch.",
+   "Kalshi's expiration_value is blank for 157 events; P&L uses the market result, which always exists.",
+   "Discovery (2025-04-01 to 2026-02-19) is dominated by the 7 original cities; the 17 newer cities (listed Jan\u2013Aug 2026) are mostly holdout, so the holdout also tests transfer to new stations and a different season mix (late winter to September).",
+   "Events are sampled on every 3rd calendar date (all cities on that date, outcome-independent) because Kalshi serves pre-cutoff candles one ticker per request under tight throttling.",
+   "During development the full-sample forecast error summary (forecast vs settled high, no prices) was inspected once to validate the climate-day construction.",
+   "Present-day touch depth on open KXHIGH markets: median 60.0 contracts (IQR 24.59\u2013112.21) over 60 books."
+  ],
+  "depth_snapshot": {
+   "books": 60,
+   "median_touch_contracts": 60.0,
+   "p25_touch_contracts": 24.59,
+   "p75_touch_contracts": 112.21,
+   "taken_at": "2026-09-25T09:57Z",
+   "note": "snapshot of currently open markets, not historical depth"
+  },
+  "liquidity": {
+   "d0_08": {
+    "median_spread": 0.02,
+    "mean_spread": 0.0398,
+    "median_vol24_contracts": 2414.5,
+    "share_one_sided_skipped": 0.239
+   },
+   "d1_14": {
+    "median_spread": 0.01,
+    "mean_spread": 0.0342,
+    "median_vol24_contracts": 194.7,
+    "share_one_sided_skipped": 0.084
+   }
+  }
+ },
+ "sample": {
+  "window": [
+   "2025-04-01",
+   "2026-09-22"
+  ],
+  "split": "2026-02-19",
+  "discovery_frac": 0.6,
+  "series": 24,
+  "markets": 13912,
+  "events": 2319,
+  "events_by_half": {
+   "discovery": 842,
+   "holdout": 1477
+  },
+  "observations": 23266,
+  "observations_by": {
+   "d0_08|discovery": 3889,
+   "d0_08|holdout": 6700,
+   "d1_14|discovery": 4391,
+   "d1_14|holdout": 8286
+  },
+  "by_series": {
+   "KXHIGHAUS": {
+    "events": 180,
+    "markets": 1080,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLIAUS",
+    "lat_lon": [
+     30.1831,
+     -97.6799
+    ]
+   },
+   "KXHIGHCHI": {
+    "events": 180,
+    "markets": 1080,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLIMDW",
+    "lat_lon": [
+     41.7842,
+     -87.7553
+    ]
+   },
+   "KXHIGHDEN": {
+    "events": 180,
+    "markets": 1080,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLIDEN",
+    "lat_lon": [
+     39.8466,
+     -104.6562
+    ]
+   },
+   "KXHIGHLAX": {
+    "events": 180,
+    "markets": 1080,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLILAX",
+    "lat_lon": [
+     33.9382,
+     -118.3866
+    ]
+   },
+   "KXHIGHMIA": {
+    "events": 180,
+    "markets": 1078,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLIMIA",
+    "lat_lon": [
+     25.7906,
+     -80.3164
+    ]
+   },
+   "KXHIGHNY": {
+    "events": 180,
+    "markets": 1080,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLINYC",
+    "lat_lon": [
+     40.7789,
+     -73.9692
+    ]
+   },
+   "KXHIGHPHIL": {
+    "events": 180,
+    "markets": 1080,
+    "first": "2025-04-01",
+    "last": "2026-09-20",
+    "station": "CLIPHL",
+    "lat_lon": [
+     39.8733,
+     -75.2268
+    ]
+   },
+   "KXHIGHTATL": {
+    "events": 77,
+    "markets": 462,
+    "first": "2026-02-04",
+    "last": "2026-09-20",
+    "station": "CLIATL",
+    "lat_lon": [
+     33.6301,
+     -84.4418
+    ]
+   },
+   "KXHIGHTBOS": {
+    "events": 76,
+    "markets": 456,
+    "first": "2026-02-07",
+    "last": "2026-09-20",
+    "station": "CLIBOS",
+    "lat_lon": [
+     42.3606,
+     -71.0097
+    ]
+   },
+   "KXHIGHTDAL": {
+    "events": 74,
+    "markets": 444,
+    "first": "2026-02-13",
+    "last": "2026-09-20",
+    "station": "CLIDFW",
+    "lat_lon": [
+     32.8998,
+     -97.0403
+    ]
+   },
+   "KXHIGHTDC": {
+    "events": 83,
+    "markets": 498,
+    "first": "2026-01-14",
+    "last": "2026-09-20",
+    "station": "CLIDCA",
+    "lat_lon": [
+     38.8483,
+     -77.0342
+    ]
+   },
+   "KXHIGHTEWR": {
+    "events": 9,
+    "markets": 54,
+    "first": "2026-08-27",
+    "last": "2026-09-20",
+    "station": "CLIEWR",
+    "lat_lon": [
+     40.6825,
+     -74.1694
+    ]
+   },
+   "KXHIGHTHOU": {
+    "events": 74,
+    "markets": 444,
+    "first": "2026-02-13",
+    "last": "2026-09-20",
+    "station": "CLIHOU",
+    "lat_lon": [
+     29.6375,
+     -95.2825
+    ]
+   },
+   "KXHIGHTLV": {
+    "events": 84,
+    "markets": 504,
+    "first": "2026-01-14",
+    "last": "2026-09-20",
+    "station": "CLILAS",
+    "lat_lon": [
+     36.0719,
+     -115.1634
+    ]
+   },
+   "KXHIGHTMIN": {
+    "events": 77,
+    "markets": 462,
+    "first": "2026-02-04",
+    "last": "2026-09-20",
+    "station": "CLIMSP",
+    "lat_lon": [
+     44.8831,
+     -93.2289
+    ]
+   },
+   "KXHIGHTNOLA": {
+    "events": 84,
+    "markets": 504,
+    "first": "2026-01-14",
+    "last": "2026-09-20",
+    "station": "CLIMSY",
+    "lat_lon": [
+     29.9933,
+     -90.2511
+    ]
+   },
+   "KXHIGHTOKC": {
+    "events": 74,
+    "markets": 444,
+    "first": "2026-02-13",
+    "last": "2026-09-20",
+    "station": "CLIOKC",
+    "lat_lon": [
+     35.3889,
+     -97.6006
+    ]
+   },
+   "KXHIGHTPHX": {
+    "events": 77,
+    "markets": 462,
+    "first": "2026-02-04",
+    "last": "2026-09-20",
+    "station": "CLIPHX",
+    "lat_lon": [
+     33.4278,
+     -112.0036
+    ]
+   },
+   "KXHIGHTSAN": {
+    "events": 11,
+    "markets": 66,
+    "first": "2026-08-21",
+    "last": "2026-09-20",
+    "station": "CLISAN",
+    "lat_lon": [
+     32.7336,
+     -117.1831
+    ]
+   },
+   "KXHIGHTSATX": {
+    "events": 74,
+    "markets": 444,
+    "first": "2026-02-13",
+    "last": "2026-09-20",
+    "station": "CLISAT",
+    "lat_lon": [
+     29.5443,
+     -98.4839
+    ]
+   },
+   "KXHIGHTSDF": {
+    "events": 8,
+    "markets": 48,
+    "first": "2026-08-30",
+    "last": "2026-09-20",
+    "station": "CLISDF",
+    "lat_lon": [
+     38.1811,
+     -85.7392
+    ]
+   },
+   "KXHIGHTSEA": {
+    "events": 84,
+    "markets": 504,
+    "first": "2026-01-14",
+    "last": "2026-09-20",
+    "station": "CLISEA",
+    "lat_lon": [
+     47.4447,
+     -122.3144
+    ]
+   },
+   "KXHIGHTSFO": {
+    "events": 84,
+    "markets": 504,
+    "first": "2026-01-14",
+    "last": "2026-09-20",
+    "station": "CLISFO",
+    "lat_lon": [
+     37.6197,
+     -122.3656
+    ]
+   },
+   "KXHIGHTTTN": {
+    "events": 9,
+    "markets": 54,
+    "first": "2026-08-27",
+    "last": "2026-09-20",
+    "station": "CLITTN",
+    "lat_lon": [
+     40.2767,
+     -74.8156
+    ]
+   }
+  },
+  "skipped": {
+   "d1_14_one_sided": 1165,
+   "d0_08_one_sided": 3319,
+   "d1_14_not_open": 66,
+   "event_not_exactly_one_yes": 1
+  },
+  "cli_vs_kalshi_agreement": {
+   "nws_cli": {
+    "events": 1862,
+    "agree": 1860
+   },
+   "weather_company": {
+    "events": 297,
+    "agree": 297
+   }
+  }
+ },
+ "brier": {
+  "by_decision": {
+   "d0_08": {
+    "discovery": {
+     "markets": 3889,
+     "events": 832,
+     "brier_model": 0.1513,
+     "brier_market_mid": 0.1254,
+     "brier_blend_50_50": 0.1336,
+     "model_minus_market": 0.02596,
+     "t_event_model_minus_market": 14.2
+    },
+    "holdout": {
+     "markets": 6700,
+     "events": 1460,
+     "brier_model": 0.159,
+     "brier_market_mid": 0.1266,
+     "brier_blend_50_50": 0.1359,
+     "model_minus_market": 0.03242,
+     "t_event_model_minus_market": 18.76
+    }
+   },
+   "d1_14": {
+    "discovery": {
+     "markets": 4391,
+     "events": 832,
+     "brier_model": 0.1443,
+     "brier_market_mid": 0.1304,
+     "brier_blend_50_50": 0.1346,
+     "model_minus_market": 0.01383,
+     "t_event_model_minus_market": 10.78
+    },
+    "holdout": {
+     "markets": 8286,
+     "events": 1469,
+     "brier_model": 0.1383,
+     "brier_market_mid": 0.1188,
+     "brier_blend_50_50": 0.1244,
+     "model_minus_market": 0.0195,
+     "t_event_model_minus_market": 16.95
+    }
+   }
+  },
+  "calibration_model": {
+   "d0_08|discovery": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 535,
+     "mean_prob": 0.0234,
+     "win_rate": 0.0449
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 916,
+     "mean_prob": 0.0996,
+     "win_rate": 0.0993
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 1712,
+     "mean_prob": 0.2345,
+     "win_rate": 0.2547
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 712,
+     "mean_prob": 0.3548,
+     "win_rate": 0.3581
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 8,
+     "mean_prob": 0.5536,
+     "win_rate": 0.875
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 4,
+     "mean_prob": 0.7665,
+     "win_rate": 0.5
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 2,
+     "mean_prob": 0.9763,
+     "win_rate": 1.0
+    }
+   ],
+   "d0_08|holdout": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 804,
+     "mean_prob": 0.0249,
+     "win_rate": 0.0933
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 1575,
+     "mean_prob": 0.0987,
+     "win_rate": 0.1162
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 3057,
+     "mean_prob": 0.2325,
+     "win_rate": 0.2355
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 1218,
+     "mean_prob": 0.3498,
+     "win_rate": 0.3686
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 30,
+     "mean_prob": 0.5821,
+     "win_rate": 0.5667
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 13,
+     "mean_prob": 0.7551,
+     "win_rate": 0.8462
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 1,
+     "mean_prob": 0.947,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 2,
+     "mean_prob": 0.9666,
+     "win_rate": 0.5
+    }
+   ],
+   "d1_14|discovery": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 480,
+     "mean_prob": 0.0255,
+     "win_rate": 0.0563
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 1211,
+     "mean_prob": 0.1005,
+     "win_rate": 0.109
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 2323,
+     "mean_prob": 0.2265,
+     "win_rate": 0.235
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 368,
+     "mean_prob": 0.354,
+     "win_rate": 0.3016
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 5,
+     "mean_prob": 0.6073,
+     "win_rate": 0.6
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 3,
+     "mean_prob": 0.7792,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 1,
+     "mean_prob": 0.868,
+     "win_rate": 1.0
+    }
+   ],
+   "d1_14|holdout": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 1128,
+     "mean_prob": 0.0254,
+     "win_rate": 0.0612
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 2382,
+     "mean_prob": 0.1008,
+     "win_rate": 0.105
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 4080,
+     "mean_prob": 0.2251,
+     "win_rate": 0.224
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 671,
+     "mean_prob": 0.35,
+     "win_rate": 0.3353
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 18,
+     "mean_prob": 0.589,
+     "win_rate": 0.2222
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 4,
+     "mean_prob": 0.7269,
+     "win_rate": 0.5
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 2,
+     "mean_prob": 0.909,
+     "win_rate": 0.5
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 1,
+     "mean_prob": 0.9992,
+     "win_rate": 0.0
+    }
+   ]
+  },
+  "calibration_mid": {
+   "d0_08|discovery": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 838,
+     "mean_prob": 0.0283,
+     "win_rate": 0.0131
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 912,
+     "mean_prob": 0.0902,
+     "win_rate": 0.0548
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 827,
+     "mean_prob": 0.2207,
+     "win_rate": 0.1923
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 979,
+     "mean_prob": 0.3913,
+     "win_rate": 0.3902
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 293,
+     "mean_prob": 0.5571,
+     "win_rate": 0.6109
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 20,
+     "mean_prob": 0.754,
+     "win_rate": 0.85
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 16,
+     "mean_prob": 0.9062,
+     "win_rate": 0.9375
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 4,
+     "mean_prob": 0.965,
+     "win_rate": 1.0
+    }
+   ],
+   "d0_08|holdout": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 1778,
+     "mean_prob": 0.0265,
+     "win_rate": 0.0152
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 1449,
+     "mean_prob": 0.089,
+     "win_rate": 0.0794
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 1234,
+     "mean_prob": 0.2213,
+     "win_rate": 0.2139
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 1533,
+     "mean_prob": 0.3956,
+     "win_rate": 0.3842
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 597,
+     "mean_prob": 0.5751,
+     "win_rate": 0.6214
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 76,
+     "mean_prob": 0.7584,
+     "win_rate": 0.7632
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 26,
+     "mean_prob": 0.9027,
+     "win_rate": 0.9615
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 7,
+     "mean_prob": 0.9564,
+     "win_rate": 1.0
+    }
+   ],
+   "d1_14|discovery": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 728,
+     "mean_prob": 0.0327,
+     "win_rate": 0.0151
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 1249,
+     "mean_prob": 0.0916,
+     "win_rate": 0.0729
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 1289,
+     "mean_prob": 0.2228,
+     "win_rate": 0.2133
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 1060,
+     "mean_prob": 0.371,
+     "win_rate": 0.3858
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 58,
+     "mean_prob": 0.5428,
+     "win_rate": 0.5
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 6,
+     "mean_prob": 0.7417,
+     "win_rate": 0.6667
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 1,
+     "mean_prob": 0.89,
+     "win_rate": 1.0
+    }
+   ],
+   "d1_14|holdout": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 2080,
+     "mean_prob": 0.0289,
+     "win_rate": 0.0125
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 2186,
+     "mean_prob": 0.0895,
+     "win_rate": 0.0769
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 2071,
+     "mean_prob": 0.2238,
+     "win_rate": 0.2197
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 1677,
+     "mean_prob": 0.3785,
+     "win_rate": 0.3888
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 257,
+     "mean_prob": 0.559,
+     "win_rate": 0.5875
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 12,
+     "mean_prob": 0.7592,
+     "win_rate": 0.8333
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 3,
+     "mean_prob": 0.885,
+     "win_rate": 1.0
+    }
+   ]
+  },
+  "note": "Brier over every market-decision with a two-sided quote; model = forecast-implied probability, mid = (yes_bid + yes_ask)/2 at the latest candle before the decision."
+ },
+ "rules": {
+  "configs_evaluated": 84,
+  "bonferroni_t": 3.43,
+  "min_trades": 200,
+  "selection": "max event-clustered t on discovery among rules with >= MIN_TRADES trades",
+  "selected": {
+   "decision": "d1_14",
+   "theta": 0.15,
+   "band": "all",
+   "sides": "no_only"
+  },
+  "selected_discovery": {
+   "decision": "d1_14",
+   "theta": 0.15,
+   "band": "all",
+   "sides": "no_only",
+   "trades": 205,
+   "events": 180,
+   "days": 92,
+   "mean_pnl": -0.07775,
+   "t_event": -2.43,
+   "t_date": -2.5,
+   "hit_rate": 0.5366,
+   "total_pnl": -15.94,
+   "return_on_cost": -0.1299,
+   "mean_edge_claimed": 0.2085,
+   "mean_cost": 0.5984,
+   "yes_trades": 0,
+   "no_trades": 205,
+   "event_cluster95": [
+    -0.13659,
+    -0.01259
+   ],
+   "worst_day_pnl": -2.083,
+   "worst_day": "2025-09-16",
+   "best_day_pnl": 1.18,
+   "max_drawdown": -16.663,
+   "median_spread": 0.03,
+   "median_vol24_contracts": 458.0,
+   "by_series": {
+    "KXHIGHAUS": {
+     "n": 28,
+     "mean_pnl": -0.0338
+    },
+    "KXHIGHCHI": {
+     "n": 27,
+     "mean_pnl": -0.0715
+    },
+    "KXHIGHDEN": {
+     "n": 24,
+     "mean_pnl": 0.0128
+    },
+    "KXHIGHLAX": {
+     "n": 61,
+     "mean_pnl": -0.0631
+    },
+    "KXHIGHMIA": {
+     "n": 21,
+     "mean_pnl": -0.0511
+    },
+    "KXHIGHNY": {
+     "n": 28,
+     "mean_pnl": -0.1993
+    },
+    "KXHIGHPHIL": {
+     "n": 13,
+     "mean_pnl": -0.204
+    },
+    "KXHIGHTLV": {
+     "n": 1,
+     "mean_pnl": 0.2853
+    },
+    "KXHIGHTNOLA": {
+     "n": 1,
+     "mean_pnl": -0.7438
+    },
+    "KXHIGHTSATX": {
+     "n": 1,
+     "mean_pnl": 0.2465
+    }
+   },
+   "by_side": {
+    "no": {
+     "n": 205,
+     "mean_pnl": -0.0778
+    }
+   },
+   "by_source": {
+    "nws_cli": {
+     "n": 205,
+     "mean_pnl": -0.0778
+    }
+   }
+  },
+  "top10_discovery": [
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 205,
+    "events": 180,
+    "days": 92,
+    "mean_pnl": -0.07775,
+    "t_event": -2.43,
+    "t_date": -2.5,
+    "hit_rate": 0.5366,
+    "total_pnl": -15.94,
+    "return_on_cost": -0.1299
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 205,
+    "events": 180,
+    "days": 92,
+    "mean_pnl": -0.07775,
+    "t_event": -2.43,
+    "t_date": -2.5,
+    "hit_rate": 0.5366,
+    "total_pnl": -15.94,
+    "return_on_cost": -0.1299
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "both",
+    "trades": 326,
+    "events": 212,
+    "days": 97,
+    "mean_pnl": -0.05992,
+    "t_event": -2.59,
+    "t_date": -2.65,
+    "hit_rate": 0.365,
+    "total_pnl": -19.53,
+    "return_on_cost": -0.1452
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 249,
+    "events": 196,
+    "days": 94,
+    "mean_pnl": -0.07488,
+    "t_event": -2.71,
+    "t_date": -2.69,
+    "hit_rate": 0.4618,
+    "total_pnl": -18.65,
+    "return_on_cost": -0.1434
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 223,
+    "events": 218,
+    "days": 94,
+    "mean_pnl": -0.06375,
+    "t_event": -3.25,
+    "t_date": -3.19,
+    "hit_rate": 0.1031,
+    "total_pnl": -14.22,
+    "return_on_cost": -0.4037
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 219,
+    "events": 212,
+    "days": 87,
+    "mean_pnl": -0.10708,
+    "t_event": -3.49,
+    "t_date": -3.62,
+    "hit_rate": 0.379,
+    "total_pnl": -23.45,
+    "return_on_cost": -0.228
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 230,
+    "events": 223,
+    "days": 88,
+    "mean_pnl": -0.10506,
+    "t_event": -3.6,
+    "t_date": -3.72,
+    "hit_rate": 0.3609,
+    "total_pnl": -24.16,
+    "return_on_cost": -0.2334
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 428,
+    "events": 357,
+    "days": 104,
+    "mean_pnl": -0.03847,
+    "t_event": -3.71,
+    "t_date": -3.54,
+    "hit_rate": 0.0537,
+    "total_pnl": -16.47,
+    "return_on_cost": -0.4423
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 461,
+    "events": 357,
+    "days": 106,
+    "mean_pnl": -0.07421,
+    "t_event": -3.77,
+    "t_date": -3.61,
+    "hit_rate": 0.5748,
+    "total_pnl": -34.21,
+    "return_on_cost": -0.1171
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 461,
+    "events": 357,
+    "days": 106,
+    "mean_pnl": -0.07421,
+    "t_event": -3.77,
+    "t_date": -3.61,
+    "hit_rate": 0.5748,
+    "total_pnl": -34.21,
+    "return_on_cost": -0.1171
+   }
+  ],
+  "discovery_positive_t2": 0,
+  "discovery_positive": 0,
+  "ranked_positive_note": "0 of 84 discovery rules had positive P&L net of fees, 0 with event t \u2265 2 (Bonferroni bar \u2248 3.43); the selected rule is the least-bad by t.",
+  "grid_discovery": [
+   {
+    "decision": "d1_14",
+    "theta": 0.0,
+    "band": "all",
+    "sides": "both",
+    "trades": 3330,
+    "events": 820,
+    "days": 107,
+    "mean_pnl": -0.05227,
+    "t_event": -8.87,
+    "t_date": -8.19,
+    "hit_rate": 0.4084,
+    "total_pnl": -174.07,
+    "return_on_cost": -0.116
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.0,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 1525,
+    "events": 771,
+    "days": 107,
+    "mean_pnl": -0.05014,
+    "t_event": -8.11,
+    "t_date": -7.23,
+    "hit_rate": 0.0728,
+    "total_pnl": -76.46,
+    "return_on_cost": -0.4318
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.0,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 1805,
+    "events": 809,
+    "days": 107,
+    "mean_pnl": -0.05408,
+    "t_event": -7.97,
+    "t_date": -7.81,
+    "hit_rate": 0.692,
+    "total_pnl": -97.61,
+    "return_on_cost": -0.0737
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.0,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 2320,
+    "events": 811,
+    "days": 107,
+    "mean_pnl": -0.0618,
+    "t_event": -7.74,
+    "t_date": -7.54,
+    "hit_rate": 0.4711,
+    "total_pnl": -143.37,
+    "return_on_cost": -0.1188
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.0,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 779,
+    "events": 645,
+    "days": 107,
+    "mean_pnl": -0.06035,
+    "t_event": -5.39,
+    "t_date": -5.12,
+    "hit_rate": 0.122,
+    "total_pnl": -47.01,
+    "return_on_cost": -0.3497
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.0,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 1541,
+    "events": 799,
+    "days": 107,
+    "mean_pnl": -0.06253,
+    "t_event": -7.84,
+    "t_date": -8.12,
+    "hit_rate": 0.6476,
+    "total_pnl": -96.36,
+    "return_on_cost": -0.0898
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.02,
+    "band": "all",
+    "sides": "both",
+    "trades": 2579,
+    "events": 787,
+    "days": 107,
+    "mean_pnl": -0.05681,
+    "t_event": -8.23,
+    "t_date": -7.63,
+    "hit_rate": 0.3866,
+    "total_pnl": -146.52,
+    "return_on_cost": -0.1312
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.02,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 1180,
+    "events": 697,
+    "days": 107,
+    "mean_pnl": -0.04873,
+    "t_event": -6.88,
+    "t_date": -6.12,
+    "hit_rate": 0.0703,
+    "total_pnl": -57.5,
+    "return_on_cost": -0.4334
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.02,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 1399,
+    "events": 761,
+    "days": 107,
+    "mean_pnl": -0.06363,
+    "t_event": -7.38,
+    "t_date": -7.48,
+    "hit_rate": 0.6533,
+    "total_pnl": -89.02,
+    "return_on_cost": -0.0905
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.02,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 1891,
+    "events": 774,
+    "days": 107,
+    "mean_pnl": -0.06704,
+    "t_event": -7.58,
+    "t_date": -7.15,
+    "hit_rate": 0.4701,
+    "total_pnl": -126.76,
+    "return_on_cost": -0.1278
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.02,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 589,
+    "events": 526,
+    "days": 107,
+    "mean_pnl": -0.06115,
+    "t_event": -4.74,
+    "t_date": -4.36,
+    "hit_rate": 0.1154,
+    "total_pnl": -36.02,
+    "return_on_cost": -0.3659
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.02,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 1302,
+    "events": 752,
+    "days": 107,
+    "mean_pnl": -0.0697,
+    "t_event": -7.51,
+    "t_date": -7.79,
+    "hit_rate": 0.6306,
+    "total_pnl": -90.75,
+    "return_on_cost": -0.1016
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.05,
+    "band": "all",
+    "sides": "both",
+    "trades": 1713,
+    "events": 667,
+    "days": 107,
+    "mean_pnl": -0.05928,
+    "t_event": -6.87,
+    "t_date": -6.23,
+    "hit_rate": 0.3678,
+    "total_pnl": -101.55,
+    "return_on_cost": -0.1424
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.05,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 770,
+    "events": 537,
+    "days": 107,
+    "mean_pnl": -0.04809,
+    "t_event": -5.71,
+    "t_date": -4.91,
+    "hit_rate": 0.0636,
+    "total_pnl": -37.03,
+    "return_on_cost": -0.4561
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.05,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 943,
+    "events": 619,
+    "days": 107,
+    "mean_pnl": -0.06842,
+    "t_event": -5.69,
+    "t_date": -5.39,
+    "hit_rate": 0.6161,
+    "total_pnl": -64.52,
+    "return_on_cost": -0.1021
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.05,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 1287,
+    "events": 654,
+    "days": 107,
+    "mean_pnl": -0.06773,
+    "t_event": -6.24,
+    "t_date": -5.71,
+    "hit_rate": 0.4693,
+    "total_pnl": -87.17,
+    "return_on_cost": -0.1293
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.05,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 360,
+    "events": 341,
+    "days": 107,
+    "mean_pnl": -0.06234,
+    "t_event": -3.88,
+    "t_date": -3.35,
+    "hit_rate": 0.1056,
+    "total_pnl": -22.44,
+    "return_on_cost": -0.3925
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.05,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 927,
+    "events": 618,
+    "days": 107,
+    "mean_pnl": -0.06982,
+    "t_event": -5.71,
+    "t_date": -5.49,
+    "hit_rate": 0.6106,
+    "total_pnl": -64.73,
+    "return_on_cost": -0.1049
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.08,
+    "band": "all",
+    "sides": "both",
+    "trades": 1077,
+    "events": 511,
+    "days": 107,
+    "mean_pnl": -0.0681,
+    "t_event": -5.89,
+    "t_date": -5.61,
+    "hit_rate": 0.3584,
+    "total_pnl": -73.34,
+    "return_on_cost": -0.164
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.08,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 454,
+    "events": 350,
+    "days": 105,
+    "mean_pnl": -0.04482,
+    "t_event": -4.13,
+    "t_date": -3.69,
+    "hit_rate": 0.0595,
+    "total_pnl": -20.35,
+    "return_on_cost": -0.4557
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.08,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 623,
+    "events": 455,
+    "days": 107,
+    "mean_pnl": -0.08506,
+    "t_event": -5.22,
+    "t_date": -5.2,
+    "hit_rate": 0.5762,
+    "total_pnl": -53.0,
+    "return_on_cost": -0.1317
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 815,
+    "events": 483,
+    "days": 107,
+    "mean_pnl": -0.0807,
+    "t_event": -5.59,
+    "t_date": -5.37,
+    "hit_rate": 0.4626,
+    "total_pnl": -65.77,
+    "return_on_cost": -0.1524
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 192,
+    "events": 184,
+    "days": 88,
+    "mean_pnl": -0.06652,
+    "t_event": -3.17,
+    "t_date": -2.83,
+    "hit_rate": 0.0938,
+    "total_pnl": -12.77,
+    "return_on_cost": -0.4389
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 623,
+    "events": 455,
+    "days": 107,
+    "mean_pnl": -0.08506,
+    "t_event": -5.22,
+    "t_date": -5.2,
+    "hit_rate": 0.5762,
+    "total_pnl": -53.0,
+    "return_on_cost": -0.1317
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "both",
+    "trades": 775,
+    "events": 403,
+    "days": 107,
+    "mean_pnl": -0.06493,
+    "t_event": -4.71,
+    "t_date": -4.36,
+    "hit_rate": 0.3626,
+    "total_pnl": -50.32,
+    "return_on_cost": -0.1561
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 314,
+    "events": 251,
+    "days": 101,
+    "mean_pnl": -0.05131,
+    "t_event": -4.29,
+    "t_date": -3.81,
+    "hit_rate": 0.051,
+    "total_pnl": -16.11,
+    "return_on_cost": -0.5319
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 461,
+    "events": 357,
+    "days": 106,
+    "mean_pnl": -0.07421,
+    "t_event": -3.77,
+    "t_date": -3.61,
+    "hit_rate": 0.5748,
+    "total_pnl": -34.21,
+    "return_on_cost": -0.1171
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 586,
+    "events": 379,
+    "days": 107,
+    "mean_pnl": -0.07227,
+    "t_event": -4.14,
+    "t_date": -3.77,
+    "hit_rate": 0.4727,
+    "total_pnl": -42.35,
+    "return_on_cost": -0.1361
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 125,
+    "events": 123,
+    "days": 80,
+    "mean_pnl": -0.06509,
+    "t_event": -2.51,
+    "t_date": -2.06,
+    "hit_rate": 0.096,
+    "total_pnl": -8.14,
+    "return_on_cost": -0.4271
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 461,
+    "events": 357,
+    "days": 106,
+    "mean_pnl": -0.07421,
+    "t_event": -3.77,
+    "t_date": -3.61,
+    "hit_rate": 0.5748,
+    "total_pnl": -34.21,
+    "return_on_cost": -0.1171
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "both",
+    "trades": 326,
+    "events": 212,
+    "days": 97,
+    "mean_pnl": -0.05992,
+    "t_event": -2.59,
+    "t_date": -2.65,
+    "hit_rate": 0.365,
+    "total_pnl": -19.53,
+    "return_on_cost": -0.1452
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 121,
+    "events": 102,
+    "days": 70,
+    "mean_pnl": -0.02971,
+    "t_event": -1.31,
+    "t_date": -1.36,
+    "hit_rate": 0.0744,
+    "total_pnl": -3.6,
+    "return_on_cost": -0.3021
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 205,
+    "events": 180,
+    "days": 92,
+    "mean_pnl": -0.07775,
+    "t_event": -2.43,
+    "t_date": -2.5,
+    "hit_rate": 0.5366,
+    "total_pnl": -15.94,
+    "return_on_cost": -0.1299
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 249,
+    "events": 196,
+    "days": 94,
+    "mean_pnl": -0.07488,
+    "t_event": -2.71,
+    "t_date": -2.69,
+    "hit_rate": 0.4618,
+    "total_pnl": -18.65,
+    "return_on_cost": -0.1434
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 44,
+    "events": 44,
+    "days": 35,
+    "mean_pnl": -0.06149,
+    "t_event": -1.37,
+    "t_date": -1.4,
+    "hit_rate": 0.1136,
+    "total_pnl": -2.71,
+    "return_on_cost": -0.3701
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 205,
+    "events": 180,
+    "days": 92,
+    "mean_pnl": -0.07775,
+    "t_event": -2.43,
+    "t_date": -2.5,
+    "hit_rate": 0.5366,
+    "total_pnl": -15.94,
+    "return_on_cost": -0.1299
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "both",
+    "trades": 136,
+    "events": 109,
+    "days": 70,
+    "mean_pnl": -0.04092,
+    "t_event": -1.17,
+    "t_date": -1.17,
+    "hit_rate": 0.3676,
+    "total_pnl": -5.57,
+    "return_on_cost": -0.1033
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 50,
+    "events": 48,
+    "days": 41,
+    "mean_pnl": -0.06288,
+    "t_event": -1.92,
+    "t_date": -1.92,
+    "hit_rate": 0.06,
+    "total_pnl": -3.14,
+    "return_on_cost": -0.5402
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 86,
+    "events": 80,
+    "days": 57,
+    "mean_pnl": -0.02816,
+    "t_event": -0.55,
+    "t_date": -0.56,
+    "hit_rate": 0.5465,
+    "total_pnl": -2.42,
+    "return_on_cost": -0.0504
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 111,
+    "events": 99,
+    "days": 66,
+    "mean_pnl": -0.03651,
+    "t_event": -0.85,
+    "t_date": -0.85,
+    "hit_rate": 0.4505,
+    "total_pnl": -4.05,
+    "return_on_cost": -0.0773
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 25,
+    "events": 25,
+    "days": 21,
+    "mean_pnl": -0.06524,
+    "t_event": -0.99,
+    "t_date": -0.99,
+    "hit_rate": 0.12,
+    "total_pnl": -1.63,
+    "return_on_cost": -0.3707
+   },
+   {
+    "decision": "d1_14",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 86,
+    "events": 80,
+    "days": 57,
+    "mean_pnl": -0.02816,
+    "t_event": -0.55,
+    "t_date": -0.56,
+    "hit_rate": 0.5465,
+    "total_pnl": -2.42,
+    "return_on_cost": -0.0504
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.0,
+    "band": "all",
+    "sides": "both",
+    "trades": 3053,
+    "events": 819,
+    "days": 108,
+    "mean_pnl": -0.05515,
+    "t_event": -9.86,
+    "t_date": -10.78,
+    "hit_rate": 0.3639,
+    "total_pnl": -168.38,
+    "return_on_cost": -0.1348
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.0,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 1418,
+    "events": 728,
+    "days": 108,
+    "mean_pnl": -0.05632,
+    "t_event": -9.92,
+    "t_date": -10.74,
+    "hit_rate": 0.0557,
+    "total_pnl": -79.87,
+    "return_on_cost": -0.5316
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.0,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 1635,
+    "events": 804,
+    "days": 108,
+    "mean_pnl": -0.05414,
+    "t_event": -8.15,
+    "t_date": -9.17,
+    "hit_rate": 0.6312,
+    "total_pnl": -88.51,
+    "return_on_cost": -0.0805
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.0,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 1949,
+    "events": 799,
+    "days": 108,
+    "mean_pnl": -0.06925,
+    "t_event": -8.4,
+    "t_date": -9.16,
+    "hit_rate": 0.4371,
+    "total_pnl": -134.96,
+    "return_on_cost": -0.1405
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.0,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 582,
+    "events": 519,
+    "days": 107,
+    "mean_pnl": -0.08662,
+    "t_event": -6.86,
+    "t_date": -7.05,
+    "hit_rate": 0.1117,
+    "total_pnl": -50.41,
+    "return_on_cost": -0.4607
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.0,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 1367,
+    "events": 779,
+    "days": 108,
+    "mean_pnl": -0.06185,
+    "t_event": -7.75,
+    "t_date": -8.87,
+    "hit_rate": 0.5757,
+    "total_pnl": -84.55,
+    "return_on_cost": -0.0994
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.02,
+    "band": "all",
+    "sides": "both",
+    "trades": 2495,
+    "events": 786,
+    "days": 108,
+    "mean_pnl": -0.06134,
+    "t_event": -9.42,
+    "t_date": -10.3,
+    "hit_rate": 0.3283,
+    "total_pnl": -153.05,
+    "return_on_cost": -0.1618
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.02,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 1178,
+    "events": 688,
+    "days": 108,
+    "mean_pnl": -0.0528,
+    "t_event": -8.3,
+    "t_date": -8.88,
+    "hit_rate": 0.0569,
+    "total_pnl": -62.2,
+    "return_on_cost": -0.5093
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.02,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 1317,
+    "events": 768,
+    "days": 108,
+    "mean_pnl": -0.06898,
+    "t_event": -8.21,
+    "t_date": -8.97,
+    "hit_rate": 0.571,
+    "total_pnl": -90.85,
+    "return_on_cost": -0.1103
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.02,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 1713,
+    "events": 766,
+    "days": 108,
+    "mean_pnl": -0.07489,
+    "t_event": -8.4,
+    "t_date": -9.21,
+    "hit_rate": 0.4267,
+    "total_pnl": -128.28,
+    "return_on_cost": -0.1535
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.02,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 487,
+    "events": 449,
+    "days": 107,
+    "mean_pnl": -0.08193,
+    "t_event": -5.95,
+    "t_date": -6.1,
+    "hit_rate": 0.1088,
+    "total_pnl": -39.9,
+    "return_on_cost": -0.4532
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.02,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 1226,
+    "events": 750,
+    "days": 108,
+    "mean_pnl": -0.07209,
+    "t_event": -7.95,
+    "t_date": -8.91,
+    "hit_rate": 0.553,
+    "total_pnl": -88.38,
+    "return_on_cost": -0.1182
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.05,
+    "band": "all",
+    "sides": "both",
+    "trades": 1882,
+    "events": 737,
+    "days": 108,
+    "mean_pnl": -0.06661,
+    "t_event": -8.63,
+    "t_date": -8.93,
+    "hit_rate": 0.3167,
+    "total_pnl": -125.35,
+    "return_on_cost": -0.179
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.05,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 833,
+    "events": 591,
+    "days": 108,
+    "mean_pnl": -0.04964,
+    "t_event": -6.81,
+    "t_date": -6.6,
+    "hit_rate": 0.054,
+    "total_pnl": -41.35,
+    "return_on_cost": -0.5069
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.05,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 1049,
+    "events": 715,
+    "days": 108,
+    "mean_pnl": -0.08007,
+    "t_event": -7.52,
+    "t_date": -7.96,
+    "hit_rate": 0.5253,
+    "total_pnl": -84.0,
+    "return_on_cost": -0.1357
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.05,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 1354,
+    "events": 721,
+    "days": 108,
+    "mean_pnl": -0.08111,
+    "t_event": -8.04,
+    "t_date": -8.15,
+    "hit_rate": 0.4195,
+    "total_pnl": -109.82,
+    "return_on_cost": -0.1667
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.05,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 333,
+    "events": 321,
+    "days": 104,
+    "mean_pnl": -0.07592,
+    "t_event": -4.79,
+    "t_date": -4.5,
+    "hit_rate": 0.1021,
+    "total_pnl": -25.28,
+    "return_on_cost": -0.4504
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.05,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 1021,
+    "events": 701,
+    "days": 108,
+    "mean_pnl": -0.0828,
+    "t_event": -7.59,
+    "t_date": -8.0,
+    "hit_rate": 0.523,
+    "total_pnl": -84.54,
+    "return_on_cost": -0.1403
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "all",
+    "sides": "both",
+    "trades": 1413,
+    "events": 671,
+    "days": 108,
+    "mean_pnl": -0.0722,
+    "t_event": -7.64,
+    "t_date": -8.58,
+    "hit_rate": 0.3086,
+    "total_pnl": -102.01,
+    "return_on_cost": -0.1956
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 577,
+    "events": 463,
+    "days": 107,
+    "mean_pnl": -0.0431,
+    "t_event": -4.83,
+    "t_date": -4.99,
+    "hit_rate": 0.0537,
+    "total_pnl": -24.87,
+    "return_on_cost": -0.4718
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 836,
+    "events": 643,
+    "days": 108,
+    "mean_pnl": -0.09228,
+    "t_event": -7.04,
+    "t_date": -7.91,
+    "hit_rate": 0.4844,
+    "total_pnl": -77.14,
+    "return_on_cost": -0.1645
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 1047,
+    "events": 655,
+    "days": 108,
+    "mean_pnl": -0.08666,
+    "t_event": -7.17,
+    "t_date": -8.07,
+    "hit_rate": 0.4078,
+    "total_pnl": -90.73,
+    "return_on_cost": -0.1805
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 223,
+    "events": 218,
+    "days": 94,
+    "mean_pnl": -0.06375,
+    "t_event": -3.25,
+    "t_date": -3.19,
+    "hit_rate": 0.1031,
+    "total_pnl": -14.22,
+    "return_on_cost": -0.4037
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.08,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 824,
+    "events": 632,
+    "days": 108,
+    "mean_pnl": -0.09286,
+    "t_event": -6.99,
+    "t_date": -7.88,
+    "hit_rate": 0.4903,
+    "total_pnl": -76.51,
+    "return_on_cost": -0.1637
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "both",
+    "trades": 1146,
+    "events": 608,
+    "days": 108,
+    "mean_pnl": -0.0664,
+    "t_event": -6.24,
+    "t_date": -6.87,
+    "hit_rate": 0.3194,
+    "total_pnl": -76.09,
+    "return_on_cost": -0.1776
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 428,
+    "events": 357,
+    "days": 104,
+    "mean_pnl": -0.03847,
+    "t_event": -3.71,
+    "t_date": -3.54,
+    "hit_rate": 0.0537,
+    "total_pnl": -16.47,
+    "return_on_cost": -0.4423
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 718,
+    "events": 580,
+    "days": 108,
+    "mean_pnl": -0.08304,
+    "t_event": -5.67,
+    "t_date": -6.25,
+    "hit_rate": 0.4777,
+    "total_pnl": -59.63,
+    "return_on_cost": -0.1524
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 856,
+    "events": 590,
+    "days": 108,
+    "mean_pnl": -0.07675,
+    "t_event": -5.59,
+    "t_date": -6.21,
+    "hit_rate": 0.4217,
+    "total_pnl": -65.7,
+    "return_on_cost": -0.1587
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 149,
+    "events": 148,
+    "days": 75,
+    "mean_pnl": -0.04555,
+    "t_event": -1.77,
+    "t_date": -1.64,
+    "hit_rate": 0.1208,
+    "total_pnl": -6.79,
+    "return_on_cost": -0.2893
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.1,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 707,
+    "events": 569,
+    "days": 108,
+    "mean_pnl": -0.08333,
+    "t_event": -5.6,
+    "t_date": -6.18,
+    "hit_rate": 0.4851,
+    "total_pnl": -58.91,
+    "return_on_cost": -0.1509
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "both",
+    "trades": 636,
+    "events": 442,
+    "days": 107,
+    "mean_pnl": -0.08817,
+    "t_event": -5.63,
+    "t_date": -5.97,
+    "hit_rate": 0.2972,
+    "total_pnl": -56.08,
+    "return_on_cost": -0.2366
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 195,
+    "events": 176,
+    "days": 86,
+    "mean_pnl": -0.04419,
+    "t_event": -3.27,
+    "t_date": -3.38,
+    "hit_rate": 0.0462,
+    "total_pnl": -8.62,
+    "return_on_cost": -0.5179
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.15,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 441,
+    "events": 410,
+    "days": 106,
+    "mean_pnl": -0.10761,
+    "t_event": -5.09,
+    "t_date": -5.39,
+    "hit_rate": 0.4082,
+    "total_pnl": -47.46,
+    "return_on_cost": -0.2154
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 490,
+    "events": 415,
+    "days": 107,
+    "mean_pnl": -0.10227,
+    "t_event": -5.11,
+    "t_date": -5.51,
+    "hit_rate": 0.3816,
+    "total_pnl": -50.11,
+    "return_on_cost": -0.2184
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 60,
+    "events": 60,
+    "days": 41,
+    "mean_pnl": -0.05617,
+    "t_event": -1.51,
+    "t_date": -1.55,
+    "hit_rate": 0.1167,
+    "total_pnl": -3.37,
+    "return_on_cost": -0.3425
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.15,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 430,
+    "events": 399,
+    "days": 106,
+    "mean_pnl": -0.10871,
+    "t_event": -5.01,
+    "t_date": -5.32,
+    "hit_rate": 0.4186,
+    "total_pnl": -46.74,
+    "return_on_cost": -0.2128
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "both",
+    "trades": 310,
+    "events": 244,
+    "days": 95,
+    "mean_pnl": -0.09894,
+    "t_event": -4.56,
+    "t_date": -4.73,
+    "hit_rate": 0.271,
+    "total_pnl": -30.67,
+    "return_on_cost": -0.2772
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "yes_only",
+    "trades": 80,
+    "events": 77,
+    "days": 56,
+    "mean_pnl": -0.08134,
+    "t_event": -9.31,
+    "t_date": -8.89,
+    "hit_rate": 0.0125,
+    "total_pnl": -6.51,
+    "return_on_cost": -0.9165
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "all",
+    "sides": "no_only",
+    "trades": 230,
+    "events": 223,
+    "days": 88,
+    "mean_pnl": -0.10506,
+    "t_event": -3.6,
+    "t_date": -3.72,
+    "hit_rate": 0.3609,
+    "total_pnl": -24.16,
+    "return_on_cost": -0.2334
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "both",
+    "trades": 244,
+    "events": 225,
+    "days": 92,
+    "mean_pnl": -0.11076,
+    "t_event": -4.01,
+    "t_date": -4.17,
+    "hit_rate": 0.3443,
+    "total_pnl": -27.03,
+    "return_on_cost": -0.2521
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "yes_only",
+    "trades": 25,
+    "events": 25,
+    "days": 23,
+    "mean_pnl": -0.14302,
+    "t_event": -6.19,
+    "t_date": -6.2,
+    "hit_rate": 0.04,
+    "total_pnl": -3.58,
+    "return_on_cost": -0.822
+   },
+   {
+    "decision": "d0_08",
+    "theta": 0.2,
+    "band": "mid_10_90",
+    "sides": "no_only",
+    "trades": 219,
+    "events": 212,
+    "days": 87,
+    "mean_pnl": -0.10708,
+    "t_event": -3.49,
+    "t_date": -3.62,
+    "hit_rate": 0.379,
+    "total_pnl": -23.45,
+    "return_on_cost": -0.228
+   }
+  ]
+ },
+ "holdout": {
+  "selected": {
+   "decision": "d1_14",
+   "theta": 0.15,
+   "band": "all",
+   "sides": "no_only",
+   "trades": 756,
+   "events": 654,
+   "days": 72,
+   "mean_pnl": -0.05603,
+   "t_event": -3.51,
+   "t_date": -3.28,
+   "hit_rate": 0.5291,
+   "total_pnl": -42.36,
+   "return_on_cost": -0.0985,
+   "mean_edge_claimed": 0.2319,
+   "mean_cost": 0.5689,
+   "yes_trades": 0,
+   "no_trades": 756,
+   "event_cluster95": [
+    -0.08677,
+    -0.02353
+   ],
+   "worst_day_pnl": -5.03,
+   "worst_day": "2026-09-08",
+   "best_day_pnl": 4.023,
+   "max_drawdown": -43.318,
+   "median_spread": 0.01,
+   "median_vol24_contracts": 334.8,
+   "by_series": {
+    "KXHIGHAUS": {
+     "n": 39,
+     "mean_pnl": -0.0963
+    },
+    "KXHIGHCHI": {
+     "n": 31,
+     "mean_pnl": 0.007
+    },
+    "KXHIGHDEN": {
+     "n": 41,
+     "mean_pnl": -0.0905
+    },
+    "KXHIGHLAX": {
+     "n": 55,
+     "mean_pnl": -0.0756
+    },
+    "KXHIGHMIA": {
+     "n": 20,
+     "mean_pnl": 0.0441
+    },
+    "KXHIGHNY": {
+     "n": 51,
+     "mean_pnl": -0.1068
+    },
+    "KXHIGHPHIL": {
+     "n": 27,
+     "mean_pnl": -0.0347
+    },
+    "KXHIGHTATL": {
+     "n": 28,
+     "mean_pnl": -0.0831
+    },
+    "KXHIGHTBOS": {
+     "n": 28,
+     "mean_pnl": -0.1034
+    },
+    "KXHIGHTDAL": {
+     "n": 38,
+     "mean_pnl": -0.0613
+    },
+    "KXHIGHTDC": {
+     "n": 23,
+     "mean_pnl": -0.0623
+    },
+    "KXHIGHTEWR": {
+     "n": 1,
+     "mean_pnl": -0.5772
+    },
+    "KXHIGHTHOU": {
+     "n": 44,
+     "mean_pnl": 0.0038
+    },
+    "KXHIGHTLV": {
+     "n": 50,
+     "mean_pnl": -0.1682
+    },
+    "KXHIGHTMIN": {
+     "n": 28,
+     "mean_pnl": -0.082
+    },
+    "KXHIGHTNOLA": {
+     "n": 58,
+     "mean_pnl": 0.0491
+    },
+    "KXHIGHTOKC": {
+     "n": 35,
+     "mean_pnl": -0.0002
+    },
+    "KXHIGHTPHX": {
+     "n": 37,
+     "mean_pnl": 0.0325
+    },
+    "KXHIGHTSAN": {
+     "n": 1,
+     "mean_pnl": 0.5025
+    },
+    "KXHIGHTSATX": {
+     "n": 40,
+     "mean_pnl": -0.0631
+    },
+    "KXHIGHTSDF": {
+     "n": 2,
+     "mean_pnl": -0.432
+    },
+    "KXHIGHTSEA": {
+     "n": 29,
+     "mean_pnl": -0.069
+    },
+    "KXHIGHTSFO": {
+     "n": 47,
+     "mean_pnl": -0.0809
+    },
+    "KXHIGHTTTN": {
+     "n": 3,
+     "mean_pnl": -0.2339
+    }
+   },
+   "by_side": {
+    "no": {
+     "n": 756,
+     "mean_pnl": -0.056
+    }
+   },
+   "by_source": {
+    "nws_cli": {
+     "n": 572,
+     "mean_pnl": -0.0421
+    },
+    "weather_company": {
+     "n": 184,
+     "mean_pnl": -0.0993
+    }
+   }
+  },
+  "grid_diagnostic": {
+   "note": "every grid rule on the holdout, NOT used for selection",
+   "rules_positive": 0,
+   "rules_positive_t2": 0,
+   "rules_with_trades": 84,
+   "median_mean_pnl": -0.05122
+  }
+ }
+}

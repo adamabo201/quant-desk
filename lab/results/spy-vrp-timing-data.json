@@ -1,0 +1,29 @@
+{
+ "spy_start": "1993-01-29",
+ "vix_start": "1990-01-02",
+ "signal_ready": "1994-03-03",
+ "rules": {
+  "min_coverage": 0.99,
+  "max_missing_run": 3,
+  "vix_tolerance": 0.05,
+  "min_agreement": 0.99
+ },
+ "windows": {
+  "dev": {
+   "spy_days": 5940,
+   "coverage": 1.0,
+   "longest_missing_run": 0,
+   "common_days_with_cboe": 5937,
+   "agreement": 0.99882,
+   "max_abs_gap": 0.98,
+   "usable": true
+  },
+  "holdout": {
+   "spy_days": 2203,
+   "coverage": 1.0,
+   "longest_missing_run": 0,
+   "usable": true
+  }
+ },
+ "usable": true
+}

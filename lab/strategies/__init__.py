@@ -1,0 +1,1 @@
+"""Strategies: the strategy library (the registry of strategy names, lab.strategies.library.STRATEGIES, and the core rules) and the fifteen family modules it imports so that each registers its rules."""

@@ -1,0 +1,1492 @@
+{
+ "experiment": "kalshi-hourly-spot-lag-post-cutoff",
+ "study": "kalshi_spot_lag_post_cutoff",
+ "developed_at": "2026-11-23T14:44:17+00:00",
+ "sample": {
+  "dev": {
+   "window": [
+    "2026-09-17",
+    "2026-11-12"
+   ],
+   "skipped": {},
+   "events": 3239,
+   "markets": {
+    "KXBTCD": 244062,
+    "KXETHD": 384860,
+    "KXINXU": 19230,
+    "KXNASDAQ100U": 115128
+   },
+   "events_by_series": {
+    "KXBTCD": 1333,
+    "KXETHD": 1332,
+    "KXINXU": 287,
+    "KXNASDAQ100U": 287
+   },
+   "decision_minutes": 132799
+  }
+ },
+ "feasibility": {
+  "series": {
+   "KXBTCD": {
+    "events": 1333,
+    "decision_minutes": 54653,
+    "minutes_with_sigma": 54569,
+    "minutes_with_strike": 54610,
+    "days_with_decisions": 57,
+    "signal_minutes_k2_m1": 3256,
+    "signals_k2_m1": 1126,
+    "signals_per_day": 19.75,
+    "signal_minutes_per_day": 57.12,
+    "entry_quote_age_s": {
+     "median": 0.0,
+     "p90": 0.0,
+     "fresh_share": 1.0
+    },
+    "by_rule": {
+     "k2_m1": {
+      "signal_minutes": 3256,
+      "events": 1126
+     },
+     "k2_m3": {
+      "signal_minutes": 3287,
+      "events": 972
+     },
+     "k3_m1": {
+      "signal_minutes": 883,
+      "events": 544
+     },
+     "k3_m3": {
+      "signal_minutes": 889,
+      "events": 410
+     }
+    },
+    "dropped": false
+   },
+   "KXETHD": {
+    "events": 1332,
+    "decision_minutes": 54612,
+    "minutes_with_sigma": 54487,
+    "minutes_with_strike": 54094,
+    "days_with_decisions": 57,
+    "signal_minutes_k2_m1": 3008,
+    "signals_k2_m1": 1074,
+    "signals_per_day": 18.84,
+    "signal_minutes_per_day": 52.77,
+    "entry_quote_age_s": {
+     "median": 0.0,
+     "p90": 0.0,
+     "fresh_share": 1.0
+    },
+    "by_rule": {
+     "k2_m1": {
+      "signal_minutes": 3008,
+      "events": 1074
+     },
+     "k2_m3": {
+      "signal_minutes": 3030,
+      "events": 936
+     },
+     "k3_m1": {
+      "signal_minutes": 786,
+      "events": 506
+     },
+     "k3_m3": {
+      "signal_minutes": 784,
+      "events": 367
+     }
+    },
+    "dropped": false
+   },
+   "KXINXU": {
+    "events": 287,
+    "decision_minutes": 11767,
+    "minutes_with_sigma": 8660,
+    "minutes_with_strike": 11636,
+    "days_with_decisions": 41,
+    "signal_minutes_k2_m1": 316,
+    "signals_k2_m1": 154,
+    "signals_per_day": 3.76,
+    "signal_minutes_per_day": 7.71,
+    "entry_quote_age_s": {
+     "median": 0.0,
+     "p90": 0.0,
+     "fresh_share": 1.0
+    },
+    "by_rule": {
+     "k2_m1": {
+      "signal_minutes": 316,
+      "events": 154
+     },
+     "k2_m3": {
+      "signal_minutes": 340,
+      "events": 140
+     },
+     "k3_m1": {
+      "signal_minutes": 57,
+      "events": 44
+     },
+     "k3_m3": {
+      "signal_minutes": 77,
+      "events": 40
+     }
+    },
+    "dropped": false
+   },
+   "KXNASDAQ100U": {
+    "events": 287,
+    "decision_minutes": 11767,
+    "minutes_with_sigma": 4642,
+    "minutes_with_strike": 10824,
+    "days_with_decisions": 39,
+    "signal_minutes_k2_m1": 129,
+    "signals_k2_m1": 73,
+    "signals_per_day": 1.87,
+    "signal_minutes_per_day": 3.31,
+    "entry_quote_age_s": {
+     "median": 0.0,
+     "p90": 0.0,
+     "fresh_share": 1.0
+    },
+    "by_rule": {
+     "k2_m1": {
+      "signal_minutes": 129,
+      "events": 73
+     },
+     "k2_m3": {
+      "signal_minutes": 152,
+      "events": 74
+     },
+     "k3_m1": {
+      "signal_minutes": 22,
+      "events": 20
+     },
+     "k3_m3": {
+      "signal_minutes": 20,
+      "events": 16
+     }
+    },
+    "dropped": true
+   }
+  },
+  "kept": [
+   "KXBTCD",
+   "KXETHD",
+   "KXINXU"
+  ],
+  "min_signals": 100
+ },
+ "rules": {
+  "grid": [
+   {
+    "k": 2.0,
+    "m": 1,
+    "trades": 2354,
+    "events": 2354,
+    "days": 57,
+    "mean_pnl": -0.0461,
+    "t_event": -4.76,
+    "t_date": -4.43,
+    "hit_rate": 0.486,
+    "mean_price": 0.5127,
+    "mean_fee": 0.0193,
+    "yes_share": 0.508,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 1126,
+      "events": 1126,
+      "days": 57,
+      "mean_pnl": -0.0438,
+      "t_event": -3.06,
+      "t_date": -3.27,
+      "hit_rate": 0.48,
+      "mean_price": 0.5045,
+      "mean_fee": 0.0198,
+      "yes_share": 0.516
+     },
+     "KXETHD": {
+      "trades": 1074,
+      "events": 1074,
+      "days": 57,
+      "mean_pnl": -0.0555,
+      "t_event": -3.96,
+      "t_date": -4.08,
+      "hit_rate": 0.477,
+      "mean_price": 0.5132,
+      "mean_fee": 0.0191,
+      "yes_share": 0.503
+     },
+     "KXINXU": {
+      "trades": 154,
+      "events": 154,
+      "days": 41,
+      "mean_pnl": 0.0036,
+      "t_event": 0.1,
+      "t_date": 0.1,
+      "hit_rate": 0.591,
+      "mean_price": 0.5698,
+      "mean_fee": 0.0175,
+      "yes_share": 0.494
+     }
+    },
+    "control": {
+     "matched": 2351,
+     "trade_mean": -0.0459,
+     "control_mean": 0.0645,
+     "diff_mean": -0.1104,
+     "diff_t_event": -12.56,
+     "diff_t_date": -10.79
+    },
+    "bankroll": {
+     "trades_sized": 2326,
+     "contracts": 174442,
+     "net_usd": -7917.55,
+     "return": -0.79176,
+     "return_ann": -5.07001,
+     "days": 57,
+     "peak_locked_usd": 235.02,
+     "median_size": 100.0,
+     "zero_capacity_share": 0.012
+    }
+   },
+   {
+    "k": 2.0,
+    "m": 3,
+    "trades": 2048,
+    "events": 2048,
+    "days": 57,
+    "mean_pnl": -0.0436,
+    "t_event": -4.24,
+    "t_date": -3.47,
+    "hit_rate": 0.494,
+    "mean_price": 0.5185,
+    "mean_fee": 0.0193,
+    "yes_share": 0.517,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 972,
+      "events": 972,
+      "days": 57,
+      "mean_pnl": -0.0361,
+      "t_event": -2.37,
+      "t_date": -2.14,
+      "hit_rate": 0.497,
+      "mean_price": 0.5133,
+      "mean_fee": 0.0198,
+      "yes_share": 0.519
+     },
+     "KXETHD": {
+      "trades": 936,
+      "events": 936,
+      "days": 57,
+      "mean_pnl": -0.0509,
+      "t_event": -3.38,
+      "t_date": -3.48,
+      "hit_rate": 0.485,
+      "mean_price": 0.5169,
+      "mean_fee": 0.0191,
+      "yes_share": 0.512
+     },
+     "KXINXU": {
+      "trades": 140,
+      "events": 140,
+      "days": 40,
+      "mean_pnl": -0.0471,
+      "t_event": -1.26,
+      "t_date": -1.37,
+      "hit_rate": 0.536,
+      "mean_price": 0.5654,
+      "mean_fee": 0.0174,
+      "yes_share": 0.543
+     }
+    },
+    "control": {
+     "matched": 2046,
+     "trade_mean": -0.0439,
+     "control_mean": 0.1418,
+     "diff_mean": -0.1857,
+     "diff_t_event": -19.43,
+     "diff_t_date": -19.92
+    },
+    "bankroll": {
+     "trades_sized": 2030,
+     "contracts": 154796,
+     "net_usd": -5799.02,
+     "return": -0.5799,
+     "return_ann": -3.71341,
+     "days": 57,
+     "peak_locked_usd": 235.02,
+     "median_size": 100.0,
+     "zero_capacity_share": 0.009
+    }
+   },
+   {
+    "k": 3.0,
+    "m": 1,
+    "trades": 1094,
+    "events": 1094,
+    "days": 57,
+    "mean_pnl": -0.0324,
+    "t_event": -2.31,
+    "t_date": -2.01,
+    "hit_rate": 0.5,
+    "mean_price": 0.5133,
+    "mean_fee": 0.0191,
+    "yes_share": 0.495,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 544,
+      "events": 544,
+      "days": 57,
+      "mean_pnl": -0.0311,
+      "t_event": -1.53,
+      "t_date": -1.36,
+      "hit_rate": 0.493,
+      "mean_price": 0.5042,
+      "mean_fee": 0.0196,
+      "yes_share": 0.509
+     },
+     "KXETHD": {
+      "trades": 506,
+      "events": 506,
+      "days": 57,
+      "mean_pnl": -0.0384,
+      "t_event": -1.91,
+      "t_date": -2.19,
+      "hit_rate": 0.496,
+      "mean_price": 0.5157,
+      "mean_fee": 0.0188,
+      "yes_share": 0.48
+     },
+     "KXINXU": {
+      "trades": 44,
+      "events": 44,
+      "days": 27,
+      "mean_pnl": 0.0214,
+      "t_event": 0.31,
+      "t_date": 0.32,
+      "hit_rate": 0.636,
+      "mean_price": 0.5975,
+      "mean_fee": 0.0175,
+      "yes_share": 0.5
+     }
+    },
+    "control": {
+     "matched": 1094,
+     "trade_mean": -0.0324,
+     "control_mean": 0.137,
+     "diff_mean": -0.1694,
+     "diff_t_event": -12.19,
+     "diff_t_date": -13.93
+    },
+    "bankroll": {
+     "trades_sized": 1088,
+     "contracts": 85936,
+     "net_usd": -1666.92,
+     "return": -0.16669,
+     "return_ann": -1.06741,
+     "days": 57,
+     "peak_locked_usd": 235.02,
+     "median_size": 100.0,
+     "zero_capacity_share": 0.005
+    }
+   },
+   {
+    "k": 3.0,
+    "m": 3,
+    "trades": 817,
+    "events": 817,
+    "days": 57,
+    "mean_pnl": -0.0523,
+    "t_event": -3.24,
+    "t_date": -2.98,
+    "hit_rate": 0.486,
+    "mean_price": 0.5191,
+    "mean_fee": 0.0191,
+    "yes_share": 0.539,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 410,
+      "events": 410,
+      "days": 57,
+      "mean_pnl": -0.033,
+      "t_event": -1.41,
+      "t_date": -1.45,
+      "hit_rate": 0.483,
+      "mean_price": 0.4963,
+      "mean_fee": 0.0196,
+      "yes_share": 0.568
+     },
+     "KXETHD": {
+      "trades": 367,
+      "events": 367,
+      "days": 57,
+      "mean_pnl": -0.0757,
+      "t_event": -3.26,
+      "t_date": -3.45,
+      "hit_rate": 0.477,
+      "mean_price": 0.5337,
+      "mean_fee": 0.0188,
+      "yes_share": 0.51
+     },
+     "KXINXU": {
+      "trades": 40,
+      "events": 40,
+      "days": 25,
+      "mean_pnl": -0.0358,
+      "t_event": -0.47,
+      "t_date": -0.49,
+      "hit_rate": 0.6,
+      "mean_price": 0.6188,
+      "mean_fee": 0.017,
+      "yes_share": 0.5
+     }
+    },
+    "control": {
+     "matched": 817,
+     "trade_mean": -0.0523,
+     "control_mean": 0.2106,
+     "diff_mean": -0.2629,
+     "diff_t_event": -16.07,
+     "diff_t_date": -15.96
+    },
+    "bankroll": {
+     "trades_sized": 814,
+     "contracts": 65518,
+     "net_usd": -2897.99,
+     "return": -0.2898,
+     "return_ann": -1.85573,
+     "days": 57,
+     "peak_locked_usd": 194.0,
+     "median_size": 100.0,
+     "zero_capacity_share": 0.004
+    }
+   }
+  ],
+  "selected": {
+   "k": 3.0,
+   "m": 1
+  },
+  "selected_dev": {
+   "k": 3.0,
+   "m": 1,
+   "trades": 1094,
+   "events": 1094,
+   "days": 57,
+   "mean_pnl": -0.0324,
+   "t_event": -2.31,
+   "t_date": -2.01,
+   "hit_rate": 0.5,
+   "mean_price": 0.5133,
+   "mean_fee": 0.0191,
+   "yes_share": 0.495,
+   "by_series": {
+    "KXBTCD": {
+     "trades": 544,
+     "events": 544,
+     "days": 57,
+     "mean_pnl": -0.0311,
+     "t_event": -1.53,
+     "t_date": -1.36,
+     "hit_rate": 0.493,
+     "mean_price": 0.5042,
+     "mean_fee": 0.0196,
+     "yes_share": 0.509
+    },
+    "KXETHD": {
+     "trades": 506,
+     "events": 506,
+     "days": 57,
+     "mean_pnl": -0.0384,
+     "t_event": -1.91,
+     "t_date": -2.19,
+     "hit_rate": 0.496,
+     "mean_price": 0.5157,
+     "mean_fee": 0.0188,
+     "yes_share": 0.48
+    },
+    "KXINXU": {
+     "trades": 44,
+     "events": 44,
+     "days": 27,
+     "mean_pnl": 0.0214,
+     "t_event": 0.31,
+     "t_date": 0.32,
+     "hit_rate": 0.636,
+     "mean_price": 0.5975,
+     "mean_fee": 0.0175,
+     "yes_share": 0.5
+    }
+   },
+   "control": {
+    "matched": 1094,
+    "trade_mean": -0.0324,
+    "control_mean": 0.137,
+    "diff_mean": -0.1694,
+    "diff_t_event": -12.19,
+    "diff_t_date": -13.93
+   },
+   "bankroll": {
+    "trades_sized": 1088,
+    "contracts": 85936,
+    "net_usd": -1666.92,
+    "return": -0.16669,
+    "return_ann": -1.06741,
+    "days": 57,
+    "peak_locked_usd": 235.02,
+    "median_size": 100.0,
+    "zero_capacity_share": 0.005
+   }
+  },
+  "min_dev_trades": 300,
+  "develop_bar_met": false
+ },
+ "secondary": {
+  "k2_m1": {
+   "entry_t0": {
+    "k": 2.0,
+    "m": 1,
+    "trades": 2360,
+    "events": 2360,
+    "days": 57,
+    "mean_pnl": -0.0467,
+    "t_event": -4.77,
+    "t_date": -4.47,
+    "hit_rate": 0.486,
+    "mean_price": 0.5138,
+    "mean_fee": 0.0194,
+    "yes_share": 0.508,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 1126,
+      "events": 1126,
+      "days": 57,
+      "mean_pnl": -0.0512,
+      "t_event": -3.51,
+      "t_date": -3.82,
+      "hit_rate": 0.48,
+      "mean_price": 0.5118,
+      "mean_fee": 0.0199,
+      "yes_share": 0.516
+     },
+     "KXETHD": {
+      "trades": 1078,
+      "events": 1078,
+      "days": 57,
+      "mean_pnl": -0.0525,
+      "t_event": -3.71,
+      "t_date": -3.84,
+      "hit_rate": 0.477,
+      "mean_price": 0.5102,
+      "mean_fee": 0.0191,
+      "yes_share": 0.503
+     },
+     "KXINXU": {
+      "trades": 156,
+      "events": 156,
+      "days": 41,
+      "mean_pnl": 0.0256,
+      "t_event": 0.72,
+      "t_date": 0.73,
+      "hit_rate": 0.596,
+      "mean_price": 0.5531,
+      "mean_fee": 0.0174,
+      "yes_share": 0.494
+     }
+    }
+   },
+   "entry_t2": {
+    "k": 2.0,
+    "m": 1,
+    "trades": 2350,
+    "events": 2350,
+    "days": 57,
+    "mean_pnl": -0.046,
+    "t_event": -4.78,
+    "t_date": -4.5,
+    "hit_rate": 0.486,
+    "mean_price": 0.5123,
+    "mean_fee": 0.0192,
+    "yes_share": 0.51,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 1124,
+      "events": 1124,
+      "days": 57,
+      "mean_pnl": -0.0421,
+      "t_event": -2.96,
+      "t_date": -3.21,
+      "hit_rate": 0.48,
+      "mean_price": 0.5028,
+      "mean_fee": 0.0197,
+      "yes_share": 0.517
+     },
+     "KXETHD": {
+      "trades": 1074,
+      "events": 1074,
+      "days": 57,
+      "mean_pnl": -0.0567,
+      "t_event": -4.06,
+      "t_date": -4.05,
+      "hit_rate": 0.477,
+      "mean_price": 0.5145,
+      "mean_fee": 0.0189,
+      "yes_share": 0.505
+     },
+     "KXINXU": {
+      "trades": 152,
+      "events": 152,
+      "days": 41,
+      "mean_pnl": 0.0012,
+      "t_event": 0.03,
+      "t_date": 0.03,
+      "hit_rate": 0.586,
+      "mean_price": 0.5666,
+      "mean_fee": 0.0178,
+      "yes_share": 0.493
+     }
+    }
+   },
+   "fresh_t1_only": {
+    "k": 2.0,
+    "m": 1,
+    "trades": 2354,
+    "events": 2354,
+    "days": 57,
+    "mean_pnl": -0.0461,
+    "t_event": -4.76,
+    "t_date": -4.43,
+    "hit_rate": 0.486,
+    "mean_price": 0.5127,
+    "mean_fee": 0.0193,
+    "yes_share": 0.508,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 1126,
+      "events": 1126,
+      "days": 57,
+      "mean_pnl": -0.0438,
+      "t_event": -3.06,
+      "t_date": -3.27,
+      "hit_rate": 0.48,
+      "mean_price": 0.5045,
+      "mean_fee": 0.0198,
+      "yes_share": 0.516
+     },
+     "KXETHD": {
+      "trades": 1074,
+      "events": 1074,
+      "days": 57,
+      "mean_pnl": -0.0555,
+      "t_event": -3.96,
+      "t_date": -4.08,
+      "hit_rate": 0.477,
+      "mean_price": 0.5132,
+      "mean_fee": 0.0191,
+      "yes_share": 0.503
+     },
+     "KXINXU": {
+      "trades": 154,
+      "events": 154,
+      "days": 41,
+      "mean_pnl": 0.0036,
+      "t_event": 0.1,
+      "t_date": 0.1,
+      "hit_rate": 0.591,
+      "mean_price": 0.5698,
+      "mean_fee": 0.0175,
+      "yes_share": 0.494
+     }
+    }
+   },
+   "no_1c": {
+    "k": 2.0,
+    "m": 1,
+    "trades": 2351,
+    "events": 2351,
+    "days": 57,
+    "mean_pnl": -0.0362,
+    "t_event": -3.74,
+    "t_date": -3.49,
+    "hit_rate": 0.488,
+    "mean_price": 0.5048,
+    "mean_fee": 0.0193,
+    "yes_share": 0.508,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 1126,
+      "events": 1126,
+      "days": 57,
+      "mean_pnl": -0.0338,
+      "t_event": -2.36,
+      "t_date": -2.52,
+      "hit_rate": 0.48,
+      "mean_price": 0.4945,
+      "mean_fee": 0.0198,
+      "yes_share": 0.516
+     },
+     "KXETHD": {
+      "trades": 1070,
+      "events": 1070,
+      "days": 57,
+      "mean_pnl": -0.0456,
+      "t_event": -3.24,
+      "t_date": -3.35,
+      "hit_rate": 0.48,
+      "mean_price": 0.5068,
+      "mean_fee": 0.0191,
+      "yes_share": 0.501
+     },
+     "KXINXU": {
+      "trades": 155,
+      "events": 155,
+      "days": 41,
+      "mean_pnl": 0.0106,
+      "t_event": 0.29,
+      "t_date": 0.31,
+      "hit_rate": 0.594,
+      "mean_price": 0.5653,
+      "mean_fee": 0.0177,
+      "yes_share": 0.497
+     }
+    }
+   }
+  },
+  "k2_m3": {
+   "entry_t0": {
+    "k": 2.0,
+    "m": 3,
+    "trades": 2050,
+    "events": 2050,
+    "days": 57,
+    "mean_pnl": -0.041,
+    "t_event": -3.93,
+    "t_date": -3.15,
+    "hit_rate": 0.495,
+    "mean_price": 0.5168,
+    "mean_fee": 0.0194,
+    "yes_share": 0.517,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 972,
+      "events": 972,
+      "days": 57,
+      "mean_pnl": -0.0366,
+      "t_event": -2.36,
+      "t_date": -2.1,
+      "hit_rate": 0.497,
+      "mean_price": 0.5137,
+      "mean_fee": 0.0199,
+      "yes_share": 0.519
+     },
+     "KXETHD": {
+      "trades": 937,
+      "events": 937,
+      "days": 57,
+      "mean_pnl": -0.0472,
+      "t_event": -3.1,
+      "t_date": -3.18,
+      "hit_rate": 0.486,
+      "mean_price": 0.5136,
+      "mean_fee": 0.0192,
+      "yes_share": 0.511
+     },
+     "KXINXU": {
+      "trades": 141,
+      "events": 141,
+      "days": 40,
+      "mean_pnl": -0.0301,
+      "t_event": -0.82,
+      "t_date": -0.87,
+      "hit_rate": 0.546,
+      "mean_price": 0.5588,
+      "mean_fee": 0.0174,
+      "yes_share": 0.539
+     }
+    }
+   },
+   "entry_t2": {
+    "k": 2.0,
+    "m": 3,
+    "trades": 2044,
+    "events": 2044,
+    "days": 57,
+    "mean_pnl": -0.0454,
+    "t_event": -4.46,
+    "t_date": -3.62,
+    "hit_rate": 0.492,
+    "mean_price": 0.518,
+    "mean_fee": 0.0191,
+    "yes_share": 0.517,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 971,
+      "events": 971,
+      "days": 57,
+      "mean_pnl": -0.034,
+      "t_event": -2.26,
+      "t_date": -1.98,
+      "hit_rate": 0.495,
+      "mean_price": 0.5098,
+      "mean_fee": 0.0195,
+      "yes_share": 0.519
+     },
+     "KXETHD": {
+      "trades": 935,
+      "events": 935,
+      "days": 57,
+      "mean_pnl": -0.0576,
+      "t_event": -3.88,
+      "t_date": -3.88,
+      "hit_rate": 0.482,
+      "mean_price": 0.5211,
+      "mean_fee": 0.0189,
+      "yes_share": 0.511
+     },
+     "KXINXU": {
+      "trades": 138,
+      "events": 138,
+      "days": 40,
+      "mean_pnl": -0.0436,
+      "t_event": -1.14,
+      "t_date": -1.3,
+      "hit_rate": 0.529,
+      "mean_price": 0.5551,
+      "mean_fee": 0.0175,
+      "yes_share": 0.543
+     }
+    }
+   },
+   "fresh_t1_only": {
+    "k": 2.0,
+    "m": 3,
+    "trades": 2048,
+    "events": 2048,
+    "days": 57,
+    "mean_pnl": -0.0436,
+    "t_event": -4.24,
+    "t_date": -3.47,
+    "hit_rate": 0.494,
+    "mean_price": 0.5185,
+    "mean_fee": 0.0193,
+    "yes_share": 0.517,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 972,
+      "events": 972,
+      "days": 57,
+      "mean_pnl": -0.0361,
+      "t_event": -2.37,
+      "t_date": -2.14,
+      "hit_rate": 0.497,
+      "mean_price": 0.5133,
+      "mean_fee": 0.0198,
+      "yes_share": 0.519
+     },
+     "KXETHD": {
+      "trades": 936,
+      "events": 936,
+      "days": 57,
+      "mean_pnl": -0.0509,
+      "t_event": -3.38,
+      "t_date": -3.48,
+      "hit_rate": 0.485,
+      "mean_price": 0.5169,
+      "mean_fee": 0.0191,
+      "yes_share": 0.512
+     },
+     "KXINXU": {
+      "trades": 140,
+      "events": 140,
+      "days": 40,
+      "mean_pnl": -0.0471,
+      "t_event": -1.26,
+      "t_date": -1.37,
+      "hit_rate": 0.536,
+      "mean_price": 0.5654,
+      "mean_fee": 0.0174,
+      "yes_share": 0.543
+     }
+    }
+   },
+   "no_1c": {
+    "k": 2.0,
+    "m": 3,
+    "trades": 2050,
+    "events": 2050,
+    "days": 57,
+    "mean_pnl": -0.0339,
+    "t_event": -3.3,
+    "t_date": -2.71,
+    "hit_rate": 0.496,
+    "mean_price": 0.5102,
+    "mean_fee": 0.0193,
+    "yes_share": 0.517,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 972,
+      "events": 972,
+      "days": 57,
+      "mean_pnl": -0.0261,
+      "t_event": -1.72,
+      "t_date": -1.55,
+      "hit_rate": 0.497,
+      "mean_price": 0.5033,
+      "mean_fee": 0.0198,
+      "yes_share": 0.519
+     },
+     "KXETHD": {
+      "trades": 935,
+      "events": 935,
+      "days": 57,
+      "mean_pnl": -0.0417,
+      "t_event": -2.78,
+      "t_date": -2.86,
+      "hit_rate": 0.487,
+      "mean_price": 0.5093,
+      "mean_fee": 0.0191,
+      "yes_share": 0.511
+     },
+     "KXINXU": {
+      "trades": 143,
+      "events": 143,
+      "days": 40,
+      "mean_pnl": -0.0356,
+      "t_event": -0.97,
+      "t_date": -1.06,
+      "hit_rate": 0.545,
+      "mean_price": 0.5637,
+      "mean_fee": 0.0173,
+      "yes_share": 0.545
+     }
+    }
+   }
+  },
+  "k3_m1": {
+   "entry_t0": {
+    "k": 3.0,
+    "m": 1,
+    "trades": 1102,
+    "events": 1102,
+    "days": 57,
+    "mean_pnl": -0.0375,
+    "t_event": -2.62,
+    "t_date": -2.35,
+    "hit_rate": 0.5,
+    "mean_price": 0.518,
+    "mean_fee": 0.0195,
+    "yes_share": 0.495,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 545,
+      "events": 545,
+      "days": 57,
+      "mean_pnl": -0.038,
+      "t_event": -1.82,
+      "t_date": -1.61,
+      "hit_rate": 0.492,
+      "mean_price": 0.5098,
+      "mean_fee": 0.0199,
+      "yes_share": 0.508
+     },
+     "KXETHD": {
+      "trades": 510,
+      "events": 510,
+      "days": 57,
+      "mean_pnl": -0.0447,
+      "t_event": -2.17,
+      "t_date": -2.63,
+      "hit_rate": 0.494,
+      "mean_price": 0.5196,
+      "mean_fee": 0.0192,
+      "yes_share": 0.48
+     },
+     "KXINXU": {
+      "trades": 47,
+      "events": 47,
+      "days": 28,
+      "mean_pnl": 0.0468,
+      "t_event": 0.72,
+      "t_date": 0.74,
+      "hit_rate": 0.66,
+      "mean_price": 0.5957,
+      "mean_fee": 0.017,
+      "yes_share": 0.511
+     }
+    }
+   },
+   "entry_t2": {
+    "k": 3.0,
+    "m": 1,
+    "trades": 1089,
+    "events": 1089,
+    "days": 57,
+    "mean_pnl": -0.0341,
+    "t_event": -2.46,
+    "t_date": -2.07,
+    "hit_rate": 0.497,
+    "mean_price": 0.5119,
+    "mean_fee": 0.019,
+    "yes_share": 0.494,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 544,
+      "events": 544,
+      "days": 57,
+      "mean_pnl": -0.0281,
+      "t_event": -1.41,
+      "t_date": -1.25,
+      "hit_rate": 0.493,
+      "mean_price": 0.5012,
+      "mean_fee": 0.0195,
+      "yes_share": 0.509
+     },
+     "KXETHD": {
+      "trades": 502,
+      "events": 502,
+      "days": 57,
+      "mean_pnl": -0.0451,
+      "t_event": -2.24,
+      "t_date": -2.39,
+      "hit_rate": 0.49,
+      "mean_price": 0.5167,
+      "mean_fee": 0.0184,
+      "yes_share": 0.478
+     },
+     "KXINXU": {
+      "trades": 43,
+      "events": 43,
+      "days": 28,
+      "mean_pnl": 0.0184,
+      "t_event": 0.27,
+      "t_date": 0.27,
+      "hit_rate": 0.628,
+      "mean_price": 0.5914,
+      "mean_fee": 0.0181,
+      "yes_share": 0.488
+     }
+    }
+   },
+   "fresh_t1_only": {
+    "k": 3.0,
+    "m": 1,
+    "trades": 1094,
+    "events": 1094,
+    "days": 57,
+    "mean_pnl": -0.0324,
+    "t_event": -2.31,
+    "t_date": -2.01,
+    "hit_rate": 0.5,
+    "mean_price": 0.5133,
+    "mean_fee": 0.0191,
+    "yes_share": 0.495,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 544,
+      "events": 544,
+      "days": 57,
+      "mean_pnl": -0.0311,
+      "t_event": -1.53,
+      "t_date": -1.36,
+      "hit_rate": 0.493,
+      "mean_price": 0.5042,
+      "mean_fee": 0.0196,
+      "yes_share": 0.509
+     },
+     "KXETHD": {
+      "trades": 506,
+      "events": 506,
+      "days": 57,
+      "mean_pnl": -0.0384,
+      "t_event": -1.91,
+      "t_date": -2.19,
+      "hit_rate": 0.496,
+      "mean_price": 0.5157,
+      "mean_fee": 0.0188,
+      "yes_share": 0.48
+     },
+     "KXINXU": {
+      "trades": 44,
+      "events": 44,
+      "days": 27,
+      "mean_pnl": 0.0214,
+      "t_event": 0.31,
+      "t_date": 0.32,
+      "hit_rate": 0.636,
+      "mean_price": 0.5975,
+      "mean_fee": 0.0175,
+      "yes_share": 0.5
+     }
+    }
+   },
+   "no_1c": {
+    "k": 3.0,
+    "m": 1,
+    "trades": 1096,
+    "events": 1096,
+    "days": 57,
+    "mean_pnl": -0.0223,
+    "t_event": -1.59,
+    "t_date": -1.39,
+    "hit_rate": 0.501,
+    "mean_price": 0.5041,
+    "mean_fee": 0.0192,
+    "yes_share": 0.495,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 544,
+      "events": 544,
+      "days": 57,
+      "mean_pnl": -0.0212,
+      "t_event": -1.04,
+      "t_date": -0.93,
+      "hit_rate": 0.493,
+      "mean_price": 0.4942,
+      "mean_fee": 0.0196,
+      "yes_share": 0.509
+     },
+     "KXETHD": {
+      "trades": 507,
+      "events": 507,
+      "days": 57,
+      "mean_pnl": -0.0283,
+      "t_event": -1.41,
+      "t_date": -1.62,
+      "hit_rate": 0.497,
+      "mean_price": 0.5066,
+      "mean_fee": 0.0188,
+      "yes_share": 0.479
+     },
+     "KXINXU": {
+      "trades": 45,
+      "events": 45,
+      "days": 28,
+      "mean_pnl": 0.0313,
+      "t_event": 0.46,
+      "t_date": 0.48,
+      "hit_rate": 0.644,
+      "mean_price": 0.5956,
+      "mean_fee": 0.0176,
+      "yes_share": 0.489
+     }
+    }
+   }
+  },
+  "k3_m3": {
+   "entry_t0": {
+    "k": 3.0,
+    "m": 3,
+    "trades": 821,
+    "events": 821,
+    "days": 57,
+    "mean_pnl": -0.0526,
+    "t_event": -3.16,
+    "t_date": -2.97,
+    "hit_rate": 0.487,
+    "mean_price": 0.5205,
+    "mean_fee": 0.0194,
+    "yes_share": 0.537,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 410,
+      "events": 410,
+      "days": 57,
+      "mean_pnl": -0.0434,
+      "t_event": -1.79,
+      "t_date": -1.92,
+      "hit_rate": 0.483,
+      "mean_price": 0.5064,
+      "mean_fee": 0.0199,
+      "yes_share": 0.568
+     },
+     "KXETHD": {
+      "trades": 369,
+      "events": 369,
+      "days": 57,
+      "mean_pnl": -0.0672,
+      "t_event": -2.8,
+      "t_date": -3.05,
+      "hit_rate": 0.477,
+      "mean_price": 0.5251,
+      "mean_fee": 0.0191,
+      "yes_share": 0.507
+     },
+     "KXINXU": {
+      "trades": 42,
+      "events": 42,
+      "days": 27,
+      "mean_pnl": -0.014,
+      "t_event": -0.19,
+      "t_date": -0.19,
+      "hit_rate": 0.619,
+      "mean_price": 0.6162,
+      "mean_fee": 0.0169,
+      "yes_share": 0.5
+     }
+    }
+   },
+   "entry_t2": {
+    "k": 3.0,
+    "m": 3,
+    "trades": 817,
+    "events": 817,
+    "days": 57,
+    "mean_pnl": -0.0559,
+    "t_event": -3.45,
+    "t_date": -3.16,
+    "hit_rate": 0.481,
+    "mean_price": 0.5181,
+    "mean_fee": 0.0189,
+    "yes_share": 0.536,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 410,
+      "events": 410,
+      "days": 57,
+      "mean_pnl": -0.0373,
+      "t_event": -1.6,
+      "t_date": -1.67,
+      "hit_rate": 0.483,
+      "mean_price": 0.5006,
+      "mean_fee": 0.0196,
+      "yes_share": 0.568
+     },
+     "KXETHD": {
+      "trades": 368,
+      "events": 368,
+      "days": 57,
+      "mean_pnl": -0.0797,
+      "t_event": -3.39,
+      "t_date": -3.67,
+      "hit_rate": 0.467,
+      "mean_price": 0.5288,
+      "mean_fee": 0.0183,
+      "yes_share": 0.505
+     },
+     "KXINXU": {
+      "trades": 39,
+      "events": 39,
+      "days": 26,
+      "mean_pnl": -0.0272,
+      "t_event": -0.36,
+      "t_date": -0.38,
+      "hit_rate": 0.59,
+      "mean_price": 0.6,
+      "mean_fee": 0.0169,
+      "yes_share": 0.487
+     }
+    }
+   },
+   "fresh_t1_only": {
+    "k": 3.0,
+    "m": 3,
+    "trades": 817,
+    "events": 817,
+    "days": 57,
+    "mean_pnl": -0.0523,
+    "t_event": -3.24,
+    "t_date": -2.98,
+    "hit_rate": 0.486,
+    "mean_price": 0.5191,
+    "mean_fee": 0.0191,
+    "yes_share": 0.539,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 410,
+      "events": 410,
+      "days": 57,
+      "mean_pnl": -0.033,
+      "t_event": -1.41,
+      "t_date": -1.45,
+      "hit_rate": 0.483,
+      "mean_price": 0.4963,
+      "mean_fee": 0.0196,
+      "yes_share": 0.568
+     },
+     "KXETHD": {
+      "trades": 367,
+      "events": 367,
+      "days": 57,
+      "mean_pnl": -0.0757,
+      "t_event": -3.26,
+      "t_date": -3.45,
+      "hit_rate": 0.477,
+      "mean_price": 0.5337,
+      "mean_fee": 0.0188,
+      "yes_share": 0.51
+     },
+     "KXINXU": {
+      "trades": 40,
+      "events": 40,
+      "days": 25,
+      "mean_pnl": -0.0358,
+      "t_event": -0.47,
+      "t_date": -0.49,
+      "hit_rate": 0.6,
+      "mean_price": 0.6188,
+      "mean_fee": 0.017,
+      "yes_share": 0.5
+     }
+    }
+   },
+   "no_1c": {
+    "k": 3.0,
+    "m": 3,
+    "trades": 820,
+    "events": 820,
+    "days": 57,
+    "mean_pnl": -0.0415,
+    "t_event": -2.57,
+    "t_date": -2.37,
+    "hit_rate": 0.49,
+    "mean_price": 0.5126,
+    "mean_fee": 0.0191,
+    "yes_share": 0.538,
+    "by_series": {
+     "KXBTCD": {
+      "trades": 410,
+      "events": 410,
+      "days": 57,
+      "mean_pnl": -0.023,
+      "t_event": -0.98,
+      "t_date": -1.01,
+      "hit_rate": 0.483,
+      "mean_price": 0.4863,
+      "mean_fee": 0.0196,
+      "yes_share": 0.568
+     },
+     "KXETHD": {
+      "trades": 368,
+      "events": 368,
+      "days": 57,
+      "mean_pnl": -0.0642,
+      "t_event": -2.77,
+      "t_date": -2.94,
+      "hit_rate": 0.484,
+      "mean_price": 0.529,
+      "mean_fee": 0.0189,
+      "yes_share": 0.508
+     },
+     "KXINXU": {
+      "trades": 42,
+      "events": 42,
+      "days": 27,
+      "mean_pnl": -0.0224,
+      "t_event": -0.31,
+      "t_date": -0.32,
+      "hit_rate": 0.619,
+      "mean_price": 0.625,
+      "mean_fee": 0.0164,
+      "yes_share": 0.5
+     }
+    }
+   }
+  }
+ },
+ "overlap": {
+  "k2_m1": {
+   "available": true,
+   "shadow_markets": 41196,
+   "share_market": 0.81,
+   "share_event": 0.855,
+   "market_overlap": {
+    "trades": 1907,
+    "mean_pnl": -0.0429
+   },
+   "no_market_overlap": {
+    "trades": 447,
+    "mean_pnl": -0.0597
+   },
+   "event_overlap": {
+    "trades": 2013,
+    "mean_pnl": -0.0433
+   },
+   "no_event_overlap": {
+    "trades": 341,
+    "mean_pnl": -0.0624
+   }
+  },
+  "k2_m3": {
+   "available": true,
+   "shadow_markets": 41196,
+   "share_market": 0.807,
+   "share_event": 0.846,
+   "market_overlap": {
+    "trades": 1652,
+    "mean_pnl": -0.035
+   },
+   "no_market_overlap": {
+    "trades": 396,
+    "mean_pnl": -0.0796
+   },
+   "event_overlap": {
+    "trades": 1732,
+    "mean_pnl": -0.037
+   },
+   "no_event_overlap": {
+    "trades": 316,
+    "mean_pnl": -0.0797
+   }
+  },
+  "k3_m1": {
+   "available": true,
+   "shadow_markets": 41196,
+   "share_market": 0.825,
+   "share_event": 0.864,
+   "market_overlap": {
+    "trades": 903,
+    "mean_pnl": -0.0308
+   },
+   "no_market_overlap": {
+    "trades": 191,
+    "mean_pnl": -0.0399
+   },
+   "event_overlap": {
+    "trades": 945,
+    "mean_pnl": -0.0292
+   },
+   "no_event_overlap": {
+    "trades": 149,
+    "mean_pnl": -0.0528
+   }
+  },
+  "k3_m3": {
+   "available": true,
+   "shadow_markets": 41196,
+   "share_market": 0.826,
+   "share_event": 0.864,
+   "market_overlap": {
+    "trades": 675,
+    "mean_pnl": -0.0473
+   },
+   "no_market_overlap": {
+    "trades": 142,
+    "mean_pnl": -0.0762
+   },
+   "event_overlap": {
+    "trades": 706,
+    "mean_pnl": -0.0474
+   },
+   "no_event_overlap": {
+    "trades": 111,
+    "mean_pnl": -0.0833
+   }
+  }
+ },
+ "dev_cash": {
+  "tbill_mean": 0.0404,
+  "reason": null,
+  "bar": 0.060399999999999995
+ },
+ "summary": {
+  "verdict_reason": "FAIL on the development window, holdout not looked at: net -3.24c per contract is not > 0; event-clustered t -2.31 < 2; trade minus control -0.1694 is not > 0. Dev-selected rule k = 3, m = 1: 1094 trades / 1094 events, -3.24c per contract, event t -2.31, date t -2.01, trade minus control -0.1694.",
+  "bar": "develop: the selected rule (highest event-clustered t with >= 300 trades) nets > 0 per contract after the stressed fee and 1c, event t >= 2, and beats its no-move control"
+ },
+ "holdout": null,
+ "caveats": [
+  "Quotes are 1-minute candle closes (top of book, no size); a 1-contract fill at the quoted touch plus 1c is assumed. Capacity is read from traded volume in the 5 minutes after entry, because candles carry no depth.",
+  "Index ladders settle on the S&P 500 and Nasdaq-100 index values; the move is measured on SPY and QQQ IEX bars, which print only IEX trades, so a missing IEX minute removes the decisions whose 60-return window it touches.",
+  "Crypto ladders settle on CF Benchmarks RTI averages; the move is the Coinbase close.",
+  "The live crypto_fair and asset_fair shadows recorded signals on these series through 2026-11-12, so the holdout is pinned forward (2026-11-16..2027-01-15); the overlap table shows how many dev trades shared a market with them."
+ ],
+ "verdict": "no edge"
+}

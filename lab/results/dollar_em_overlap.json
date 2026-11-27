@@ -1,0 +1,27 @@
+{
+ "all_over_limit": false,
+ "dev": [
+  "1995-01-03",
+  "2026-10-22"
+ ],
+ "experiment": "dollar-cycle-em-equity",
+ "limit": 0.8,
+ "sma": 150,
+ "tbill_mean_dev": 0.0241,
+ "tbill_reason": null,
+ "trend_risk_on_share": 0.6132,
+ "windows": {
+  "126": {
+   "agreement": 0.618,
+   "dollar_risk_on_share": 0.4856,
+   "over_limit": false,
+   "sessions": 8005
+  },
+  "252": {
+   "agreement": 0.631,
+   "dollar_risk_on_share": 0.4716,
+   "over_limit": false,
+   "sessions": 8005
+  }
+ }
+}

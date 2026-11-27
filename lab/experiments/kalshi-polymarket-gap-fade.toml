@@ -1,0 +1,29 @@
+hypothesis = "Cross-venue law of one price (Rothschild & Sethi 2016 on cross-venue prediction-market prices): a Kalshi fill that prints well away from Polymarket's contemporaneous price on the same game is mostly uninformed taker flow, so the resting (maker) side of such fills before the game starts earns a positive return per contract net of a stressed maker fee and a 1c queue-position haircut."
+kind = "kalshi_study"
+study = "kalshi_poly_gap"
+strategy = "gap_fade_maker"
+universe = ["Kalshi two-way game markets matched to Polymarket by lab.studies.kalshi_polymarket (NFL, CFB, MLB, NBA, NHL, WNBA, CBB, ATP, WTA)"]
+benchmark = "polymarket_price"
+dev = ["2025-04-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-09-22"]
+live = false
+notes = "Kalshi study (python -m lab.studies.kalshi_poly_gap), pre-registered 2026-10-23 before any fill-level P&L was computed. The matched game sample is exactly lab.studies.kalshi_polymarket's (same seed, 700 games per league, tennis from 2026-04 only), split by ET game date. Kalshi: every fill on both of the game's markets from start - 24h to start - 10 min (public /markets/trades and /historical/trades). Polymarket: the minute price history (/prices-history, fidelity 1) of the matched outcome token; the reference for a fill is the latest Polymarket point at or before the fill and at most 10 minutes old. The earlier kalshi_polymarket study read hourly quotes on these games (taker toward Polymarket, -1.5c, t -0.52), so the window is seen-era; fill-level maker P&L was never computed. Bar (fixed in advance): the dev-selected rule's holdout net > 0 per contract after the stressed fee and haircut, >= 50 independent games, game- and date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. A pass earns an ADR and a forward demo shadow, never live money."
+
+[fixed]
+window = "fills from scheduled start - 24h to start - 10 min"
+poly_max_age_seconds = 600
+gap = "taker price - Polymarket price of the side the taker bought (positive = the taker paid more than Polymarket)"
+maker_side = "the side opposite the taker"
+pnl = "per contract: 1 if the maker side wins else 0, minus the maker side price, the stressed maker fee and the haircut"
+fee = "ceil_4dp(0.0175 x 100 x P x (1 - P)) / 100 per contract, on every series"
+haircut = 0.01
+weight = "min(count, 100) contracts per fill"
+price_band = [0.03, 0.97]
+clusters = "game (Kalshi event_ticker) and ET game date"
+min_fills = 300
+min_events = 50
+selection = "highest dev game-clustered t among rules with >= min_fills fills and >= min_events games; one holdout look for that rule only"
+diagnostics = "fills with gap <= -min_gap (taker paid less than Polymarket) as the mirror check; no-haircut variant; per-league table; not trials"
+
+[grid]
+min_gap = [0.02, 0.04, 0.06]

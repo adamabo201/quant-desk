@@ -1,0 +1,28 @@
+hypothesis = "Volatility management works across equity markets, not only the US (Moreira & Muir 2017, JF; Cederburg, O'Doherty, Wang & Yan 2020, JFE, for its out-of-sample record): vol-managed-spy's dev-selected rule, frozen (target 12% vol, 21-day window, power 2, cap 1, weekly), on buy-and-hold EFA earns a higher Sharpe than holding EFA after stressed costs."
+strategy = "vol_managed"
+universe = ["EFA"]
+benchmark = "EFA"
+# QUEUE.md row 71: a frozen replication of row 70 (2026-10-24 lesson), 1 trial, no grid. EFA's history was seen by the
+# ETF trend family (OD2), so dev takes every session after the 252-session warm-up (EFA lists 2001-08) and the holdout is a pinned forward
+# window: decision days 2026-11-10 (the first session after registration) through 2027-11-05, one look on or after
+# 2027-11-08 after one research-review.
+dev = ["2002-09-03", "2026-11-06"]
+holdout = ["2026-11-10", "2027-11-05"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Frozen replication of vol-managed-spy (QUEUE row 71): its develop selected target_vol 0.12 (dev Sharpe 0.73 vs SPY 0.64, PR #2055); every other parameter as there. Base: dual_momentum with risky, safe and cash all EFA, i.e. buy-and-hold after the 252-session lookback; idle cash earns 0% in lab/backtest.py. One trial, deflated as 4 (its own plus vol-managed-spy's 3, via [deflation]; trial_family needs that toml on develop first). Worth anything only if dev Sharpe beats buy-and-hold EFA's; trading needs both forward holdouts to pass."
+[fixed]
+base = "dual_momentum"
+risky = ["EFA"]
+safe = "EFA"
+cash = "EFA"
+lookback = 252
+rebalance = 21
+vol_window = 21
+scale_rebalance = 5
+power = 2
+[grid]
+target_vol = [0.12]
+[deflation]
+n_trials = 4

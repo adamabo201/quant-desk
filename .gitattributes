@@ -1,0 +1,11 @@
+# Every text file is LF in the repository and in every checkout, Windows included: shell scripts with CRLF do not
+# run, and pinned hashes are of the LF bytes. Binary and vendored data keep their bytes.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.gz binary
+*.parquet binary
+*.sqlite binary
+# Upstream data snapshots, kept byte for byte as downloaded (CRLF from the source).
+lab/data/snapshots/** -text

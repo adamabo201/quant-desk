@@ -1,0 +1,29 @@
+{
+ "all_over_limit": false,
+ "calendar_share_of_dev": 0.306,
+ "dev": [
+  "2000-01-03",
+  "2026-10-22"
+ ],
+ "experiment": "fomc-cycle-even-weeks",
+ "limit": 0.6,
+ "sessions": 6742,
+ "tbill_mean_dev": 0.0193,
+ "tbill_reason": null,
+ "turn_of_month": {
+  "after": 3,
+  "before": 3
+ },
+ "weeks": {
+  "0,2": {
+   "calendar_share": 0.3981,
+   "in_market_share": 0.3174,
+   "over_limit": false
+  },
+  "0,2,4,6": {
+   "calendar_share": 0.3615,
+   "in_market_share": 0.5329,
+   "over_limit": false
+  }
+ }
+}

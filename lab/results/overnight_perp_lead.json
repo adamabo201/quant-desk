@@ -1,0 +1,189 @@
+{
+ "experiment": "overnight-perp-lead",
+ "study": "overnight_perp_lead",
+ "developed_at": "2026-11-13T12:40:46+00:00",
+ "sample": {
+  "dev": {
+   "names": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "BABA",
+    "COIN",
+    "CRCL",
+    "CRWV",
+    "GOOGL",
+    "HOOD",
+    "INTC",
+    "LLY",
+    "META",
+    "MSFT",
+    "MSTR",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "ORCL",
+    "PLTR",
+    "QQQ",
+    "SNDK",
+    "SPY",
+    "TSLA",
+    "TSM"
+   ],
+   "name_sessions": 3760
+  }
+ },
+ "gap_accuracy": {
+  "window": [
+   "2025-10-14",
+   "2026-07-31"
+  ],
+  "samples": 3760,
+  "names": 24,
+  "correlation": 0.887,
+  "hit_rate_pct": 80.9,
+  "mae_bp": 75.1,
+  "tiers": {
+   "under_15bp": {
+    "samples": 397,
+    "hit_rate_pct": 50.9
+   },
+   "15_to_40bp": {
+    "samples": 633,
+    "hit_rate_pct": 67.3
+   },
+   "over_40bp": {
+    "samples": 2730,
+    "hit_rate_pct": 88.4
+   }
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "direction": "follow",
+    "threshold_bp": 50,
+    "exit": "day",
+    "sessions": 200,
+    "active_sessions": 187,
+    "mean_bps": -17.17,
+    "sharpe": -1.678,
+    "t_stat": -1.495,
+    "hit_rate": 0.444,
+    "cagr": -0.3521,
+    "max_dd": -0.3105
+   },
+   {
+    "direction": "follow",
+    "threshold_bp": 50,
+    "exit": "next_open",
+    "sessions": 200,
+    "active_sessions": 187,
+    "mean_bps": -20.51,
+    "sharpe": -1.625,
+    "t_stat": -1.448,
+    "hit_rate": 0.492,
+    "cagr": -0.4103,
+    "max_dd": -0.379
+   },
+   {
+    "direction": "follow",
+    "threshold_bp": 100,
+    "exit": "day",
+    "sessions": 200,
+    "active_sessions": 179,
+    "mean_bps": -13.36,
+    "sharpe": -1.054,
+    "t_stat": -0.939,
+    "hit_rate": 0.469,
+    "cagr": -0.2899,
+    "max_dd": -0.2807
+   },
+   {
+    "direction": "follow",
+    "threshold_bp": 100,
+    "exit": "next_open",
+    "sessions": 200,
+    "active_sessions": 179,
+    "mean_bps": -13.22,
+    "sharpe": -0.808,
+    "t_stat": -0.72,
+    "hit_rate": 0.486,
+    "cagr": -0.3068,
+    "max_dd": -0.328
+   },
+   {
+    "direction": "fade",
+    "threshold_bp": 50,
+    "exit": "day",
+    "sessions": 200,
+    "active_sessions": 187,
+    "mean_bps": -22.83,
+    "sharpe": -2.231,
+    "t_stat": -1.987,
+    "hit_rate": 0.449,
+    "cagr": -0.4331,
+    "max_dd": -0.4285
+   },
+   {
+    "direction": "fade",
+    "threshold_bp": 50,
+    "exit": "next_open",
+    "sessions": 200,
+    "active_sessions": 187,
+    "mean_bps": -19.49,
+    "sharpe": -1.544,
+    "t_stat": -1.375,
+    "hit_rate": 0.439,
+    "cagr": -0.3957,
+    "max_dd": -0.4046
+   },
+   {
+    "direction": "fade",
+    "threshold_bp": 100,
+    "exit": "day",
+    "sessions": 200,
+    "active_sessions": 179,
+    "mean_bps": -26.64,
+    "sharpe": -2.1,
+    "t_stat": -1.871,
+    "hit_rate": 0.453,
+    "cagr": -0.474,
+    "max_dd": -0.463
+   },
+   {
+    "direction": "fade",
+    "threshold_bp": 100,
+    "exit": "next_open",
+    "sessions": 200,
+    "active_sessions": 179,
+    "mean_bps": -26.78,
+    "sharpe": -1.636,
+    "t_stat": -1.458,
+    "hit_rate": 0.43,
+    "cagr": -0.4897,
+    "max_dd": -0.4468
+   }
+  ],
+  "selected": {
+   "direction": "follow",
+   "threshold_bp": 100,
+   "exit": "next_open",
+   "sessions": 200,
+   "active_sessions": 179,
+   "mean_bps": -13.22,
+   "sharpe": -0.808,
+   "t_stat": -0.72,
+   "hit_rate": 0.486,
+   "cagr": -0.3068,
+   "max_dd": -0.328
+  },
+  "cleared_develop_bar": false,
+  "tbill": 0.0364
+ },
+ "summary": {
+  "verdict_reason": "Dev window (2025-10-14..2026-07-31, 24 names): best of 8 rules is follow >= 100 bp, exit next_open: Sharpe -0.808, t -0.72, 179 active sessions, -13.22 bp net per active session, CAGR -30.68% vs T-bill 3.64%. Develop bar NOT MET (t < 2.0, under 2%/yr over cash or too few sessions); holdout refused."
+ },
+ "verdict": "develop bar",
+ "holdout": null
+}

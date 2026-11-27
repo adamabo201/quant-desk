@@ -1,0 +1,120 @@
+{
+ "stress_cost_bps": 5,
+ "cvar_level": 0.95,
+ "dev": {
+  "SPY": {
+   "start": "1993-02-01",
+   "end": "2017-12-29",
+   "days": 6276,
+   "cagr": 0.095595,
+   "vol": 0.183625,
+   "sharpe": 0.589057,
+   "sortino": 0.763838,
+   "max_dd": -0.551894,
+   "t_stat": 3.477062,
+   "calmar": 0.173212,
+   "cvar_95_daily": -0.027424
+  },
+  "trials": {
+   "cboe:BXMD": {
+    "start": "1993-02-01",
+    "end": "2017-12-29",
+    "days": 6276,
+    "cagr": 0.085108,
+    "vol": 0.154458,
+    "sharpe": 0.606238,
+    "sortino": 0.714443,
+    "max_dd": -0.485945,
+    "t_stat": 3.517353,
+    "calmar": 0.17514,
+    "turnover_per_year": 25.089899,
+    "cost_drag_per_year": 0.012545,
+    "alpha_ann": 0.007028,
+    "beta": 0.800724,
+    "alpha_t": 0.964695,
+    "corr": 0.951928,
+    "cvar_95_daily": -0.024059,
+    "breakeven_pct_of_premium": 6.057693734837272
+   },
+   "cboe:CNDR": {
+    "start": "1993-02-01",
+    "end": "2017-12-29",
+    "days": 6276,
+    "cagr": 0.01485,
+    "vol": 0.074525,
+    "sharpe": 0.235213,
+    "sortino": 0.22503,
+    "max_dd": -0.297179,
+    "t_stat": 1.293458,
+    "calmar": 0.049971,
+    "turnover_per_year": 75.42936,
+    "cost_drag_per_year": 0.037715,
+    "alpha_ann": 0.001692,
+    "beta": 0.146413,
+    "alpha_t": 0.130423,
+    "corr": 0.360755,
+    "cvar_95_daily": -0.012931,
+    "breakeven_pct_of_premium": 1.5039841117570134
+   },
+   "cboe:PPUT": {
+    "start": "1993-02-01",
+    "end": "2017-12-29",
+    "days": 6276,
+    "cagr": 0.057187,
+    "vol": 0.135689,
+    "sharpe": 0.477702,
+    "sortino": 0.691327,
+    "max_dd": -0.439015,
+    "t_stat": 2.617251,
+    "calmar": 0.130262,
+    "turnover_per_year": 14.693001,
+    "cost_drag_per_year": 0.007347,
+    "alpha_ann": -0.00673,
+    "beta": 0.661471,
+    "alpha_t": -0.680362,
+    "corr": 0.895154,
+    "cvar_95_daily": -0.019138,
+    "breakeven_pct_of_premium": -5.283568751543683
+   }
+  }
+ },
+ "selected": {
+  "index": "cboe:BXMD"
+ },
+ "holdout": {
+  "SPY": {
+   "start": "2018-01-02",
+   "end": "2026-10-07",
+   "days": 2203,
+   "cagr": 0.147231,
+   "vol": 0.189821,
+   "sharpe": 0.818917,
+   "sortino": 1.006284,
+   "max_dd": -0.337173,
+   "t_stat": 2.70413,
+   "calmar": 0.436662,
+   "cvar_95_daily": -0.028841
+  },
+  "selected": {
+   "start": "2018-01-02",
+   "end": "2026-10-07",
+   "days": 2203,
+   "cagr": 0.089997,
+   "vol": 0.161856,
+   "sharpe": 0.613925,
+   "sortino": 0.65354,
+   "max_dd": -0.326501,
+   "t_stat": 2.082382,
+   "calmar": 0.27564,
+   "alpha_ann": -0.027203,
+   "beta": 0.814235,
+   "alpha_t": -1.898353,
+   "corr": 0.954917,
+   "cvar_95_daily": -0.025789,
+   "turnover_per_year": 25.605984,
+   "cost_drag_per_year": 0.012803,
+   "breakeven_pct_of_premium": -7.957590363252589,
+   "breakeven_pct_of_premium_alpha_zero": -5.623688587792605
+  }
+ }
+}

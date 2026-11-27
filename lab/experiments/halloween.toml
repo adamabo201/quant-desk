@@ -1,0 +1,11 @@
+hypothesis = "Halloween effect: US equities earn most of their excess return November-April; hold Treasuries (or cash) May-October."
+strategy = "halloween"
+universe = ["SPY", "IEF"]
+benchmark = "SPY"
+dev = ["2003-01-01", "2015-12-31"]
+holdout = ["2016-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+[grid]
+safe = ["IEF", "none"]

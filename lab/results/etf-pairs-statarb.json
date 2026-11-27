@@ -1,0 +1,142 @@
+{
+ "experiment": "etf-pairs-statarb",
+ "hypothesis": "Relative-value mean reversion between close substitutes (Gatev, Goetzmann & Rouwenhorst 2006, 'Pairs Trading: Performance of a Relative-Value Arbitrage Rule', distance method): when two economically linked ETFs whose normalized prices tracked each other most closely over a trailing formation window diverge by more than two formation standard deviations of their log price spread, a dollar-neutral position long the cheap leg and short the rich leg earns a market-neutral return as the spread reverts, after stressed costs and borrow.",
+ "strategy": "pairs_distance_ls",
+ "universe": [
+  "DIA",
+  "EWA",
+  "EWC",
+  "EWG",
+  "EWH",
+  "EWQ",
+  "EWS",
+  "GDX",
+  "GLD",
+  "IJR",
+  "IWM",
+  "KBE",
+  "QQQ",
+  "SLV",
+  "SPY",
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLK",
+  "XME",
+  "XOP"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2001-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 12,
+ "developed_at": "2026-10-07T15:40:28+00:00",
+ "trials": 4,
+ "selected": {
+  "pairs": [
+   [
+    "XLE",
+    "XOP"
+   ],
+   [
+    "GLD",
+    "GDX"
+   ],
+   [
+    "GLD",
+    "SLV"
+   ],
+   [
+    "XLB",
+    "XME"
+   ],
+   [
+    "XLF",
+    "KBE"
+   ],
+   [
+    "QQQ",
+    "XLK"
+   ],
+   [
+    "IWM",
+    "IJR"
+   ],
+   [
+    "DIA",
+    "SPY"
+   ],
+   [
+    "EWA",
+    "EWC"
+   ],
+   [
+    "EWH",
+    "EWS"
+   ],
+   [
+    "EWG",
+    "EWQ"
+   ]
+  ],
+  "trade_months": 6,
+  "entry": 2.0,
+  "exit": 0.0,
+  "stop": 4.0,
+  "max_hold": 63,
+  "formation": 252,
+  "n_pairs": 8
+ },
+ "dev_stats": {
+  "start": "2001-01-02",
+  "end": "2017-12-29",
+  "days": 4276,
+  "cagr": -0.004608,
+  "vol": 0.012408,
+  "sharpe": -0.366056,
+  "sortino": -0.465077,
+  "max_dd": -0.081013,
+  "t_stat": -1.848389,
+  "psr": 0.066187,
+  "hit_rate": 0.472639,
+  "sr_per_period": -0.023059,
+  "calmar": -0.056884,
+  "turnover_per_year": 2.873012,
+  "cost_drag_per_year": 0.003448,
+  "avg_long": 0.130496,
+  "avg_short": 0.130496,
+  "borrow_drag_per_year": 0.002821,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.014978,
+  "short_gross_per_year": -0.013214,
+  "avg_exposure": 0.260992
+ },
+ "dev_dsr": 0.0577,
+ "dev_benchmark": {
+  "start": "2001-01-02",
+  "end": "2017-12-29",
+  "days": 4276,
+  "cagr": 0.063011,
+  "vol": 0.19065,
+  "sharpe": 0.415782,
+  "sortino": 0.529696,
+  "max_dd": -0.551894,
+  "t_stat": 1.990937,
+  "psr": 0.95678,
+  "hit_rate": 0.546372,
+  "sr_per_period": 0.026192,
+  "calmar": 0.114171
+ },
+ "grid_sharpes": [
+  -0.366,
+  -0.384,
+  -0.398,
+  -0.401
+ ]
+}

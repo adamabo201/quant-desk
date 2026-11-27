@@ -1,0 +1,6 @@
+{"status": "ok", "at": "2026-11-12T09:20:00+00:00", "label": "paper", "sessions": 120, "as_of": "2026-11-11",
+ "freshness": {"funnel": {"state": "live", "as_of": "2026-11-10", "age_h": 40.3, "limit_h": 336},
+               "record": {"state": "live", "as_of": "2026-11-11", "age_h": 4.3, "limit_h": 96},
+               "reconciliation": {"state": "live", "as_of": "2026-11-10", "age_h": 28.3, "limit_h": 120},
+               "vs_stocks": {"state": "live", "as_of": "2026-11-11", "age_h": 4.3, "limit_h": 96},
+               "cash": {"state": "delayed", "as_of": "2026-11-04", "age_h": 172.3, "limit_h": 168}}}

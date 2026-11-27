@@ -1,0 +1,152 @@
+{
+ "experiment": "consensus-etf-vote",
+ "hypothesis": "Forecast combination beats selection (Bates & Granger 1969; Timmermann 2006; Rapach, Strauss & Zhou 2010), and value and momentum hedge each other (Asness, Moskowitz & Pedersen 2013), so holding an ETF only when at least 3 of 4 canonical votes (Faber 200-day trend, 12-1 momentum, the regime-1 cross-asset risk score, 5-year-reversal value) call it bullish, with none dissenting, beats each vote alone and the mean vote after stressed costs.",
+ "strategy": "consensus_vote",
+ "universe": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "EFA",
+  "EEM",
+  "TLT",
+  "IEF",
+  "LQD",
+  "GLD",
+  "DBC",
+  "VNQ"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2008-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-08T06:49:03+00:00",
+ "trials": 8,
+ "selected": {
+  "assets": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "TLT",
+   "IEF",
+   "LQD",
+   "GLD",
+   "DBC",
+   "VNQ"
+  ],
+  "short_rule": "none",
+  "sma_window": 200,
+  "mom_lookback": 252,
+  "mom_skip": 21,
+  "value_lookback": 1260,
+  "regime_threshold": 25,
+  "regime_signs": {
+   "SPY": 1,
+   "QQQ": 1,
+   "IWM": 1,
+   "EFA": 1,
+   "EEM": 1,
+   "VNQ": 1,
+   "DBC": 1,
+   "TLT": -1,
+   "IEF": -1,
+   "LQD": 0,
+   "GLD": 0
+  },
+  "vix": "cboe:VIX",
+  "vix3m": "cboe:VIX3M",
+  "target_vol": 0.1,
+  "vol_window": 63,
+  "max_gross": 1.0,
+  "rebalance": 21,
+  "rule": "3of4-scaled"
+ },
+ "dev_stats": {
+  "start": "2008-06-02",
+  "end": "2017-12-29",
+  "days": 2414,
+  "cagr": 0.007933,
+  "vol": 0.069466,
+  "sharpe": 0.148561,
+  "sortino": 0.129788,
+  "max_dd": -0.117585,
+  "t_stat": 0.516331,
+  "psr": 0.676491,
+  "hit_rate": 0.55348,
+  "sr_per_period": 0.009358,
+  "calmar": 0.06747,
+  "turnover_per_year": 5.689332,
+  "cost_drag_per_year": 0.004551,
+  "avg_long": 0.315409,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.014818,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.315409
+ },
+ "dev_dsr": 0.1965,
+ "dev_benchmark": {
+  "start": "2008-06-02",
+  "end": "2017-12-29",
+  "days": 2414,
+  "cagr": 0.092414,
+  "vol": 0.203402,
+  "sharpe": 0.536214,
+  "sortino": 0.645764,
+  "max_dd": -0.506991,
+  "t_stat": 1.96264,
+  "psr": 0.951645,
+  "hit_rate": 0.552369,
+  "sr_per_period": 0.033778,
+  "calmar": 0.18228
+ },
+ "grid_sharpes": [
+  0.149,
+  0.124,
+  0.108
+ ],
+ "verdict": "FAIL",
+ "reasons": [
+  "registry dev DSR 0.1965 (needs >= 0.9)",
+  "family DSR 0.0081 (needs >= 0.9)",
+  "paired HAC t vs the mean vote -2.2648 (needs >= 1.0)",
+  "CPCV PBO 0.7778 (needs < 0.5)",
+  "dev conditions (pre-registered, #613): stopped at development, holdout not run"
+ ],
+ "dev_conditions": [
+  {
+   "condition": "registry dev DSR",
+   "value": 0.1965,
+   "bar": ">= 0.9",
+   "ok": false
+  },
+  {
+   "condition": "family DSR",
+   "value": 0.0081,
+   "bar": ">= 0.9",
+   "ok": false
+  },
+  {
+   "condition": "paired HAC t vs the mean vote",
+   "value": -2.2648,
+   "bar": ">= 1.0",
+   "ok": false
+  },
+  {
+   "condition": "CPCV PBO",
+   "value": 0.7778,
+   "bar": "< 0.5",
+   "ok": false
+  }
+ ],
+ "dev_report_identity": "c3af74a1294913a81fb3a1ff7277e7eb103dbd2ab5b2ce467887de02e7909427"
+}

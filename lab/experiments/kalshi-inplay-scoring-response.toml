@@ -1,0 +1,54 @@
+# Pre-registered 2026-11-13 (#2630), before the study module exists and before any in-play Kalshi quote was read.
+# Amended 2026-11-13 before any data was read, answering the research-review on PR #2631 (no start-time field,
+# event-level favourite for three-way games, tie-break, dev-window floor, per-contract fee, bankroll RoC, controls,
+# family threshold). No trial is appended before the study module exists (a later PR, run on the owner's PC).
+# How it differs from what failed or runs: kalshi-polymarket-gap-fade and event_consensus price a game against
+# Polymarket or sportsbooks before the start; this rule uses no other venue and no fair-value model, only Kalshi's own
+# price response to a scoring jump, in the two directions Choi & Hui 2014 predict. It is not the closed "Kalshi taker
+# scanners" family of fair-value models (QUEUE.md header; the owner's go on new Kalshi ideas, #2630, is the record of
+# that reading); it is not ADR 0023's maker shadow, which it does not read or touch.
+# Horizon: intraday, against lab/experiments/AGENTS.md "prefer daily-or-slower", because the ask (#2630) is signals
+# that fire several times a week; the entry waits one full minute (one fast scanner cycle).
+# Family: this file and kalshi-event-news-drift.toml test one effect (price response to news) in two markets. The
+# registry's trial_family takes only backtest or discovery tomls, so the family is priced in the bar instead: each
+# file's holdout needs event-clustered t >= 2.24 (two looks at a 2.5% one-sided level each), and both files' eight
+# dev trials are reported together.
+# Seen data: kalshi_poly_gap read 2025-2026 game fills in the 24h before the start (pre-game, not in-play); no
+# in-play quote of these windows has been read.
+hypothesis = "Betting prices underreact to expected news and overreact to surprising news (Choi & Hui 2014 'The role of surprise: understanding overreaction and underreaction to unanticipated events using in-play soccer betting market', JEBO 107; Gil & Levitt 2007 'Testing the efficiency of markets in the 2002 World Cup', Journal of Prediction Markets 1(3)), so on Kalshi game-winner markets, buying with a jump of at least J cents toward the pre-jump favourite, or against a jump toward a pre-jump underdog, at the next minute's quote earns more than the stressed taker fee and 1c at settlement."
+kind = "kalshi_study"
+study = "kalshi_inplay_response"
+strategy = "inplay_response"
+universe = ["Kalshi Sports series whose ticker ends in GAME (game-winner markets, every league), listed by /series category"]
+benchmark = "kalshi_quote"
+# Split by the market's close time.
+dev = ["2025-08-01", "2026-03-31"]
+holdout = ["2026-04-01", "2026-11-12"]
+live = false
+notes = "Study (python -m lab.research.studies.kalshi_inplay_response, a later PR with a test), run with ops/pc/research_local.sh. Data the desk already reads, no new source or key: Kalshi public settled markets and 1-minute candles (kalshi_assets.settled and event_candles: live endpoint, and /historical one market at a time). Feasibility before any outcome is read: if 1-minute candles are missing for more than half the dev games of a month, the dev window starts at the first month with coverage (reported in the study-module PR); if that leaves fewer than three dev months, the experiment stops as inconclusive and the holdout is not read; the holdout is never moved. Four trials (the grid). Selection: highest dev event-clustered t among rules with >= min_dev_trades; if no rule reaches it, FAIL at develop. The selected rule goes to the holdout only if its dev net per contract > 0 with event-clustered t >= 2 and its mean P&L beats the no-jump control's, else FAIL at develop. Bar (fixed in advance), the selected rule on the holdout, one look after a research-review: net per contract > 0 after the stressed fee and 1c; event-clustered t >= 2.24 (the family threshold) and date-clustered t >= 2; >= 150 games; the bankroll return >= the mean 13-week T-bill over the holdout + 2%/yr. Worth trading only above that bar. A pass earns, per ADR 0026, a forward shadow scanner, then a risk-reviewed proposal for Kalshi demo orders; never a direct order from this study."
+
+[fixed]
+markets = "result yes/no; game-winner markets of events with two or three markets (three-way: home, draw, away); every minute the market trades counts (no start-time field is needed: game-winner prices barely move before the start, and a pre-game jump is news too)"
+quote = "fields yes_bid.close and yes_ask.close of the 1-minute candles (labelled by end_period_ts); a market's standing quote at a minute end is the latest candle ending at or before it within 10 minutes; two-sided with spread <= 4c, else no quote"
+jump = "mid(t) - mid(t - 2 minutes), both quoted; |jump| >= J"
+favourite = "the event's outcome with the highest mid at t - 2 among its quoted markets (two-way or three-way); a tie, no signal"
+expected_jump = "the jumped market is the favourite's and moved up, or is another outcome's and moved down"
+surprising_jump = "the jumped market is the favourite's and moved down, or is another outcome's and moved up"
+side = "follow_expected: buy the side of the jumped market it moved toward; fade_surprising: buy the side of the jumped market it moved away from"
+tie_break = "jumps on several markets of one event at the same t: the largest |jump|, then the lowest ticker"
+entry = "the standing quote at t + 1 minute: YES at ask + 1c, NO at 1 - bid + 1c; 0.10 <= price <= 0.90; else no trade (counted)"
+hold = "to settlement"
+fee = "lab.predmarkets.event_match.stressed_fee: ceil(0.07 x P x (1 - P) x 100) / 100 dollars per contract, a 1-contract order rounded up to the whole cent, on every series"
+pnl = "per contract: 1 if the bought side settles in the money else 0, minus the entry price (with its 1c) and the fee"
+one_trade = "at most one trade per game per rule: the first qualifying jump on any market of the event"
+control = "for each trade, the same market and side at the first minute at least 10 minutes from the jump where |jump| < 2c and the entry price is within the 0.10-0.90 band, entered by the same rule; each control minute used once; event-clustered; reported, not part of the holdout bar"
+capacity_size = "min(10% of the market's volume in the 5 minutes after entry, 100) contracts per trade (candles show no depth)"
+bankroll = "a $10,000 bankroll: each trade at capacity size, limited by free cash (capital locked from entry to settlement); return = holdout net P&L / $10,000, annualized by calendar days"
+clusters = "event_ticker, the game (event-clustered t), and the close's UTC date (date-clustered t)"
+min_dev_trades = 300
+min_holdout_games = 150
+secondary = "not trials: entry at t + 2 minutes; the other arm's mirror (fading expected, following surprising); two-way and three-way games apart; per-league and per-sport tables; the same rule without the 1c"
+
+[grid]
+J = [0.08, 0.15]
+arm = ["follow_expected", "fade_surprising"]

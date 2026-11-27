@@ -1,0 +1,79 @@
+{
+ "experiment": "gold-real-rate-timing",
+ "hypothesis": "Gold's price moves against the real interest rate, its opportunity cost (Erb & Harvey 2013 'The Golden Dilemma', Financial Analysts Journal; Barsky, Epstein, Lafont-Rubin & Levy 2021 'What Drives Gold Prices?', Chicago Fed Letter 464): holding gold (GLD) while the FRED 10-year TIPS real yield (DFII10) as published is below its trailing 63-observation mean, and Treasury bills (BIL) otherwise, earns at least 1.5%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold GLD.",
+ "strategy": "gold_real_rate",
+ "universe": [
+  "GLD",
+  "BIL"
+ ],
+ "benchmark": "GLD",
+ "dev": [
+  "2005-01-03",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T05:56:17+00:00",
+ "trials": 1,
+ "selected": {
+  "series": "DFII10",
+  "window": 63,
+  "publication_lag_sessions": 2,
+  "max_stale_sessions": 10,
+  "rebalance": 21,
+  "risky": "GLD",
+  "safe": "BIL"
+ },
+ "dev_stats": {
+  "start": "2005-01-03",
+  "end": "2026-10-22",
+  "days": 5486,
+  "cagr": 0.050819,
+  "vol": 0.129322,
+  "sharpe": 0.448202,
+  "sortino": 0.477052,
+  "max_dd": -0.413531,
+  "t_stat": 2.143431,
+  "psr": 0.980888,
+  "hit_rate": 0.580706,
+  "sr_per_period": 0.028234,
+  "calmar": 0.122891,
+  "turnover_per_year": 7.808968,
+  "cost_drag_per_year": 0.006247,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.063924,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9809,
+ "dev_benchmark": {
+  "start": "2005-01-03",
+  "end": "2026-10-22",
+  "days": 5486,
+  "cagr": 0.102847,
+  "vol": 0.182907,
+  "sharpe": 0.626986,
+  "sortino": 0.833804,
+  "max_dd": -0.45555,
+  "t_stat": 3.034321,
+  "psr": 0.998151,
+  "hit_rate": 0.533663,
+  "sr_per_period": 0.039496,
+  "calmar": 0.225765
+ },
+ "grid_sharpes": [
+  0.448
+ ],
+ "verdict": "FAIL",
+ "reasons": [
+  "dev stressed Sharpe 0.45 vs buy-and-hold GLD 0.63: the Sharpe misses GLD's (+3.3%/yr over cash clears +1.5%)",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-23, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 13 (ADR 0042 B, #3587)"
+ ]
+}

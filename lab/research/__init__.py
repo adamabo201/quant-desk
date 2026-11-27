@@ -1,0 +1,1 @@
+"""Research: the experiment registry (the gate: develop, holdout, verdicts and the leaderboard), the backtester, baselines, metrics, the ML helpers, the drift checks, the cash hurdle, the local idea loop, the discovery grammar and the decision records."""

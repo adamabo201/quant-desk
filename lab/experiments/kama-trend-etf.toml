@@ -1,0 +1,26 @@
+# Pre-registered 2026-11-07: Kaufman Adaptive Moving Average (KAMA) Trend Timing
+#
+# Hypothesis: Perry Kaufman (1995, 'Smarter Trading'): dynamically adjusting moving
+# average lookbacks to the market's efficiency ratio (signal-to-noise) cuts chop whipsaw
+# losses and tracks strong trends faster than a fixed 200 SMA on liquid ETFs after stressed costs.
+hypothesis = "Dynamically adjusting trend lookbacks to the price efficiency ratio via Kaufman Adaptive Moving Average (KAMA) cuts chop whipsaw losses and achieves higher risk-adjusted return (Sharpe >= 0.50, DSR >= 0.90) than the fixed 200 SMA on liquid ETFs (SPY, EFA, IEF, DBC, VNQ, GLD) after stressed costs."
+strategy = "kama_trend"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01", "2026-10-30"]
+trial_family = ["etf-sma-trend"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Pre-registered 2026-11-07 to resolve the fixed 200 SMA chop whipsaw lag identified in etf-sma-trend. Literature defaults (Kaufman 1995): er_window=10, fast=2, slow=30. Grid has exactly 1 trial (no brute force sweep) to eliminate Deflated Sharpe Ratio (DSR) multiple-testing penalties."
+
+[fixed]
+er_window = 10
+fast = 2
+slow = 30
+rebalance = 21
+
+[grid]
+band = [0.0]

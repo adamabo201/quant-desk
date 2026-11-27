@@ -1,0 +1,86 @@
+{
+ "experiment": "crypto-fear-greed-bitcoin-carry",
+ "hypothesis": "Extreme greed marks crypto tops (the Crypto Fear & Greed Index posted daily on X): holding BTC, but moving to cash from the day after the index first closes above 75 until the day after it falls below 50, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "fear_greed_exit",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2018-02-02",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T05:01:11+00:00",
+ "trials": 40,
+ "selected": {
+  "exit_above": 75,
+  "reenter_below": 50,
+  "lag_days": 1
+ },
+ "dev_stats": {
+  "start": "2018-02-02",
+  "end": "2026-10-23",
+  "days": 3186,
+  "cagr": 0.04435,
+  "vol": 0.55713,
+  "sharpe": 0.362086,
+  "sortino": 0.42411,
+  "max_dd": -0.758652,
+  "t_stat": 1.084278,
+  "psr": 0.856087,
+  "hit_rate": 0.501171,
+  "sr_per_period": 0.018952,
+  "calmar": 0.058459,
+  "turnover_per_year": 3.322348,
+  "cost_drag_per_year": 0.013289,
+  "avg_long": 0.799435,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.21499,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.799435
+ },
+ "dev_dsr": 0.1558,
+ "dev_benchmark": {
+  "start": "2018-02-02",
+  "end": "2026-10-23",
+  "days": 3186,
+  "cagr": 0.282956,
+  "vol": 0.630217,
+  "sharpe": 0.714954,
+  "sortino": 0.965094,
+  "max_dd": -0.766293,
+  "t_stat": 2.11824,
+  "psr": 0.981919,
+  "hit_rate": 0.508788,
+  "sr_per_period": 0.037422,
+  "calmar": 0.369253
+ },
+ "grid_sharpes": [
+  0.362
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons",
+   "bitcoin-mvrv-valuation",
+   "stablecoin-supply-bitcoin",
+   "bitcoin-network-growth",
+   "us-m2-bitcoin",
+   "coinbase-premium-bitcoin",
+   "eth-btc-ratio-rotation"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 40,
+  "n_trials": 40,
+  "var_floor": null
+ }
+}

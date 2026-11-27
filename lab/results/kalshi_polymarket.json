@@ -1,0 +1,6178 @@
+{
+ "verdict": "inconclusive",
+ "summary": {
+  "verdict_reason": "Primary rule (first hourly crossing 24h..1h before start, edge >= 0.03 after the stressed fee): 202 trades, mean -1.5c/contract, date-clustered t=-0.52.",
+  "decision_for_demo": "shadow-only (EARN_FIRST): net P&L is negative (-1.5c/contract, t=-0.52), not significant but not the \"positive or not negative\" result the demo needs",
+  "seconds": 15,
+  "caveats": [
+   "Recall is not precision: slug lookup misses games whose Polymarket codes differ from Kalshi's (college, NHL, WNBA); the misses depend on team codes, not on prices or outcomes, so they shrink the sample without biasing it.",
+   "Quotes are hourly: Kalshi candle closes (standing top of book, no size) and Polymarket's hourly price (its mid, or last trade when its spread is wide). Gaps that live for minutes are invisible here, and a fill at the candle ask is assumed.",
+   "The live scanner uses Polymarket's live book (mid only when its spread <= 3c) every 5 minutes; the study cannot see historical Polymarket spreads, so it is a slightly looser reference than the scanner uses.",
+   "Rules differ in rare cases: MLB games cancelled or moved > 2 days (Kalshi fair price, Polymarket waits), tennis walkovers (50/50 vs fair price). Games the venues settled differently or 50/50 are dropped.",
+   "Tennis history covers only 2026-04-01 onward (listing by day); team sports from 2025-04-01.",
+   "Sportsbook odds (The Odds API) are not in the study: historical odds need a paid plan. The scanner uses them only when ODDS_API_KEY is set."
+  ]
+ },
+ "liquidity_map": {
+  "at": "2026-09-25T12:43:15+00:00",
+  "events": 14448,
+  "markets": 136183,
+  "total_vol24_contracts": 63466006,
+  "categories": {
+   "Sports": {
+    "markets": 77258,
+    "vol24_contracts": 44889734,
+    "share_vol24": 0.7073,
+    "open_interest": 479096791,
+    "vol24_share_le_2d": 0.669,
+    "vol24_share_le_30d": 0.117,
+    "vol24_share_gt_30d": 0.213,
+    "quoted_5_95": 41392,
+    "tight_le_2c": 11428,
+    "mean_spread_quoted": 0.187,
+    "events": 7740
+   },
+   "Elections": {
+    "markets": 21857,
+    "vol24_contracts": 6859096,
+    "share_vol24": 0.1081,
+    "open_interest": 387990071,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.002,
+    "vol24_share_gt_30d": 0.997,
+    "quoted_5_95": 6711,
+    "tight_le_2c": 514,
+    "mean_spread_quoted": 0.526,
+    "events": 3424
+   },
+   "Crypto": {
+    "markets": 3851,
+    "vol24_contracts": 4423916,
+    "share_vol24": 0.0697,
+    "open_interest": 30362849,
+    "vol24_share_le_2d": 0.877,
+    "vol24_share_le_30d": 0.047,
+    "vol24_share_gt_30d": 0.076,
+    "quoted_5_95": 325,
+    "tight_le_2c": 95,
+    "mean_spread_quoted": 0.11,
+    "events": 92
+   },
+   "Entertainment": {
+    "markets": 10104,
+    "vol24_contracts": 2277744,
+    "share_vol24": 0.0359,
+    "open_interest": 31252128,
+    "vol24_share_le_2d": 0.016,
+    "vol24_share_le_30d": 0.525,
+    "vol24_share_gt_30d": 0.46,
+    "quoted_5_95": 4956,
+    "tight_le_2c": 740,
+    "mean_spread_quoted": 0.428,
+    "events": 780
+   },
+   "Mentions": {
+    "markets": 966,
+    "vol24_contracts": 1205507,
+    "share_vol24": 0.019,
+    "open_interest": 2037587,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.813,
+    "vol24_share_gt_30d": 0.187,
+    "quoted_5_95": 736,
+    "tight_le_2c": 73,
+    "mean_spread_quoted": 0.224,
+    "events": 51
+   },
+   "Economics": {
+    "markets": 5213,
+    "vol24_contracts": 900121,
+    "share_vol24": 0.0142,
+    "open_interest": 22930202,
+    "vol24_share_le_2d": 0.058,
+    "vol24_share_le_30d": 0.328,
+    "vol24_share_gt_30d": 0.614,
+    "quoted_5_95": 3271,
+    "tight_le_2c": 452,
+    "mean_spread_quoted": 0.332,
+    "events": 577
+   },
+   "Politics": {
+    "markets": 2713,
+    "vol24_contracts": 834388,
+    "share_vol24": 0.0131,
+    "open_interest": 59568928,
+    "vol24_share_le_2d": 0.147,
+    "vol24_share_le_30d": 0.191,
+    "vol24_share_gt_30d": 0.662,
+    "quoted_5_95": 1718,
+    "tight_le_2c": 281,
+    "mean_spread_quoted": 0.329,
+    "events": 678
+   },
+   "Climate and Weather": {
+    "markets": 1099,
+    "vol24_contracts": 783658,
+    "share_vol24": 0.0123,
+    "open_interest": 1959148,
+    "vol24_share_le_2d": 0.778,
+    "vol24_share_le_30d": 0.084,
+    "vol24_share_gt_30d": 0.138,
+    "quoted_5_95": 508,
+    "tight_le_2c": 146,
+    "mean_spread_quoted": 0.186,
+    "events": 173
+   },
+   "Financials": {
+    "markets": 9955,
+    "vol24_contracts": 444498,
+    "share_vol24": 0.007,
+    "open_interest": 19111005,
+    "vol24_share_le_2d": 0.307,
+    "vol24_share_le_30d": 0.39,
+    "vol24_share_gt_30d": 0.303,
+    "quoted_5_95": 4646,
+    "tight_le_2c": 449,
+    "mean_spread_quoted": 0.331,
+    "events": 617
+   },
+   "Science and Technology": {
+    "markets": 1167,
+    "vol24_contracts": 416163,
+    "share_vol24": 0.0066,
+    "open_interest": 27922954,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.631,
+    "vol24_share_gt_30d": 0.369,
+    "quoted_5_95": 662,
+    "tight_le_2c": 35,
+    "mean_spread_quoted": 0.353,
+    "events": 161
+   },
+   "Commodities": {
+    "markets": 1362,
+    "vol24_contracts": 404531,
+    "share_vol24": 0.0064,
+    "open_interest": 1846983,
+    "vol24_share_le_2d": 0.9,
+    "vol24_share_le_30d": 0.076,
+    "vol24_share_gt_30d": 0.024,
+    "quoted_5_95": 478,
+    "tight_le_2c": 110,
+    "mean_spread_quoted": 0.107,
+    "events": 49
+   },
+   "Companies": {
+    "markets": 575,
+    "vol24_contracts": 21922,
+    "share_vol24": 0.0003,
+    "open_interest": 5897596,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 382,
+    "tight_le_2c": 45,
+    "mean_spread_quoted": 0.453,
+    "events": 79
+   },
+   "AI": {
+    "markets": 9,
+    "vol24_contracts": 3179,
+    "share_vol24": 0.0001,
+    "open_interest": 41758,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 6,
+    "tight_le_2c": 0,
+    "mean_spread_quoted": 0.298,
+    "events": 5
+   },
+   "Health": {
+    "markets": 12,
+    "vol24_contracts": 976,
+    "share_vol24": 0.0,
+    "open_interest": 286577,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 10,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.058,
+    "events": 6
+   },
+   "World": {
+    "markets": 8,
+    "vol24_contracts": 445,
+    "share_vol24": 0.0,
+    "open_interest": 169741,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 7,
+    "tight_le_2c": 1,
+    "mean_spread_quoted": 0.199,
+    "events": 4
+   },
+   "Other": {
+    "markets": 2,
+    "vol24_contracts": 119,
+    "share_vol24": 0.0,
+    "open_interest": 6642,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 2,
+    "tight_le_2c": 0,
+    "mean_spread_quoted": 0.045,
+    "events": 1
+   },
+   "Social": {
+    "markets": 30,
+    "vol24_contracts": 9,
+    "share_vol24": 0.0,
+    "open_interest": 43334,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 15,
+    "tight_le_2c": 1,
+    "mean_spread_quoted": 0.261,
+    "events": 9
+   },
+   "Transportation": {
+    "markets": 1,
+    "vol24_contracts": 0,
+    "share_vol24": 0.0,
+    "open_interest": 1358,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 0,
+    "tight_le_2c": 0,
+    "mean_spread_quoted": null,
+    "events": 1
+   },
+   "Business": {
+    "markets": 1,
+    "vol24_contracts": 0,
+    "share_vol24": 0.0,
+    "open_interest": 14,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 1,
+    "tight_le_2c": 0,
+    "mean_spread_quoted": 0.92,
+    "events": 1
+   }
+  },
+  "top_series": [
+   {
+    "series": "KXWTAMATCH",
+    "category": "Sports",
+    "markets": 14,
+    "vol24_contracts": 10432635,
+    "share_vol24": 0.1644,
+    "open_interest": 3881567,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 12,
+    "tight_le_2c": 10,
+    "mean_spread_quoted": 0.147
+   },
+   {
+    "series": "KXSB",
+    "category": "Sports",
+    "markets": 32,
+    "vol24_contracts": 4377179,
+    "share_vol24": 0.069,
+    "open_interest": 112690217,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 8,
+    "tight_le_2c": 8,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXDPWORLDTOUR",
+    "category": "Sports",
+    "markets": 151,
+    "vol24_contracts": 3164971,
+    "share_vol24": 0.0499,
+    "open_interest": 10177145,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 5,
+    "tight_le_2c": 5,
+    "mean_spread_quoted": 0.013
+   },
+   {
+    "series": "KXNCAAFGAME",
+    "category": "Sports",
+    "markets": 480,
+    "vol24_contracts": 2901070,
+    "share_vol24": 0.0457,
+    "open_interest": 8505153,
+    "vol24_share_le_2d": 0.991,
+    "vol24_share_le_30d": 0.009,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 424,
+    "tight_le_2c": 184,
+    "mean_spread_quoted": 0.211
+   },
+   {
+    "series": "KXBTCD",
+    "category": "Crypto",
+    "markets": 238,
+    "vol24_contracts": 2403986,
+    "share_vol24": 0.0379,
+    "open_interest": 1911341,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 15,
+    "tight_le_2c": 15,
+    "mean_spread_quoted": 0.011
+   },
+   {
+    "series": "KXATPCHALLENGERMATCH",
+    "category": "Sports",
+    "markets": 36,
+    "vol24_contracts": 1997191,
+    "share_vol24": 0.0315,
+    "open_interest": 1618821,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 36,
+    "tight_le_2c": 36,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXNCAAFSPREAD",
+    "category": "Sports",
+    "markets": 2424,
+    "vol24_contracts": 1541778,
+    "share_vol24": 0.0243,
+    "open_interest": 6115414,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 2381,
+    "tight_le_2c": 1250,
+    "mean_spread_quoted": 0.068
+   },
+   {
+    "series": "KXNFLGAME",
+    "category": "Sports",
+    "markets": 62,
+    "vol24_contracts": 1310508,
+    "share_vol24": 0.0206,
+    "open_interest": 4768895,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 62,
+    "tight_le_2c": 59,
+    "mean_spread_quoted": 0.013
+   },
+   {
+    "series": "KXUEFANLGAME",
+    "category": "Sports",
+    "markets": 288,
+    "vol24_contracts": 1088315,
+    "share_vol24": 0.0171,
+    "open_interest": 1171178,
+    "vol24_share_le_2d": 0.959,
+    "vol24_share_le_30d": 0.041,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 286,
+    "tight_le_2c": 103,
+    "mean_spread_quoted": 0.336
+   },
+   {
+    "series": "KXBTC15M",
+    "category": "Crypto",
+    "markets": 1,
+    "vol24_contracts": 1067658,
+    "share_vol24": 0.0168,
+    "open_interest": 382119,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 1,
+    "tight_le_2c": 1,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXMLB",
+    "category": "Sports",
+    "markets": 30,
+    "vol24_contracts": 1000875,
+    "share_vol24": 0.0158,
+    "open_interest": 55903986,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 8,
+    "tight_le_2c": 8,
+    "mean_spread_quoted": 0.003
+   },
+   {
+    "series": "CONTROLH",
+    "category": "Elections",
+    "markets": 4,
+    "vol24_contracts": 936682,
+    "share_vol24": 0.0148,
+    "open_interest": 24064491,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 4,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.016
+   },
+   {
+    "series": "KXWTACHALLENGERMATCH",
+    "category": "Sports",
+    "markets": 16,
+    "vol24_contracts": 810063,
+    "share_vol24": 0.0128,
+    "open_interest": 690484,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 16,
+    "tight_le_2c": 16,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXTRUMPMENTIONB",
+    "category": "Mentions",
+    "markets": 31,
+    "vol24_contracts": 795642,
+    "share_vol24": 0.0125,
+    "open_interest": 711459,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 0,
+    "tight_le_2c": 0,
+    "mean_spread_quoted": null
+   },
+   {
+    "series": "KXNCAAFTOTAL",
+    "category": "Sports",
+    "markets": 1836,
+    "vol24_contracts": 791805,
+    "share_vol24": 0.0125,
+    "open_interest": 2000263,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 1828,
+    "tight_le_2c": 897,
+    "mean_spread_quoted": 0.091
+   },
+   {
+    "series": "KXPRESNOMD",
+    "category": "Elections",
+    "markets": 48,
+    "vol24_contracts": 789090,
+    "share_vol24": 0.0124,
+    "open_interest": 152497889,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 5,
+    "tight_le_2c": 5,
+    "mean_spread_quoted": 0.006
+   },
+   {
+    "series": "KXRT",
+    "category": "Entertainment",
+    "markets": 223,
+    "vol24_contracts": 731453,
+    "share_vol24": 0.0115,
+    "open_interest": 2283039,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.925,
+    "vol24_share_gt_30d": 0.075,
+    "quoted_5_95": 130,
+    "tight_le_2c": 102,
+    "mean_spread_quoted": 0.035
+   },
+   {
+    "series": "KXNFLSPREAD",
+    "category": "Sports",
+    "markets": 412,
+    "vol24_contracts": 664743,
+    "share_vol24": 0.0105,
+    "open_interest": 1777109,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 397,
+    "tight_le_2c": 360,
+    "mean_spread_quoted": 0.016
+   },
+   {
+    "series": "SENATEME",
+    "category": "Elections",
+    "markets": 2,
+    "vol24_contracts": 637011,
+    "share_vol24": 0.01,
+    "open_interest": 3008902,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 2,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXITFWMATCH",
+    "category": "Sports",
+    "markets": 32,
+    "vol24_contracts": 535598,
+    "share_vol24": 0.0084,
+    "open_interest": 392296,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 32,
+    "tight_le_2c": 15,
+    "mean_spread_quoted": 0.055
+   },
+   {
+    "series": "KXPRESCUP",
+    "category": "Sports",
+    "markets": 3,
+    "vol24_contracts": 535092,
+    "share_vol24": 0.0084,
+    "open_interest": 892992,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 2,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXMLBGAME",
+    "category": "Sports",
+    "markets": 86,
+    "vol24_contracts": 488087,
+    "share_vol24": 0.0077,
+    "open_interest": 451511,
+    "vol24_share_le_2d": 0.987,
+    "vol24_share_le_30d": 0.013,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 86,
+    "tight_le_2c": 57,
+    "mean_spread_quoted": 0.022
+   },
+   {
+    "series": "KXBALANCEPOWERCOMBO",
+    "category": "Elections",
+    "markets": 4,
+    "vol24_contracts": 486654,
+    "share_vol24": 0.0077,
+    "open_interest": 14330796,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 3,
+    "tight_le_2c": 3,
+    "mean_spread_quoted": 0.007
+   },
+   {
+    "series": "KXNFLTD",
+    "category": "Sports",
+    "markets": 623,
+    "vol24_contracts": 432292,
+    "share_vol24": 0.0068,
+    "open_interest": 663167,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 366,
+    "tight_le_2c": 300,
+    "mean_spread_quoted": 0.019
+   },
+   {
+    "series": "KXPRESCUPPTSLEAD",
+    "category": "Sports",
+    "markets": 48,
+    "vol24_contracts": 429216,
+    "share_vol24": 0.0068,
+    "open_interest": 901246,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 10,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.092
+   },
+   {
+    "series": "KXITFMATCH",
+    "category": "Sports",
+    "markets": 44,
+    "vol24_contracts": 425131,
+    "share_vol24": 0.0067,
+    "open_interest": 319071,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 44,
+    "tight_le_2c": 30,
+    "mean_spread_quoted": 0.087
+   },
+   {
+    "series": "KXAFCONGAME",
+    "category": "Sports",
+    "markets": 123,
+    "vol24_contracts": 414170,
+    "share_vol24": 0.0065,
+    "open_interest": 394746,
+    "vol24_share_le_2d": 0.998,
+    "vol24_share_le_30d": 0.002,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 120,
+    "tight_le_2c": 48,
+    "mean_spread_quoted": 0.343
+   },
+   {
+    "series": "SENATETX",
+    "category": "Elections",
+    "markets": 2,
+    "vol24_contracts": 401084,
+    "share_vol24": 0.0063,
+    "open_interest": 9952869,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 2,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXNFLMATCHUP",
+    "category": "Sports",
+    "markets": 496,
+    "vol24_contracts": 378813,
+    "share_vol24": 0.006,
+    "open_interest": 5472459,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 25,
+    "tight_le_2c": 1,
+    "mean_spread_quoted": 0.094
+   },
+   {
+    "series": "CONTROLS",
+    "category": "Elections",
+    "markets": 4,
+    "vol24_contracts": 373104,
+    "share_vol24": 0.0059,
+    "open_interest": 5589120,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 4,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.11
+   },
+   {
+    "series": "KXPRESCUPMATCH",
+    "category": "Sports",
+    "markets": 15,
+    "vol24_contracts": 356633,
+    "share_vol24": 0.0056,
+    "open_interest": 349568,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 15,
+    "tight_le_2c": 14,
+    "mean_spread_quoted": 0.016
+   },
+   {
+    "series": "SENATEOHS",
+    "category": "Elections",
+    "markets": 2,
+    "vol24_contracts": 345593,
+    "share_vol24": 0.0054,
+    "open_interest": 3290555,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 2,
+    "tight_le_2c": 2,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXWNBA",
+    "category": "Sports",
+    "markets": 15,
+    "vol24_contracts": 343760,
+    "share_vol24": 0.0054,
+    "open_interest": 3785997,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 6,
+    "tight_le_2c": 6,
+    "mean_spread_quoted": 0.013
+   },
+   {
+    "series": "KXNFLTOTAL",
+    "category": "Sports",
+    "markets": 304,
+    "vol24_contracts": 333438,
+    "share_vol24": 0.0053,
+    "open_interest": 1045026,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 1.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 290,
+    "tight_le_2c": 262,
+    "mean_spread_quoted": 0.016
+   },
+   {
+    "series": "KXCS2GAME",
+    "category": "Sports",
+    "markets": 134,
+    "vol24_contracts": 328103,
+    "share_vol24": 0.0052,
+    "open_interest": 257818,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 130,
+    "tight_le_2c": 52,
+    "mean_spread_quoted": 0.13
+   },
+   {
+    "series": "KXATPMATCH",
+    "category": "Sports",
+    "markets": 18,
+    "vol24_contracts": 304935,
+    "share_vol24": 0.0048,
+    "open_interest": 282798,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 18,
+    "tight_le_2c": 18,
+    "mean_spread_quoted": 0.013
+   },
+   {
+    "series": "KXMLBTOTAL",
+    "category": "Sports",
+    "markets": 162,
+    "vol24_contracts": 287378,
+    "share_vol24": 0.0045,
+    "open_interest": 272109,
+    "vol24_share_le_2d": 1.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 148,
+    "tight_le_2c": 145,
+    "mean_spread_quoted": 0.014
+   },
+   {
+    "series": "KXUFCFIGHT",
+    "category": "Sports",
+    "markets": 60,
+    "vol24_contracts": 274030,
+    "share_vol24": 0.0043,
+    "open_interest": 626251,
+    "vol24_share_le_2d": 0.844,
+    "vol24_share_le_30d": 0.156,
+    "vol24_share_gt_30d": 0.0,
+    "quoted_5_95": 60,
+    "tight_le_2c": 31,
+    "mean_spread_quoted": 0.156
+   },
+   {
+    "series": "KXNFLMVP",
+    "category": "Sports",
+    "markets": 47,
+    "vol24_contracts": 271993,
+    "share_vol24": 0.0043,
+    "open_interest": 20802758,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 5,
+    "tight_le_2c": 5,
+    "mean_spread_quoted": 0.01
+   },
+   {
+    "series": "KXFEDDECISION",
+    "category": "Economics",
+    "markets": 55,
+    "vol24_contracts": 259654,
+    "share_vol24": 0.0041,
+    "open_interest": 2682924,
+    "vol24_share_le_2d": 0.0,
+    "vol24_share_le_30d": 0.0,
+    "vol24_share_gt_30d": 1.0,
+    "quoted_5_95": 40,
+    "tight_le_2c": 11,
+    "mean_spread_quoted": 0.075
+   }
+  ],
+  "scanner_coverage_vol24_share": {
+   "crypto_fair": 0.0416,
+   "range_arb": 0.0043,
+   "ai_forecast / cross_venue": 0.0049,
+   "event_consensus": 0.2434
+  }
+ },
+ "matcher": {
+  "live_check": {
+   "by_league": {
+    "KXNFLGAME": {
+     "kalshi_games": 31,
+     "polymarket_games": 74,
+     "reasons": {
+      "no Polymarket game": 5,
+      "ok": 26
+     }
+    },
+    "KXNCAAFGAME": {
+     "kalshi_games": 240,
+     "polymarket_games": 241,
+     "reasons": {
+      "no Polymarket game": 9,
+      "ok": 231
+     }
+    },
+    "KXMLBGAME": {
+     "kalshi_games": 43,
+     "polymarket_games": 45,
+     "reasons": {
+      "ok": 40,
+      "no Polymarket game": 3
+     }
+    },
+    "KXNBAGAME": {
+     "kalshi_games": 3,
+     "polymarket_games": 0,
+     "reasons": {
+      "no Polymarket game": 3
+     }
+    },
+    "KXNHLGAME": {
+     "kalshi_games": 16,
+     "polymarket_games": 168,
+     "reasons": {
+      "ok": 16
+     }
+    },
+    "KXWNBAGAME": {
+     "kalshi_games": 0,
+     "polymarket_games": 0,
+     "reasons": {}
+    },
+    "KXNCAAMBGAME": {
+     "kalshi_games": 0,
+     "polymarket_games": 0,
+     "reasons": {}
+    },
+    "KXATPMATCH": {
+     "kalshi_games": 9,
+     "polymarket_games": 33,
+     "reasons": {
+      "no Polymarket game": 5,
+      "ok": 4
+     }
+    },
+    "KXWTAMATCH": {
+     "kalshi_games": 7,
+     "polymarket_games": 13,
+     "reasons": {
+      "no Polymarket game": 3,
+      "ok": 4
+     }
+    }
+   },
+   "pairs": [
+    {
+     "kalshi": "KXNFLGAME-26OCT04LACSEA",
+     "kalshi_sides": [
+      "Seattle",
+      "Los Angeles C"
+     ],
+     "poly": "nfl-lac-sea-2026-10-04",
+     "poly_sides": [
+      "Seattle Seahawks",
+      "Los Angeles Chargers"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04KCLV",
+     "kalshi_sides": [
+      "Las Vegas",
+      "Kansas City"
+     ],
+     "poly": "nfl-kc-lv-2026-10-04",
+     "poly_sides": [
+      "Las Vegas Raiders",
+      "Kansas City Chiefs"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04DENSF",
+     "kalshi_sides": [
+      "San Francisco",
+      "Denver"
+     ],
+     "poly": "nfl-den-sf-2026-10-04",
+     "poly_sides": [
+      "San Francisco 49ers",
+      "Denver Broncos"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04MIAMIN",
+     "kalshi_sides": [
+      "Minnesota",
+      "Miami"
+     ],
+     "poly": "nfl-mia-min-2026-10-04",
+     "poly_sides": [
+      "Minnesota Vikings",
+      "Miami Dolphins"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04TENBAL",
+     "kalshi_sides": [
+      "Baltimore",
+      "Tennessee"
+     ],
+     "poly": "nfl-ten-bal-2026-10-04",
+     "poly_sides": [
+      "Baltimore Ravens",
+      "Tennessee Titans"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04NYJCHI",
+     "kalshi_sides": [
+      "Chicago",
+      "New York J"
+     ],
+     "poly": "nfl-nyj-chi-2026-10-04",
+     "poly_sides": [
+      "Chicago Bears",
+      "New York Jets"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04NEBUF",
+     "kalshi_sides": [
+      "Buffalo",
+      "New England"
+     ],
+     "poly": "nfl-ne-buf-2026-10-04",
+     "poly_sides": [
+      "Buffalo Bills",
+      "New England Patriots"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04LARPHI",
+     "kalshi_sides": [
+      "Philadelphia",
+      "Los Angeles R"
+     ],
+     "poly": "nfl-la-phi-2026-10-04",
+     "poly_sides": [
+      "Philadelphia Eagles",
+      "Los Angeles Rams"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04JACCIN",
+     "kalshi_sides": [
+      "Cincinnati",
+      "Jacksonville"
+     ],
+     "poly": "nfl-jax-cin-2026-10-04",
+     "poly_sides": [
+      "Cincinnati Bengals",
+      "Jacksonville Jaguars"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04GBTB",
+     "kalshi_sides": [
+      "Tampa Bay",
+      "Green Bay"
+     ],
+     "poly": "nfl-gb-tb-2026-10-04",
+     "poly_sides": [
+      "Tampa Bay Buccaneers",
+      "Green Bay Packers"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04DALHOU",
+     "kalshi_sides": [
+      "Houston",
+      "Dallas"
+     ],
+     "poly": "nfl-dal-hou-2026-10-04",
+     "poly_sides": [
+      "Houston Texans",
+      "Dallas Cowboys"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04ARINYG",
+     "kalshi_sides": [
+      "New York G",
+      "Arizona"
+     ],
+     "poly": "nfl-ari-nyg-2026-10-04",
+     "poly_sides": [
+      "New York Giants",
+      "Arizona Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26OCT04INDWAS",
+     "kalshi_sides": [
+      "Washington",
+      "Indianapolis"
+     ],
+     "poly": "nfl-ind-was-2026-10-04",
+     "poly_sides": [
+      "Washington Commanders",
+      "Indianapolis Colts"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27LVNO",
+     "kalshi_sides": [
+      "New Orleans",
+      "Las Vegas"
+     ],
+     "poly": "nfl-lv-no-2026-09-27",
+     "poly_sides": [
+      "New Orleans Saints",
+      "Las Vegas Raiders"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27BALDAL",
+     "kalshi_sides": [
+      "Dallas",
+      "Baltimore"
+     ],
+     "poly": "nfl-bal-dal-2026-09-27",
+     "poly_sides": [
+      "Dallas Cowboys",
+      "Baltimore Ravens"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27MINTB",
+     "kalshi_sides": [
+      "Tampa Bay",
+      "Minnesota"
+     ],
+     "poly": "nfl-min-tb-2026-09-27",
+     "poly_sides": [
+      "Tampa Bay Buccaneers",
+      "Minnesota Vikings"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27ARISF",
+     "kalshi_sides": [
+      "San Francisco",
+      "Arizona"
+     ],
+     "poly": "nfl-ari-sf-2026-09-27",
+     "poly_sides": [
+      "San Francisco 49ers",
+      "Arizona Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27TENNYG",
+     "kalshi_sides": [
+      "New York G",
+      "Tennessee"
+     ],
+     "poly": "nfl-ten-nyg-2026-09-27",
+     "poly_sides": [
+      "New York Giants",
+      "Tennessee Titans"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27SEAWAS",
+     "kalshi_sides": [
+      "Washington",
+      "Seattle"
+     ],
+     "poly": "nfl-sea-was-2026-09-27",
+     "poly_sides": [
+      "Washington Commanders",
+      "Seattle Seahawks"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27NYJDET",
+     "kalshi_sides": [
+      "Detroit",
+      "New York J"
+     ],
+     "poly": "nfl-nyj-det-2026-09-27",
+     "poly_sides": [
+      "Detroit Lions",
+      "New York Jets"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27NEJAC",
+     "kalshi_sides": [
+      "Jacksonville",
+      "New England"
+     ],
+     "poly": "nfl-ne-jax-2026-09-27",
+     "poly_sides": [
+      "Jacksonville Jaguars",
+      "New England Patriots"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27LACBUF",
+     "kalshi_sides": [
+      "Buffalo",
+      "Los Angeles C"
+     ],
+     "poly": "nfl-lac-buf-2026-09-27",
+     "poly_sides": [
+      "Buffalo Bills",
+      "Los Angeles Chargers"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27KCMIA",
+     "kalshi_sides": [
+      "Miami",
+      "Kansas City"
+     ],
+     "poly": "nfl-kc-mia-2026-09-27",
+     "poly_sides": [
+      "Miami Dolphins",
+      "Kansas City Chiefs"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27HOUIND",
+     "kalshi_sides": [
+      "Indianapolis",
+      "Houston"
+     ],
+     "poly": "nfl-hou-ind-2026-09-27",
+     "poly_sides": [
+      "Indianapolis Colts",
+      "Houston Texans"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27CINPIT",
+     "kalshi_sides": [
+      "Pittsburgh",
+      "Cincinnati"
+     ],
+     "poly": "nfl-cin-pit-2026-09-27",
+     "poly_sides": [
+      "Pittsburgh Steelers",
+      "Cincinnati Bengals"
+     ]
+    },
+    {
+     "kalshi": "KXNFLGAME-26SEP27CARCLE",
+     "kalshi_sides": [
+      "Cleveland",
+      "Carolina"
+     ],
+     "poly": "nfl-car-cle-2026-09-27",
+     "poly_sides": [
+      "Cleveland Browns",
+      "Carolina Panthers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT04SJSUHAW",
+     "kalshi_sides": [
+      "Hawai'i",
+      "San Jose St."
+     ],
+     "poly": "cfb-sjst-hawaii-2026-10-04",
+     "poly_sides": [
+      "Hawai'i Rainbow Warriors",
+      "San Jose State Spartans"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TXSTSDSU",
+     "kalshi_sides": [
+      "San Diego St.",
+      "Texas St."
+     ],
+     "poly": "cfb-txst-sdst-2026-10-03",
+     "poly_sides": [
+      "San Diego State Aztecs",
+      "Texas State Bobcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03EWUUCD",
+     "kalshi_sides": [
+      "UC Davis",
+      "Eastern Washington"
+     ],
+     "poly": "cfb-ewash-ucdv-2026-10-03",
+     "poly_sides": [
+      "UC Davis Aggies",
+      "Eastern Washington Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03FRESWSU",
+     "kalshi_sides": [
+      "Washington St.",
+      "Fresno St."
+     ],
+     "poly": "cfb-frest-washst-2026-10-03",
+     "poly_sides": [
+      "Washington State Cougars",
+      "Fresno State Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WEBCP",
+     "kalshi_sides": [
+      "Cal Poly",
+      "Weber St."
+     ],
+     "poly": "cfb-webst-calpol-2026-10-03",
+     "poly_sides": [
+      "Cal Poly Mustangs",
+      "Weber State Wildcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UWFLAC",
+     "kalshi_sides": [
+      "Abilene Christian",
+      "West Florida"
+     ],
+     "poly": "cfb-uwfl-abchr-2026-10-03",
+     "poly_sides": [
+      "Abilene Christian Wildcats",
+      "West Florida Argonauts"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03SUUUTU",
+     "kalshi_sides": [
+      "Utah Tech",
+      "Southern Utah"
+     ],
+     "poly": "cfb-sutah-dxst-2026-10-03",
+     "poly_sides": [
+      "Utah Tech Trailblazers",
+      "Southern Utah Thunderbirds"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NAUIDST",
+     "kalshi_sides": [
+      "Idaho St.",
+      "Northern Arizona"
+     ],
+     "poly": "cfb-narz-idhst-2026-10-03",
+     "poly_sides": [
+      "Idaho State Bengals",
+      "Northern Arizona Lumberjacks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03INDRUTG",
+     "kalshi_sides": [
+      "Rutgers",
+      "Indiana"
+     ],
+     "poly": "cfb-ind-rutger-2026-10-03",
+     "poly_sides": [
+      "Rutgers Scarlet Knights",
+      "Indiana Hoosiers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MCNSLSU",
+     "kalshi_sides": [
+      "LSU",
+      "McNeese"
+     ],
+     "poly": "cfb-mcnst-lsu-2026-10-03",
+     "poly_sides": [
+      "LSU Tigers",
+      "McNeese Cowboys"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03USUBSU",
+     "kalshi_sides": [
+      "Boise St.",
+      "Utah St."
+     ],
+     "poly": "cfb-utahst-boise-2026-10-03",
+     "poly_sides": [
+      "Boise State Broncos",
+      "Utah State Aggies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UTRGVETAM",
+     "kalshi_sides": [
+      "East Texas A&M",
+      "UT Rio Grande Valley"
+     ],
+     "poly": "cfb-utrgv-txamc-2026-10-03",
+     "poly_sides": [
+      "East Texas A&M Lions",
+      "UT Rio Grande Valley Vaqueros"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03SDSTILST",
+     "kalshi_sides": [
+      "Illinois St.",
+      "South Dakota St."
+     ],
+     "poly": "cfb-sdkst-illst-2026-10-03",
+     "poly_sides": [
+      "Illinois State Redbirds",
+      "South Dakota State Jackrabbits"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NWSTLAM",
+     "kalshi_sides": [
+      "Lamar",
+      "Northwestern St."
+     ],
+     "poly": "cfb-nwst-lamar-2026-10-03",
+     "poly_sides": [
+      "Lamar Cardinals",
+      "Northwestern State Demons"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NICHHCU",
+     "kalshi_sides": [
+      "Houston Christian",
+      "Nicholls St."
+     ],
+     "poly": "cfb-nichls-houbap-2026-10-03",
+     "poly_sides": [
+      "Houston Christian Huskies",
+      "Nicholls State Colonels"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03COLGHARV",
+     "kalshi_sides": [
+      "Harvard",
+      "Colgate"
+     ],
+     "poly": "cfb-colg-harv-2026-10-03",
+     "poly_sides": [
+      "Harvard Crimson",
+      "Colgate Raiders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CHSTARL",
+     "kalshi_sides": [
+      "Tarleton St.",
+      "Chicago St."
+     ],
+     "poly": "cfb-chs-tarl-2026-10-03",
+     "poly_sides": [
+      "Tarleton State Texans",
+      "Chicago State Cougars"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ARPBSOU",
+     "kalshi_sides": [
+      "Southern University",
+      "Arkansas-Pine Bluff"
+     ],
+     "poly": "cfb-arpb-south-2026-10-03",
+     "poly_sides": [
+      "Southern University Jaguars",
+      "Arkansas-Pine Bluff Golden Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WEBBCHSO",
+     "kalshi_sides": [
+      "Charleston Southern",
+      "Gardner-Webb"
+     ],
+     "poly": "cfb-gardwb-chsou-2026-10-03",
+     "poly_sides": [
+      "Charleston Southern Buccaneers",
+      "Gardner-Webb Runnin' Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UNAEKY",
+     "kalshi_sides": [
+      "Eastern Kentucky",
+      "North Alabama"
+     ],
+     "poly": "cfb-nal-ekent-2026-10-03",
+     "poly_sides": [
+      "Eastern Kentucky Colonels",
+      "North Alabama Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TXSOFAU",
+     "kalshi_sides": [
+      "Florida Atlantic",
+      "Texas Southern"
+     ],
+     "poly": "cfb-txs-flatl-2026-10-03",
+     "poly_sides": [
+      "Florida Atlantic Owls",
+      "Texas Southern Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TNTCWCU",
+     "kalshi_sides": [
+      "Western Carolina",
+      "Tennessee Tech"
+     ],
+     "poly": "cfb-tentch-wcar-2026-10-03",
+     "poly_sides": [
+      "Western Carolina Catamounts",
+      "Tennessee Tech Golden Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ORSTCSU",
+     "kalshi_sides": [
+      "Colorado St.",
+      "Oregon St."
+     ],
+     "poly": "cfb-oregst-colst-2026-10-03",
+     "poly_sides": [
+      "Colorado State Rams",
+      "Oregon State Beavers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NCATBRY",
+     "kalshi_sides": [
+      "Bryant",
+      "North Carolina A&T"
+     ],
+     "poly": "cfb-ncat-bryant-2026-10-03",
+     "poly_sides": [
+      "Bryant Bulldogs",
+      "North Carolina A&T Aggies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03IWSFA",
+     "kalshi_sides": [
+      "Stephen F. Austin",
+      "Incarnate Word"
+     ],
+     "poly": "cfb-incar-sfaus-2026-10-03",
+     "poly_sides": [
+      "Stephen F. Austin Lumberjacks",
+      "Incarnate Word Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CAMPNCCU",
+     "kalshi_sides": [
+      "North Carolina Central",
+      "Campbell"
+     ],
+     "poly": "cfb-camp-ncc-2026-10-03",
+     "poly_sides": [
+      "North Carolina Central Eagles",
+      "Campbell Fighting Camels"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03YSUSIU",
+     "kalshi_sides": [
+      "Southern Illinois",
+      "Youngstown St."
+     ],
+     "poly": "cfb-yngst-sill-2026-10-03",
+     "poly_sides": [
+      "Southern Illinois Salukis",
+      "Youngstown State Penguins"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NHCPEAY",
+     "kalshi_sides": [
+      "Austin Peay",
+      "New Haven"
+     ],
+     "poly": "cfb-nhc-ausp-2026-10-03",
+     "poly_sides": [
+      "Austin Peay Governors",
+      "New Haven Chargers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03AAMUJKST",
+     "kalshi_sides": [
+      "Jackson St.",
+      "Alabama A&M"
+     ],
+     "poly": "cfb-alaam-jackst-2026-10-03",
+     "poly_sides": [
+      "Jackson State Tigers",
+      "Alabama A&M Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UTEPUNM",
+     "kalshi_sides": [
+      "New Mexico",
+      "UTEP"
+     ],
+     "poly": "cfb-utep-nmx-2026-10-03",
+     "poly_sides": [
+      "New Mexico Lobos",
+      "UTEP Miners"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UNCOMONT",
+     "kalshi_sides": [
+      "Montana",
+      "Northern Colorado"
+     ],
+     "poly": "cfb-ncol-mont-2026-10-03",
+     "poly_sides": [
+      "Montana Grizzlies",
+      "Northern Colorado Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TNSTWIU",
+     "kalshi_sides": [
+      "Western Illinois",
+      "Tennessee St."
+     ],
+     "poly": "cfb-tenst-will-2026-10-03",
+     "poly_sides": [
+      "Western Illinois Leathernecks",
+      "Tennessee State Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03DAVUSD",
+     "kalshi_sides": [
+      "San Diego",
+      "Davidson"
+     ],
+     "poly": "cfb-dav-usd-2026-10-03",
+     "poly_sides": [
+      "San Diego Toreros",
+      "Davidson Wildcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ALSTCOOK",
+     "kalshi_sides": [
+      "Bethune-Cookman",
+      "Alabama St."
+     ],
+     "poly": "cfb-alast-bcook-2026-10-03",
+     "poly_sides": [
+      "Bethune-Cookman Wildcats",
+      "Alabama State Hornets"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WYONDSU",
+     "kalshi_sides": [
+      "North Dakota St.",
+      "Wyoming"
+     ],
+     "poly": "cfb-wyom-ndkst-2026-10-03",
+     "poly_sides": [
+      "North Dakota State Bison",
+      "Wyoming Cowboys"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03SHUME",
+     "kalshi_sides": [
+      "Maine",
+      "Sacred Heart"
+     ],
+     "poly": "cfb-sacred-maine-2026-10-03",
+     "poly_sides": [
+      "Maine Black Bears",
+      "Sacred Heart Pioneers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03SAMUAB",
+     "kalshi_sides": [
+      "UAB",
+      "Samford"
+     ],
+     "poly": "cfb-samf-uab-2026-10-03",
+     "poly_sides": [
+      "UAB Blazers",
+      "Samford Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03HCWM",
+     "kalshi_sides": [
+      "William & Mary",
+      "Holy Cross"
+     ],
+     "poly": "cfb-holy-wm-2026-10-03",
+     "poly_sides": [
+      "William & Mary Tribe",
+      "Holy Cross Crusaders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03DSUALBY",
+     "kalshi_sides": [
+      "University at Albany",
+      "Delaware St."
+     ],
+     "poly": "cfb-delst-albny-2026-10-03",
+     "poly_sides": [
+      "University at Albany Great Danes",
+      "Delaware State Hornets"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CHATETSU",
+     "kalshi_sides": [
+      "East Tennessee St.",
+      "Chattanooga"
+     ],
+     "poly": "cfb-chat-etnst-2026-10-03",
+     "poly_sides": [
+      "East Tennessee State Buccaneers",
+      "Chattanooga Mocs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CALUNLV",
+     "kalshi_sides": [
+      "UNLV",
+      "California"
+     ],
+     "poly": "cfb-cah-unlv-2026-10-03",
+     "poly_sides": [
+      "UNLV Runnin' Rebels",
+      "California Golden Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03PVMVSU",
+     "kalshi_sides": [
+      "Mississippi Valley St.",
+      "Prairie View A&M"
+     ],
+     "poly": "cfb-pvam-msvlst-2026-10-03",
+     "poly_sides": [
+      "Mississippi Valley State Delta Devils",
+      "Prairie View A&M Panthers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03INSTSDAK",
+     "kalshi_sides": [
+      "South Dakota",
+      "Indiana St."
+     ],
+     "poly": "cfb-indst-sdak-2026-10-03",
+     "poly_sides": [
+      "South Dakota Coyotes",
+      "Indiana State Sycamores"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03HOWHAMP",
+     "kalshi_sides": [
+      "Hampton",
+      "Howard"
+     ],
+     "poly": "cfb-howrd-hamp-2026-10-03",
+     "poly_sides": [
+      "Hampton Pirates",
+      "Howard Bison"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ALCNGRAM",
+     "kalshi_sides": [
+      "Grambling St.",
+      "Alcorn St."
+     ],
+     "poly": "cfb-alcst-grmbst-2026-10-03",
+     "poly_sides": [
+      "Grambling State Tigers",
+      "Alcorn State Braves"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WOFFUR",
+     "kalshi_sides": [
+      "Furman",
+      "Wofford"
+     ],
+     "poly": "cfb-woff-furman-2026-10-03",
+     "poly_sides": [
+      "Furman Paladins",
+      "Wofford Terriers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NORFRMU",
+     "kalshi_sides": [
+      "Robert Morris",
+      "Norfolk St."
+     ],
+     "poly": "cfb-norfst-robms-2026-10-03",
+     "poly_sides": [
+      "Robert Morris Colonials",
+      "Norfolk State Spartans"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MURRUND",
+     "kalshi_sides": [
+      "North Dakota",
+      "Murray St."
+     ],
+     "poly": "cfb-murst-ndak-2026-10-03",
+     "poly_sides": [
+      "North Dakota Fighting Hawks",
+      "Murray State Racers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CITSCST",
+     "kalshi_sides": [
+      "South Carolina St.",
+      "The Citadel"
+     ],
+     "poly": "cfb-cita-scarst-2026-10-03",
+     "poly_sides": [
+      "South Carolina State Bulldogs",
+      "The Citadel Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03PENNDART",
+     "kalshi_sides": [
+      "Dartmouth",
+      "Penn"
+     ],
+     "poly": "cfb-penn-dart-2026-10-03",
+     "poly_sides": [
+      "Dartmouth Big Green",
+      "Penn Quakers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MERVMI",
+     "kalshi_sides": [
+      "VMI",
+      "Mercer"
+     ],
+     "poly": "cfb-merc-vamil-2026-10-03",
+     "poly_sides": [
+      "VMI Keydets",
+      "Mercer Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WVUISU",
+     "kalshi_sides": [
+      "Iowa St.",
+      "West Virginia"
+     ],
+     "poly": "cfb-wvir-iowast-2026-10-03",
+     "poly_sides": [
+      "Iowa State Cyclones",
+      "West Virginia Mountaineers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WMUBUFF",
+     "kalshi_sides": [
+      "Buffalo",
+      "Western Michigan"
+     ],
+     "poly": "cfb-wmich-buf-2026-10-03",
+     "poly_sides": [
+      "Buffalo Bulls",
+      "Western Michigan Broncos"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WASHUSC",
+     "kalshi_sides": [
+      "USC",
+      "Washington"
+     ],
+     "poly": "cfb-wash-usc-2026-10-03",
+     "poly_sides": [
+      "USC Trojans",
+      "Washington Huskies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03VANUGA",
+     "kalshi_sides": [
+      "Georgia",
+      "Vanderbilt"
+     ],
+     "poly": "cfb-vand-ga-2026-10-03",
+     "poly_sides": [
+      "Georgia Bulldogs",
+      "Vanderbilt Commodores"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03VALPMORE",
+     "kalshi_sides": [
+      "Morehead St.",
+      "Valparaiso"
+     ],
+     "poly": "cfb-valp-more-2026-10-03",
+     "poly_sides": [
+      "Morehead State Eagles",
+      "Valparaiso Beacons"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UVAFSU",
+     "kalshi_sides": [
+      "Florida St.",
+      "Virginia"
+     ],
+     "poly": "cfb-vir-flst-2026-10-03",
+     "poly_sides": [
+      "Florida State Seminoles",
+      "Virginia Cavaliers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UTSARICE",
+     "kalshi_sides": [
+      "Rice",
+      "UTSA"
+     ],
+     "poly": "cfb-utsa-rice-2026-10-03",
+     "poly_sides": [
+      "Rice Owls",
+      "UTSA Roadrunners"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03USTPRE",
+     "kalshi_sides": [
+      "Presbyterian",
+      "St. Thomas"
+     ],
+     "poly": "cfb-stmn-presb-2026-10-03",
+     "poly_sides": [
+      "Presbyterian Blue Hose",
+      "St. Thomas Tommies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ULMUSA",
+     "kalshi_sides": [
+      "South Alabama",
+      "Louisiana-Monroe"
+     ],
+     "poly": "cfb-lamon-sala-2026-10-03",
+     "poly_sides": [
+      "South Alabama Jaguars",
+      "Louisiana-Monroe Warhawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UKSCAR",
+     "kalshi_sides": [
+      "South Carolina",
+      "Kentucky"
+     ],
+     "poly": "cfb-uk-sc-2026-10-03",
+     "poly_sides": [
+      "South Carolina Gamecocks",
+      "Kentucky Wildcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03UCFHOU",
+     "kalshi_sides": [
+      "Houston",
+      "UCF"
+     ],
+     "poly": "cfb-ucf-hou-2026-10-03",
+     "poly_sides": [
+      "Houston Cougars",
+      "UCF Knights"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TTUCOLO",
+     "kalshi_sides": [
+      "Colorado",
+      "Texas Tech"
+     ],
+     "poly": "cfb-txtech-col-2026-10-03",
+     "poly_sides": [
+      "Colorado Buffaloes",
+      "Texas Tech Red Raiders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TOWSMONM",
+     "kalshi_sides": [
+      "Monmouth",
+      "Towson"
+     ],
+     "poly": "cfb-tows-monm-2026-10-03",
+     "poly_sides": [
+      "Monmouth Hawks",
+      "Towson Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TOLBALL",
+     "kalshi_sides": [
+      "Ball St.",
+      "Toledo"
+     ],
+     "poly": "cfb-toledo-ballst-2026-10-03",
+     "poly_sides": [
+      "Ball State Cardinals",
+      "Toledo Rockets"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03TEMUSF",
+     "kalshi_sides": [
+      "South Florida",
+      "Temple"
+     ],
+     "poly": "cfb-templ-sfl-2026-10-03",
+     "poly_sides": [
+      "South Florida Bulls",
+      "Temple Owls"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03STANWAKE",
+     "kalshi_sides": [
+      "Wake Forest",
+      "Stanford"
+     ],
+     "poly": "cfb-stan-wake-2026-10-03",
+     "poly_sides": [
+      "Wake Forest Demon Deacons",
+      "Stanford Cardinal"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03PURILL",
+     "kalshi_sides": [
+      "Illinois",
+      "Purdue"
+     ],
+     "poly": "cfb-pur-ill-2026-10-03",
+     "poly_sides": [
+      "Illinois Fighting Illini",
+      "Purdue Boilermakers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03OSUIOWA",
+     "kalshi_sides": [
+      "Iowa",
+      "Ohio St."
+     ],
+     "poly": "cfb-ohiost-iowa-2026-10-03",
+     "poly_sides": [
+      "Iowa Hawkeyes",
+      "Ohio State Buckeyes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03OHIOKENT",
+     "kalshi_sides": [
+      "Kent St.",
+      "Ohio"
+     ],
+     "poly": "cfb-ohio-kentst-2026-10-03",
+     "poly_sides": [
+      "Kent State Golden Flashes",
+      "Ohio Bobcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ODUGAST",
+     "kalshi_sides": [
+      "Georgia St.",
+      "Old Dominion"
+     ],
+     "poly": "cfb-old-gast-2026-10-03",
+     "poly_sides": [
+      "Georgia State Panthers",
+      "Old Dominion Monarchs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NDUNC",
+     "kalshi_sides": [
+      "North Carolina",
+      "Notre Dame"
+     ],
+     "poly": "cfb-nd-ncar-2026-10-03",
+     "poly_sides": [
+      "North Carolina Tar Heels",
+      "Notre Dame Fighting Irish"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MTUKU",
+     "kalshi_sides": [
+      "Kansas",
+      "Middle Tennessee"
+     ],
+     "poly": "cfb-mtnst-kan-2026-10-03",
+     "poly_sides": [
+      "Kansas Jayhawks",
+      "Middle Tennessee Blue Raiders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MSUWIS",
+     "kalshi_sides": [
+      "Wisconsin",
+      "Michigan St."
+     ],
+     "poly": "cfb-mst-wisc-2026-10-03",
+     "poly_sides": [
+      "Wisconsin Badgers",
+      "Michigan State Spartans"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MRSTSTET",
+     "kalshi_sides": [
+      "Stetson",
+      "Marist"
+     ],
+     "poly": "cfb-mrst-stet-2026-10-03",
+     "poly_sides": [
+      "Stetson Hatters",
+      "Marist Red Foxes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MRSHJMU",
+     "kalshi_sides": [
+      "James Madison",
+      "Marshall"
+     ],
+     "poly": "cfb-marsh-jmad-2026-10-03",
+     "poly_sides": [
+      "James Madison Dukes",
+      "Marshall Thundering Herd"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MORGVILL",
+     "kalshi_sides": [
+      "Villanova",
+      "Morgan St."
+     ],
+     "poly": "cfb-morgst-vill-2026-10-03",
+     "poly_sides": [
+      "Villanova Wildcats",
+      "Morgan State Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MICHMINN",
+     "kalshi_sides": [
+      "Minnesota",
+      "Michigan"
+     ],
+     "poly": "cfb-mich-minnst-2026-10-03",
+     "poly_sides": [
+      "Minnesota Golden Gophers",
+      "Michigan Wolverines"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MIACLEM",
+     "kalshi_sides": [
+      "Clemson",
+      "Miami (FL)"
+     ],
+     "poly": "cfb-mia-clmsn-2026-10-03",
+     "poly_sides": [
+      "Clemson Tigers",
+      "Miami (FL) Hurricanes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MEMCHAR",
+     "kalshi_sides": [
+      "Charlotte",
+      "Memphis"
+     ],
+     "poly": "cfb-mphs-charlt-2026-10-03",
+     "poly_sides": [
+      "Charlotte 49ers",
+      "Memphis Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MDNEB",
+     "kalshi_sides": [
+      "Nebraska",
+      "Maryland"
+     ],
+     "poly": "cfb-mary-nebr-2026-10-03",
+     "poly_sides": [
+      "Nebraska Cornhuskers",
+      "Maryland Terrapins"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03LOUNCST",
+     "kalshi_sides": [
+      "NC St.",
+      "Louisville"
+     ],
+     "poly": "cfb-lou-ncst-2026-10-03",
+     "poly_sides": [
+      "NC State Wolfpack",
+      "Louisville Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03GASOCCAR",
+     "kalshi_sides": [
+      "Coastal Carolina",
+      "Georgia Southern"
+     ],
+     "poly": "cfb-gas-coast-2026-10-03",
+     "poly_sides": [
+      "Coastal Carolina Chanticleers",
+      "Georgia Southern Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03FLAMIZZ",
+     "kalshi_sides": [
+      "Missouri",
+      "Florida"
+     ],
+     "poly": "cfb-fl-missr-2026-10-03",
+     "poly_sides": [
+      "Missouri Tigers",
+      "Florida Gators"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03EMUMASS",
+     "kalshi_sides": [
+      "UMass",
+      "Eastern Michigan"
+     ],
+     "poly": "cfb-emich-umass-2026-10-03",
+     "poly_sides": [
+      "UMass Minutemen",
+      "Eastern Michigan Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ELONUNH",
+     "kalshi_sides": [
+      "New Hampshire",
+      "Elon"
+     ],
+     "poly": "cfb-elon-nhamp-2026-10-03",
+     "poly_sides": [
+      "New Hampshire Wildcats",
+      "Elon Phoenix"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03DAYDRKE",
+     "kalshi_sides": [
+      "Drake",
+      "Dayton"
+     ],
+     "poly": "cfb-day-drake-2026-10-03",
+     "poly_sides": [
+      "Drake Bulldogs",
+      "Dayton Flyers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CINARIZ",
+     "kalshi_sides": [
+      "Arizona",
+      "Cincinnati"
+     ],
+     "poly": "cfb-cin-arz-2026-10-03",
+     "poly_sides": [
+      "Arizona Wildcats",
+      "Cincinnati Bearcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03BYUTCU",
+     "kalshi_sides": [
+      "TCU",
+      "BYU"
+     ],
+     "poly": "cfb-byu-tcu-2026-10-03",
+     "poly_sides": [
+      "TCU Horned Frogs",
+      "BYU Cougars"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03BGSUMOH",
+     "kalshi_sides": [
+      "Miami (OH)",
+      "Bowling Green"
+     ],
+     "poly": "cfb-bowlgr-miaoh-2026-10-03",
+     "poly_sides": [
+      "Miami (OH) RedHawks",
+      "Bowling Green Falcons"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03BCSMU",
+     "kalshi_sides": [
+      "SMU",
+      "Boston College"
+     ],
+     "poly": "cfb-boscol-smu-2026-10-03",
+     "poly_sides": [
+      "SMU Mustangs",
+      "Boston College Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03BAYASU",
+     "kalshi_sides": [
+      "Arizona St.",
+      "Baylor"
+     ],
+     "poly": "cfb-bayl-arzst-2026-10-03",
+     "poly_sides": [
+      "Arizona State Sun Devils",
+      "Baylor Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03AUBTENN",
+     "kalshi_sides": [
+      "Tennessee",
+      "Auburn"
+     ],
+     "poly": "cfb-aubrn-tenn-2026-10-03",
+     "poly_sides": [
+      "Tennessee Volunteers",
+      "Auburn Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ARSTULL",
+     "kalshi_sides": [
+      "Louisiana",
+      "Arkansas St."
+     ],
+     "poly": "cfb-arkst-loulaf-2026-10-03",
+     "poly_sides": [
+      "Louisiana Ragin' Cajuns",
+      "Arkansas State Red Wolves"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ARMYLT",
+     "kalshi_sides": [
+      "Louisiana Tech",
+      "Army"
+     ],
+     "poly": "cfb-army-loutch-2026-10-03",
+     "poly_sides": [
+      "Louisiana Tech Bulldogs",
+      "Army Black Knights"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ARKTXAM",
+     "kalshi_sides": [
+      "Texas A&M",
+      "Arkansas"
+     ],
+     "poly": "cfb-ark-txam-2026-10-03",
+     "poly_sides": [
+      "Texas A&M Aggies",
+      "Arkansas Razorbacks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03ALAMSST",
+     "kalshi_sides": [
+      "Mississippi St.",
+      "Alabama"
+     ],
+     "poly": "cfb-ala-mspst-2026-10-03",
+     "poly_sides": [
+      "Mississippi State Bulldogs",
+      "Alabama Crimson Tide"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03AKRCMU",
+     "kalshi_sides": [
+      "Central Michigan",
+      "Akron"
+     ],
+     "poly": "cfb-akron-cmich-2026-10-03",
+     "poly_sides": [
+      "Central Michigan Chippewas",
+      "Akron Zips"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03RICHLAF",
+     "kalshi_sides": [
+      "Lafayette",
+      "Richmond"
+     ],
+     "poly": "cfb-rich-lafay-2026-10-03",
+     "poly_sides": [
+      "Lafayette Leopards",
+      "Richmond Spiders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03CORGTWN",
+     "kalshi_sides": [
+      "Georgetown",
+      "Cornell"
+     ],
+     "poly": "cfb-cor-gtwn-2026-10-03",
+     "poly_sides": [
+      "Georgetown Hoyas",
+      "Cornell Big Red"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03WAGCCSU",
+     "kalshi_sides": [
+      "Central Connecticut St.",
+      "Wagner"
+     ],
+     "poly": "cfb-wag-cencon-2026-10-03",
+     "poly_sides": [
+      "Central Connecticut State Blue Devils",
+      "Wagner Seahawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03SYRCONN",
+     "kalshi_sides": [
+      "UConn",
+      "Syracuse"
+     ],
+     "poly": "cfb-syra-uconn-2026-10-03",
+     "poly_sides": [
+      "UConn Huskies",
+      "Syracuse Orange"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03PRINCLMB",
+     "kalshi_sides": [
+      "Columbia",
+      "Princeton"
+     ],
+     "poly": "cfb-prnce-clmb-2026-10-03",
+     "poly_sides": [
+      "Columbia Lions",
+      "Princeton Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03NAVYAFA",
+     "kalshi_sides": [
+      "Air Force",
+      "Navy"
+     ],
+     "poly": "cfb-navy-airf-2026-10-03",
+     "poly_sides": [
+      "Air Force Falcons",
+      "Navy Midshipmen"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MRMKYALE",
+     "kalshi_sides": [
+      "Yale",
+      "Merrimack"
+     ],
+     "poly": "cfb-merri-yale-2026-10-03",
+     "poly_sides": [
+      "Yale Bulldogs",
+      "Merrimack Warriors"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03MHULIU",
+     "kalshi_sides": [
+      "LIU",
+      "Mercyhurst"
+     ],
+     "poly": "cfb-mhud34ce7-liub-2026-10-03",
+     "poly_sides": [
+      "LIU Sharks",
+      "Mercyhurst Lakers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03FORLEH",
+     "kalshi_sides": [
+      "Lehigh",
+      "Fordham"
+     ],
+     "poly": "cfb-fordm-lehi-2026-10-03",
+     "poly_sides": [
+      "Lehigh Mountain Hawks",
+      "Fordham Rams"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT03BRWNURI",
+     "kalshi_sides": [
+      "Rhode Island",
+      "Brown"
+     ],
+     "poly": "cfb-brwn-ri-2026-10-03",
+     "poly_sides": [
+      "Rhode Island Rams",
+      "Brown Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT02MTSTIDHO",
+     "kalshi_sides": [
+      "Idaho",
+      "Montana St."
+     ],
+     "poly": "cfb-monst-idaho-2026-10-02",
+     "poly_sides": [
+      "Idaho Vandals",
+      "Montana State Bobcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT02PSUNW",
+     "kalshi_sides": [
+      "Northwestern",
+      "Penn St."
+     ],
+     "poly": "cfb-pennst-nw-2026-10-02",
+     "poly_sides": [
+      "Northwestern Wildcats",
+      "Penn State Nittany Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT02PITTVT",
+     "kalshi_sides": [
+      "Virginia Tech",
+      "Pittsburgh"
+     ],
+     "poly": "cfb-pitt-vtech-2026-10-02",
+     "poly_sides": [
+      "Virginia Tech Hokies",
+      "Pittsburgh Panthers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT02LIBDEL",
+     "kalshi_sides": [
+      "Delaware",
+      "Liberty"
+     ],
+     "poly": "cfb-librty-del-2026-10-02",
+     "poly_sides": [
+      "Delaware Fightin' Blue Hens",
+      "Liberty Flames"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT01UNTTLSA",
+     "kalshi_sides": [
+      "Tulsa",
+      "North Texas"
+     ],
+     "poly": "cfb-ntx-tulsa-2026-10-01",
+     "poly_sides": [
+      "Tulsa Golden Hurricane",
+      "North Texas Mean Green"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26OCT01WKUNMSU",
+     "kalshi_sides": [
+      "New Mexico St.",
+      "Western Kentucky"
+     ],
+     "poly": "cfb-wkent-nmxst-2026-10-01",
+     "poly_sides": [
+      "New Mexico State Aggies",
+      "Western Kentucky Hilltoppers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NAUMTST",
+     "kalshi_sides": [
+      "Montana St.",
+      "Northern Arizona"
+     ],
+     "poly": "cfb-narz-monst-2026-09-26",
+     "poly_sides": [
+      "Montana State Bobcats",
+      "Northern Arizona Lumberjacks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26GTSTAN",
+     "kalshi_sides": [
+      "Stanford",
+      "Georgia Tech"
+     ],
+     "poly": "cfb-gtech-stan-2026-09-26",
+     "poly_sides": [
+      "Stanford Cardinal",
+      "Georgia Tech Yellow Jackets"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26RICEFRES",
+     "kalshi_sides": [
+      "Fresno St.",
+      "Rice"
+     ],
+     "poly": "cfb-rice-frest-2026-09-26",
+     "poly_sides": [
+      "Fresno State Bulldogs",
+      "Rice Owls"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MONTUCD",
+     "kalshi_sides": [
+      "UC Davis",
+      "Montana"
+     ],
+     "poly": "cfb-mont-ucdv-2026-09-26",
+     "poly_sides": [
+      "UC Davis Aggies",
+      "Montana Grizzlies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ORSTUTEP",
+     "kalshi_sides": [
+      "UTEP",
+      "Oregon St."
+     ],
+     "poly": "cfb-oregst-utep-2026-09-26",
+     "poly_sides": [
+      "UTEP Miners",
+      "Oregon State Beavers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UTUUNCO",
+     "kalshi_sides": [
+      "Northern Colorado",
+      "Utah Tech"
+     ],
+     "poly": "cfb-dxst-ncol-2026-09-26",
+     "poly_sides": [
+      "Northern Colorado Bears",
+      "Utah Tech Trailblazers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TLSAARK",
+     "kalshi_sides": [
+      "Arkansas",
+      "Tulsa"
+     ],
+     "poly": "cfb-tulsa-ark-2026-09-26",
+     "poly_sides": [
+      "Arkansas Razorbacks",
+      "Tulsa Golden Hurricane"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26PRSTWEB",
+     "kalshi_sides": [
+      "Weber St.",
+      "Portland St."
+     ],
+     "poly": "cfb-portst-webst-2026-09-26",
+     "poly_sides": [
+      "Weber State Wildcats",
+      "Portland State Vikings"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MERAC",
+     "kalshi_sides": [
+      "Abilene Christian",
+      "Mercer"
+     ],
+     "poly": "cfb-merc-abchr-2026-09-26",
+     "poly_sides": [
+      "Abilene Christian Wildcats",
+      "Mercer Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26IDSTSUU",
+     "kalshi_sides": [
+      "Southern Utah",
+      "Idaho St."
+     ],
+     "poly": "cfb-idhst-sutah-2026-09-26",
+     "poly_sides": [
+      "Southern Utah Thunderbirds",
+      "Idaho State Bengals"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TROYUSU",
+     "kalshi_sides": [
+      "Utah St.",
+      "Troy"
+     ],
+     "poly": "cfb-troy-utahst-2026-09-26",
+     "poly_sides": [
+      "Utah State Aggies",
+      "Troy Trojans"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26HCUUNT",
+     "kalshi_sides": [
+      "North Texas",
+      "Houston Christian"
+     ],
+     "poly": "cfb-houbap-ntx-2026-09-26",
+     "poly_sides": [
+      "North Texas Mean Green",
+      "Houston Christian Huskies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ARIZWSU",
+     "kalshi_sides": [
+      "Washington St.",
+      "Arizona"
+     ],
+     "poly": "cfb-arz-washst-2026-09-26",
+     "poly_sides": [
+      "Washington State Cougars",
+      "Arizona Wildcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UWFLSEMO",
+     "kalshi_sides": [
+      "Southeast Missouri St.",
+      "West Florida"
+     ],
+     "poly": "cfb-uwfl-semst-2026-09-26",
+     "poly_sides": [
+      "Southeast Missouri State Redhawks",
+      "West Florida Argonauts"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SOUJKST",
+     "kalshi_sides": [
+      "Jackson St.",
+      "Southern University"
+     ],
+     "poly": "cfb-south-jackst-2026-09-26",
+     "poly_sides": [
+      "Jackson State Tigers",
+      "Southern University Jaguars"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SIUMURR",
+     "kalshi_sides": [
+      "Murray St.",
+      "Southern Illinois"
+     ],
+     "poly": "cfb-sill-murst-2026-09-26",
+     "poly_sides": [
+      "Murray State Racers",
+      "Southern Illinois Salukis"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SELANWST",
+     "kalshi_sides": [
+      "Northwestern St.",
+      "Southeastern Louisiana"
+     ],
+     "poly": "cfb-selou-nwst-2026-09-26",
+     "poly_sides": [
+      "Northwestern State Demons",
+      "Southeastern Louisiana Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SCSTCOOK",
+     "kalshi_sides": [
+      "Bethune-Cookman",
+      "South Carolina St."
+     ],
+     "poly": "cfb-scarst-bcook-2026-09-26",
+     "poly_sides": [
+      "Bethune-Cookman Wildcats",
+      "South Carolina State Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NORFCHS",
+     "kalshi_sides": [
+      "Chicago St.",
+      "Norfolk St."
+     ],
+     "poly": "cfb-norfst-chs-2026-09-26",
+     "poly_sides": [
+      "Chicago State Cougars",
+      "Norfolk State Spartans"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MTUJVST",
+     "kalshi_sides": [
+      "Jacksonville St.",
+      "Middle Tennessee"
+     ],
+     "poly": "cfb-mtnst-jaxst-2026-09-26",
+     "poly_sides": [
+      "Jacksonville State Gamecocks",
+      "Middle Tennessee Blue Raiders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MHUWKU",
+     "kalshi_sides": [
+      "Western Kentucky",
+      "Mercyhurst"
+     ],
+     "poly": "cfb-mhud34ce7-wkent-2026-09-26",
+     "poly_sides": [
+      "Western Kentucky Hilltoppers",
+      "Mercyhurst Lakers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26KENNARST",
+     "kalshi_sides": [
+      "Arkansas St.",
+      "Kennesaw St."
+     ],
+     "poly": "cfb-kenest-arkst-2026-09-26",
+     "poly_sides": [
+      "Arkansas State Red Wolves",
+      "Kennesaw State Owls"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26GRAMPV",
+     "kalshi_sides": [
+      "Prairie View A&M",
+      "Grambling St."
+     ],
+     "poly": "cfb-grmbst-pvam-2026-09-26",
+     "poly_sides": [
+      "Prairie View A&M Panthers",
+      "Grambling State Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ETAMMCNS",
+     "kalshi_sides": [
+      "McNeese",
+      "East Texas A&M"
+     ],
+     "poly": "cfb-txamc-mcnst-2026-09-26",
+     "poly_sides": [
+      "McNeese Cowboys",
+      "East Texas A&M Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26EIUSDST",
+     "kalshi_sides": [
+      "South Dakota St.",
+      "Eastern Illinois"
+     ],
+     "poly": "cfb-eill-sdkst-2026-09-26",
+     "poly_sides": [
+      "South Dakota State Jackrabbits",
+      "Eastern Illinois Panthers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CPEWU",
+     "kalshi_sides": [
+      "Eastern Washington",
+      "Cal Poly"
+     ],
+     "poly": "cfb-calpol-ewash-2026-09-26",
+     "poly_sides": [
+      "Eastern Washington Eagles",
+      "Cal Poly Mustangs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26AAMUFAMU",
+     "kalshi_sides": [
+      "Florida A&M",
+      "Alabama A&M"
+     ],
+     "poly": "cfb-alaam-flam-2026-09-26",
+     "poly_sides": [
+      "Florida A&M Rattlers",
+      "Alabama A&M Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CMUMIA",
+     "kalshi_sides": [
+      "Miami (FL)",
+      "Central Michigan"
+     ],
+     "poly": "cfb-cmich-mia-2026-09-26",
+     "poly_sides": [
+      "Miami (FL) Hurricanes",
+      "Central Michigan Chippewas"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TOWSDSU",
+     "kalshi_sides": [
+      "Delaware St.",
+      "Towson"
+     ],
+     "poly": "cfb-tows-delst-2026-09-26",
+     "poly_sides": [
+      "Delaware State Hornets",
+      "Towson Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MVSUALST",
+     "kalshi_sides": [
+      "Alabama St.",
+      "Mississippi Valley St."
+     ],
+     "poly": "cfb-msvlst-alast-2026-09-26",
+     "poly_sides": [
+      "Alabama State Hornets",
+      "Mississippi Valley State Delta Devils"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26LIUFIU",
+     "kalshi_sides": [
+      "Florida International",
+      "LIU"
+     ],
+     "poly": "cfb-liub-flint-2026-09-26",
+     "poly_sides": [
+      "Florida International Panthers",
+      "LIU Sharks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26IWTXST",
+     "kalshi_sides": [
+      "Texas St.",
+      "Incarnate Word"
+     ],
+     "poly": "cfb-incar-txst-2026-09-26",
+     "poly_sides": [
+      "Texas State Bobcats",
+      "Incarnate Word Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CAMPHAMP",
+     "kalshi_sides": [
+      "Hampton",
+      "Campbell"
+     ],
+     "poly": "cfb-camp-hamp-2026-09-26",
+     "poly_sides": [
+      "Hampton Pirates",
+      "Campbell Fighting Camels"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26USFBGSU",
+     "kalshi_sides": [
+      "Bowling Green",
+      "South Florida"
+     ],
+     "poly": "cfb-sfl-bowlgr-2026-09-26",
+     "poly_sides": [
+      "Bowling Green Falcons",
+      "South Florida Bulls"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ILSTUNI",
+     "kalshi_sides": [
+      "Northern Iowa",
+      "Illinois St."
+     ],
+     "poly": "cfb-illst-niowa-2026-09-26",
+     "poly_sides": [
+      "Northern Iowa Panthers",
+      "Illinois State Redbirds"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26WIUUNA",
+     "kalshi_sides": [
+      "North Alabama",
+      "Western Illinois"
+     ],
+     "poly": "cfb-will-nal-2026-09-26",
+     "poly_sides": [
+      "North Alabama Lions",
+      "Western Illinois Leathernecks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26URINCAT",
+     "kalshi_sides": [
+      "North Carolina A&T",
+      "Rhode Island"
+     ],
+     "poly": "cfb-ri-ncat-2026-09-26",
+     "poly_sides": [
+      "North Carolina A&T Aggies",
+      "Rhode Island Rams"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TXSOALCN",
+     "kalshi_sides": [
+      "Alcorn St.",
+      "Texas Southern"
+     ],
+     "poly": "cfb-txs-alcst-2026-09-26",
+     "poly_sides": [
+      "Alcorn State Braves",
+      "Texas Southern Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NCCUECU",
+     "kalshi_sides": [
+      "East Carolina",
+      "North Carolina Central"
+     ],
+     "poly": "cfb-ncc-ecar-2026-09-26",
+     "poly_sides": [
+      "East Carolina Pirates",
+      "North Carolina Central Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26LAMNICH",
+     "kalshi_sides": [
+      "Nicholls St.",
+      "Lamar"
+     ],
+     "poly": "cfb-lamar-nichls-2026-09-26",
+     "poly_sides": [
+      "Nicholls State Colonels",
+      "Lamar Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26WMDUKE",
+     "kalshi_sides": [
+      "Duke",
+      "William & Mary"
+     ],
+     "poly": "cfb-wm-duke-2026-09-26",
+     "poly_sides": [
+      "Duke Blue Devils",
+      "William & Mary Tribe"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26WEBBMRSH",
+     "kalshi_sides": [
+      "Marshall",
+      "Gardner-Webb"
+     ],
+     "poly": "cfb-gardwb-marsh-2026-09-26",
+     "poly_sides": [
+      "Marshall Thundering Herd",
+      "Gardner-Webb Runnin' Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26WCUETSU",
+     "kalshi_sides": [
+      "East Tennessee St.",
+      "Western Carolina"
+     ],
+     "poly": "cfb-wcar-etnst-2026-09-26",
+     "poly_sides": [
+      "East Tennessee State Buccaneers",
+      "Western Carolina Catamounts"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26VMISAM",
+     "kalshi_sides": [
+      "Samford",
+      "VMI"
+     ],
+     "poly": "cfb-vamil-samf-2026-09-26",
+     "poly_sides": [
+      "Samford Bulldogs",
+      "VMI Keydets"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26STNHOHIO",
+     "kalshi_sides": [
+      "Ohio",
+      "Stonehill"
+     ],
+     "poly": "cfb-stnh-ohio-2026-09-26",
+     "poly_sides": [
+      "Ohio Bobcats",
+      "Stonehill Skyhawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26RMUBUFF",
+     "kalshi_sides": [
+      "Buffalo",
+      "Robert Morris"
+     ],
+     "poly": "cfb-robms-buf-2026-09-26",
+     "poly_sides": [
+      "Buffalo Bulls",
+      "Robert Morris Colonials"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26HAWWYO",
+     "kalshi_sides": [
+      "Wyoming",
+      "Hawai'i"
+     ],
+     "poly": "cfb-hawaii-wyom-2026-09-26",
+     "poly_sides": [
+      "Wyoming Cowboys",
+      "Hawai'i Rainbow Warriors"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ALBYPRIN",
+     "kalshi_sides": [
+      "Princeton",
+      "University at Albany"
+     ],
+     "poly": "cfb-albny-prnce-2026-09-26",
+     "poly_sides": [
+      "Princeton Tigers",
+      "University at Albany Great Danes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26COLGVILL",
+     "kalshi_sides": [
+      "Villanova",
+      "Colgate"
+     ],
+     "poly": "cfb-colg-vill-2026-09-26",
+     "poly_sides": [
+      "Villanova Wildcats",
+      "Colgate Raiders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UTMPEAY",
+     "kalshi_sides": [
+      "Austin Peay",
+      "Tennessee-Martin"
+     ],
+     "poly": "cfb-tmrt-ausp-2026-09-26",
+     "poly_sides": [
+      "Austin Peay Governors",
+      "Tennessee-Martin Skyhawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26USDUST",
+     "kalshi_sides": [
+      "St. Thomas",
+      "San Diego"
+     ],
+     "poly": "cfb-usd-stmn-2026-09-26",
+     "poly_sides": [
+      "St. Thomas Tommies",
+      "San Diego Toreros"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SDAKYSU",
+     "kalshi_sides": [
+      "Youngstown St.",
+      "South Dakota"
+     ],
+     "poly": "cfb-sdak-yngst-2026-09-26",
+     "poly_sides": [
+      "Youngstown State Penguins",
+      "South Dakota Coyotes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MEELON",
+     "kalshi_sides": [
+      "Elon",
+      "Maine"
+     ],
+     "poly": "cfb-maine-elon-2026-09-26",
+     "poly_sides": [
+      "Elon Phoenix",
+      "Maine Black Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26FURRICH",
+     "kalshi_sides": [
+      "Richmond",
+      "Furman"
+     ],
+     "poly": "cfb-furman-rich-2026-09-26",
+     "poly_sides": [
+      "Richmond Spiders",
+      "Furman Paladins"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CHATCIT",
+     "kalshi_sides": [
+      "The Citadel",
+      "Chattanooga"
+     ],
+     "poly": "cfb-chat-cita-2026-09-26",
+     "poly_sides": [
+      "The Citadel Bulldogs",
+      "Chattanooga Mocs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26BUTVALP",
+     "kalshi_sides": [
+      "Valparaiso",
+      "Butler"
+     ],
+     "poly": "cfb-but-valp-2026-09-26",
+     "poly_sides": [
+      "Valparaiso Beacons",
+      "Butler Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TNTCWOF",
+     "kalshi_sides": [
+      "Wofford",
+      "Tennessee Tech"
+     ],
+     "poly": "cfb-tentch-woff-2026-09-26",
+     "poly_sides": [
+      "Wofford Terriers",
+      "Tennessee Tech Golden Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26YALECOR",
+     "kalshi_sides": [
+      "Cornell",
+      "Yale"
+     ],
+     "poly": "cfb-yale-cor-2026-09-26",
+     "poly_sides": [
+      "Cornell Big Red",
+      "Yale Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26WISPSU",
+     "kalshi_sides": [
+      "Penn St.",
+      "Wisconsin"
+     ],
+     "poly": "cfb-wisc-pennst-2026-09-26",
+     "poly_sides": [
+      "Penn State Nittany Lions",
+      "Wisconsin Badgers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26WAKELOU",
+     "kalshi_sides": [
+      "Louisville",
+      "Wake Forest"
+     ],
+     "poly": "cfb-wake-lou-2026-09-26",
+     "poly_sides": [
+      "Louisville Cardinals",
+      "Wake Forest Demon Deacons"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26VTBC",
+     "kalshi_sides": [
+      "Boston College",
+      "Virginia Tech"
+     ],
+     "poly": "cfb-vtech-boscol-2026-09-26",
+     "poly_sides": [
+      "Boston College Eagles",
+      "Virginia Tech Hokies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26VANAUB",
+     "kalshi_sides": [
+      "Auburn",
+      "Vanderbilt"
+     ],
+     "poly": "cfb-vand-aubrn-2026-09-26",
+     "poly_sides": [
+      "Auburn Tigers",
+      "Vanderbilt Commodores"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UTAHISU",
+     "kalshi_sides": [
+      "Iowa St.",
+      "Utah"
+     ],
+     "poly": "cfb-utah-iowast-2026-09-26",
+     "poly_sides": [
+      "Iowa State Cyclones",
+      "Utah Utes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26USMTULN",
+     "kalshi_sides": [
+      "Tulane",
+      "Southern Miss"
+     ],
+     "poly": "cfb-soumis-tulane-2026-09-26",
+     "poly_sides": [
+      "Tulane Green Wave",
+      "Southern Miss Golden Eagles"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UNLVAKR",
+     "kalshi_sides": [
+      "Akron",
+      "UNLV"
+     ],
+     "poly": "cfb-unlv-akron-2026-09-26",
+     "poly_sides": [
+      "Akron Zips",
+      "UNLV Runnin' Rebels"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UNDINST",
+     "kalshi_sides": [
+      "Indiana St.",
+      "North Dakota"
+     ],
+     "poly": "cfb-ndak-indst-2026-09-26",
+     "poly_sides": [
+      "Indiana State Sycamores",
+      "North Dakota Fighting Hawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ULLCHAR",
+     "kalshi_sides": [
+      "Charlotte",
+      "Louisiana"
+     ],
+     "poly": "cfb-loulaf-charlt-2026-09-26",
+     "poly_sides": [
+      "Charlotte 49ers",
+      "Louisiana Ragin' Cajuns"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UCLAMD",
+     "kalshi_sides": [
+      "Maryland",
+      "UCLA"
+     ],
+     "poly": "cfb-ucla-mary-2026-09-26",
+     "poly_sides": [
+      "Maryland Terrapins",
+      "UCLA Bruins"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TXAMLSU",
+     "kalshi_sides": [
+      "LSU",
+      "Texas A&M"
+     ],
+     "poly": "cfb-txam-lsu-2026-09-26",
+     "poly_sides": [
+      "LSU Tigers",
+      "Texas A&M Aggies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TCUUCF",
+     "kalshi_sides": [
+      "UCF",
+      "TCU"
+     ],
+     "poly": "cfb-tcu-ucf-2026-09-26",
+     "poly_sides": [
+      "UCF Knights",
+      "TCU Horned Frogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26STONFOR",
+     "kalshi_sides": [
+      "Fordham",
+      "Stony Brook"
+     ],
+     "poly": "cfb-stbr-fordm-2026-09-26",
+     "poly_sides": [
+      "Fordham Rams",
+      "Stony Brook Seawolves"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SHSUTTU",
+     "kalshi_sides": [
+      "Texas Tech",
+      "Sam Houston"
+     ],
+     "poly": "cfb-smho-txtech-2026-09-26",
+     "poly_sides": [
+      "Texas Tech Red Raiders",
+      "Sam Houston Bearkats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SDSUTOL",
+     "kalshi_sides": [
+      "Toledo",
+      "San Diego St."
+     ],
+     "poly": "cfb-sdst-toledo-2026-09-26",
+     "poly_sides": [
+      "Toledo Rockets",
+      "San Diego State Aztecs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26SCARALA",
+     "kalshi_sides": [
+      "Alabama",
+      "South Carolina"
+     ],
+     "poly": "cfb-sc-ala-2026-09-26",
+     "poly_sides": [
+      "Alabama Crimson Tide",
+      "South Carolina Gamecocks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26OREUSC",
+     "kalshi_sides": [
+      "USC",
+      "Oregon"
+     ],
+     "poly": "cfb-ore-usc-2026-09-26",
+     "poly_sides": [
+      "USC Trojans",
+      "Oregon Ducks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26OKSTWVU",
+     "kalshi_sides": [
+      "West Virginia",
+      "Oklahoma St."
+     ],
+     "poly": "cfb-okst-wvir-2026-09-26",
+     "poly_sides": [
+      "West Virginia Mountaineers",
+      "Oklahoma State Cowboys"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26OKLAUGA",
+     "kalshi_sides": [
+      "Georgia",
+      "Oklahoma"
+     ],
+     "poly": "cfb-okl-ga-2026-09-26",
+     "poly_sides": [
+      "Georgia Bulldogs",
+      "Oklahoma Sooners"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NIUGAST",
+     "kalshi_sides": [
+      "Georgia St.",
+      "Northern Illinois"
+     ],
+     "poly": "cfb-nill-gast-2026-09-26",
+     "poly_sides": [
+      "Georgia State Panthers",
+      "Northern Illinois Huskies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NHCMRMK",
+     "kalshi_sides": [
+      "Merrimack",
+      "New Haven"
+     ],
+     "poly": "cfb-nhc-merri-2026-09-26",
+     "poly_sides": [
+      "Merrimack Warriors",
+      "New Haven Chargers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NEBMSU",
+     "kalshi_sides": [
+      "Michigan St.",
+      "Nebraska"
+     ],
+     "poly": "cfb-nebr-mst-2026-09-26",
+     "poly_sides": [
+      "Michigan State Spartans",
+      "Nebraska Cornhuskers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26NDPUR",
+     "kalshi_sides": [
+      "Purdue",
+      "Notre Dame"
+     ],
+     "poly": "cfb-nd-pur-2026-09-26",
+     "poly_sides": [
+      "Purdue Boilermakers",
+      "Notre Dame Fighting Irish"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MOSUSMU",
+     "kalshi_sides": [
+      "SMU",
+      "Missouri St."
+     ],
+     "poly": "cfb-msrst-smu-2026-09-26",
+     "poly_sides": [
+      "SMU Mustangs",
+      "Missouri State Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MONMDART",
+     "kalshi_sides": [
+      "Dartmouth",
+      "Monmouth"
+     ],
+     "poly": "cfb-monm-dart-2026-09-26",
+     "poly_sides": [
+      "Dartmouth Big Green",
+      "Monmouth Hawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MIZZMSST",
+     "kalshi_sides": [
+      "Mississippi St.",
+      "Missouri"
+     ],
+     "poly": "cfb-missr-mspst-2026-09-26",
+     "poly_sides": [
+      "Mississippi State Bulldogs",
+      "Missouri Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MISSFLA",
+     "kalshi_sides": [
+      "Florida",
+      "Ole Miss"
+     ],
+     "poly": "cfb-miss-fl-2026-09-26",
+     "poly_sides": [
+      "Florida Gators",
+      "Ole Miss Rebels"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MINNWASH",
+     "kalshi_sides": [
+      "Washington",
+      "Minnesota"
+     ],
+     "poly": "cfb-minnst-wash-2026-09-26",
+     "poly_sides": [
+      "Washington Huskies",
+      "Minnesota Golden Gophers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26MASSSAC",
+     "kalshi_sides": [
+      "Sacramento St.",
+      "UMass"
+     ],
+     "poly": "cfb-umass-sacst-2026-09-26",
+     "poly_sides": [
+      "Sacramento State Hornets",
+      "UMass Minutemen"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26LINWEMU",
+     "kalshi_sides": [
+      "Eastern Michigan",
+      "Lindenwood"
+     ],
+     "poly": "cfb-jac-emich-2026-09-26",
+     "poly_sides": [
+      "Eastern Michigan Eagles",
+      "Lindenwood Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26LEHPENN",
+     "kalshi_sides": [
+      "Penn",
+      "Lehigh"
+     ],
+     "poly": "cfb-lehi-penn-2026-09-26",
+     "poly_sides": [
+      "Penn Quakers",
+      "Lehigh Mountain Hawks"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26KSUCIN",
+     "kalshi_sides": [
+      "Cincinnati",
+      "Kansas St."
+     ],
+     "poly": "cfb-kanst-cin-2026-09-26",
+     "poly_sides": [
+      "Cincinnati Bearcats",
+      "Kansas State Wildcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26JMUODU",
+     "kalshi_sides": [
+      "Old Dominion",
+      "James Madison"
+     ],
+     "poly": "cfb-jmad-old-2026-09-26",
+     "poly_sides": [
+      "Old Dominion Monarchs",
+      "James Madison Dukes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26IOWAMICH",
+     "kalshi_sides": [
+      "Michigan",
+      "Iowa"
+     ],
+     "poly": "cfb-iowa-mich-2026-09-26",
+     "poly_sides": [
+      "Michigan Wolverines",
+      "Iowa Hawkeyes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26ILLOSU",
+     "kalshi_sides": [
+      "Ohio St.",
+      "Illinois"
+     ],
+     "poly": "cfb-ill-ohiost-2026-09-26",
+     "poly_sides": [
+      "Ohio State Buckeyes",
+      "Illinois Fighting Illini"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26HOUGASO",
+     "kalshi_sides": [
+      "Georgia Southern",
+      "Houston"
+     ],
+     "poly": "cfb-hou-gas-2026-09-26",
+     "poly_sides": [
+      "Georgia Southern Eagles",
+      "Houston Cougars"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26FAUULM",
+     "kalshi_sides": [
+      "Louisiana-Monroe",
+      "Florida Atlantic"
+     ],
+     "poly": "cfb-flatl-lamon-2026-09-26",
+     "poly_sides": [
+      "Louisiana-Monroe Warhawks",
+      "Florida Atlantic Owls"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26DRKEDAV",
+     "kalshi_sides": [
+      "Davidson",
+      "Drake"
+     ],
+     "poly": "cfb-drake-dav-2026-09-26",
+     "poly_sides": [
+      "Davidson Wildcats",
+      "Drake Bulldogs"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26DELUVA",
+     "kalshi_sides": [
+      "Virginia",
+      "Delaware"
+     ],
+     "poly": "cfb-del-vir-2026-09-26",
+     "poly_sides": [
+      "Virginia Cavaliers",
+      "Delaware Fightin' Blue Hens"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CSUUTSA",
+     "kalshi_sides": [
+      "UTSA",
+      "Colorado St."
+     ],
+     "poly": "cfb-colst-utsa-2026-09-26",
+     "poly_sides": [
+      "UTSA Roadrunners",
+      "Colorado State Rams"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CONNMOH",
+     "kalshi_sides": [
+      "Miami (OH)",
+      "UConn"
+     ],
+     "poly": "cfb-uconn-miaoh-2026-09-26",
+     "poly_sides": [
+      "Miami (OH) RedHawks",
+      "UConn Huskies"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26COLOBAY",
+     "kalshi_sides": [
+      "Baylor",
+      "Colorado"
+     ],
+     "poly": "cfb-col-bayl-2026-09-26",
+     "poly_sides": [
+      "Baylor Bears",
+      "Colorado Buffaloes"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CARKFSU",
+     "kalshi_sides": [
+      "Florida St.",
+      "Central Arkansas"
+     ],
+     "poly": "cfb-cark-flst-2026-09-26",
+     "poly_sides": [
+      "Florida State Seminoles",
+      "Central Arkansas Bears"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26BSUWMU",
+     "kalshi_sides": [
+      "Western Michigan",
+      "Boise St."
+     ],
+     "poly": "cfb-boise-wmich-2026-09-26",
+     "poly_sides": [
+      "Western Michigan Broncos",
+      "Boise State Broncos"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26BALLKENT",
+     "kalshi_sides": [
+      "Kent St.",
+      "Ball St."
+     ],
+     "poly": "cfb-ballst-kentst-2026-09-26",
+     "poly_sides": [
+      "Kent State Golden Flashes",
+      "Ball State Cardinals"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26APPNCST",
+     "kalshi_sides": [
+      "NC St.",
+      "Appalachian St."
+     ],
+     "poly": "cfb-applst-ncst-2026-09-26",
+     "poly_sides": [
+      "NC State Wolfpack",
+      "Appalachian State Mountaineers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26AFANEV",
+     "kalshi_sides": [
+      "Nevada",
+      "Air Force"
+     ],
+     "poly": "cfb-airf-nevada-2026-09-26",
+     "poly_sides": [
+      "Nevada Wolf Pack",
+      "Air Force Falcons"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26USAUK",
+     "kalshi_sides": [
+      "Kentucky",
+      "South Alabama"
+     ],
+     "poly": "cfb-sala-uk-2026-09-26",
+     "poly_sides": [
+      "Kentucky Wildcats",
+      "South Alabama Jaguars"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26HCLAF",
+     "kalshi_sides": [
+      "Lafayette",
+      "Holy Cross"
+     ],
+     "poly": "cfb-holy-lafay-2026-09-26",
+     "poly_sides": [
+      "Lafayette Leopards",
+      "Holy Cross Crusaders"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26CLMBGTWN",
+     "kalshi_sides": [
+      "Georgetown",
+      "Columbia"
+     ],
+     "poly": "cfb-clmb-gtwn-2026-09-26",
+     "poly_sides": [
+      "Georgetown Hoyas",
+      "Columbia Lions"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26UNHSHU",
+     "kalshi_sides": [
+      "Sacred Heart",
+      "New Hampshire"
+     ],
+     "poly": "cfb-nhamp-sacred-2026-09-26",
+     "poly_sides": [
+      "Sacred Heart Pioneers",
+      "New Hampshire Wildcats"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26TEXTENN",
+     "kalshi_sides": [
+      "Tennessee",
+      "Texas"
+     ],
+     "poly": "cfb-tx-tenn-2026-09-26",
+     "poly_sides": [
+      "Tennessee Volunteers",
+      "Texas Longhorns"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26PREMRST",
+     "kalshi_sides": [
+      "Marist",
+      "Presbyterian"
+     ],
+     "poly": "cfb-presb-mrst-2026-09-26",
+     "poly_sides": [
+      "Marist Red Foxes",
+      "Presbyterian Blue Hose"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP26BUCKPITT",
+     "kalshi_sides": [
+      "Pittsburgh",
+      "Bucknell"
+     ],
+     "poly": "cfb-buck-pitt-2026-09-26",
+     "poly_sides": [
+      "Pittsburgh Panthers",
+      "Bucknell Bison"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP25CLEMCAL",
+     "kalshi_sides": [
+      "California",
+      "Clemson"
+     ],
+     "poly": "cfb-clmsn-cah-2026-09-25",
+     "poly_sides": [
+      "California Golden Bears",
+      "Clemson Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP25NAVYUAB",
+     "kalshi_sides": [
+      "UAB",
+      "Navy"
+     ],
+     "poly": "cfb-navy-uab-2026-09-25",
+     "poly_sides": [
+      "UAB Blazers",
+      "Navy Midshipmen"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP25HOWRUTG",
+     "kalshi_sides": [
+      "Rutgers",
+      "Howard"
+     ],
+     "poly": "cfb-howrd-rutger-2026-09-25",
+     "poly_sides": [
+      "Rutgers Scarlet Knights",
+      "Howard Bison"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP25HARVBRWN",
+     "kalshi_sides": [
+      "Brown",
+      "Harvard"
+     ],
+     "poly": "cfb-harv-brwn-2026-09-25",
+     "poly_sides": [
+      "Brown Bears",
+      "Harvard Crimson"
+     ]
+    },
+    {
+     "kalshi": "KXNCAAFGAME-26SEP25ARMYTEM",
+     "kalshi_sides": [
+      "Temple",
+      "Army"
+     ],
+     "poly": "cfb-army-templ-2026-09-25",
+     "poly_sides": [
+      "Temple Owls",
+      "Army Black Knights"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271520BALNYY",
+     "kalshi_sides": [
+      "Baltimore",
+      "New York Y"
+     ],
+     "poly": "mlb-bal-nyy-2026-09-27",
+     "poly_sides": [
+      "Baltimore Orioles",
+      "New York Yankees"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510TEXMIN",
+     "kalshi_sides": [
+      "Texas",
+      "Minnesota"
+     ],
+     "poly": "mlb-tex-min-2026-09-27",
+     "poly_sides": [
+      "Texas Rangers",
+      "Minnesota Twins"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510STLMIL",
+     "kalshi_sides": [
+      "St. Louis",
+      "Milwaukee"
+     ],
+     "poly": "mlb-stl-mil-2026-09-27",
+     "poly_sides": [
+      "St. Louis Cardinals",
+      "Milwaukee Brewers"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510PITDET",
+     "kalshi_sides": [
+      "Pittsburgh",
+      "Detroit"
+     ],
+     "poly": "mlb-pit-det-2026-09-27",
+     "poly_sides": [
+      "Pittsburgh Pirates",
+      "Detroit Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510LAASEA",
+     "kalshi_sides": [
+      "Los Angeles A",
+      "Seattle"
+     ],
+     "poly": "mlb-laa-sea-2026-09-27",
+     "poly_sides": [
+      "Los Angeles Angels",
+      "Seattle Mariners"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510COLCWS",
+     "kalshi_sides": [
+      "Colorado",
+      "Chicago WS"
+     ],
+     "poly": "mlb-col-cws-2026-09-27",
+     "poly_sides": [
+      "Colorado Rockies",
+      "Chicago White Sox"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510CLEKC",
+     "kalshi_sides": [
+      "Cleveland",
+      "Kansas City"
+     ],
+     "poly": "mlb-cle-kc-2026-09-27",
+     "poly_sides": [
+      "Cleveland Guardians",
+      "Kansas City Royals"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510AZSD",
+     "kalshi_sides": [
+      "Arizona",
+      "San Diego"
+     ],
+     "poly": "mlb-ari-sd-2026-09-27",
+     "poly_sides": [
+      "Arizona Diamondbacks",
+      "San Diego Padres"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271510ATLMIA",
+     "kalshi_sides": [
+      "Atlanta",
+      "Miami"
+     ],
+     "poly": "mlb-atl-mia-2026-09-27",
+     "poly_sides": [
+      "Atlanta Braves",
+      "Miami Marlins"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271507CINTOR",
+     "kalshi_sides": [
+      "Cincinnati",
+      "Toronto"
+     ],
+     "poly": "mlb-cin-tor-2026-09-27",
+     "poly_sides": [
+      "Cincinnati Reds",
+      "Toronto Blue Jays"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271505TBPHI",
+     "kalshi_sides": [
+      "Tampa Bay",
+      "Philadelphia"
+     ],
+     "poly": "mlb-tb-phi-2026-09-27",
+     "poly_sides": [
+      "Tampa Bay Rays",
+      "Philadelphia Phillies"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271505NYMWSH",
+     "kalshi_sides": [
+      "New York M",
+      "Washington"
+     ],
+     "poly": "mlb-nym-wsh-2026-09-27",
+     "poly_sides": [
+      "New York Mets",
+      "Washington Nationals"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP271505LADSF",
+     "kalshi_sides": [
+      "Los Angeles D",
+      "San Francisco"
+     ],
+     "poly": "mlb-lad-sf-2026-09-27",
+     "poly_sides": [
+      "Los Angeles Dodgers",
+      "San Francisco Giants"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP262140LAASEA",
+     "kalshi_sides": [
+      "Los Angeles A",
+      "Seattle"
+     ],
+     "poly": "mlb-laa-sea-2026-09-26",
+     "poly_sides": [
+      "Los Angeles Angels",
+      "Seattle Mariners"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP262040AZSD",
+     "kalshi_sides": [
+      "Arizona",
+      "San Diego"
+     ],
+     "poly": "mlb-ari-sd-2026-09-26",
+     "poly_sides": [
+      "Arizona Diamondbacks",
+      "San Diego Padres"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261915TBPHI",
+     "kalshi_sides": [
+      "Tampa Bay",
+      "Philadelphia"
+     ],
+     "poly": "mlb-tb-phi-2026-09-26",
+     "poly_sides": [
+      "Tampa Bay Rays",
+      "Philadelphia Phillies"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261915BALNYY",
+     "kalshi_sides": [
+      "Baltimore",
+      "New York Y"
+     ],
+     "poly": "mlb-bal-nyy-2026-09-26",
+     "poly_sides": [
+      "Baltimore Orioles",
+      "New York Yankees"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261910STLMIL",
+     "kalshi_sides": [
+      "St. Louis",
+      "Milwaukee"
+     ],
+     "poly": "mlb-stl-mil-2026-09-26",
+     "poly_sides": [
+      "St. Louis Cardinals",
+      "Milwaukee Brewers"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261910COLCWS",
+     "kalshi_sides": [
+      "Colorado",
+      "Chicago WS"
+     ],
+     "poly": "mlb-col-cws-2026-09-26",
+     "poly_sides": [
+      "Colorado Rockies",
+      "Chicago White Sox"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261910CLEKC",
+     "kalshi_sides": [
+      "Cleveland",
+      "Kansas City"
+     ],
+     "poly": "mlb-cle-kc-2026-09-26",
+     "poly_sides": [
+      "Cleveland Guardians",
+      "Kansas City Royals"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261610TEXMIN",
+     "kalshi_sides": [
+      "Texas",
+      "Minnesota"
+     ],
+     "poly": "mlb-tex-min-2026-09-26",
+     "poly_sides": [
+      "Texas Rangers",
+      "Minnesota Twins"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261610ATLMIA",
+     "kalshi_sides": [
+      "Atlanta",
+      "Miami"
+     ],
+     "poly": "mlb-atl-mia-2026-09-26",
+     "poly_sides": [
+      "Atlanta Braves",
+      "Miami Marlins"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261605NYMWSH",
+     "kalshi_sides": [
+      "New York M",
+      "Washington"
+     ],
+     "poly": "mlb-nym-wsh-2026-09-26",
+     "poly_sides": [
+      "New York Mets",
+      "Washington Nationals"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261605LADSF",
+     "kalshi_sides": [
+      "Los Angeles D",
+      "San Francisco"
+     ],
+     "poly": "mlb-lad-sf-2026-09-26",
+     "poly_sides": [
+      "Los Angeles Dodgers",
+      "San Francisco Giants"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261507CINTOR",
+     "kalshi_sides": [
+      "Cincinnati",
+      "Toronto"
+     ],
+     "poly": "mlb-cin-tor-2026-09-26",
+     "poly_sides": [
+      "Cincinnati Reds",
+      "Toronto Blue Jays"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP261310PITDET",
+     "kalshi_sides": [
+      "Pittsburgh",
+      "Detroit"
+     ],
+     "poly": "mlb-pit-det-2026-09-26",
+     "poly_sides": [
+      "Pittsburgh Pirates",
+      "Detroit Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP252215LADSF",
+     "kalshi_sides": [
+      "Los Angeles D",
+      "San Francisco"
+     ],
+     "poly": "mlb-lad-sf-2026-09-25",
+     "poly_sides": [
+      "Los Angeles Dodgers",
+      "San Francisco Giants"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP252210LAASEA",
+     "kalshi_sides": [
+      "Los Angeles A",
+      "Seattle"
+     ],
+     "poly": "mlb-laa-sea-2026-09-25",
+     "poly_sides": [
+      "Los Angeles Angels",
+      "Seattle Mariners"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP252140AZSD",
+     "kalshi_sides": [
+      "Arizona",
+      "San Diego"
+     ],
+     "poly": "mlb-ari-sd-2026-09-25",
+     "poly_sides": [
+      "Arizona Diamondbacks",
+      "San Diego Padres"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP252010TEXMIN",
+     "kalshi_sides": [
+      "Texas",
+      "Minnesota"
+     ],
+     "poly": "mlb-tex-min-2026-09-25",
+     "poly_sides": [
+      "Texas Rangers",
+      "Minnesota Twins"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251940STLMIL",
+     "kalshi_sides": [
+      "St. Louis",
+      "Milwaukee"
+     ],
+     "poly": "mlb-stl-mil-2026-09-25",
+     "poly_sides": [
+      "St. Louis Cardinals",
+      "Milwaukee Brewers"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251940COLCWS",
+     "kalshi_sides": [
+      "Colorado",
+      "Chicago WS"
+     ],
+     "poly": "mlb-col-cws-2026-09-25",
+     "poly_sides": [
+      "Colorado Rockies",
+      "Chicago White Sox"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251940CLEKC",
+     "kalshi_sides": [
+      "Cleveland",
+      "Kansas City"
+     ],
+     "poly": "mlb-cle-kc-2026-09-25",
+     "poly_sides": [
+      "Cleveland Guardians",
+      "Kansas City Royals"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251910CHCBOS",
+     "kalshi_sides": [
+      "Chicago C",
+      "Boston"
+     ],
+     "poly": "mlb-chc-bos-2026-09-25",
+     "poly_sides": [
+      "Chicago Cubs",
+      "Boston Red Sox"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251910ATLMIA",
+     "kalshi_sides": [
+      "Atlanta",
+      "Miami"
+     ],
+     "poly": "mlb-atl-mia-2026-09-25",
+     "poly_sides": [
+      "Atlanta Braves",
+      "Miami Marlins"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251907CINTOR",
+     "kalshi_sides": [
+      "Cincinnati",
+      "Toronto"
+     ],
+     "poly": "mlb-cin-tor-2026-09-25",
+     "poly_sides": [
+      "Cincinnati Reds",
+      "Toronto Blue Jays"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251905BALNYY",
+     "kalshi_sides": [
+      "Baltimore",
+      "New York Y"
+     ],
+     "poly": "mlb-bal-nyy-2026-09-25",
+     "poly_sides": [
+      "Baltimore Orioles",
+      "New York Yankees"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251845NYMWSH",
+     "kalshi_sides": [
+      "New York M",
+      "Washington"
+     ],
+     "poly": "mlb-nym-wsh-2026-09-25",
+     "poly_sides": [
+      "New York Mets",
+      "Washington Nationals"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251840TBPHI",
+     "kalshi_sides": [
+      "Tampa Bay",
+      "Philadelphia"
+     ],
+     "poly": "mlb-tb-phi-2026-09-25",
+     "poly_sides": [
+      "Tampa Bay Rays",
+      "Philadelphia Phillies"
+     ]
+    },
+    {
+     "kalshi": "KXMLBGAME-26SEP251840PITDET",
+     "kalshi_sides": [
+      "Pittsburgh",
+      "Detroit"
+     ],
+     "poly": "mlb-pit-det-2026-09-25",
+     "poly_sides": [
+      "Pittsburgh Pirates",
+      "Detroit Tigers"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26SJVGK",
+     "kalshi_sides": [
+      "Vegas",
+      "San Jose"
+     ],
+     "poly": "nhl-sj-las-2026-09-26",
+     "poly_sides": [
+      "Vegas Golden Knights",
+      "San Jose Sharks"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26CGYEDM",
+     "kalshi_sides": [
+      "Edmonton",
+      "Calgary"
+     ],
+     "poly": "nhl-cal-edm-2026-09-26",
+     "poly_sides": [
+      "Edmonton Oilers",
+      "Calgary Flames"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26NJNYI",
+     "kalshi_sides": [
+      "New York I",
+      "New Jersey"
+     ],
+     "poly": "nhl-nj-nyi-2026-09-26",
+     "poly_sides": [
+      "New York Islanders",
+      "New Jersey Devils"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26STLCHI",
+     "kalshi_sides": [
+      "Chicago",
+      "St. Louis"
+     ],
+     "poly": "nhl-stl-chi-2026-09-26",
+     "poly_sides": [
+      "Chicago Blackhawks",
+      "St. Louis Blues"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26SEAVAN",
+     "kalshi_sides": [
+      "Vancouver",
+      "Seattle"
+     ],
+     "poly": "nhl-sea-van-2026-09-26",
+     "poly_sides": [
+      "Vancouver Canucks",
+      "Seattle Kraken"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26CBJDET",
+     "kalshi_sides": [
+      "Detroit",
+      "Columbus"
+     ],
+     "poly": "nhl-cbj-det-2026-09-26",
+     "poly_sides": [
+      "Detroit Red Wings",
+      "Columbus Blue Jackets"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26TBFLA",
+     "kalshi_sides": [
+      "Florida",
+      "Tampa Bay"
+     ],
+     "poly": "nhl-tb-fla-2026-09-26",
+     "poly_sides": [
+      "Florida Panthers",
+      "Tampa Bay Lightning"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26WSHPHI",
+     "kalshi_sides": [
+      "Philadelphia",
+      "Washington"
+     ],
+     "poly": "nhl-wsh-phi-2026-09-26",
+     "poly_sides": [
+      "Philadelphia Flyers",
+      "Washington Capitals"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26COLUTA",
+     "kalshi_sides": [
+      "Utah",
+      "Colorado"
+     ],
+     "poly": "nhl-col-utah-2026-09-26",
+     "poly_sides": [
+      "Utah Mammoth",
+      "Colorado Avalanche"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26ANALA",
+     "kalshi_sides": [
+      "Los Angeles",
+      "Anaheim"
+     ],
+     "poly": "nhl-ana-lak-2026-09-26",
+     "poly_sides": [
+      "Los Angeles Kings",
+      "Anaheim Ducks"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26PITBUF",
+     "kalshi_sides": [
+      "Buffalo",
+      "Pittsburgh"
+     ],
+     "poly": "nhl-pit-buf-2026-09-26",
+     "poly_sides": [
+      "Buffalo Sabres",
+      "Pittsburgh Penguins"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP26CARNSH",
+     "kalshi_sides": [
+      "Nashville",
+      "Carolina"
+     ],
+     "poly": "nhl-car-nsh-2026-09-26",
+     "poly_sides": [
+      "Nashville Predators",
+      "Carolina Hurricanes"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP25WPGCOL",
+     "kalshi_sides": [
+      "Colorado",
+      "Winnipeg"
+     ],
+     "poly": "nhl-wpg-col-2026-09-25",
+     "poly_sides": [
+      "Colorado Avalanche",
+      "Winnipeg Jets"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP25DALMIN",
+     "kalshi_sides": [
+      "Minnesota",
+      "Dallas"
+     ],
+     "poly": "nhl-dal-min-2026-09-25",
+     "poly_sides": [
+      "Minnesota Wild",
+      "Dallas Stars"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP25NYRNYI",
+     "kalshi_sides": [
+      "New York I",
+      "New York R"
+     ],
+     "poly": "nhl-nyr-nyi-2026-09-25",
+     "poly_sides": [
+      "New York Islanders",
+      "New York Rangers"
+     ]
+    },
+    {
+     "kalshi": "KXNHLGAME-26SEP25BOSWSH",
+     "kalshi_sides": [
+      "Washington",
+      "Boston"
+     ],
+     "poly": "nhl-bos-wsh-2026-09-25",
+     "poly_sides": [
+      "Washington Capitals",
+      "Boston Bruins"
+     ]
+    },
+    {
+     "kalshi": "KXATPMATCH-26SEP25VACHAR",
+     "kalshi_sides": [
+      "Valentin Vacherot",
+      "Lloyd Harris"
+     ],
+     "poly": "atp-vachero-harri-2026-09-25",
+     "poly_sides": [
+      "Valentin Vacherot",
+      "Lloyd Harris"
+     ]
+    },
+    {
+     "kalshi": "KXATPMATCH-26SEP25DAMHUR",
+     "kalshi_sides": [
+      "Martin Damm Jr",
+      "Hubert Hurkacz"
+     ],
+     "poly": "atp-damm-hurkacz-2026-09-25",
+     "poly_sides": [
+      "Martin Damm",
+      "Hubert Hurkacz"
+     ]
+    },
+    {
+     "kalshi": "KXATPMATCH-26SEP25CERDAV",
+     "kalshi_sides": [
+      "Juan Manuel Cerundolo",
+      "Alejandro Davidovich Fokina"
+     ],
+     "poly": "atp-cerund-fokina-2026-09-25",
+     "poly_sides": [
+      "Juan Manuel Cerundolo",
+      "Alejandro Davidovich Fokina"
+     ]
+    },
+    {
+     "kalshi": "KXATPMATCH-26SEP25MEDROY",
+     "kalshi_sides": [
+      "Daniil Medvedev",
+      "Valentin Royer"
+     ],
+     "poly": "atp-medvede-royer-2026-09-25",
+     "poly_sides": [
+      "Daniil Medvedev",
+      "Valentin Royer"
+     ]
+    },
+    {
+     "kalshi": "KXWTAMATCH-26SEP25SAKGIB",
+     "kalshi_sides": [
+      "Maria Sakkari",
+      "Talia Gibson"
+     ],
+     "poly": "wta-sakkari-gibson-2026-09-25",
+     "poly_sides": [
+      "Maria Sakkari",
+      "Talia Gibson"
+     ]
+    },
+    {
+     "kalshi": "KXWTAMATCH-26SEP25PREKOR",
+     "kalshi_sides": [
+      "Taylah Preston",
+      "Alina Korneeva"
+     ],
+     "poly": "wta-preston-korneev-2026-09-25",
+     "poly_sides": [
+      "Taylah Preston",
+      "Alina Korneeva"
+     ]
+    },
+    {
+     "kalshi": "KXWTAMATCH-26SEP24VOLBIR",
+     "kalshi_sides": [
+      "Katie Volynets",
+      "Kimberly Birrell"
+     ],
+     "poly": "wta-volynet-birrell-2026-09-24",
+     "poly_sides": [
+      "Katie Volynets",
+      "Kimberly Birrell"
+     ]
+    },
+    {
+     "kalshi": "KXWTAMATCH-26SEP24TARJOI",
+     "kalshi_sides": [
+      "Lanlana Tararudee",
+      "Maya Joint"
+     ],
+     "poly": "wta-tararud-joint-2026-09-24",
+     "poly_sides": [
+      "Lanlana Tararudee",
+      "Maya Joint"
+     ]
+    }
+   ],
+   "rejected": []
+  },
+  "history": {
+   "KXNFLGAME": {
+    "settled_games": 408,
+    "drawn": 408,
+    "matched": 376,
+    "reasons": {
+     "ok": 379,
+     "no Polymarket game": 29,
+     "no reliable start time": 3
+    }
+   },
+   "KXNCAAFGAME": {
+    "settled_games": 1384,
+    "drawn": 700,
+    "matched": 132,
+    "reasons": {
+     "no Polymarket game": 568,
+     "ok": 132
+    }
+   },
+   "KXMLBGAME": {
+    "settled_games": 4569,
+    "drawn": 700,
+    "matched": 652,
+    "reasons": {
+     "ok": 655,
+     "no Polymarket game": 45,
+     "no reliable start time": 3
+    }
+   },
+   "KXNBAGAME": {
+    "settled_games": 1446,
+    "drawn": 700,
+    "matched": 653,
+    "reasons": {
+     "ok": 654,
+     "no Polymarket game": 46,
+     "venues settled differently or 50/50": 1
+    }
+   },
+   "KXNHLGAME": {
+    "settled_games": 1567,
+    "drawn": 700,
+    "matched": 457,
+    "reasons": {
+     "ok": 457,
+     "no Polymarket game": 242,
+     "several Polymarket games fit (doubleheader?)": 1
+    }
+   },
+   "KXWNBAGAME": {
+    "settled_games": 635,
+    "drawn": 635,
+    "matched": 253,
+    "reasons": {
+     "no Polymarket game": 382,
+     "ok": 253
+    }
+   },
+   "KXNCAAMBGAME": {
+    "settled_games": 5269,
+    "drawn": 700,
+    "matched": 59,
+    "reasons": {
+     "no Polymarket game": 641,
+     "ok": 59
+    }
+   },
+   "KXATPMATCH": {
+    "settled_games": 2105,
+    "drawn": 700,
+    "matched": 371,
+    "reasons": {
+     "ok": 424,
+     "no Polymarket game": 276,
+     "no reliable start time": 53
+    }
+   },
+   "KXWTAMATCH": {
+    "settled_games": 2175,
+    "drawn": 700,
+    "matched": 381,
+    "reasons": {
+     "ok": 473,
+     "no reliable start time": 92,
+     "no Polymarket game": 227
+    }
+   }
+  },
+  "rules": "league + ET date + both participants; each Kalshi outcome maps to exactly one Polymarket outcome, by code or name, and at least one side confirmed by name; doubleheaders need equal start times; games the venues settled differently or 50/50 are dropped.",
+  "precision": {
+   "live_pairs_matched": 321,
+   "live_rejected_ambiguous": 0,
+   "history_1h_quotes": 3204,
+   "history_1h_gap_over_15c": 2,
+   "history_1h_gap_over_15c_examples": [
+    {
+     "game": "KXNHLGAME-25SEP27DALCOL",
+     "slug": "nhl-dal-col-2025-09-27",
+     "p_poly": 0.55,
+     "k_mid": 0.385,
+     "k_spread": 0.13
+    },
+    {
+     "game": "KXWNBAGAME-26APR30DALIND",
+     "slug": "wnba-dal-ind-2026-04-30",
+     "p_poly": 0.455,
+     "k_mid": 0.30000000000000004,
+     "k_spread": 0.03999999999999998
+    }
+   ],
+   "note": "A wrong match (other game or swapped teams) shows up as a large price gap; games whose venues settled differently are counted in matcher.history.reasons."
+  }
+ },
+ "sample": {
+  "window": [
+   "2025-04-01",
+   "2026-09-22"
+  ],
+  "per_league_cap": 700,
+  "seed": 20260925,
+  "games": 3334,
+  "days": 504,
+  "first_start": "2025-04-15T23:30:00+00:00",
+  "last_start": "2026-09-23T02:10:00+00:00",
+  "games_by_league": {
+   "nfl": 376,
+   "cfb": 132,
+   "mlb": 652,
+   "nba": 653,
+   "nhl": 457,
+   "wnba": 253,
+   "cbb": 59,
+   "atp": 371,
+   "wta": 381
+  },
+  "quotes_by_horizon": {
+   "24h": 2404,
+   "6h": 3139,
+   "1h": 3204
+  },
+  "skipped": {
+   "24h_missing_quote": 930,
+   "6h_missing_quote": 195,
+   "1h_missing_quote": 130
+  }
+ },
+ "brier": {
+  "1h": {
+   "atp": {
+    "games": 342,
+    "brier_kalshi_mid": 0.222,
+    "brier_polymarket": 0.2223,
+    "brier_average": 0.2221,
+    "kalshi_minus_poly": -0.00024,
+    "t_date": -0.49,
+    "median_abs_gap": 0.01,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "cbb": {
+    "games": 57,
+    "brier_kalshi_mid": 0.1646,
+    "brier_polymarket": 0.1661,
+    "brier_average": 0.1653,
+    "kalshi_minus_poly": -0.00144,
+    "t_date": -1.09,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0175,
+    "median_kalshi_spread": 0.01
+   },
+   "cfb": {
+    "games": 127,
+    "brier_kalshi_mid": 0.1487,
+    "brier_polymarket": 0.149,
+    "brier_average": 0.1488,
+    "kalshi_minus_poly": -0.00036,
+    "t_date": -0.36,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0157,
+    "median_kalshi_spread": 0.01
+   },
+   "mlb": {
+    "games": 631,
+    "brier_kalshi_mid": 0.2439,
+    "brier_polymarket": 0.2436,
+    "brier_average": 0.2437,
+    "kalshi_minus_poly": 0.0003,
+    "t_date": 1.08,
+    "median_abs_gap": 0.0,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "nba": {
+    "games": 635,
+    "brier_kalshi_mid": 0.2059,
+    "brier_polymarket": 0.2066,
+    "brier_average": 0.2062,
+    "kalshi_minus_poly": -0.00068,
+    "t_date": -1.24,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0142,
+    "median_kalshi_spread": 0.01
+   },
+   "nfl": {
+    "games": 374,
+    "brier_kalshi_mid": 0.2218,
+    "brier_polymarket": 0.2223,
+    "brier_average": 0.222,
+    "kalshi_minus_poly": -0.00047,
+    "t_date": -0.71,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0053,
+    "median_kalshi_spread": 0.01
+   },
+   "nhl": {
+    "games": 434,
+    "brier_kalshi_mid": 0.2423,
+    "brier_polymarket": 0.2431,
+    "brier_average": 0.2427,
+    "kalshi_minus_poly": -0.00073,
+    "t_date": -0.96,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0138,
+    "median_kalshi_spread": 0.01
+   },
+   "wnba": {
+    "games": 250,
+    "brier_kalshi_mid": 0.1929,
+    "brier_polymarket": 0.1925,
+    "brier_average": 0.1926,
+    "kalshi_minus_poly": 0.0004,
+    "t_date": 0.39,
+    "median_abs_gap": 0.01,
+    "share_gap_over_5c": 0.012,
+    "median_kalshi_spread": 0.01
+   },
+   "wta": {
+    "games": 354,
+    "brier_kalshi_mid": 0.1969,
+    "brier_polymarket": 0.1967,
+    "brier_average": 0.1968,
+    "kalshi_minus_poly": 0.00015,
+    "t_date": 0.32,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "ALL": {
+    "games": 3204,
+    "brier_kalshi_mid": 0.2169,
+    "brier_polymarket": 0.2172,
+    "brier_average": 0.217,
+    "kalshi_minus_poly": -0.00025,
+    "t_date": -1.18,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0072,
+    "median_kalshi_spread": 0.01
+   }
+  },
+  "6h": {
+   "atp": {
+    "games": 338,
+    "brier_kalshi_mid": 0.222,
+    "brier_polymarket": 0.2218,
+    "brier_average": 0.2219,
+    "kalshi_minus_poly": 0.00014,
+    "t_date": 0.26,
+    "median_abs_gap": 0.01,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "cbb": {
+    "games": 56,
+    "brier_kalshi_mid": 0.1648,
+    "brier_polymarket": 0.1635,
+    "brier_average": 0.1641,
+    "kalshi_minus_poly": 0.00127,
+    "t_date": 1.02,
+    "median_abs_gap": 0.0068,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "cfb": {
+    "games": 132,
+    "brier_kalshi_mid": 0.1438,
+    "brier_polymarket": 0.1428,
+    "brier_average": 0.1433,
+    "kalshi_minus_poly": 0.00094,
+    "t_date": 1.47,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "mlb": {
+    "games": 575,
+    "brier_kalshi_mid": 0.244,
+    "brier_polymarket": 0.2433,
+    "brier_average": 0.2436,
+    "kalshi_minus_poly": 0.00077,
+    "t_date": 1.51,
+    "median_abs_gap": 0.0035,
+    "share_gap_over_5c": 0.0017,
+    "median_kalshi_spread": 0.01
+   },
+   "nba": {
+    "games": 635,
+    "brier_kalshi_mid": 0.2078,
+    "brier_polymarket": 0.2082,
+    "brier_average": 0.2079,
+    "kalshi_minus_poly": -0.00034,
+    "t_date": -0.74,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.011,
+    "median_kalshi_spread": 0.01
+   },
+   "nfl": {
+    "games": 372,
+    "brier_kalshi_mid": 0.2209,
+    "brier_polymarket": 0.2214,
+    "brier_average": 0.2211,
+    "kalshi_minus_poly": -0.0005,
+    "t_date": -1.15,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "nhl": {
+    "games": 434,
+    "brier_kalshi_mid": 0.2425,
+    "brier_polymarket": 0.243,
+    "brier_average": 0.2426,
+    "kalshi_minus_poly": -0.0004,
+    "t_date": -0.53,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0184,
+    "median_kalshi_spread": 0.01
+   },
+   "wnba": {
+    "games": 249,
+    "brier_kalshi_mid": 0.1912,
+    "brier_polymarket": 0.1919,
+    "brier_average": 0.1915,
+    "kalshi_minus_poly": -0.0007,
+    "t_date": -1.36,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "wta": {
+    "games": 348,
+    "brier_kalshi_mid": 0.1961,
+    "brier_polymarket": 0.1965,
+    "brier_average": 0.1963,
+    "kalshi_minus_poly": -0.00042,
+    "t_date": -0.91,
+    "median_abs_gap": 0.01,
+    "share_gap_over_5c": 0.0,
+    "median_kalshi_spread": 0.01
+   },
+   "ALL": {
+    "games": 3139,
+    "brier_kalshi_mid": 0.2162,
+    "brier_polymarket": 0.2163,
+    "brier_average": 0.2162,
+    "kalshi_minus_poly": -7e-05,
+    "t_date": -0.35,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0051,
+    "median_kalshi_spread": 0.01
+   }
+  },
+  "24h": {
+   "atp": {
+    "games": 111,
+    "brier_kalshi_mid": 0.2118,
+    "brier_polymarket": 0.2088,
+    "brier_average": 0.2102,
+    "kalshi_minus_poly": 0.00299,
+    "t_date": 1.55,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.018,
+    "median_kalshi_spread": 0.01
+   },
+   "cbb": {
+    "games": 56,
+    "brier_kalshi_mid": 0.1583,
+    "brier_polymarket": 0.1677,
+    "brier_average": 0.1616,
+    "kalshi_minus_poly": -0.00937,
+    "t_date": -1.23,
+    "median_abs_gap": 0.015,
+    "share_gap_over_5c": 0.1429,
+    "median_kalshi_spread": 0.03
+   },
+   "cfb": {
+    "games": 127,
+    "brier_kalshi_mid": 0.1454,
+    "brier_polymarket": 0.145,
+    "brier_average": 0.1452,
+    "kalshi_minus_poly": 0.00038,
+    "t_date": 0.59,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0157,
+    "median_kalshi_spread": 0.01
+   },
+   "mlb": {
+    "games": 342,
+    "brier_kalshi_mid": 0.2433,
+    "brier_polymarket": 0.2433,
+    "brier_average": 0.2432,
+    "kalshi_minus_poly": -1e-05,
+    "t_date": -0.01,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0029,
+    "median_kalshi_spread": 0.01
+   },
+   "nba": {
+    "games": 627,
+    "brier_kalshi_mid": 0.2104,
+    "brier_polymarket": 0.2108,
+    "brier_average": 0.2105,
+    "kalshi_minus_poly": -0.00044,
+    "t_date": -0.47,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0319,
+    "median_kalshi_spread": 0.01
+   },
+   "nfl": {
+    "games": 371,
+    "brier_kalshi_mid": 0.2211,
+    "brier_polymarket": 0.2207,
+    "brier_average": 0.2209,
+    "kalshi_minus_poly": 0.00039,
+    "t_date": 1.0,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0027,
+    "median_kalshi_spread": 0.01
+   },
+   "nhl": {
+    "games": 422,
+    "brier_kalshi_mid": 0.2462,
+    "brier_polymarket": 0.2464,
+    "brier_average": 0.2463,
+    "kalshi_minus_poly": -0.00026,
+    "t_date": -0.51,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0095,
+    "median_kalshi_spread": 0.01
+   },
+   "wnba": {
+    "games": 245,
+    "brier_kalshi_mid": 0.1928,
+    "brier_polymarket": 0.1906,
+    "brier_average": 0.1914,
+    "kalshi_minus_poly": 0.00222,
+    "t_date": 1.56,
+    "median_abs_gap": 0.01,
+    "share_gap_over_5c": 0.0367,
+    "median_kalshi_spread": 0.01
+   },
+   "wta": {
+    "games": 103,
+    "brier_kalshi_mid": 0.1718,
+    "brier_polymarket": 0.175,
+    "brier_average": 0.1732,
+    "kalshi_minus_poly": -0.00321,
+    "t_date": -1.66,
+    "median_abs_gap": 0.01,
+    "share_gap_over_5c": 0.0291,
+    "median_kalshi_spread": 0.01
+   },
+   "ALL": {
+    "games": 2404,
+    "brier_kalshi_mid": 0.215,
+    "brier_polymarket": 0.215,
+    "brier_average": 0.2149,
+    "kalshi_minus_poly": -7e-05,
+    "t_date": -0.19,
+    "median_abs_gap": 0.005,
+    "share_gap_over_5c": 0.0208,
+    "median_kalshi_spread": 0.01
+   }
+  }
+ },
+ "rules": {
+  "H=1h": {
+   "ALL": {
+    "trades": 20,
+    "games": 20,
+    "days": 20,
+    "mean_pnl": -0.175,
+    "mean_gross": -0.155,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.065,
+    "mean_price": 0.505,
+    "hit_rate": 0.35,
+    "expected_win_rate": 0.485,
+    "total_pnl": -3.5,
+    "t_game": -1.76,
+    "t_date": -1.76,
+    "ci95_date_bootstrap": [
+     -0.3555,
+     0.02
+    ],
+    "worst_day": -0.66,
+    "max_drawdown": -3.35,
+    "share_yes": 0.4
+   },
+   "cbb": {
+    "trades": 1,
+    "games": 1,
+    "days": 1,
+    "mean_pnl": -0.39,
+    "mean_gross": -0.37,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.045,
+    "mean_price": 0.37,
+    "hit_rate": 0.0,
+    "expected_win_rate": 0.565,
+    "total_pnl": -0.39,
+    "t_game": null,
+    "t_date": null,
+    "ci95_date_bootstrap": [
+     -0.39,
+     -0.39
+    ],
+    "worst_day": -0.39,
+    "max_drawdown": 0.0,
+    "share_yes": 0.0
+   },
+   "cfb": {
+    "trades": 2,
+    "games": 2,
+    "days": 2,
+    "mean_pnl": -0.04,
+    "mean_gross": -0.02,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.0975,
+    "mean_price": 0.52,
+    "hit_rate": 0.5,
+    "expected_win_rate": 0.3275,
+    "total_pnl": -0.08,
+    "t_game": -0.12,
+    "t_date": -0.12,
+    "ci95_date_bootstrap": [
+     -0.36,
+     0.28
+    ],
+    "worst_day": -0.36,
+    "max_drawdown": -0.36,
+    "share_yes": 0.5
+   },
+   "nba": {
+    "trades": 8,
+    "games": 8,
+    "days": 8,
+    "mean_pnl": -0.21,
+    "mean_gross": -0.19,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.0562,
+    "mean_price": 0.565,
+    "hit_rate": 0.375,
+    "expected_win_rate": 0.4987,
+    "total_pnl": -1.68,
+    "t_game": -1.35,
+    "t_date": -1.35,
+    "ci95_date_bootstrap": [
+     -0.4625,
+     0.0925
+    ],
+    "worst_day": -0.66,
+    "max_drawdown": -1.54,
+    "share_yes": 0.5
+   },
+   "nfl": {
+    "trades": 2,
+    "games": 2,
+    "days": 2,
+    "mean_pnl": -0.49,
+    "mean_gross": -0.47,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.055,
+    "mean_price": 0.47,
+    "hit_rate": 0.0,
+    "expected_win_rate": 0.63,
+    "total_pnl": -0.98,
+    "t_game": -4.45,
+    "t_date": -4.45,
+    "ci95_date_bootstrap": [
+     -0.6,
+     -0.38
+    ],
+    "worst_day": -0.6,
+    "max_drawdown": -0.38,
+    "share_yes": 0.5
+   },
+   "nhl": {
+    "trades": 4,
+    "games": 4,
+    "days": 4,
+    "mean_pnl": -0.225,
+    "mean_gross": -0.205,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.0588,
+    "mean_price": 0.455,
+    "hit_rate": 0.25,
+    "expected_win_rate": 0.4912,
+    "total_pnl": -0.9,
+    "t_game": -0.83,
+    "t_date": -0.83,
+    "ci95_date_bootstrap": [
+     -0.51,
+     0.325
+    ],
+    "worst_day": -0.52,
+    "max_drawdown": -1.02,
+    "share_yes": 0.5
+   },
+   "wnba": {
+    "trades": 3,
+    "games": 3,
+    "days": 3,
+    "mean_pnl": 0.1767,
+    "mean_gross": 0.1967,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.0883,
+    "mean_price": 0.47,
+    "hit_rate": 0.6667,
+    "expected_win_rate": 0.4217,
+    "total_pnl": 0.53,
+    "t_game": 0.55,
+    "t_date": 0.55,
+    "ci95_date_bootstrap": [
+     -0.43,
+     0.67
+    ],
+    "worst_day": -0.43,
+    "max_drawdown": -0.43,
+    "share_yes": 0.0
+   }
+  },
+  "H=24h": {
+   "ALL": {
+    "trades": 26,
+    "games": 26,
+    "days": 25,
+    "mean_pnl": 0.0565,
+    "mean_gross": 0.0738,
+    "mean_fee": 0.0173,
+    "mean_edge_claimed": 0.0762,
+    "mean_price": 0.3492,
+    "hit_rate": 0.4231,
+    "expected_win_rate": 0.4865,
+    "total_pnl": 1.47,
+    "t_game": 0.81,
+    "t_date": 0.82,
+    "ci95_date_bootstrap": [
+     -0.0756,
+     0.1947
+    ],
+    "worst_day": -0.38,
+    "max_drawdown": -1.32,
+    "share_yes": 0.6154
+   },
+   "atp": {
+    "trades": 2,
+    "games": 2,
+    "days": 2,
+    "mean_pnl": 0.44,
+    "mean_gross": 0.46,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.035,
+    "mean_price": 0.54,
+    "hit_rate": 1.0,
+    "expected_win_rate": 0.595,
+    "total_pnl": 0.88,
+    "t_game": 5.5,
+    "t_date": 5.5,
+    "ci95_date_bootstrap": [
+     0.36,
+     0.52
+    ],
+    "worst_day": 0.36,
+    "max_drawdown": 0.0,
+    "share_yes": 1.0
+   },
+   "cbb": {
+    "trades": 6,
+    "games": 6,
+    "days": 6,
+    "mean_pnl": 0.01,
+    "mean_gross": 0.0283,
+    "mean_fee": 0.0183,
+    "mean_edge_claimed": 0.1367,
+    "mean_price": 0.305,
+    "hit_rate": 0.3333,
+    "expected_win_rate": 0.4983,
+    "total_pnl": 0.06,
+    "t_game": 0.06,
+    "t_date": 0.06,
+    "ci95_date_bootstrap": [
+     -0.2467,
+     0.3333
+    ],
+    "worst_day": -0.34,
+    "max_drawdown": -0.54,
+    "share_yes": 0.3333
+   },
+   "cfb": {
+    "trades": 2,
+    "games": 2,
+    "days": 2,
+    "mean_pnl": -0.085,
+    "mean_gross": -0.075,
+    "mean_fee": 0.01,
+    "mean_edge_claimed": 0.07,
+    "mean_price": 0.075,
+    "hit_rate": 0.0,
+    "expected_win_rate": 0.155,
+    "total_pnl": -0.17,
+    "t_game": -1.55,
+    "t_date": -1.55,
+    "ci95_date_bootstrap": [
+     -0.14,
+     -0.03
+    ],
+    "worst_day": -0.14,
+    "max_drawdown": -0.14,
+    "share_yes": 1.0
+   },
+   "mlb": {
+    "trades": 1,
+    "games": 1,
+    "days": 1,
+    "mean_pnl": 0.53,
+    "mean_gross": 0.55,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.05,
+    "mean_price": 0.45,
+    "hit_rate": 1.0,
+    "expected_win_rate": 0.52,
+    "total_pnl": 0.53,
+    "t_game": null,
+    "t_date": null,
+    "ci95_date_bootstrap": [
+     0.53,
+     0.53
+    ],
+    "worst_day": 0.53,
+    "max_drawdown": 0.0,
+    "share_yes": 1.0
+   },
+   "nba": {
+    "trades": 7,
+    "games": 7,
+    "days": 7,
+    "mean_pnl": 0.0314,
+    "mean_gross": 0.05,
+    "mean_fee": 0.0186,
+    "mean_edge_claimed": 0.0621,
+    "mean_price": 0.3786,
+    "hit_rate": 0.4286,
+    "expected_win_rate": 0.5307,
+    "total_pnl": 0.22,
+    "t_game": 0.21,
+    "t_date": 0.21,
+    "ci95_date_bootstrap": [
+     -0.24,
+     0.32
+    ],
+    "worst_day": -0.33,
+    "max_drawdown": -1.09,
+    "share_yes": 0.4286
+   },
+   "nfl": {
+    "trades": 1,
+    "games": 1,
+    "days": 1,
+    "mean_pnl": 0.41,
+    "mean_gross": 0.43,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.035,
+    "mean_price": 0.57,
+    "hit_rate": 1.0,
+    "expected_win_rate": 0.625,
+    "total_pnl": 0.41,
+    "t_game": null,
+    "t_date": null,
+    "ci95_date_bootstrap": [
+     0.41,
+     0.41
+    ],
+    "worst_day": 0.41,
+    "max_drawdown": 0.0,
+    "share_yes": 1.0
+   },
+   "wnba": {
+    "trades": 5,
+    "games": 5,
+    "days": 4,
+    "mean_pnl": -0.096,
+    "mean_gross": -0.082,
+    "mean_fee": 0.014,
+    "mean_edge_claimed": 0.072,
+    "mean_price": 0.282,
+    "hit_rate": 0.2,
+    "expected_win_rate": 0.508,
+    "total_pnl": -0.48,
+    "t_game": -0.83,
+    "t_date": -0.88,
+    "ci95_date_bootstrap": [
+     -0.3275,
+     0.0529
+    ],
+    "worst_day": -0.38,
+    "max_drawdown": -0.49,
+    "share_yes": 0.8
+   },
+   "wta": {
+    "trades": 2,
+    "games": 2,
+    "days": 2,
+    "mean_pnl": 0.01,
+    "mean_gross": 0.03,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.035,
+    "mean_price": 0.47,
+    "hit_rate": 0.5,
+    "expected_win_rate": 0.38,
+    "total_pnl": 0.02,
+    "t_game": 0.03,
+    "t_date": 0.03,
+    "ci95_date_bootstrap": [
+     -0.37,
+     0.39
+    ],
+    "worst_day": -0.37,
+    "max_drawdown": -0.37,
+    "share_yes": 0.5
+   }
+  },
+  "H=6h": {
+   "ALL": {
+    "trades": 11,
+    "games": 11,
+    "days": 10,
+    "mean_pnl": 0.1527,
+    "mean_gross": 0.1718,
+    "mean_fee": 0.0191,
+    "mean_edge_claimed": 0.0636,
+    "mean_price": 0.3736,
+    "hit_rate": 0.5455,
+    "expected_win_rate": 0.5036,
+    "total_pnl": 1.68,
+    "t_game": 1.03,
+    "t_date": 1.15,
+    "ci95_date_bootstrap": [
+     -0.1018,
+     0.401
+    ],
+    "worst_day": -0.55,
+    "max_drawdown": -0.73,
+    "share_yes": 0.3636
+   },
+   "nba": {
+    "trades": 5,
+    "games": 5,
+    "days": 5,
+    "mean_pnl": 0.176,
+    "mean_gross": 0.196,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.068,
+    "mean_price": 0.404,
+    "hit_rate": 0.6,
+    "expected_win_rate": 0.412,
+    "total_pnl": 0.88,
+    "t_game": 0.71,
+    "t_date": 0.71,
+    "ci95_date_bootstrap": [
+     -0.2547,
+     0.584
+    ],
+    "worst_day": -0.55,
+    "max_drawdown": -0.55,
+    "share_yes": 0.6
+   },
+   "nhl": {
+    "trades": 5,
+    "games": 5,
+    "days": 4,
+    "mean_pnl": 0.168,
+    "mean_gross": 0.188,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.066,
+    "mean_price": 0.412,
+    "hit_rate": 0.6,
+    "expected_win_rate": 0.51,
+    "total_pnl": 0.84,
+    "t_game": 0.7,
+    "t_date": 0.89,
+    "ci95_date_bootstrap": [
+     -0.165,
+     0.5625
+    ],
+    "worst_day": -0.4,
+    "max_drawdown": -0.4,
+    "share_yes": 0.2
+   },
+   "wta": {
+    "trades": 1,
+    "games": 1,
+    "days": 1,
+    "mean_pnl": -0.04,
+    "mean_gross": -0.03,
+    "mean_fee": 0.01,
+    "mean_edge_claimed": 0.03,
+    "mean_price": 0.03,
+    "hit_rate": 0.0,
+    "expected_win_rate": 0.93,
+    "total_pnl": -0.04,
+    "t_game": null,
+    "t_date": null,
+    "ci95_date_bootstrap": [
+     -0.04,
+     -0.04
+    ],
+    "worst_day": -0.04,
+    "max_drawdown": 0.0,
+    "share_yes": 0.0
+   }
+  },
+  "first crossing": {
+   "ALL": {
+    "trades": 202,
+    "games": 202,
+    "days": 129,
+    "mean_pnl": -0.0149,
+    "mean_gross": 0.0036,
+    "mean_fee": 0.0185,
+    "mean_edge_claimed": 0.0924,
+    "mean_price": 0.3826,
+    "hit_rate": 0.3861,
+    "expected_win_rate": 0.5029,
+    "total_pnl": -3.01,
+    "t_game": -0.48,
+    "t_date": -0.52,
+    "ci95_date_bootstrap": [
+     -0.0721,
+     0.037
+    ],
+    "worst_day": -1.37,
+    "max_drawdown": -7.47,
+    "share_yes": 0.4307
+   },
+   "atp": {
+    "trades": 34,
+    "games": 34,
+    "days": 23,
+    "mean_pnl": 0.0182,
+    "mean_gross": 0.0374,
+    "mean_fee": 0.0191,
+    "mean_edge_claimed": 0.1251,
+    "mean_price": 0.4038,
+    "hit_rate": 0.4412,
+    "expected_win_rate": 0.4407,
+    "total_pnl": 0.62,
+    "t_game": 0.22,
+    "t_date": 0.21,
+    "ci95_date_bootstrap": [
+     -0.1495,
+     0.1819
+    ],
+    "worst_day": -1.37,
+    "max_drawdown": -1.85,
+    "share_yes": 0.5
+   },
+   "cbb": {
+    "trades": 16,
+    "games": 16,
+    "days": 15,
+    "mean_pnl": 0.0262,
+    "mean_gross": 0.0431,
+    "mean_fee": 0.0169,
+    "mean_edge_claimed": 0.0777,
+    "mean_price": 0.3944,
+    "hit_rate": 0.4375,
+    "expected_win_rate": 0.4892,
+    "total_pnl": 0.42,
+    "t_game": 0.28,
+    "t_date": 0.33,
+    "ci95_date_bootstrap": [
+     -0.1187,
+     0.1838
+    ],
+    "worst_day": -0.39,
+    "max_drawdown": -0.8,
+    "share_yes": 0.3125
+   },
+   "cfb": {
+    "trades": 7,
+    "games": 7,
+    "days": 5,
+    "mean_pnl": 0.0171,
+    "mean_gross": 0.0329,
+    "mean_fee": 0.0157,
+    "mean_edge_claimed": 0.0844,
+    "mean_price": 0.2529,
+    "hit_rate": 0.2857,
+    "expected_win_rate": 0.5185,
+    "total_pnl": 0.12,
+    "t_game": 0.12,
+    "t_date": 0.14,
+    "ci95_date_bootstrap": [
+     -0.258,
+     0.1912
+    ],
+    "worst_day": -0.36,
+    "max_drawdown": -0.46,
+    "share_yes": 0.7143
+   },
+   "mlb": {
+    "trades": 5,
+    "games": 5,
+    "days": 4,
+    "mean_pnl": 0.222,
+    "mean_gross": 0.24,
+    "mean_fee": 0.018,
+    "mean_edge_claimed": 0.101,
+    "mean_price": 0.36,
+    "hit_rate": 0.6,
+    "expected_win_rate": 0.517,
+    "total_pnl": 1.11,
+    "t_game": 1.07,
+    "t_date": 1.45,
+    "ci95_date_bootstrap": [
+     -0.0025,
+     0.55
+    ],
+    "worst_day": -0.18,
+    "max_drawdown": -0.18,
+    "share_yes": 0.4
+   },
+   "nba": {
+    "trades": 48,
+    "games": 48,
+    "days": 40,
+    "mean_pnl": -0.0538,
+    "mean_gross": -0.0344,
+    "mean_fee": 0.0194,
+    "mean_edge_claimed": 0.0686,
+    "mean_price": 0.451,
+    "hit_rate": 0.4167,
+    "expected_win_rate": 0.5122,
+    "total_pnl": -2.58,
+    "t_game": -0.86,
+    "t_date": -0.91,
+    "ci95_date_bootstrap": [
+     -0.1646,
+     0.0689
+    ],
+    "worst_day": -0.88,
+    "max_drawdown": -3.29,
+    "share_yes": 0.4583
+   },
+   "nfl": {
+    "trades": 5,
+    "games": 5,
+    "days": 4,
+    "mean_pnl": -0.016,
+    "mean_gross": 0.004,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.06,
+    "mean_price": 0.396,
+    "hit_rate": 0.4,
+    "expected_win_rate": 0.644,
+    "total_pnl": -0.08,
+    "t_game": -0.07,
+    "t_date": -0.06,
+    "ci95_date_bootstrap": [
+     -0.3954,
+     0.55
+    ],
+    "worst_day": -0.6,
+    "max_drawdown": -1.18,
+    "share_yes": 0.4
+   },
+   "nhl": {
+    "trades": 20,
+    "games": 20,
+    "days": 11,
+    "mean_pnl": -0.134,
+    "mean_gross": -0.114,
+    "mean_fee": 0.02,
+    "mean_edge_claimed": 0.0743,
+    "mean_price": 0.414,
+    "hit_rate": 0.3,
+    "expected_win_rate": 0.5132,
+    "total_pnl": -2.68,
+    "t_game": -1.3,
+    "t_date": -1.76,
+    "ci95_date_bootstrap": [
+     -0.275,
+     0.0061
+    ],
+    "worst_day": -1.16,
+    "max_drawdown": -2.62,
+    "share_yes": 0.45
+   },
+   "wnba": {
+    "trades": 20,
+    "games": 20,
+    "days": 17,
+    "mean_pnl": 0.1,
+    "mean_gross": 0.118,
+    "mean_fee": 0.018,
+    "mean_edge_claimed": 0.0653,
+    "mean_price": 0.332,
+    "hit_rate": 0.45,
+    "expected_win_rate": 0.4822,
+    "total_pnl": 2.0,
+    "t_game": 0.96,
+    "t_date": 1.0,
+    "ci95_date_bootstrap": [
+     -0.087,
+     0.3024
+    ],
+    "worst_day": -0.65,
+    "max_drawdown": -0.98,
+    "share_yes": 0.5
+   },
+   "wta": {
+    "trades": 47,
+    "games": 47,
+    "days": 32,
+    "mean_pnl": -0.0413,
+    "mean_gross": -0.0238,
+    "mean_fee": 0.0174,
+    "mean_edge_claimed": 0.1208,
+    "mean_price": 0.3217,
+    "hit_rate": 0.2979,
+    "expected_win_rate": 0.5285,
+    "total_pnl": -1.94,
+    "t_game": -0.69,
+    "t_date": -0.76,
+    "ci95_date_bootstrap": [
+     -0.1425,
+     0.0636
+    ],
+    "worst_day": -0.58,
+    "max_drawdown": -4.17,
+    "share_yes": 0.3191
+   }
+  }
+ },
+ "sensitivity_not_selectable": {
+  "first_crossing_actual_fee_100_lots": {
+   "trades": 202,
+   "games": 202,
+   "days": 129,
+   "mean_pnl": -0.0103,
+   "mean_gross": 0.0036,
+   "mean_fee": 0.0139,
+   "mean_edge_claimed": 0.0924,
+   "mean_price": 0.3826,
+   "hit_rate": 0.3861,
+   "expected_win_rate": 0.5029,
+   "total_pnl": -2.08,
+   "t_game": -0.33,
+   "t_date": -0.36,
+   "ci95_date_bootstrap": [
+    -0.0676,
+    0.0416
+   ],
+   "worst_day": -1.36,
+   "max_drawdown": -6.97,
+   "share_yes": 0.4307
+  },
+  "first_crossing_first_half": {
+   "trades": 88,
+   "games": 88,
+   "days": 67,
+   "mean_pnl": 0.0159,
+   "mean_gross": 0.0345,
+   "mean_fee": 0.0186,
+   "mean_edge_claimed": 0.0687,
+   "mean_price": 0.4086,
+   "hit_rate": 0.4432,
+   "expected_win_rate": 0.5114,
+   "total_pnl": 1.4,
+   "t_game": 0.34,
+   "t_date": 0.4,
+   "ci95_date_bootstrap": [
+    -0.0631,
+    0.0954
+   ],
+   "worst_day": -0.88,
+   "max_drawdown": -1.82,
+   "share_yes": 0.4205
+  },
+  "first_crossing_second_half": {
+   "trades": 114,
+   "games": 114,
+   "days": 62,
+   "mean_pnl": -0.0387,
+   "mean_gross": -0.0204,
+   "mean_fee": 0.0183,
+   "mean_edge_claimed": 0.1106,
+   "mean_price": 0.3625,
+   "hit_rate": 0.3421,
+   "expected_win_rate": 0.4963,
+   "total_pnl": -4.41,
+   "t_game": -0.94,
+   "t_date": -0.95,
+   "ci95_date_bootstrap": [
+    -0.119,
+    0.0382
+   ],
+   "worst_day": -1.37,
+   "max_drawdown": -6.12,
+   "share_yes": 0.4386
+  },
+  "first_crossing_by_edge": {
+   "3-5c": {
+    "trades": 87,
+    "games": 87,
+    "days": 74,
+    "mean_pnl": -0.0356,
+    "mean_gross": -0.0176,
+    "mean_fee": 0.018,
+    "mean_edge_claimed": 0.0385,
+    "mean_price": 0.4084,
+    "hit_rate": 0.3908,
+    "expected_win_rate": 0.5227,
+    "total_pnl": -3.1,
+    "t_game": -0.78,
+    "t_date": -0.81,
+    "ci95_date_bootstrap": [
+     -0.1207,
+     0.0484
+    ],
+    "worst_day": -1.37,
+    "max_drawdown": -6.49,
+    "share_yes": 0.3793
+   },
+   "5-10c": {
+    "trades": 66,
+    "games": 66,
+    "days": 57,
+    "mean_pnl": 0.0194,
+    "mean_gross": 0.0389,
+    "mean_fee": 0.0195,
+    "mean_edge_claimed": 0.0717,
+    "mean_price": 0.4308,
+    "hit_rate": 0.4697,
+    "expected_win_rate": 0.489,
+    "total_pnl": 1.28,
+    "t_game": 0.34,
+    "t_date": 0.38,
+    "ci95_date_bootstrap": [
+     -0.0772,
+     0.1202
+    ],
+    "worst_day": -0.81,
+    "max_drawdown": -1.96,
+    "share_yes": 0.5152
+   },
+   "10c+": {
+    "trades": 49,
+    "games": 49,
+    "days": 39,
+    "mean_pnl": -0.0243,
+    "mean_gross": -0.0065,
+    "mean_fee": 0.0178,
+    "mean_edge_claimed": 0.2158,
+    "mean_price": 0.2718,
+    "hit_rate": 0.2653,
+    "expected_win_rate": 0.4864,
+    "total_pnl": -1.19,
+    "t_game": -0.39,
+    "t_date": -0.4,
+    "ci95_date_bootstrap": [
+     -0.142,
+     0.0959
+    ],
+    "worst_day": -0.8,
+    "max_drawdown": -3.5,
+    "share_yes": 0.4082
+   }
+  }
+ },
+ "perps": {
+  "prod": {
+   "markets": 25,
+   "active": 22,
+   "asset_classes": {
+    "Crypto": 18,
+    "Metals": 4
+   },
+   "top_by_24h_notional": [
+    {
+     "ticker": "KXBTCPERP",
+     "vol24_usd": 710246538,
+     "open_interest_usd": 9650481,
+     "leverage_estimate": 6.3857
+    },
+    {
+     "ticker": "KXETHPERP",
+     "vol24_usd": 666313585,
+     "open_interest_usd": 4534472,
+     "leverage_estimate": 4.8743
+    },
+    {
+     "ticker": "KXGOLDPERP",
+     "vol24_usd": 51792550,
+     "open_interest_usd": 4169466,
+     "leverage_estimate": 15.2735
+    },
+    {
+     "ticker": "KXSILVERPERP",
+     "vol24_usd": 26447598,
+     "open_interest_usd": 1012897,
+     "leverage_estimate": 8.3012
+    },
+    {
+     "ticker": "KXNEARPERP",
+     "vol24_usd": 22908477,
+     "open_interest_usd": 818651,
+     "leverage_estimate": 2.2289
+    },
+    {
+     "ticker": "KXXRPPERP",
+     "vol24_usd": 22298649,
+     "open_interest_usd": 1805643,
+     "leverage_estimate": 2.8833
+    },
+    {
+     "ticker": "KXSOLPERP",
+     "vol24_usd": 8138481,
+     "open_interest_usd": 1631510,
+     "leverage_estimate": 3.0994
+    },
+    {
+     "ticker": "KXLTCPERP",
+     "vol24_usd": 6752643,
+     "open_interest_usd": 638271,
+     "leverage_estimate": 3.9383
+    }
+   ]
+  },
+  "demo": {
+   "markets": 45,
+   "active": 41,
+   "asset_classes": {
+    "Crypto": 23,
+    "Metals": 6,
+    "Equities": 3,
+    "FX": 5,
+    "GPU": 1,
+    "Indices": 1,
+    "Energy": 2
+   },
+   "top_by_24h_notional": [
+    {
+     "ticker": "KXSOLPERP1",
+     "vol24_usd": 19619930,
+     "open_interest_usd": 972440,
+     "leverage_estimate": 3.0994
+    },
+    {
+     "ticker": "KXBTCPERP1",
+     "vol24_usd": 15562815,
+     "open_interest_usd": 10515533,
+     "leverage_estimate": 6.3857
+    },
+    {
+     "ticker": "KXETHPERP1",
+     "vol24_usd": 4407300,
+     "open_interest_usd": 181769,
+     "leverage_estimate": 4.8743
+    },
+    {
+     "ticker": "KXXRPPERP1",
+     "vol24_usd": 1858253,
+     "open_interest_usd": 195400,
+     "leverage_estimate": 2.8833
+    },
+    {
+     "ticker": "KXTTFPERP1",
+     "vol24_usd": 475549,
+     "open_interest_usd": 17532,
+     "leverage_estimate": 3.6226
+    },
+    {
+     "ticker": "KXCOPPERPERP1",
+     "vol24_usd": 345380,
+     "open_interest_usd": 11176,
+     "leverage_estimate": 7.8507
+    },
+    {
+     "ticker": "KXCADUSDPERP1",
+     "vol24_usd": 333831,
+     "open_interest_usd": 14812,
+     "leverage_estimate": 40.3743
+    },
+    {
+     "ticker": "KXJPYUSDPERP1",
+     "vol24_usd": 304090,
+     "open_interest_usd": 37875,
+     "leverage_estimate": 26.2131
+    }
+   ]
+  },
+  "finding": "Yes. Kalshi lists perpetual futures through a separate margin API (/trade-api/v2/margin, hosts external-api.kalshi.com and external-api.demo.kalshi.co): 22 active on production (Crypto 18, Metals 4), led by BTC and ETH, and 41 on demo (also FX, equities, energy). Trading needs a separate margin account that each user must apply for (production is rolling out member by member); the perps fee schedule and funding endpoints need authentication. Our earlier perps campaign (Sept 2026, see README History) lost money after fees, and no strategy in the lab has passed on a perps venue, so nothing trades perps yet."
+ }
+}

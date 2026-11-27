@@ -1,0 +1,52 @@
+# The Claude Code GitHub App, on demand only (owner, 2026-11-14, docs/decisions/LEDGER.md). It runs when a person or a
+# session writes `@claude` in an issue comment or a PR review comment, and never on its own: no issue, review or
+# pull_request trigger, and no review-on-every-push workflow (AGENTS.md rule 3, "review happens once"). How to use it:
+# docs/architecture/pipeline.md "The Claude workflow".
+#
+# The model runs on the owner's Claude subscription token (secret CLAUDE_CODE_OAUTH_TOKEN), so it shares that
+# subscription's limits with every interactive session. The action only answers commenters with write access to the
+# repo (its default permission check; bots are refused unless listed in `allowed_bots`, which this file does not set),
+# and the `if:` below skips bot comments before a runner starts. Writes go through the Claude GitHub App's own token
+# (exchanged with id-token: write); the rulesets still hold develop and main, so it can open a branch or a PR and
+# comment, never merge.
+#
+# One run per issue or PR at a time: a second mention waits for the first (concurrency below), so mentions cannot
+# stack. Hosted ARM runner, never the self-hosted pools (ADR 0021: a job holding a write-capable token stays off them).
+# Like every issue_comment workflow it runs from the default branch, so it works only once it has reached main.
+name: claude
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: read    # lets it read CI results on a PR
+  id-token: write  # the OIDC exchange for the Claude GitHub App token
+
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    if: >-
+      ${{ contains(github.event.comment.body, '@claude')
+          && github.event.comment.user.type != 'Bot' }}
+    runs-on: ubuntu-24.04-arm   # ADR 0021: off x64; a write-capable token, so never the self-hosted runner
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          additional_permissions: |
+            actions: read

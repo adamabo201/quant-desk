@@ -1,0 +1,122 @@
+# Pre-registered 2026-11-15 (#2945), QUEUE row 87, before the study module exists and before any after-hours bar of
+# an earnings night was downloaded for it. ADR 0040 (proposed in #2938) is followed as if merged: this is a study
+# (outside its rule), and the holdout is forward anyway. registered = 2026-11-15; the top-level `registered` key is
+# added when #2938's registry field merges (develop's Experiment refuses unknown keys today).
+# Seen data, disclosed: earnings-drift-large-caps read these events' daily returns from the session after the release
+# (2016-2022, its dev); overnight-perp-session found an unconditional 9-14 bp gross reversal of the 20:00-00:00 UTC
+# perp move over the night. No after-hours earnings reaction has been measured by this desk.
+# Amended 2026-11-23 (#3446), before any bar of either window was downloaded or any EDGAR event counted for it: the
+# readings below of what the notes leave open, written into the study module's docstring; no rule, window, cost, bar
+# or grid above or below changes. (1) Sessions are SPY's Alpaca daily bars; an early-close day (3 July, 24 December,
+# the day after Thanksgiving) gives no event and no control night, since Alpaca's after-hours run past 13:00 and a
+# 15:59 bar there is not the regular close. (2) "One per name per 20 calendar days" is earnings_drift_data's
+# earnings_events (the first 8-K 2.02 of any time of day in 20 days), then the 16:00-18:30 filter; share classes of one
+# registrant (GOOG, GOOGL) are two names, as in the membership file. (3) The late bar for the name and SPY is the last
+# bar starting in [a + 25, a + 29]; the 15:59 and 09:30 bars must start at that minute exactly; no 09:30 bar, no trade.
+# (4) One night's borrow is BORROW['stock'] / 252, whatever the calendar gap to the next session. (5) Control nights
+# need no index membership that night, use the event's ticker with Alpaca's asof set to the control night, and
+# exclude 8-K and 8-K/A filings accepted 16:00 ET to 09:30 ET the next session, both ends included. The control is a
+# benchmark sample, not a tradeable rule: that exclusion runs past its own 16:30 entry to the next 09:30, which a live
+# trade could not know; its side and entry use nothing after 16:29 of its night (the #3441 rule). (6) Event minus
+# control uses the same date-clustered t as the net per event. (7) A night's P&L is booked on its entry session.
+hypothesis = "After-hours trading after an earnings release is thin and its price discovery partial (Barclay & Hendershott 2003, 'Price Discovery and Trading After Hours', RFS 16(4); Jiang, Likitapiwat & McInish 2012, 'Information Content of Earnings Announcements: Evidence from After-Hours Trading', JFQA 47(6)), so a large S&P 500 stock's market-adjusted move from the regular close to 30 minutes after an after-hours earnings 8-K keeps going (under-reaction) or reverses (over-reaction) by the next 09:30 open, and trading it in Alpaca's extended hours from 30 minutes after the 8-K to the open beats the 13-week T-bill by at least 2%/yr after stressed after-hours costs, and beats the same names' equal-size after-hours moves on nights with no release."
+kind = "equity_study"
+study = "earnings_night_reaction"
+strategy = "earnings_night_reaction"
+universe = ["S&P 500 members on the event date, delisted names included (lab/research/studies/earnings_drift_data.py)"]
+benchmark = "SPY"
+dev = ["2016-02-01", "2026-11-13"]
+holdout = ["2026-11-16", "2027-11-12"]
+live = false
+notes = """QUEUE row 87, issue #2945, one of seven ideas the owner asked for in a desk session on 2026-11-15 (recorded in
+issue #2945; no ledger line). Study (python -m
+lab.research.studies.earnings_night_reaction, a later PR with a unit test of the event-time join), run with
+ops/pc/research_local.sh. Nothing here trades; a PASS makes the rule eligible for the gate's normal path and a
+risk-reviewed extended-hours order PR.
+
+How it differs from the related FAILs and the closed families. earnings-drift-large-caps (FAIL) bought from the
+close after the reaction session and held 60 sessions; news-drift-big-names (FAIL) traded daily news moves over 1-4
+weeks; overnight-perp-session (FAIL) faded or followed every after-hours perp move, with no event. This trades only
+the first night after a dated release, enters 30 minutes after the 8-K and exits at the next open: a horizon and an
+event none of them tested. The closed single-stock long-short family ranks a cross-section into a held long/short
+book; this is one event-time trade per release, in its own direction, and the control below asks whether the
+earnings event adds anything to an ordinary after-hours move. Deflated with rows 62, 76-78 and 83 (the overnight
+family) and earnings-drift-large-caps and news-drift-big-names (fixed.deflation_family).
+
+Events: 8-K item 2.02 filings with EDGAR acceptance time between 16:00 and 18:30 ET on a session day, by S&P 500
+members on that date (earnings_drift_data.py, point in time, delisted names in), one per name per 20 calendar days.
+Data: Alpaca SIP 1-minute bars (feed sip, adjustment all, extended hours) for the event name and SPY, from that day's
+15:55 ET to the next session's 09:31 ET, downloaded per event on the owner's PC; nothing after the exit is requested.
+Coverage, before any trial (counts only, no return): per dev year, the events found, and the share with a name bar in
+[a + 25, a + 29], a 15:59 ET bar and a 09:30 exit bar, with tickers that changed or delisted listed by name. If any dev
+year's share is below fixed.min_coverage (0.80), the study stops there as a data problem, appends no trial, and the
+fix is a data fix (lab.data.loaders.DATA_VERSION) before develop runs, so names that vanish from Alpaca's history
+cannot drop out silently.
+Clock: America/New_York; a 1-minute bar is labelled by its start; the acceptance minute a is the minute containing
+EDGAR's acceptanceDateTime.
+Signal: reaction = (close of the bar starting a + 29) / (close of the bar starting 15:59 ET) - 1, minus SPY's return
+over the same span from the same two bars (market-adjusted). No name bar in [a + 25, a + 29], or no 15:59 ET bar for
+the name or SPY: no signal. Entry: the VWAP of the bars starting a + 30 to a + 34 (the latest possible entry starts at
+19:04 ET, inside Alpaca's extended hours); no trade in that window, no entry. Side: sign(reaction) for follow, the
+opposite for fade, when |reaction| >= threshold. Exit: the open of the next session's 09:30 bar. An event counts
+only when its exit is inside the window: no entry on the window's last session, so no price after the window's end.
+Capacity and book: a sleeve of fixed.sleeve_usd ($50,000). Each event's notional = min(10% of the sleeve, 2% of the
+dollar volume traded in [a, a + 29]); when a night's notionals sum to more than the sleeve (more than ten full-size
+events), all are scaled pro rata so gross <= 1. Idle capital earns nothing, so the T-bill hurdle is the whole cash
+return. Short entries pay the stressed borrow of registry.BORROW['stock'] for one night. The sleeve's daily return
+series (session days, 0 on nights with no event) is the series behind the Sharpe, the CAGR and the drawdown.
+Costs (stressed): entry 12.5 bp/side x 2 = 25 bp (after-hours spreads), exit at the opening print 5 bp x 2 = 10 bp.
+Control: for each event, the same name's after-hours nights in the prior 120 sessions on which the name filed no 8-K
+of any item (EDGAR, from 16:00 that day to 09:30 the next) and whose SPY-adjusted move from the 15:59 ET bar's close
+to the 16:29 ET bar's close was at least the same threshold, traded by the same rule from the 16:30-16:34 VWAP; event
+P&L minus the mean control P&L (no control night: the event is left out of the comparison only). The control bar needs
+at least fixed.min_controlled_events (100) events with a control on each window, else it is not met.
+Grid and trials: direction x threshold = 4 trials, all appended at develop. Selection: the highest dev
+date-clustered t of net per-event return. DSR: this study's per-period Sharpe is the daily sleeve series' Sharpe
+(sr_per_period on its trial rows); family rows that store no sr_per_period use each row's annualised Sharpe over the
+root of its study's own annualisation (fixed.deflation_annualisation: 252 for rows 76-78 and 83, 52 for row 62's
+per-Monday trades, 12 for earnings-drift-large-caps, judged on a monthly t), as row 83 does.
+Develop bar (all, else FAIL and the holdout is refused): net per event > 0 with date-clustered t >= 2.0; event minus
+control > 0 with t >= 2.0; >= 500 events; sleeve CAGR minus the mean 13-week T-bill >= +2%/yr; DSR >=
+registry.DEFAULT_PROMOTION min_dsr with the family.
+Holdout bar (forward, four earnings seasons, fixed now; one look on or after fixed.look_after, HOLDOUT_REVIEW
+required, earlier only with --force as early_look, which fails): net per event > 0 with date-clustered t >= 2.0;
+event minus control t >= 1.5; >= 300 events; sleeve CAGR >= T-bill + 2%/yr; max drawdown better than -20%.
+Worth trading only at >= T-bill + 2%/yr on sleeve capital with the control beaten.
+Not close-executed (entry after the close, exit at the open), so no 15-minutes-early check. Live caveat stated now:
+Alpaca extended-hours orders are limit-only, so a forward paper record of the fills is required before any sizing.
+Secondary, not trials: exit at the 09:35 and 10:00 VWAP; tokens and perps as the 24/7 exit for names they list
+(no history before 2025-10); per-sector and per-size tables; entry at a + 5 and a + 60."""
+
+[fixed]
+family = "overnight_lead"
+deflation_family = ["tokenized-equity-weekend-lead", "overnight-perp-lead", "overnight-perp-session", "perp-premarket-lead", "tokenized-gap-live-rule", "earnings-drift-large-caps", "news-drift-big-names"]
+deflation_annualisation = {"tokenized-equity-weekend-lead" = 52, "overnight-perp-lead" = 252, "overnight-perp-session" = 252, "perp-premarket-lead" = 252, "tokenized-gap-live-rule" = 252, "earnings-drift-large-caps" = 12}
+acceptance_window_et = ["16:00", "18:30"]
+signal_minutes = 30
+entry_window_minutes = 5
+exit = "next session 09:30 open"
+sleeve_usd = 50000
+max_name_weight = 0.10
+gross_cap = "pro rata so gross <= 1"
+max_volume_share = 0.02
+entry_cost_bps = 12.5
+exit_cost_bps = 5
+cost_stress = 2.0
+control_lookback_sessions = 120
+control_no_filing = "no 8-K of any item"
+min_controlled_events = 100
+min_coverage = 0.80
+min_excess_over_cash = 0.02
+develop_t = 2.0
+holdout_t = 2.0
+control_t_develop = 2.0
+control_t_holdout = 1.5
+min_dev_events = 500
+min_holdout_events = 300
+holdout_max_dd = -0.20
+look_after = "2027-11-15"
+
+[grid]
+direction = ["follow", "fade"]
+threshold = [0.02, 0.04]

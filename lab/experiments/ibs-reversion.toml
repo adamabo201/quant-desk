@@ -1,0 +1,15 @@
+hypothesis = "Index ETFs that close near the day's low mean-revert over the next days (IBS); traded market-on-close."
+strategy = "ibs_reversion"
+live = false
+notes = "Not live: signal needs the final close. Computed at 15:30 ET the 2023-26 Sharpe falls 1.24 -> 0.30; at 15:45 only 58% of entries match (lab/studies/ibs_timing.py)."
+universe = ["SPY", "QQQ", "IWM", "DIA"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+[grid]
+entry = [0.1, 0.2, 0.3]
+exit = [0.7, 0.8]
+trend_window = [0, 200]
+max_hold = [3, 10]

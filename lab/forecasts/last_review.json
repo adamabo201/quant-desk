@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-14T00:15:00Z",
+  "trigger": "scheduled",
+  "summary": "TRIAGE named the Sept CPI forecast (review date reached); moved it 0.58 to 0.62 toward the market ahead of today's 08:30 ET release. Other four active forecasts unchanged and in band.",
+  "changes": [
+    "cpi-sep-2026-above-0.5: 0.58 → 0.62 (review date; Kalshi mid rose 0.60 → 0.645 and Polymarket 0.67 while the Cleveland nowcast held at 0.53%; band 0.48-0.74)"
+  ],
+  "notes": [
+    "Track record unchanged: 3 settled, mean Brier AI 0.091, AI beat market on all 3 (tiny sample).",
+    "Kalshi mid vs AI (Polymarket): Fed Oct hike 0.185 vs 0.175 (0.185); CPI Sept >0.5% 0.645 vs 0.62 (0.669); GDP Q3 >3% 0.625 vs 0.64 (0.665, spread 11c); gas Oct31 >4.30 0.555 vs 0.52 (n/a); U-3 Oct >4.1 0.66 vs 0.64 (0.65). All in band.",
+    "GDP Q3 Kalshi spread is still wide (0.57/0.68); treat the mid as unreliable.",
+    "Sept CPI prints Oct 14 08:30 ET and settles cpi-sep-2026-above-0.5; the 06:00 UTC run should leave it alone unless the Cleveland nowcast moves, and the 12:00/18:00 runs should re-check the Fed Oct hike forecast after the print.",
+    "This 00:00 UTC review goes live after the 23:50-00:25 UTC trading-window hold.",
+    "No new forecasts added this run.",
+    "Watch next: Sept CPI Oct 14, PPI Oct 15, retail sales and GDPNow Oct 15-16, weekly claims Oct 15, FOMC Oct 27-28, AAA daily."
+  ]
+}

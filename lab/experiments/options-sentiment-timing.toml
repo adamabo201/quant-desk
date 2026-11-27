@@ -1,0 +1,89 @@
+hypothesis = "Aggregate option-market sentiment times the S&P 500 at a one-week to one-month horizon (option volume carries information about future prices, Pan & Poteshman 2006; at the index level a crowded put/call ratio is a contrarian signal, Simon & Wiggins 2001, and expensive crash insurance reflects hedging demand, Bollen & Whaley 2004): holding SPY only after the 5-day CBOE equity put/call ratio enters the top decile of its trailing year (crowd fear), or holding SPY except after the 5-day CBOE SKEW index enters its top decile (tail insurance bid up), beats buy-and-hold SPY risk-adjusted, with positive alpha, after stressed costs."
+strategy = "options_sentiment"
+universe = ["SPY"]
+signal_symbols = ["cboe:EQUITYPC", "cboe:SKEW"]
+benchmark = "SPY"
+dev = ["2004-11-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+notes = "Options-derived timing of SPY from free CBOE end-of-day data (#632, a slice of #627). Different from the failed options experiments: spy-putwrite-vrp held the CBOE PUT index (selling puts), vol-carry held SVXY in VIX contango, vix-term-regime-ls timed SPY/QQQ by the VIX/VIX3M slope (the price of variance across maturities). This one reads option volume (the equity put/call ratio) and the price of far out-of-the-money puts relative to at-the-money ones (SKEW); neither series was used before in the lab. Evidence is weak and the P/C sign is contested: Pan & Poteshman's information is in non-public open-buy volume of single stocks with the informed sign (high P/C -> low returns), Wang, Keswani & Taylor (2006) find sentiment ratios follow returns rather than lead them, and SKEW's link to index returns is not established. Even a PASS does not trade (live = false): a sleeve needs a risk review and the owner's allocation decision."
+
+[fixed]
+asset = "SPY"
+pc = "cboe:EQUITYPC"
+skew = "cboe:SKEW"
+smooth = 5
+window = 252
+q = 0.9
+
+[grid]
+rule = ["pc_fear", "skew_cut"]
+hold = [5, 21]
+
+# ---------------------------------------------------------------------------------------------
+# Pre-registration (committed and pushed before any backtest; issue #632)
+#
+# Owner direction (2026-10-07): trade on what options data say (greeks, volumes, order books),
+# with option-derived strategies even if options themselves are not traded. Tracking issue #627.
+#
+# Signal (lab/strategies_optsent.py, options_sentiment), per session t, using closes up to t only:
+#   x_t     = mean of the last `smooth` (5) daily values of the series the arm reads:
+#             pc_fear  -> cboe:EQUITYPC, CBOE equity-option put volume / call volume for the day;
+#             skew_cut -> cboe:SKEW, the CBOE SKEW index close.
+#   rank_t  = share of the `window` (252) most recent x values (t-251..t, t included) that are <= x_t;
+#             undefined until 252 values exist, or if any of them is missing.
+#   extreme_t = rank_t >= q (0.90): x is in the top decile of its trailing year.
+#   active_t  = extreme on any of the last `hold` sessions (t-hold+1..t).
+#   pc_fear : SPY weight 1.0 while active (crowd fear in option volume -> contrarian long), else 0 (cash).
+#   skew_cut: SPY weight 1.0, except 0 while active (crash insurance bid up -> step aside).
+#   An undefined rank is "not extreme" (pc_fear flat, skew_cut long). Cash earns nothing (conservative).
+#   No leverage, no shorts.
+#
+# Execution: next_open. The day's CBOE option volumes and the SKEW close are final only after the
+#   16:15 ET options close, so a signal from day t trades at the open of t+1 (the backtester holds the
+#   overnight gap at the old weight). The 15-minutes-early close check does not apply.
+#
+# Grid: rule {pc_fear, skew_cut} x hold {5, 21} = 4 trials (one week, the Pan & Poteshman horizon; one
+#   month, the Simon & Wiggins 10-30 day horizon). Fixed and not tuned: smooth 5, window 252, q 0.90.
+#   Selection: highest stressed dev Sharpe (registry). DSR on the true count (4, plus any later rows).
+#
+# Windows: dev 2004-11-01..2017-12-31 (the equity P/C history starts 2003-10-17; 5 + 252 sessions of
+#   warm-up end in late October 2004); holdout 2018-01-01 onward (the ETF convention).
+#
+# Costs: 2 bp base, 5 bp stressed per unit of SPY turnover (vix-term-regime-ls precedent; SPY's
+#   half-spread is ~0.15 bp). No shorts, so no borrow.
+#
+# Data (lab/data_putcall.py, served by lab.data.bars as cboe:EQUITYPC; no key, nothing bought):
+#   equitypcarchive.csv (2003-10-17..2012-06-07) for days before equitypc.csv's first day (2006-11-01),
+#   equitypc.csv to 2019-10-04, then CBOE's daily market statistics JSON ("EQUITY OPTIONS" volume) from
+#   2019-10-07, fetched once per session and cached per day. Ratio = put volume / call volume (the files'
+#   own 2-decimal column is not used). The two CSV vintages overlap on 1,410 days and differ by more than
+#   0.011 on 23% of them (max 0.15; volume revisions): the newer file wins where both exist.
+#   cboe:SKEW: the existing CBOE index loader (history from 1990).
+#   Feasibility, dev window only, run before this commit (dates and P/C levels, no returns): of the SPY
+#   sessions 2003-10-17..2017-12-31, P/C covers 99.97% (missing 2003-10-20 only, before the first
+#   signal) and SKEW 99.89% (4 days); longest missing run 1 session; no P/C or SKEW date off the SPY
+#   calendar; the dev P/C ranges 0.32..1.34. data.panel carries a missing day forward (point in time).
+#   Holdout data checks, run only if the dev bar passes and before the look (P/C and SKEW values only,
+#   no returns): (1) each series covers >= 98% of SPY sessions from 2018-01-01 with a longest missing
+#   run <= 5 sessions; (2) splice: |median P/C of the last 63 CSV sessions to 2019-10-04 - median of the
+#   first 63 JSON sessions from 2019-10-07| <= 0.10. If a check fails for the series the selected config
+#   reads, the holdout is not run and the result is reported as "no clean free holdout data", not a verdict.
+#
+# Decision rule (bars unchanged): develop on the dev window only. If the selected config's dev DSR at the
+#   actual trial count is below 0.90, stop: leaderboard FAIL (develop bar), holdout never run. Otherwise
+#   one holdout look (python -m lab holdout options-sentiment-timing): PASS / INCUBATE / FAIL exactly as
+#   lab.registry.verdict with DEFAULT_PROMOTION (holdout Sharpe >= 0.4, t >= 1, alpha t >= 1 vs SPY,
+#   max DD better than -35%, >= 250 days). live = false, so no verdict trades without a separate
+#   risk review and allocation decision.
+#
+# Reporting only (no extra trials): each config's dev time in market, turnover, cost drag and alpha t
+#   vs SPY.
+#
+# What the researcher has seen: the dev-window P/C coverage and level range above; while checking the
+#   sources, SKEW's last two prints (2026-10-05/06) and the daily P/C pages of 2019-10-07 and 2024-01-02.
+#   No signal or return was computed in either window. SPY's 2018+ path is known from many other
+#   experiments, so the holdout is blind only for these two signals.
+# ---------------------------------------------------------------------------------------------

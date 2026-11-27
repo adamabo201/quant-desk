@@ -1,0 +1,43 @@
+hypothesis = "Cash-and-carry on dated futures (Schmeling, Schrimpf & Todorov 2023 'Crypto Carry', BIS WP 1087, on the futures basis as the crypto carry premium; Makarov & Schoar 2020 'Trading and arbitrage in cryptocurrency markets', JFE, on persistent crypto arbitrage spreads): the Binance coin-margined BTC and ETH quarterly futures trade at a premium to spot that is locked at entry and paid at expiry, so buying spot and shorting the quarterly when its annualised basis net of stressed costs is above the 13-week T-bill plus a hurdle, and holding to expiry, earns at least 2%/yr more than the T-bill."
+kind = "crypto_study"
+study = "binance_basis_carry"
+strategy = "binance_basis_carry"
+universe = ["BTC", "ETH"]
+benchmark = "BTC/USD"
+instrument = "future"
+dev = ["2020-09-26", "2026-09-25"]
+holdout = ["2026-09-26", "2027-09-24"]
+live = false
+notes = """QUEUE row 14: row 12's hypothesis (okx-futures-basis-carry, blocked: OKX's dated-futures archive is usable from 2023-08 only) on an archive that covers 2020-23. Study (python -m lab.studies.binance_basis_carry; dev only by default, --holdout is the one look). Pre-registered 2026-10-23, before any futures price of this study was read: the only thing looked at is the data.binance.vision S3 listing (file names only): monthly 1d kline files exist for every COIN-M quarterly BTCUSD_200925..BTCUSD_261225 and ETHUSD_200925..ETHUSD_261225, each from about six months before its expiry, and spot BTCUSDT/ETHUSDT 1d and 1h monthly files.
+
+Feasibility rule, written now and applied by the study itself before any basis or return is computed: every dev cycle's contract, for BTC and ETH, has a 00:00 mark on >= 90% of its entry-window days, a bar on its expiry day (the settlement proxy), and a spot 08:00 mark. If any fails, the study writes a diagnostic result (verdict 'not feasible'), appends no trial and stops; the row is then recorded NOT FEASIBLE.
+
+Instrument and data: the coin-margined (inverse) quarterly BTCUSD_YYMMDD / ETHUSD_YYMMDD (Binance COIN-M delivery, expiry the last Friday of Mar/Jun/Sep/Dec at 08:00 UTC), daily klines from data.binance.vision/data/futures/cm/monthly/klines. Marks: the 00:00 UTC mark of day D is the close of the 1d bar opened on D-1 (last trade before 00:00, as row 12 used the 23:59 1-minute close); spot the same from data/spot/monthly/klines/<COIN>USDT/1d (USDT treated as $1). Expiry: the future at the close of its expiry-day bar (last trade before the 08:00 delivery; Binance settles on a 30-minute index average, so this is a proxy), the spot at the close of the 07:00 1h spot bar. Position, rule, costs and the 4-trial grid are row 12's, unchanged, and the study reuses lab/studies/okx_basis_carry.py's simulate/book code (it checks at import that the shared [fixed] values are equal): hold Q coins of spot as the contract's margin and short N = Q x F0 USD of the inverse future, value Q x F0 x S_t / F_t (delta-neutral, capital_per_notional = 1.0).
+
+Rule: the cycle's contract is the quarterly expiring at the next quarter end after the previous quarterly expiry E_prev. On each day D in (E_prev, E - 14 days], from D's 00:00 marks: annualised basis b = (F/S - 1) x 365 / tau, tau = days from D 00:00 to E 08:00; annualised cost c = round_trip_cost x 365 / tau; r = the 13-week T-bill yield (Yahoo ^IRX) of the last close before D. Enter on the first D with b - c - r >= entry_hurdle, filled at D+1's 00:00 marks with stressed costs; hold to expiry; no early exit; at most one entry per cycle. Idle capital earns 0 (the T-bill comparison is on the whole book). Coin set BTC+ETH: equal capital per coin, each sleeve compounding on its own, book = their sum. A missing mark while held keeps the last value (counted in the report); a missing mark on D or D+1 means no entry that day.
+
+Costs: stressed fill = cost_stress x (taker + half-spread) per leg per side: spot 2 x (10 + 0.5) bp, future 2 x (5 + 0.5) bp (Binance base tier: spot 0.10%, COIN-M 0.05%, the same as OKX's), both legs on entry and on exit, so every cycle pays the full round trip and the roll.
+
+Windows: dev = the 24 cycles expiring 2020-12-25..2026-09-25 (entries from 2020-09-26). 2024+ is seen through perp-funding-carry's holdout funding, so it is dev, not holdout. ADR 0019 OD2 forward holdout = the 4 cycles expiring 2026-12-25..2027-09-24, from the same archive, one look on or after 2027-10-01 (an earlier look needs --force, is recorded as early_look and fails the verdict). OKX's archive for the same 4 cycles may be reported beside it as a venue check only, never part of the verdict.
+
+Gate: the registry backtest bar unchanged (dev DSR >= 0.90 deflated over every trial of this experiment and of okx-futures-basis-carry, perp-funding-carry and crypto-funding-carry-xs (`deflation_family`: the same crypto-carry effect), holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 holdout days, one look), PLUS the queue row's bar: annual return minus the mean 13-week T-bill over the same window >= 2%/yr, on dev for the holdout to be looked at and on the holdout for a PASS. Selection: the highest dev Sharpe of the 4 trials. If the dev-selected trial clears both dev checks the row is DEVELOPED and waits for its forward holdout; otherwise FAIL at the develop bar.
+
+Expected outcome stated before the run: the 2021 COIN-M basis (often 15-40%/yr annualised) should carry dev over the bar, so DEVELOPED is more likely than FAIL on dev; the forward holdout is the real test, since 2024+ basis has run close to the T-bill plus a few points."""
+
+[fixed]
+family = "USD"                                # coin-margined inverse quarterlies (BTCUSD_YYMMDD)
+deflation_family = ["okx-futures-basis-carry", "perp-funding-carry", "crypto-funding-carry-xs"]
+first_month = "2020-03"                        # earliest monthly file read (BTCUSD_200925's listing)
+holdout_look_from = "2027-10-01"
+entry_buffer_days = 14                         # no entry in the last 14 days before expiry
+min_mark_cover = 0.90                          # each dev cycle's contract: 00:00 marks on >= 90% of entry-window days
+capital_per_notional = 1.0
+cost_stress = 2.0
+taker_fee_bp = {spot = 10.0, future = 5.0}     # Binance base tier (spot 0.10%, COIN-M 0.05%)
+half_spread_bp = {BTC = 0.5, ETH = 0.5}
+min_excess_over_cash = 0.02                    # the queue row's bar, dev (to look) and holdout (to pass)
+trials = "4 = 2 entry hurdles x 2 coin sets"
+
+[grid]
+entry_hurdle = [0.02, 0.05]                    # annualised basis net of costs minus the T-bill
+coins = [["BTC"], ["BTC", "ETH"]]

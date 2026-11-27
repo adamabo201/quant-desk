@@ -1,0 +1,33 @@
+{
+ "bounds": [
+  0.1,
+  0.9
+ ],
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "experiment": "stock-bond-correlation-hedge",
+ "sixty_forty_dev": {
+  "cagr": 0.087548,
+  "max_dd": -0.314371,
+  "sharpe": 0.834923
+ },
+ "stop": false,
+ "tbill_mean_dev": 0.0251,
+ "tbill_reason": null,
+ "trials": {
+  "lookback=126": {
+   "checks": 417,
+   "positive": 141,
+   "share": 0.338129,
+   "switches": 31
+  },
+  "lookback=252": {
+   "checks": 417,
+   "positive": 135,
+   "share": 0.323741,
+   "switches": 17
+  }
+ }
+}

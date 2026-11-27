@@ -1,0 +1,81 @@
+{
+ "experiment": "tokenized-gap-live-rule",
+ "study": "tokenized_gap_live_rule",
+ "developed_at": "2026-11-14T15:10:45+00:00",
+ "sample": {
+  "dev": {
+   "names": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "BABA",
+    "COIN",
+    "CRCL",
+    "CRWV",
+    "GOOGL",
+    "HOOD",
+    "INTC",
+    "LLY",
+    "META",
+    "MSFT",
+    "MSTR",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "ORCL",
+    "PLTR",
+    "QQQ",
+    "SNDK",
+    "SPY",
+    "TSLA",
+    "TSM"
+   ],
+   "candidate_sessions": 199,
+   "flip_day": 141,
+   "stops": 208,
+   "no_vwap": 0,
+   "legs": 597,
+   "mean_names_held": 3.0,
+   "gross_bp_per_leg": 28.11,
+   "kill_would_latch_on": "2025-12-04"
+  }
+ },
+ "rules": {
+  "selected": {
+   "direction": "follow",
+   "threshold_bp": 40,
+   "max_names": 3,
+   "name_weight": 0.3333333333333333,
+   "entry_window_et": [
+    "10:00",
+    "10:09"
+   ],
+   "stop": 0.03,
+   "flip_day_skip": "own sleeve position",
+   "sessions": 200,
+   "active_sessions": 200,
+   "mean_bps": 9.87,
+   "sharpe": 0.564,
+   "t_stat": 0.502,
+   "hit_rate": 0.46,
+   "cagr": 0.165,
+   "max_dd": -0.2979,
+   "dev_dsr": 0.0
+  },
+  "cleared_develop_bar": false,
+  "checks": {
+   "t": false,
+   "excess": true,
+   "sessions": true,
+   "dsr": false
+  },
+  "tbill": 0.0364,
+  "family_trials": 27
+ },
+ "summary": {
+  "verdict_reason": "Dev window (2025-10-14..2026-07-31), the live rule, 1 trial: Sharpe 0.564, t 0.502, 200 active sessions, 9.87 bp net per active session, CAGR 16.50% vs T-bill 3.64%, max DD -29.79%; dev DSR 0.000 vs 0.9 over 27 family trials. Develop bar NOT MET (t, dsr); holdout refused."
+ },
+ "verdict": "no edge",
+ "holdout_look_from": "2027-04-01",
+ "holdout": null
+}

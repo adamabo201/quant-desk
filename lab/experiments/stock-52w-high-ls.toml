@@ -1,0 +1,18 @@
+hypothesis = "52-week-high momentum (George & Hwang 2004): US large caps trading nearest their 52-week high outperform those furthest below it, because investors anchor on the high and under-react to news; long the nearest and short the furthest quantile, monthly, earns a premium after stressed costs and 3%/yr borrow."
+strategy = "high52_ls"
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Same universe and survivorship caveats as stock-momentum-ls. Dollar neutral, gross <= 1, no volatility management (that would be a separate hypothesis)."
+[fixed]
+rebalance = 21
+window = 252
+min_history = 252
+max_gross = 1.0
+[grid]
+quantile = [0.1, 0.2, 0.3]

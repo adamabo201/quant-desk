@@ -1,0 +1,826 @@
+{
+ "experiment": "kalshi-long-horizon-favourite",
+ "study": "kalshi_long_horizon",
+ "developed_at": "2026-11-08T21:26:46+00:00",
+ "pma": {
+  "etag": "\"18f290309fb5d12915d667fc5ee199e4-4294\"",
+  "last_modified": "Thu, 05 Feb 2026 19:28:50 GMT",
+  "bytes": 36020641508
+ },
+ "pma_data_version": 1,
+ "sample": {
+  "dev": {
+   "window": [
+    "2021-07-01",
+    "2024-12-31"
+   ],
+   "candidates": 26337,
+   "in_window": 23723,
+   "expiry_missing": 47,
+   "events": 4029,
+   "series": 697,
+   "trades_read": 2874812,
+   "observations": 3597,
+   "observations_by_horizon": {
+    "7": 1991,
+    "30": 1191,
+    "90": 415
+   }
+  },
+  "holdout": {
+   "window": [
+    "2025-01-01",
+    "2025-11-23"
+   ],
+   "candidates": 118212,
+   "in_window": 105097,
+   "expiry_missing": 0,
+   "events": 18254,
+   "series": 2179,
+   "trades_read": 49936510,
+   "observations": 9124,
+   "observations_by_horizon": {
+    "7": 6211,
+    "30": 2239,
+    "90": 674
+   }
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "horizon_days": 7,
+    "min_favourite_price": 0.6,
+    "trades": 1497,
+    "events": 662,
+    "series": 285,
+    "mean_pnl": -0.03261,
+    "t_event": -3.701,
+    "t_date": -3.497,
+    "hit_rate": 0.8343,
+    "mean_price": 0.8532,
+    "mean_fee": 0.0138,
+    "roc_ann": -2.2359,
+    "median_quote_age_h": 17.61
+   },
+   {
+    "horizon_days": 7,
+    "min_favourite_price": 0.75,
+    "trades": 1156,
+    "events": 586,
+    "series": 263,
+    "mean_pnl": -0.01783,
+    "t_event": -1.975,
+    "t_date": -1.734,
+    "hit_rate": 0.8979,
+    "mean_price": 0.9038,
+    "mean_fee": 0.0119,
+    "roc_ann": -0.9619,
+    "median_quote_age_h": 18.12
+   },
+   {
+    "horizon_days": 7,
+    "min_favourite_price": 0.9,
+    "trades": 653,
+    "events": 427,
+    "series": 209,
+    "mean_pnl": -0.02997,
+    "t_event": -3.047,
+    "t_date": -2.461,
+    "hit_rate": 0.9372,
+    "mean_price": 0.9572,
+    "mean_fee": 0.01,
+    "roc_ann": -1.6484,
+    "median_quote_age_h": 19.94
+   },
+   {
+    "horizon_days": 30,
+    "min_favourite_price": 0.6,
+    "trades": 947,
+    "events": 445,
+    "series": 218,
+    "mean_pnl": -0.02642,
+    "t_event": -2.2,
+    "t_date": -2.11,
+    "hit_rate": 0.8289,
+    "mean_price": 0.8413,
+    "mean_fee": 0.014,
+    "roc_ann": -0.4062,
+    "median_quote_age_h": 20.95
+   },
+   {
+    "horizon_days": 30,
+    "min_favourite_price": 0.75,
+    "trades": 702,
+    "events": 393,
+    "series": 198,
+    "mean_pnl": -0.03036,
+    "t_event": -2.478,
+    "t_date": -2.268,
+    "hit_rate": 0.8789,
+    "mean_price": 0.8973,
+    "mean_fee": 0.0119,
+    "roc_ann": -0.4368,
+    "median_quote_age_h": 22.36
+   },
+   {
+    "horizon_days": 30,
+    "min_favourite_price": 0.9,
+    "trades": 353,
+    "events": 254,
+    "series": 146,
+    "mean_pnl": -0.01697,
+    "t_event": -1.417,
+    "t_date": -1.11,
+    "hit_rate": 0.9518,
+    "mean_price": 0.9588,
+    "mean_fee": 0.01,
+    "roc_ann": -0.2092,
+    "median_quote_age_h": 23.15
+   },
+   {
+    "horizon_days": 90,
+    "min_favourite_price": 0.6,
+    "trades": 349,
+    "events": 179,
+    "series": 121,
+    "mean_pnl": -0.03499,
+    "t_event": -1.883,
+    "t_date": -1.646,
+    "hit_rate": 0.8195,
+    "mean_price": 0.8403,
+    "mean_fee": 0.0142,
+    "roc_ann": -0.2092,
+    "median_quote_age_h": 22.32
+   },
+   {
+    "horizon_days": 90,
+    "min_favourite_price": 0.75,
+    "trades": 270,
+    "events": 151,
+    "series": 104,
+    "mean_pnl": -0.01189,
+    "t_event": -0.697,
+    "t_date": -0.628,
+    "hit_rate": 0.8889,
+    "mean_price": 0.8883,
+    "mean_fee": 0.0125,
+    "roc_ann": -0.0656,
+    "median_quote_age_h": 23.67
+   },
+   {
+    "horizon_days": 90,
+    "min_favourite_price": 0.9,
+    "trades": 127,
+    "events": 83,
+    "series": 57,
+    "mean_pnl": 0.01811,
+    "t_event": 1.587,
+    "t_date": 1.557,
+    "hit_rate": 0.9843,
+    "mean_price": 0.9561,
+    "mean_fee": 0.01,
+    "roc_ann": 0.0799,
+    "median_quote_age_h": 25.22
+   }
+  ],
+  "selected": {
+   "horizon_days": 90,
+   "min_favourite_price": 0.9,
+   "trades": 127,
+   "events": 83,
+   "series": 57,
+   "mean_pnl": 0.01811,
+   "t_event": 1.587,
+   "t_date": 1.557,
+   "hit_rate": 0.9843,
+   "mean_price": 0.9561,
+   "mean_fee": 0.01,
+   "roc_ann": 0.0799,
+   "median_quote_age_h": 25.22
+  }
+ },
+ "calibration_dev": [
+  {
+   "horizon_days": 7,
+   "bucket": "(-0.001, 0.1]",
+   "n": 598,
+   "events": 400,
+   "mean_ref": 0.0381,
+   "yes_rate": 0.0368
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.1, 0.2]",
+   "n": 204,
+   "events": 184,
+   "mean_ref": 0.1507,
+   "yes_rate": 0.1275
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.2, 0.3]",
+   "n": 136,
+   "events": 132,
+   "mean_ref": 0.2513,
+   "yes_rate": 0.1912
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.3, 0.4]",
+   "n": 107,
+   "events": 104,
+   "mean_ref": 0.3525,
+   "yes_rate": 0.3738
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.4, 0.5]",
+   "n": 97,
+   "events": 97,
+   "mean_ref": 0.4451,
+   "yes_rate": 0.4124
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.5, 0.6]",
+   "n": 117,
+   "events": 111,
+   "mean_ref": 0.555,
+   "yes_rate": 0.5214
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.6, 0.7]",
+   "n": 116,
+   "events": 114,
+   "mean_ref": 0.6569,
+   "yes_rate": 0.6034
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.7, 0.8]",
+   "n": 131,
+   "events": 126,
+   "mean_ref": 0.7587,
+   "yes_rate": 0.8168
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.8, 0.9]",
+   "n": 175,
+   "events": 165,
+   "mean_ref": 0.8579,
+   "yes_rate": 0.84
+  },
+  {
+   "horizon_days": 7,
+   "bucket": "(0.9, 1.0]",
+   "n": 310,
+   "events": 222,
+   "mean_ref": 0.9608,
+   "yes_rate": 0.9613
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(-0.001, 0.1]",
+   "n": 293,
+   "events": 215,
+   "mean_ref": 0.0391,
+   "yes_rate": 0.0444
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.1, 0.2]",
+   "n": 129,
+   "events": 118,
+   "mean_ref": 0.152,
+   "yes_rate": 0.093
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.2, 0.3]",
+   "n": 94,
+   "events": 89,
+   "mean_ref": 0.2546,
+   "yes_rate": 0.266
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.3, 0.4]",
+   "n": 86,
+   "events": 76,
+   "mean_ref": 0.3528,
+   "yes_rate": 0.2791
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.4, 0.5]",
+   "n": 61,
+   "events": 58,
+   "mean_ref": 0.4507,
+   "yes_rate": 0.3115
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.5, 0.6]",
+   "n": 73,
+   "events": 72,
+   "mean_ref": 0.5534,
+   "yes_rate": 0.5205
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.6, 0.7]",
+   "n": 94,
+   "events": 93,
+   "mean_ref": 0.6549,
+   "yes_rate": 0.6489
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.7, 0.8]",
+   "n": 83,
+   "events": 76,
+   "mean_ref": 0.7594,
+   "yes_rate": 0.7711
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.8, 0.9]",
+   "n": 121,
+   "events": 109,
+   "mean_ref": 0.856,
+   "yes_rate": 0.8099
+  },
+  {
+   "horizon_days": 30,
+   "bucket": "(0.9, 1.0]",
+   "n": 157,
+   "events": 123,
+   "mean_ref": 0.9561,
+   "yes_rate": 0.9554
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(-0.001, 0.1]",
+   "n": 92,
+   "events": 61,
+   "mean_ref": 0.05,
+   "yes_rate": 0.0326
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.1, 0.2]",
+   "n": 66,
+   "events": 54,
+   "mean_ref": 0.1583,
+   "yes_rate": 0.1667
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.2, 0.3]",
+   "n": 35,
+   "events": 34,
+   "mean_ref": 0.248,
+   "yes_rate": 0.2857
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.3, 0.4]",
+   "n": 25,
+   "events": 25,
+   "mean_ref": 0.3492,
+   "yes_rate": 0.4
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.4, 0.5]",
+   "n": 23,
+   "events": 23,
+   "mean_ref": 0.4517,
+   "yes_rate": 0.3043
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.5, 0.6]",
+   "n": 28,
+   "events": 25,
+   "mean_ref": 0.5464,
+   "yes_rate": 0.5357
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.6, 0.7]",
+   "n": 34,
+   "events": 34,
+   "mean_ref": 0.6544,
+   "yes_rate": 0.5882
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.7, 0.8]",
+   "n": 29,
+   "events": 28,
+   "mean_ref": 0.7579,
+   "yes_rate": 0.6207
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.8, 0.9]",
+   "n": 32,
+   "events": 30,
+   "mean_ref": 0.8491,
+   "yes_rate": 1.0
+  },
+  {
+   "horizon_days": 90,
+   "bucket": "(0.9, 1.0]",
+   "n": 51,
+   "events": 36,
+   "mean_ref": 0.952,
+   "yes_rate": 1.0
+  }
+ ],
+ "summary": {
+  "verdict_reason": "The dev-selected rule does not clear the holdout bar after stressed costs."
+ },
+ "holdout": {
+  "at": "2026-11-08T23:06:58+00:00",
+  "selected": {
+   "horizon_days": 90,
+   "min_favourite_price": 0.9,
+   "trades": 241,
+   "events": 122,
+   "series": 113,
+   "mean_pnl": -0.01884,
+   "t_event": -1.262,
+   "t_date": -1.32,
+   "hit_rate": 0.9461,
+   "mean_price": 0.9549,
+   "mean_fee": 0.01,
+   "roc_ann": -0.0793,
+   "median_quote_age_h": 15.31
+  },
+  "looks": 1,
+  "pma_data_version": 1
+ },
+ "previous_dev_runs": [
+  {
+   "developed_at": "2026-09-26T09:41:59+00:00",
+   "sample": {
+    "dev": {
+     "window": [
+      "2021-07-01",
+      "2024-12-31"
+     ],
+     "candidates": 26337,
+     "in_window": 23722,
+     "expiry_missing": 47,
+     "events": 4028,
+     "series": 697,
+     "trades_read": 2874781,
+     "observations": 3597,
+     "observations_by_horizon": {
+      "7": 1991,
+      "30": 1191,
+      "90": 415
+     }
+    }
+   },
+   "rules": {
+    "grid": [
+     {
+      "horizon_days": 7,
+      "min_favourite_price": 0.6,
+      "trades": 1497,
+      "events": 662,
+      "series": 285,
+      "mean_pnl": -0.03254,
+      "t_event": -3.696,
+      "t_date": -3.492,
+      "hit_rate": 0.8343,
+      "mean_price": 0.8531,
+      "mean_fee": 0.0138,
+      "roc_ann": -2.236,
+      "median_quote_age_h": 17.61
+     },
+     {
+      "horizon_days": 7,
+      "min_favourite_price": 0.75,
+      "trades": 1156,
+      "events": 586,
+      "series": 263,
+      "mean_pnl": -0.01783,
+      "t_event": -1.975,
+      "t_date": -1.734,
+      "hit_rate": 0.8979,
+      "mean_price": 0.9038,
+      "mean_fee": 0.0119,
+      "roc_ann": -0.9619,
+      "median_quote_age_h": 18.12
+     },
+     {
+      "horizon_days": 7,
+      "min_favourite_price": 0.9,
+      "trades": 653,
+      "events": 427,
+      "series": 209,
+      "mean_pnl": -0.02997,
+      "t_event": -3.047,
+      "t_date": -2.461,
+      "hit_rate": 0.9372,
+      "mean_price": 0.9572,
+      "mean_fee": 0.01,
+      "roc_ann": -1.6484,
+      "median_quote_age_h": 19.94
+     },
+     {
+      "horizon_days": 30,
+      "min_favourite_price": 0.6,
+      "trades": 947,
+      "events": 445,
+      "series": 218,
+      "mean_pnl": -0.02642,
+      "t_event": -2.2,
+      "t_date": -2.11,
+      "hit_rate": 0.8289,
+      "mean_price": 0.8413,
+      "mean_fee": 0.014,
+      "roc_ann": -0.4062,
+      "median_quote_age_h": 20.95
+     },
+     {
+      "horizon_days": 30,
+      "min_favourite_price": 0.75,
+      "trades": 702,
+      "events": 393,
+      "series": 198,
+      "mean_pnl": -0.03036,
+      "t_event": -2.478,
+      "t_date": -2.268,
+      "hit_rate": 0.8789,
+      "mean_price": 0.8973,
+      "mean_fee": 0.0119,
+      "roc_ann": -0.4368,
+      "median_quote_age_h": 22.36
+     },
+     {
+      "horizon_days": 30,
+      "min_favourite_price": 0.9,
+      "trades": 353,
+      "events": 254,
+      "series": 146,
+      "mean_pnl": -0.01697,
+      "t_event": -1.417,
+      "t_date": -1.11,
+      "hit_rate": 0.9518,
+      "mean_price": 0.9588,
+      "mean_fee": 0.01,
+      "roc_ann": -0.2092,
+      "median_quote_age_h": 23.15
+     },
+     {
+      "horizon_days": 90,
+      "min_favourite_price": 0.6,
+      "trades": 349,
+      "events": 179,
+      "series": 121,
+      "mean_pnl": -0.03499,
+      "t_event": -1.883,
+      "t_date": -1.646,
+      "hit_rate": 0.8195,
+      "mean_price": 0.8403,
+      "mean_fee": 0.0142,
+      "roc_ann": -0.2092,
+      "median_quote_age_h": 22.32
+     },
+     {
+      "horizon_days": 90,
+      "min_favourite_price": 0.75,
+      "trades": 270,
+      "events": 151,
+      "series": 104,
+      "mean_pnl": -0.01189,
+      "t_event": -0.697,
+      "t_date": -0.628,
+      "hit_rate": 0.8889,
+      "mean_price": 0.8883,
+      "mean_fee": 0.0125,
+      "roc_ann": -0.0656,
+      "median_quote_age_h": 23.67
+     },
+     {
+      "horizon_days": 90,
+      "min_favourite_price": 0.9,
+      "trades": 127,
+      "events": 83,
+      "series": 57,
+      "mean_pnl": 0.01811,
+      "t_event": 1.587,
+      "t_date": 1.557,
+      "hit_rate": 0.9843,
+      "mean_price": 0.9561,
+      "mean_fee": 0.01,
+      "roc_ann": 0.0799,
+      "median_quote_age_h": 25.22
+     }
+    ],
+    "selected": {
+     "horizon_days": 90,
+     "min_favourite_price": 0.9,
+     "trades": 127,
+     "events": 83,
+     "series": 57,
+     "mean_pnl": 0.01811,
+     "t_event": 1.587,
+     "t_date": 1.557,
+     "hit_rate": 0.9843,
+     "mean_price": 0.9561,
+     "mean_fee": 0.01,
+     "roc_ann": 0.0799,
+     "median_quote_age_h": 25.22
+    }
+   }
+  },
+  {
+   "developed_at": "2026-09-26T10:15:04+00:00",
+   "sample": {
+    "dev": {
+     "window": [
+      "2021-07-01",
+      "2024-12-31"
+     ],
+     "candidates": 26337,
+     "in_window": 23723,
+     "expiry_missing": 47,
+     "events": 4029,
+     "series": 697,
+     "trades_read": 2874812,
+     "observations": 3597,
+     "observations_by_horizon": {
+      "7": 1991,
+      "30": 1191,
+      "90": 415
+     }
+    }
+   },
+   "rules": {
+    "grid": [
+     {
+      "horizon_days": 7,
+      "min_favourite_price": 0.6,
+      "trades": 1497,
+      "events": 662,
+      "series": 285,
+      "mean_pnl": -0.03261,
+      "t_event": -3.701,
+      "t_date": -3.497,
+      "hit_rate": 0.8343,
+      "mean_price": 0.8532,
+      "mean_fee": 0.0138,
+      "roc_ann": -2.2359,
+      "median_quote_age_h": 17.61
+     },
+     {
+      "horizon_days": 7,
+      "min_favourite_price": 0.75,
+      "trades": 1156,
+      "events": 586,
+      "series": 263,
+      "mean_pnl": -0.01783,
+      "t_event": -1.975,
+      "t_date": -1.734,
+      "hit_rate": 0.8979,
+      "mean_price": 0.9038,
+      "mean_fee": 0.0119,
+      "roc_ann": -0.9619,
+      "median_quote_age_h": 18.12
+     },
+     {
+      "horizon_days": 7,
+      "min_favourite_price": 0.9,
+      "trades": 653,
+      "events": 427,
+      "series": 209,
+      "mean_pnl": -0.02997,
+      "t_event": -3.047,
+      "t_date": -2.461,
+      "hit_rate": 0.9372,
+      "mean_price": 0.9572,
+      "mean_fee": 0.01,
+      "roc_ann": -1.6484,
+      "median_quote_age_h": 19.94
+     },
+     {
+      "horizon_days": 30,
+      "min_favourite_price": 0.6,
+      "trades": 947,
+      "events": 445,
+      "series": 218,
+      "mean_pnl": -0.02642,
+      "t_event": -2.2,
+      "t_date": -2.11,
+      "hit_rate": 0.8289,
+      "mean_price": 0.8413,
+      "mean_fee": 0.014,
+      "roc_ann": -0.4062,
+      "median_quote_age_h": 20.95
+     },
+     {
+      "horizon_days": 30,
+      "min_favourite_price": 0.75,
+      "trades": 702,
+      "events": 393,
+      "series": 198,
+      "mean_pnl": -0.03036,
+      "t_event": -2.478,
+      "t_date": -2.268,
+      "hit_rate": 0.8789,
+      "mean_price": 0.8973,
+      "mean_fee": 0.0119,
+      "roc_ann": -0.4368,
+      "median_quote_age_h": 22.36
+     },
+     {
+      "horizon_days": 30,
+      "min_favourite_price": 0.9,
+      "trades": 353,
+      "events": 254,
+      "series": 146,
+      "mean_pnl": -0.01697,
+      "t_event": -1.417,
+      "t_date": -1.11,
+      "hit_rate": 0.9518,
+      "mean_price": 0.9588,
+      "mean_fee": 0.01,
+      "roc_ann": -0.2092,
+      "median_quote_age_h": 23.15
+     },
+     {
+      "horizon_days": 90,
+      "min_favourite_price": 0.6,
+      "trades": 349,
+      "events": 179,
+      "series": 121,
+      "mean_pnl": -0.03499,
+      "t_event": -1.883,
+      "t_date": -1.646,
+      "hit_rate": 0.8195,
+      "mean_price": 0.8403,
+      "mean_fee": 0.0142,
+      "roc_ann": -0.2092,
+      "median_quote_age_h": 22.32
+     },
+     {
+      "horizon_days": 90,
+      "min_favourite_price": 0.75,
+      "trades": 270,
+      "events": 151,
+      "series": 104,
+      "mean_pnl": -0.01189,
+      "t_event": -0.697,
+      "t_date": -0.628,
+      "hit_rate": 0.8889,
+      "mean_price": 0.8883,
+      "mean_fee": 0.0125,
+      "roc_ann": -0.0656,
+      "median_quote_age_h": 23.67
+     },
+     {
+      "horizon_days": 90,
+      "min_favourite_price": 0.9,
+      "trades": 127,
+      "events": 83,
+      "series": 57,
+      "mean_pnl": 0.01811,
+      "t_event": 1.587,
+      "t_date": 1.557,
+      "hit_rate": 0.9843,
+      "mean_price": 0.9561,
+      "mean_fee": 0.01,
+      "roc_ann": 0.0799,
+      "median_quote_age_h": 25.22
+     }
+    ],
+    "selected": {
+     "horizon_days": 90,
+     "min_favourite_price": 0.9,
+     "trades": 127,
+     "events": 83,
+     "series": 57,
+     "mean_pnl": 0.01811,
+     "t_event": 1.587,
+     "t_date": 1.557,
+     "hit_rate": 0.9843,
+     "mean_price": 0.9561,
+     "mean_fee": 0.01,
+     "roc_ann": 0.0799,
+     "median_quote_age_h": 25.22
+    }
+   }
+  }
+ ],
+ "contaminated": false,
+ "verdict": "no edge"
+}

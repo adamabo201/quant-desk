@@ -1,0 +1,91 @@
+{
+ "experiment": "emerging-markets-momentum-replication",
+ "hypothesis": "Emerging markets exhibit momentum patterns akin to developed market sectors, as shown by Moskowitz, Ooi & Pedersen (2012); this should hold in the EM ETF universe after costs.",
+ "strategy": "sector_momentum",
+ "universe": [
+  "EEM",
+  "EWJ"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-14T00:31:52+00:00",
+ "trials": 28,
+ "selected": {
+  "lookback": 252,
+  "rebalance": 21
+ },
+ "dev_stats": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.032538,
+  "vol": 0.248334,
+  "sharpe": 0.252595,
+  "sortino": 0.353699,
+  "max_dd": -0.588939,
+  "t_stat": 1.294949,
+  "psr": 0.858723,
+  "hit_rate": 0.518378,
+  "sr_per_period": 0.015912,
+  "calmar": 0.055249,
+  "turnover_per_year": 0.055654,
+  "cost_drag_per_year": 4.5e-05,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.05994,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.4468,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.19364,
+  "sharpe": 0.365285,
+  "sortino": 0.473148,
+  "max_dd": -0.551894,
+  "t_stat": 1.817443,
+  "psr": 0.939467,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.253,
+  0.25,
+  0.248,
+  0.246
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.015757,
+  "rf_days": 4528,
+  "sharpe": 0.189133,
+  "t_stat": 0.968765,
+  "alpha_ann": -0.007998,
+  "beta": 0.999847,
+  "alpha_t": -0.237339
+ },
+ "deflation": {
+  "trial_family": [
+   "sector-momentum"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 28,
+  "n_trials": 28,
+  "var_floor": 3.0661999999999716e-08
+ }
+}

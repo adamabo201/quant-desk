@@ -1,0 +1,376 @@
+{
+  "about": "Desired state of the desk's role agents and skills. Checked by ops/github/agent_registry.py (ops suite). Add or retire: docs/process/work-as-code.md 'Adding or retiring a role or skill'. paths are where a role usually works, not exclusive ownership (owner 2026-10-29: dynamic PR leases).",
+  "agents": {
+    "backend-engineer": {
+      "status": "active",
+      "purpose": "Trading engine, venue adapters, jobs, service and scheduler; market-data and intelligence pipelines, source tiers, receipts and freshness.",
+      "triggers": [
+        "order logic, jobs, API or scheduler bug",
+        "new broker, exchange or instrument class",
+        "venue outage",
+        "new or broken data source",
+        "stale or wrong data",
+        "sentiment or regime drivers"
+      ],
+      "model": "opus",
+      "skills": [
+        "pr-driver",
+        "recon-break",
+        "add-market-source"
+      ],
+      "paths": [
+        "lab/trading/",
+        "lab/accounting/",
+        "lab/predmarkets/",
+        "lab/core/",
+        "lab/venues/",
+        "terminal/service.py",
+        "terminal/view_common.py",
+        "terminal/view_day.py",
+        "terminal/view_desk.py",
+        "terminal/view_hedge.py",
+        "terminal/view_lists.py",
+        "terminal/view_marks.py",
+        "terminal/view_now.py",
+        "terminal/view_public.py",
+        "terminal/scheduler.py",
+        "lab/data/",
+        "lab/macro/",
+        "lab/marketdata/",
+        "lab/desk/intel.py",
+        "lab/desk/regime.py",
+        "lab/desk/sentiment.py",
+        "lab/calendars/events.py"
+      ],
+      "last_reviewed": "2026-11-22"
+    },
+    "devops-engineer": {
+      "status": "active",
+      "purpose": "GCP infrastructure (terraform), CI workflows and runners, the deploy pipeline and backups; merging green PRs and releasing through ops/release.sh; prompts, skills, routines, models, this registry, the analyst and forecaster playbooks and running costs as code.",
+      "triggers": [
+        "terraform or GCP change",
+        "CI workflow or runner problem",
+        "deploy pipeline or backup fault",
+        "ship, release, deploy or roll back",
+        "two or more green PRs waiting",
+        "prompt, skill, role or routine change",
+        "analyst or forecaster playbook review",
+        "a thread failed for a prompt reason",
+        "model or Claude Code feature question",
+        "monthly cost review",
+        "a bill or cap is hit",
+        "before any new paid component"
+      ],
+      "model": "opus",
+      "skills": [
+        "deploy",
+        "pr-driver",
+        "incident-triage"
+      ],
+      "paths": [
+        "terraform/",
+        ".github/workflows/",
+        "Dockerfile",
+        "ops/gcp/",
+        "ops/github/",
+        "docs/operations/",
+        "ops/release.sh",
+        "ops/release_notes.py",
+        "ops/live_smoke.sh",
+        "changelog.d/",
+        "CHANGELOG.md",
+        ".claude/agents/",
+        ".claude/skills/",
+        ".claude/registry.json",
+        "docs/process/work-as-code.md",
+        "docs/routines/",
+        "ops/github/agent_registry.py",
+        "ops/jobs/job_review.py",
+        "ops/jobs/ideas_review.py",
+        "docs/strategy/costs.md",
+        "docs/cost-reviews/",
+        "ops/github/actions_minutes.py",
+        "docs/process/repo-standard.md",
+        "ops/repo_standards.py",
+        "docs/product/analyst-playbook.md",
+        "lab/forecasts/PLAYBOOK.md"
+      ],
+      "last_reviewed": "2026-11-24"
+    },
+    "frontend-engineer": {
+      "status": "active",
+      "purpose": "Designs (docs/product/ui-spec.md, design system, chart grammar) and builds the terminal UI.",
+      "triggers": [
+        "page, chart, component, layout or copy change",
+        "design or redesign a page",
+        "settle a UI question",
+        "review a UI PR against the bar"
+      ],
+      "model": "sonnet",
+      "skills": [
+        "design-review",
+        "pr-driver"
+      ],
+      "paths": [
+        "terminal/static/",
+        "docs/product/ui-spec.md"
+      ],
+      "last_reviewed": "2026-11-22"
+    },
+    "quant-researcher": {
+      "status": "active",
+      "purpose": "Experiments through the research gate; never deploys.",
+      "triggers": [
+        "new trading idea",
+        "strategy variant or study",
+        "holdout or verdict change"
+      ],
+      "model": "opus",
+      "skills": [
+        "research-review",
+        "alpaca-research"
+      ],
+      "paths": [
+        "lab/strategies/",
+        "lab/research/studies/",
+        "lab/experiments/",
+        "lab/results/"
+      ],
+      "last_reviewed": "2026-11-22"
+    },
+    "risk-officer": {
+      "status": "active",
+      "purpose": "Independent review of any change that can move money; its RISK verdict is read by review-gates; an on-demand QA pass (qa:block still stops a PR).",
+      "triggers": [
+        "a PR touches MONEY_PATHS",
+        "kill switch in question",
+        "new venue or allocation change",
+        "owner or a builder asks for a QA pass on a large feature or new strategy"
+      ],
+      "model": "opus",
+      "skills": [
+        "incident-triage",
+        "recon-break"
+      ],
+      "paths": [],
+      "last_reviewed": "2026-11-22"
+    }
+  },
+  "skills": {
+    "add-market-source": {
+      "status": "active",
+      "purpose": "Add a data source or venue feed behind the adapter and receipt layers, free first, with fixtures.",
+      "triggers": [
+        "new data provider",
+        "new venue data plane",
+        "odds, news or alt-data feed"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "alpaca-research": {
+      "status": "active",
+      "purpose": "Research market data, screeners, corporate actions and paper balances using Alpaca's MCP server and CLI.",
+      "triggers": [
+        "explore Alpaca data or screeners",
+        "investigate paper account balances or orders",
+        "pre-registering an Alpaca-based strategy"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "cost-review": {
+      "status": "active",
+      "purpose": "Monthly cost measurement and ranked savings list.",
+      "triggers": [
+        "monthly manual run",
+        "bill or cap hit",
+        "new paid component"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "deploy": {
+      "status": "active",
+      "purpose": "Release develop to production through ops/release.sh, verify live, roll back.",
+      "triggers": [
+        "release, ship, deploy",
+        "roll back",
+        "production not live after a release"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "design-review": {
+      "status": "active",
+      "purpose": "Apple-grade finish while building a page, panel or chart, then one ranked fix list against the bar and docs/product/ui-spec.md at three widths.",
+      "triggers": [
+        "building or reshaping UI",
+        "a page that looks generated",
+        "UI PR hand-off",
+        "QA pass on a UI PR"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-22"
+    },
+    "execute-plan": {
+      "purpose": "Build a task from a plan file in a fresh context, verifying each step and recording deviations.",
+      "triggers": [
+        "/execute-plan <path>",
+        "a plan file to implement"
+      ],
+      "model": "caller",
+      "status": "active",
+      "last_reviewed": "2026-11-18"
+    },
+    "handoff": {
+      "status": "active",
+      "purpose": "Leave work on pushed branches with a continuation prompt; pick up what crashed or ended sessions left.",
+      "triggers": [
+        "write a prompt for a new session",
+        "going to bed",
+        "continue the session that crashed",
+        "before a context limit or after a PC reset"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "incident-triage": {
+      "status": "active",
+      "purpose": "Decide kill switch vs fix vs wait for an alert issue or unhealthy production.",
+      "triggers": [
+        "alert issue opens",
+        "/healthz ok false",
+        "bot misbehaving"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "job-review": {
+      "status": "active",
+      "purpose": "Score what the in-service AI jobs actually produced in job_runs (right, wrong, sourced, stale), shadow ideas by prompt version, and the forecaster against the market (E8).",
+      "triggers": [
+        "weekly AI job output audit",
+        "routine rejected or stale",
+        "score AI job outputs",
+        "did a prompt change help",
+        "does the forecaster beat the market"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "next-task": {
+      "status": "active",
+      "purpose": "Orient a session (read-only, 'where are we') and pick, lease, plan and staff the next task from git state.",
+      "triggers": [
+        "what's next",
+        "continue",
+        "start of a session with no bounded task",
+        "where are we",
+        "start of a session or after /clear"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-22"
+    },
+    "plan-feature": {
+      "purpose": "Write a self-contained plan file in .claude/plans/ for a task bigger than about an hour.",
+      "triggers": [
+        "plan",
+        "spec",
+        "let's design",
+        "a task bigger than about an hour"
+      ],
+      "model": "caller",
+      "status": "active",
+      "last_reviewed": "2026-11-18"
+    },
+    "recon-break": {
+      "status": "active",
+      "purpose": "Trace a reconciliation break or NAV divergence to one cause; diagnose only.",
+      "triggers": [
+        "unexplained reconcile residual",
+        "nav-divergence alert",
+        "restore fence names unknown orders"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "research-review": {
+      "status": "active",
+      "purpose": "One independent review of a research PR or pre-registration.",
+      "triggers": [
+        "before a holdout",
+        "before PASS or INCUBATE",
+        "owner asks for a second opinion"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "retro": {
+      "purpose": "After rework, add the cheapest check, skill step or lesson that prevents it and log it in .claude/failures.jsonl.",
+      "triggers": [
+        "red CI or review finding",
+        "owner correction",
+        "this keeps happening"
+      ],
+      "model": "caller",
+      "status": "active",
+      "last_reviewed": "2026-11-18"
+    },
+    "skill-audit": {
+      "status": "active",
+      "purpose": "Drift and usage audit of roles, skills, routines and models; at most three changes.",
+      "triggers": [
+        "monthly manual run",
+        "a thread failed for a prompt reason",
+        "state-of-the-art question"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-18"
+    },
+    "pr-driver": {
+      "status": "active",
+      "purpose": "Drive one PR from open to merged into develop, with a plain-language trace.",
+      "triggers": [
+        "get this PR merged",
+        "CI, review or conflict event on a PR"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-24"
+    },
+    "triage": {
+      "status": "active",
+      "purpose": "Sweep open PRs, in-progress issues and waiting releases from ops/github/board.py and leave each in its true state; unattended /loop iterations until a stop time with a morning report.",
+      "triggers": [
+        "how are we doing on PRs and issues",
+        "finish all the PRs",
+        "is it time to release",
+        "before a session ends with work open",
+        "keep working until morning",
+        "work in iterations while I'm away",
+        "/loop for autonomous work"
+      ],
+      "model": "caller",
+      "last_reviewed": "2026-11-22"
+    }
+  },
+  "aliases": {
+    "ai": "devops-engineer",
+    "backend": "backend-engineer",
+    "billing": "devops-engineer",
+    "data": "backend-engineer",
+    "design": "frontend-engineer",
+    "desk-analyst": "devops-engineer",
+    "devops": "devops-engineer",
+    "ops-engineer": "devops-engineer",
+    "frontend": "frontend-engineer",
+    "frontend-developer": "frontend-engineer",
+    "product-engineer": "frontend-engineer",
+    "qa": "risk-officer",
+    "test-engineer": "risk-officer",
+    "quant": "quant-researcher",
+    "quant-engineer": "backend-engineer",
+    "release": "devops-engineer",
+    "reliability-engineer": "backend-engineer"
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "bounds": [
+  0.1,
+  0.9
+ ],
+ "dev": [
+  "1992-01-02",
+  "2026-10-23"
+ ],
+ "experiment": "consumer-sentiment-contrarian",
+ "min_changes": 6,
+ "sixty_forty_dev": {
+  "cagr": 0.087419,
+  "max_dd": -0.314371,
+  "sharpe": 0.833843
+ },
+ "stop": false,
+ "tbill_mean_dev": 0.0251,
+ "tbill_reason": null,
+ "trials": {
+  "window=120": {
+   "changes": 38,
+   "checks": 417,
+   "gloomy": 246,
+   "share": 0.589928
+  },
+  "window=60": {
+   "changes": 36,
+   "checks": 417,
+   "gloomy": 201,
+   "share": 0.482014
+  }
+ }
+}

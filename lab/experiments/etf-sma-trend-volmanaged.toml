@@ -1,0 +1,20 @@
+hypothesis = "Volatility-managed portfolios (Moreira & Muir 2017): scaling the live Faber trend sleeve (etf-sma-trend's frozen rule: 150-day SMA, 2% band, monthly) by the inverse of its own recent realized variance, never above its unmanaged exposure, raises its risk-adjusted return and cuts drawdowns after stressed costs, because spikes in volatility (what the desk board shows as VIXY up, risk-off) are not followed by proportionally higher returns."
+strategy = "vol_managed"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "An overlay on the live etf-sma-trend sleeve, not an extra sleeve: if it passes and beats the unmanaged sleeve on the holdout it would replace that sleeve's sizing. Scale = min(1, (target_vol / realized vol)^2), refreshed weekly; realized vol from the unmanaged sleeve's daily returns. The base rule's parameters are frozen at the ones etf-sma-trend selected in its development window. A tilt from the board's daily risk-on/off moves (SPY/TLT/UUP/VIXY/HYG) was not tested: no well-established effect says one day's cross-asset move predicts the next month, while realized volatility predicting lower risk-adjusted returns is (Moreira & Muir)."
+[fixed]
+base = "sma_trend"
+window = 150
+band = 0.02
+rebalance = 21
+scale_rebalance = 5
+power = 2
+[grid]
+target_vol = [0.08, 0.10, 0.12]
+vol_window = [21, 63]

@@ -1,0 +1,14 @@
+hypothesis = "Replication: the IBS reversal found on index ETFs also works, with the same frozen parameters, on the nine SPDR sector ETFs."
+strategy = "ibs_reversion"
+live = false
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 6
+[fixed]
+entry = 0.1
+exit = 0.7
+max_hold = 3
+trend_window = 0

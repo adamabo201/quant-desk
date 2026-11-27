@@ -1,0 +1,159 @@
+[
+ {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "class": "us_equity",
+  "exchange": "NASDAQ",
+  "symbol": "AAPL",
+  "name": "Apple Inc. Common Stock",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000002",
+  "class": "us_equity",
+  "exchange": "NYSE",
+  "symbol": "XOM",
+  "name": "Exxon Mobil Corporation Common Stock",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000003",
+  "class": "us_equity",
+  "exchange": "NYSE",
+  "symbol": "BRK.B",
+  "name": "Berkshire Hathaway Inc. Class B",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000004",
+  "class": "us_equity",
+  "exchange": "ARCA",
+  "symbol": "SPY",
+  "name": "SPDR S&P 500 ETF Trust",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000005",
+  "class": "us_equity",
+  "exchange": "NYSEARCA",
+  "symbol": "GLD",
+  "name": "SPDR Gold Trust",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000006",
+  "class": "us_equity",
+  "exchange": "AMEX",
+  "symbol": "IMO",
+  "name": "Imperial Oil Limited Common Stock",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000007",
+  "class": "us_equity",
+  "exchange": "BATS",
+  "symbol": "CBOE",
+  "name": "Cboe Global Markets, Inc. Common Stock",
+  "status": "active",
+  "tradable": true,
+  "marginable": true,
+  "maintenance_margin_requirement": 30,
+  "margin_requirement_long": "50",
+  "margin_requirement_short": "50",
+  "shortable": true,
+  "easy_to_borrow": true,
+  "fractionable": true,
+  "attributes": [
+   "fractional_eh_enabled",
+   "has_options"
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000008",
+  "class": "us_equity",
+  "exchange": "OTC",
+  "symbol": "TCEHY",
+  "name": "Tencent Holdings Ltd. ADR",
+  "status": "active",
+  "tradable": true,
+  "marginable": false,
+  "maintenance_margin_requirement": 100,
+  "margin_requirement_long": "100",
+  "margin_requirement_short": "100",
+  "shortable": false,
+  "easy_to_borrow": false,
+  "fractionable": false,
+  "attributes": []
+ }
+]

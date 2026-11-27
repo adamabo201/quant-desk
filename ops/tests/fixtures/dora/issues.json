@@ -1,0 +1,10 @@
+[
+ {"number": 201, "title": "Alert: /healthz", "labels": [{"name": "alert"}, {"name": "alert:healthz"}], "createdAt": "2026-11-07T10:00:00Z", "closedAt": "2026-11-07T14:00:00Z",
+  "body": "down\n<!-- alerts-state {\"class\":\"healthz\",\"fixed_at\":\"2026-11-07T11:30:00+00:00\",\"last_seen\":\"2026-11-07T11:00:00+00:00\"} -->"},
+ {"number": 202, "title": "Alert: NAV divergence", "labels": [{"name": "alert"}, {"name": "alert:nav-divergence"}], "createdAt": "2026-11-08T10:00:00Z", "closedAt": "2026-11-08T16:00:00Z",
+  "body": "<!-- alerts-state {\"class\":\"nav-divergence\",\"last_seen\":\"2026-11-08T12:00:00+00:00\"} -->"},
+ {"number": 203, "title": "Alert: jobs", "labels": [{"name": "alert"}, {"name": "alert:jobs"}], "createdAt": "2026-11-09T00:00:00Z", "closedAt": "2026-11-09T05:30:00Z", "body": "no marker"},
+ {"number": 204, "title": "Alert: jobs", "labels": [{"name": "alert"}, {"name": "alert:jobs"}], "createdAt": "2026-11-09T20:00:00Z", "closedAt": null,
+  "body": "<!-- alerts-state {\"class\":\"jobs\",\"last_seen\":\"2026-11-09T21:00:00+00:00\"} -->"},
+ {"number": 150, "title": "Alert: jobs", "labels": [{"name": "alert"}, {"name": "alert:jobs"}], "createdAt": "2026-10-20T09:30:00Z", "closedAt": "2026-10-20T12:00:00Z", "body": ""}
+]

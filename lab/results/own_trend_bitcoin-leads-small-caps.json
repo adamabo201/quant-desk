@@ -1,0 +1,15 @@
+{
+ "cost_bps": 10,
+ "dev": [
+  "2017-10-30",
+  "2026-10-23"
+ ],
+ "experiment": "bitcoin-leads-small-caps",
+ "qqq_own_trend_dev": {
+  "cagr": 0.028149,
+  "end": "2026-10-23",
+  "max_dd": -0.404942,
+  "sharpe": 0.256021,
+  "start": "2017-10-30"
+ }
+}

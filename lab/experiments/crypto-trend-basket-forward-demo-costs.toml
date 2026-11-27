@@ -1,0 +1,34 @@
+# State-of-research queue item 2 (docs/research/2026-10-30-state.md), pre-registered 2026-10-30 and committed alone,
+# before any trial row or result for this file exists. No new code: `crypto_trend_basket` is unchanged.
+#
+# Why: crypto-trend-basket is the only crypto rule whose CPCV agrees with the gate (PBO 0.33, 9/9 paths > 0,
+# lab/results/cpcv_gate.md), but it has been paused since 2026-10-24 (ADR 0025) after the crypto sleeves lost about
+# -$1,560 realized on Alpaca at ~25 bp a side, and its 2023+ holdout has been seen. Its universe is the coins Alpaca
+# listed in September 2026, so its backtest carries survivorship bias. The only clean evidence left is forward: this
+# pins an unseen holdout that starts after this commit, with a universe fixed today, at a demo venue's fee (Bybit
+# spot taker 0.10%; stressed 20 bp/side). Effect: time-series momentum in cryptocurrencies (Liu & Tsyvinski 2021,
+# 'Risks and Returns of Cryptocurrency', Review of Financial Studies; Hurst, Ooi & Pedersen 2017 for trend generally).
+#
+# Decision rule (pre-registered): the configuration is frozen (window 50, band 0, rebalance 7, vol_window 30,
+# min_history 90; 1 trial). The holdout is looked at once, after 2027-03-31 (an earlier look is an early_look FAIL).
+# Gate: registry.verdict at DEFAULT_PROMOTION scored over T-bills (ADR 0027), including the default -35% drawdown
+# bar (tighter than the parent's allowlisted -45%; a looser bar is refused for a new file). Reading: PASS -> evidence for a risk-reviewed PR to lift the pause on a demo venue
+# at INCUBATE size; anything else -> the pause stays and crypto trend is out of the April 2027 review (ADR 0025).
+hypothesis = "Per-coin crypto trend (Liu & Tsyvinski 2021; Hurst, Ooi & Pedersen 2017) earns a positive return over T-bills after a demo venue's stressed fees on an unseen forward window: crypto-trend-basket's selected configuration, frozen, on a universe fixed on 2026-10-30, clears the gate on 2026-11-02..2027-03-31."
+strategy = "crypto_trend_basket"
+universe = ["AAVE/USD", "ADA/USD", "AVAX/USD", "BCH/USD", "BTC/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "LINK/USD", "LTC/USD", "SOL/USD", "UNI/USD", "XRP/USD"]
+benchmark = "BTC/USD"
+dev = ["2019-10-01", "2022-12-31"]
+holdout = ["2026-11-02", "2027-03-31"]
+cost_bps = 10
+stress_cost_bps = 20
+live = false
+trial_family = ["crypto-trend", "crypto-trend-basket", "crypto-trend-atr-stop", "crypto-trend-basket-atr-stop", "crypto-trend-basket-voltarget", "crypto-trend-presample-replication"]
+notes = "Universe: the 13 large coins in crypto-trend-basket's list that also trade on Bybit spot, fixed today, so the forward window carries no survivorship choice. The dev window is the parent's (seen); 1 trial, deflated against the crypto trend family. Never live from this file."
+
+[fixed]
+window = 50
+band = 0.0
+rebalance = 7
+vol_window = 30
+min_history = 90

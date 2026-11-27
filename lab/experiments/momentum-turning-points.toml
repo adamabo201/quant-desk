@@ -1,0 +1,23 @@
+hypothesis = "Momentum turning points (Garg, Goulding, Harvey & Mazzoleni 2021, 'Momentum Turning Points', JFE): when an ETF's 12-month and 1-month trends disagree (a correction or a rebound), time-series momentum that trades at an intermediate speed (flat) or at the speed learned from earlier turning points, instead of following the slow 12-month sign, earns a higher risk-adjusted premium after stressed costs and borrow than slow momentum does across equity, bond, credit, gold, commodity and REIT ETFs."
+strategy = "tsmom_turning_ls"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Pre-registered 2026-09-27 before any run. Same universe, windows, costs, 1%/yr stressed ETF borrow, 10% vol target and gross cap as etf-tsmom-ls (PASS, live at a 10% cap), whose slow 252-day configs scored dev Sharpe 0.47 (weekly) and 0.56 (monthly) at the same costs: those are the comparison, not re-run here. The 2018+ holdout of these 11 ETFs was already seen through etf-tsmom-ls, so this holdout is not blind. States per asset and day from the signs of the 252- and 21-day returns: bull and bear hold the slow sign; in correction/rebound 'static' is the 50/50 blend (flat) and 'dynamic' takes the sign of the pooled (all assets) mean 21-day forward return, scaled by each asset's 63-day daily vol, after earlier days in the same state, counting a day only once its forward window has closed, flat until 252 pooled observations exist. Grid: rule x rebalance = 4 trials. Develop bar: dev DSR >= 0.90 at the actual trial count; below it no holdout is run. live = false: a PASS would be a candidate to replace etf-tsmom-ls's signal through the normal process (risk review, user decision), never an automatic extra sleeve."
+
+[fixed]
+slow = 252
+fast = 21
+horizon = 21
+min_obs = 252
+target_vol = 0.10
+vol_window = 63
+max_gross = 1.0
+
+[grid]
+rule = ["static", "dynamic"]
+rebalance = [5, 21]

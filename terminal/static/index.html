@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1012"><meta name="color-scheme" content="dark light"><title>Trader room</title><link rel="icon" href="/intro-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/v2.css"><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/notifications.css"><link rel="stylesheet" href="/journal.css"><link rel="stylesheet" href="/economy.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/asset-identities.css"><script src="/vendor/lightweight-charts.js" defer></script><script src="/v2.js" type="module"></script></head>
+<body class="v2"><a class="skip-link" href="#page">Skip to the page</a>
+<header class="v-head">
+  <button id="brand" class="mark" type="button" title="Quant Desk: appearance, density and account" aria-label="Quant Desk: appearance, density and account" aria-haspopup="dialog" aria-expanded="false" aria-controls="appearance"><svg class="brand-logo-svg" viewBox="0 0 32 32" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0d1117" stroke="#1f293d" stroke-width="1.5"/><path d="M7 24V18H11V24H7ZM12.5 24V13H16.5V24H12.5ZM18 24V8H22V24H18Z" fill="url(#qd-grad)"/><circle cx="21" cy="21" r="3.5" fill="#10b981" stroke="#0d1117" stroke-width="1"/><path d="M23 23L26 26" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="qd-grad" x1="7" y1="8" x2="22.5" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs></svg></button>
+  <a class="brand-word" href="#desk">Quant Desk</a>
+  <nav id="tabs" class="v-tabs" aria-label="Pages"></nav>
+  <button id="cmd" class="cmd" type="button" title="Command bar: type a ticker, a page or a function code such as DESK, MKT, TRD, RSC, SYS, FILLS or RISK" aria-label="Open command bar" aria-keyshortcuts="/ Control+K Meta+K" aria-haspopup="dialog"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="cmd-t">Jump to a ticker or page</span><span class="cmd-keys" aria-hidden="true"><kbd>/</kbd><kbd>Ctrl K</kbd></span></button>
+  <div id="notifications"></div>
+  <button type="button" id="sign-out" class="signout" data-sign-out>Sign out</button>
+  <span class="envhead" title="Paper, demo and testnet accounts only: no real money is at risk">Paper · Demo</span>
+  <a id="heartbeat" class="hb" href="#system" role="status"><span class="hb-t"></span></a>
+</header>
+<p id="fixture-note" class="fixture-note" hidden>DEV FIXTURES · panels marked <i class="fx">FIXTURE</i> show invented values for fields the backend does not serve yet. No real money anywhere.</p>
+<div class="workspace-frame">
+<div class="workspace-content">
+<header class="workspace-context">
+  <div class="workspace-title"><h1 id="workspace-title">Desk</h1><nav id="segments" class="page-segments" aria-label="Sections of this tab" hidden></nav></div>
+</header>
+<main id="page" class="v-page" tabindex="-1" aria-labelledby="workspace-title" aria-busy="true"></main>
+<footer class="v-foot"><span>Read-only</span><span class="foot-keys" aria-hidden="true"><kbd>/</kbd> jump <kbd>1-5</kbd> pages <kbd>j</kbd><kbd>k</kbd> move <kbd>?</kbd> keys</span><details id="workspace-sources"><summary id="workspace-source-label">Sources &amp; times</summary><div id="workspace-source-detail" class="workspace-source-detail"></div></details><button type="button" class="foot-help" data-open-help>Keys <kbd>?</kbd></button><a id="req-foot" class="req-foot" href="https://github.com/example-owner/polymarket-research-desk/issues/new?template=task.yml&amp;labels=source:user" target="_blank" rel="noopener noreferrer" title="Opens a pre-filled GitHub issue for the agents; you submit it yourself (nothing is sent from here)">Request a change</a><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Charts: TradingView Lightweight Charts™</a></footer>
+</div></div>
+
+<div id="chart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="chart-title" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <section class="drawer-panel">
+    <header class="drawer-head">
+      <div class="drawer-id"><span id="chart-venue" class="venue-tag">—</span><h2 id="chart-title">—</h2><small id="chart-subtitle"></small></div>
+      <div class="drawer-quote"><b id="chart-price">—</b><span id="chart-change" class="drawer-change"></span></div>
+      <button id="chart-close" class="icon-btn" type="button" data-close aria-label="Close chart (Esc)">×</button>
+    </header>
+    <div id="chart-stats" class="drawer-stats" hidden></div>
+    <div id="chart-toolbar" class="drawer-toolbar"></div>
+    <div class="drawer-body">
+      <div class="drawer-chart-wrap"><div id="chart-legend" class="chart-legend"></div><div id="chart-canvas" class="chart-canvas"></div><div id="chart-status" class="chart-status" hidden></div></div>
+      <aside class="drawer-facts" aria-label="Position details"><nav id="position-context" class="position-context" aria-label="Related strategy evidence" hidden></nav><div id="chart-facts"></div></aside>
+    </div>
+    <footer class="drawer-foot"><span id="chart-feed"></span><span>Paper/demo positions · read-only · TradingView Lightweight Charts™, © TradingView, Inc. <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">tradingview.com</a></span></footer>
+  </section>
+</div>
+
+<div id="evidence-drawer" class="ev-dialog" role="dialog" aria-modal="true" aria-labelledby="evidence-title" hidden>
+  <div class="ev-backdrop" data-close-evidence></div>
+  <section class="ev-panel">
+    <header class="ev-header"><div><span class="ev-eyebrow">Record evidence</span><h2 id="evidence-title">Evidence</h2><p id="evidence-reference"></p></div><button id="evidence-close" type="button" data-close-evidence aria-label="Close evidence (Escape)">Close <kbd>Esc</kbd></button></header>
+    <div class="ev-toolbar"><a id="evidence-permalink" href="#execution">Link to this record</a><button id="evidence-refresh" type="button" data-retry-evidence>Refresh</button><span id="evidence-read-state" role="status" aria-live="polite"></span></div>
+    <div id="evidence-body" class="ev-body" aria-busy="false" tabindex="-1"></div>
+    <footer class="ev-footer">Recorded facts · read-only · no reconstructed rationale</footer>
+  </section>
+</div>
+
+<div id="palette" class="v-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title" aria-describedby="palette-description" hidden>
+  <div class="v-backdrop" data-close-palette></div>
+  <div class="v-box workspace-navigator cmdk">
+    <h2 id="palette-title" class="sr-only">Command bar</h2><p id="palette-description" class="sr-only">Type a ticker, a page or a function code. Up and down select, Enter opens, Escape closes.</p>
+    <div class="v-input"><span class="cmdk-prompt" aria-hidden="true">&gt;</span><input id="palette-input" type="text" role="combobox" aria-label="Search records" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Ticker, page or code: SPY, DESK, MKT. ? lists every code" autocomplete="off" spellcheck="false"><button type="button" class="cmdk-close" data-close-palette aria-label="Close command bar"><kbd>Esc</kbd></button></div>
+    <div id="palette-scopes" class="navigator-scopes" role="group" aria-label="Search category"></div>
+    <div class="navigator-body"><div class="navigator-results"><p id="palette-status" class="navigator-status" role="status" aria-live="polite"></p><ul id="palette-list" class="v-list" role="listbox" aria-label="Results"></ul></div><aside id="palette-preview" class="navigator-preview" aria-label="Selected record"></aside></div>
+    <footer class="navigator-footer"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> select</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span class="navigator-note">Read-only</span></footer>
+  </div>
+</div>
+<div id="help" class="v-dialog" role="dialog" aria-modal="true" aria-label="Keys" hidden>
+  <div class="v-backdrop" data-close-help></div>
+  <div class="v-box v-help"><button class="help-close" type="button" data-close-help aria-label="Close keyboard guide">Esc</button><h2>Keys</h2><dl id="help-list"></dl><div id="help-guide"></div></div>
+</div>
+<div id="guests" class="v-dialog" role="dialog" aria-modal="true" aria-labelledby="guest-title" hidden>
+  <div class="v-backdrop" data-close-guests></div>
+  <div class="v-box v-guests">
+    <button class="help-close" type="button" data-close-guests aria-label="Close guest access">Esc</button>
+    <h2 id="guest-title">Guest access</h2>
+    <p id="guest-summary" class="guest-summary"></p>
+    <p class="hint">A guest login reads the desk, nothing else, for 24 hours from creation. Give one per person and revoke it when they are done.</p>
+    <form id="guest-form">
+      <label for="guest-label">Who is it for?</label>
+      <div class="guest-new"><input id="guest-label" name="guest-label" type="text" autocomplete="off" spellcheck="false" required maxlength="40"><button id="guest-create" class="btn btn-primary btn-md" type="submit">Create 24-hour guest login</button></div>
+    </form>
+    <p id="guest-status" class="guest-status" role="status" aria-live="polite"></p>
+    <div id="guest-credential" class="credential" hidden>
+      <p id="guest-new-note" class="credential-note"></p>
+      <dl>
+        <dt>Username</dt>
+        <dd><code id="guest-new-user"></code><button type="button" class="btn btn-secondary btn-md" data-copy="guest-new-user">Copy</button></dd>
+        <dt>Password</dt>
+        <dd><code id="guest-new-password"></code><button type="button" class="btn btn-secondary btn-md" data-copy="guest-new-password">Copy</button></dd>
+      </dl>
+      <p id="guest-new-expiry" class="hint"></p>
+      <p class="guest-actions"><button id="guest-copy-invite" type="button" class="btn btn-primary btn-md">Copy invite link</button><button id="guest-done" type="button" class="btn btn-secondary btn-md">Done</button></p>
+      <p class="hint">The link signs the guest in once and works exactly as long as the login: 24 hours, or until you revoke it.</p>
+    </div>
+    <h3>Active guests</h3>
+    <ul id="guest-list" class="guest-list"></ul>
+    <h3>Recent activity</h3>
+    <ol id="guest-audit" class="guest-audit"></ol>
+  </div>
+</div>
+<div id="appearance" class="popover" role="dialog" aria-label="Appearance and density" hidden>
+  <div class="pop-row"><span class="pop-label" id="appearance-label">Appearance</span><div id="appearance-seg"></div></div>
+  <div class="pop-row"><span class="pop-label" id="density-label">Density</span><div id="density-seg"></div></div>
+  <p class="pop-note">Saved in this browser only.</p>
+  <p class="pop-link"><a id="wiki-link" href="#system/wiki">Open the wiki</a></p>
+  <p class="pop-link" id="guests-pop" hidden><button type="button" class="pop-act" data-open-guests>Guest access</button></p>
+  <p class="pop-link"><button type="button" id="sign-out-pop" class="signout-pop" data-sign-out>Sign out</button></p>
+  <p class="pop-link"><a id="account-link" href="/login" title="Account and sign out" aria-label="Account and sign out">Account and sign out</a></p>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

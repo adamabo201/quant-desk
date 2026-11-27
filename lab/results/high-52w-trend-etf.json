@@ -1,0 +1,95 @@
+{
+ "experiment": "high-52w-trend-etf",
+ "hypothesis": "Investors anchor on the 52-week high and under-react to news near it (George & Hwang 2004 'The 52-week high and momentum investing', Journal of Finance; Li & Yu 2012 'Investor attention, psychological anchors, and stock return predictability', Journal of Financial Economics, find nearness to the 52-week high predicts the aggregate market), so a fund held while its close is at least 90% of its trailing 252-session high earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout.",
+ "strategy": "high_52w_trend",
+ "universe": [
+  "SPY",
+  "EFA",
+  "IEF",
+  "DBC",
+  "VNQ",
+  "GLD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2026-10-30"
+ ],
+ "holdout_window": [
+  "2026-11-03",
+  "2027-11-08"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-02T06:50:19+00:00",
+ "trials": 42,
+ "selected": {
+  "window": 252,
+  "rebalance": 1,
+  "near": 0.9
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.043486,
+  "vol": 0.069073,
+  "sharpe": 0.650916,
+  "sortino": 0.802247,
+  "max_dd": -0.117841,
+  "t_stat": 3.010298,
+  "psr": 0.998071,
+  "hit_rate": 0.550907,
+  "sr_per_period": 0.041004,
+  "calmar": 0.369023,
+  "turnover_per_year": 5.870352,
+  "cost_drag_per_year": 0.004696,
+  "avg_long": 0.729479,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.049587,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.729479
+ },
+ "dev_dsr": 0.4101,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.111445,
+  "vol": 0.193052,
+  "sharpe": 0.644016,
+  "sortino": 0.787412,
+  "max_dd": -0.551894,
+  "t_stat": 3.393063,
+  "psr": 0.998118,
+  "hit_rate": 0.551717,
+  "sr_per_period": 0.040569,
+  "calmar": 0.201932
+ },
+ "grid_sharpes": [
+  0.651
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.016483,
+  "rf_days": 5137,
+  "sharpe": 0.412388,
+  "t_stat": 1.911833,
+  "alpha_ann": 0.011242,
+  "beta": 0.159813,
+  "alpha_t": 0.878342
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend",
+   "sector-52w-high-rotation",
+   "stock-52w-high-ls"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 42,
+  "n_trials": 42,
+  "var_floor": null
+ }
+}

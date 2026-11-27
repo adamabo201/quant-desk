@@ -1,0 +1,48 @@
+# State-of-research queue item 1 (docs/research/2026-10-30-state.md), pre-registered 2026-10-30 and committed alone,
+# before any trial row, code or result for this file exists. No new code: `vol_managed` over `sma_trend` and the
+# proxy splice (registry.splice_proxies) are unchanged.
+#
+# Why: the live ETF trend sleeve sizes equal-weight (etf-sma-trend, INCUBATE after ADR 0027, CPCV PBO 0.64 =
+# disagrees). Its vol-managed twin (etf-sma-trend-volmanaged, INCUBATE, excess Sharpe 0.60, CPCV PBO 0.27 = agrees)
+# behaves better on 2006-2026 but has never been tested out of era. Moreira & Muir (2017, 'Volatility-Managed
+# Portfolios', Journal of Finance) report the effect; Cederburg, O'Doherty, Wang & Yan (2020, 'On the performance of
+# volatility-managed portfolios', Journal of Financial Economics) find it often fails out of sample. This asks the
+# deciding question before any sizing swap: does the frozen managed rule beat the frozen unmanaged rule on
+# 1997-2006, an era neither rule's selection saw?
+#
+# Seen-data disclosure (ADR 0019): the same proxies and windows were used by etf-sma-trend-presample-replication
+# (PASS 2026-10-14, holdout excess Sharpe 1.48) and etf-tsmom-ls-presample-replication; the researcher knows that
+# era. Hence 1 trial, nothing selected, and the result is read only against that sibling.
+#
+# Data gap (disclosed 2026-11-15, before any run, #2873): GC=F starts 2000-08-30, so GLD has closes on 26.6% of the dev
+# window and is holdable (150 closes) only from 2001-04-04; the holdout has it throughout. Nothing here changes; why:
+# docs/research/2026-11-15-presample-gld-gap.md.
+#
+# Decision rule (pre-registered; stressed 8 bp/side throughout):
+# - Gate: registry.verdict at DEFAULT_PROMOTION, scored over T-bills (ADR 0027). The holdout runs only if dev clears
+#   registry.dev_bar_check; otherwise "develop bar" and the windows are not widened.
+# - Sizing reading: support a swap of the live sleeve's sizing only if this PASSes AND its holdout excess Sharpe is
+#   >= 1.38 (the sibling's 1.48 minus 0.10) AND its holdout max DD is shallower than the sibling's. Otherwise the
+#   equal-weight sizing stays. Any swap is a separate risk-reviewed, owner-approved PR; this file never goes live.
+hypothesis = "Volatility-managed sizing (Moreira & Muir 2017) of the live Faber trend rule keeps its excess Sharpe and cuts its drawdown out of era: etf-sma-trend-volmanaged's selected configuration, frozen, on 1997-2006 fund proxies, matches or beats the frozen unmanaged rule (etf-sma-trend-presample-replication) on the same holdout."
+strategy = "vol_managed"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+proxies = {EFA = "VGTSX", IEF = "VFITX", DBC = "^SPGSCI", VNQ = "VGSIX", GLD = "GC=F"}
+benchmark = "SPY"
+dev = ["1997-01-02", "2001-12-31"]
+holdout = ["2002-01-02", "2006-05-31"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+trial_family = ["etf-sma-trend", "etf-sma-trend-volmanaged", "etf-sma-trend-presample-replication", "etf-sma-trend-atr-stop", "etf-sma-trend-ls", "sma-trend-broad-replication"]
+notes = "Out-of-era replication of etf-sma-trend-volmanaged's selected configuration (chosen on 2006-06..2017): 1 trial, no grid, deflated against the ETF trend family. Never live; a sizing swap needs its own risk-reviewed PR."
+
+[fixed]
+base = "sma_trend"
+window = 150
+band = 0.02
+rebalance = 21
+scale_rebalance = 5
+power = 2
+target_vol = 0.12
+vol_window = 63

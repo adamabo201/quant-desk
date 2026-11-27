@@ -1,0 +1,468 @@
+{
+ "_note": "Recorded 2026-11-13 from the public gamma and CLOB APIs (no key); unused fields dropped. open_market: gamma /markets?slug=, book_no: CLOB /book of its NO token, closed_no_market: a market resolved NO.",
+ "open_market": {
+  "id": "3215006",
+  "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+  "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+  "endDate": "2026-12-09T23:59:00Z",
+  "closed": false,
+  "outcomes": "[\"Yes\", \"No\"]",
+  "outcomePrices": "[\"0.006\", \"0.994\"]",
+  "clobTokenIds": "[\"77367448845023382525249480243608609306658725883285195065573683809293972009019\", \"23677896678650147625251750117853328843601853501710889530409633595389256242910\"]",
+  "bestBid": 0.005,
+  "bestAsk": 0.007,
+  "feesEnabled": true,
+  "feeType": "economics_fees",
+  "feeSchedule": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "umaResolutionStatuses": "[]"
+ },
+ "book_no": {
+  "market": "0xf17ad24eb4ad57926495b114149c765b9b95bc286eadc91cbbfa901ceb10d0b8",
+  "asset_id": "23677896678650147625251750117853328843601853501710889530409633595389256242910",
+  "timestamp": "1794601393638",
+  "hash": "1af18ab9060a13a8a78b763f67a74447ac3c31e8",
+  "bids": [
+   {
+    "price": "0.001",
+    "size": "21019648.49"
+   },
+   {
+    "price": "0.002",
+    "size": "68510"
+   },
+   {
+    "price": "0.003",
+    "size": "4264.26"
+   },
+   {
+    "price": "0.004",
+    "size": "1500"
+   },
+   {
+    "price": "0.005",
+    "size": "1200"
+   },
+   {
+    "price": "0.006",
+    "size": "840.09"
+   },
+   {
+    "price": "0.01",
+    "size": "13288.78"
+   },
+   {
+    "price": "0.011",
+    "size": "64759"
+   },
+   {
+    "price": "0.012",
+    "size": "5.97"
+   },
+   {
+    "price": "0.03",
+    "size": "4091.13"
+   },
+   {
+    "price": "0.031",
+    "size": "91000"
+   },
+   {
+    "price": "0.032",
+    "size": "6.03"
+   },
+   {
+    "price": "0.05",
+    "size": "2229.43"
+   },
+   {
+    "price": "0.053",
+    "size": "60000"
+   },
+   {
+    "price": "0.06",
+    "size": "1642.89"
+   },
+   {
+    "price": "0.07",
+    "size": "876.41"
+   },
+   {
+    "price": "0.072",
+    "size": "20000"
+   },
+   {
+    "price": "0.073",
+    "size": "7.04"
+   },
+   {
+    "price": "0.09",
+    "size": "514.79"
+   },
+   {
+    "price": "0.1",
+    "size": "259.19"
+   },
+   {
+    "price": "0.101",
+    "size": "250"
+   },
+   {
+    "price": "0.111",
+    "size": "4000"
+   },
+   {
+    "price": "0.112",
+    "size": "1499.99"
+   },
+   {
+    "price": "0.2",
+    "size": "5400"
+   },
+   {
+    "price": "0.201",
+    "size": "250"
+   },
+   {
+    "price": "0.202",
+    "size": "5.25"
+   },
+   {
+    "price": "0.252",
+    "size": "5000"
+   },
+   {
+    "price": "0.291",
+    "size": "3000"
+   },
+   {
+    "price": "0.292",
+    "size": "342"
+   },
+   {
+    "price": "0.41",
+    "size": "750"
+   },
+   {
+    "price": "0.45",
+    "size": "7366.87"
+   },
+   {
+    "price": "0.47",
+    "size": "10890.96"
+   },
+   {
+    "price": "0.471",
+    "size": "1000"
+   },
+   {
+    "price": "0.494",
+    "size": "100"
+   },
+   {
+    "price": "0.5",
+    "size": "900"
+   },
+   {
+    "price": "0.51",
+    "size": "8492.65"
+   },
+   {
+    "price": "0.53",
+    "size": "4999.99"
+   },
+   {
+    "price": "0.531",
+    "size": "1000"
+   },
+   {
+    "price": "0.612",
+    "size": "1500"
+   },
+   {
+    "price": "0.72",
+    "size": "5"
+   },
+   {
+    "price": "0.736",
+    "size": "5000"
+   },
+   {
+    "price": "0.747",
+    "size": "1000"
+   },
+   {
+    "price": "0.766",
+    "size": "5000"
+   },
+   {
+    "price": "0.78",
+    "size": "6"
+   },
+   {
+    "price": "0.79",
+    "size": "10"
+   },
+   {
+    "price": "0.797",
+    "size": "5000"
+   },
+   {
+    "price": "0.8",
+    "size": "20770"
+   },
+   {
+    "price": "0.801",
+    "size": "1000"
+   },
+   {
+    "price": "0.811",
+    "size": "5000"
+   },
+   {
+    "price": "0.82",
+    "size": "1020.25"
+   },
+   {
+    "price": "0.825",
+    "size": "150"
+   },
+   {
+    "price": "0.827",
+    "size": "5000"
+   },
+   {
+    "price": "0.857",
+    "size": "5000"
+   },
+   {
+    "price": "0.86",
+    "size": "5"
+   },
+   {
+    "price": "0.887",
+    "size": "5000"
+   },
+   {
+    "price": "0.9",
+    "size": "21340"
+   },
+   {
+    "price": "0.901",
+    "size": "1000"
+   },
+   {
+    "price": "0.902",
+    "size": "500"
+   },
+   {
+    "price": "0.91",
+    "size": "3491"
+   },
+   {
+    "price": "0.911",
+    "size": "80"
+   },
+   {
+    "price": "0.92",
+    "size": "3641"
+   },
+   {
+    "price": "0.929",
+    "size": "80"
+   },
+   {
+    "price": "0.93",
+    "size": "3491"
+   },
+   {
+    "price": "0.94",
+    "size": "3491"
+   },
+   {
+    "price": "0.943",
+    "size": "212.08"
+   },
+   {
+    "price": "0.95",
+    "size": "3491"
+   },
+   {
+    "price": "0.952",
+    "size": "1000"
+   },
+   {
+    "price": "0.954",
+    "size": "3747.03"
+   },
+   {
+    "price": "0.958",
+    "size": "189.25"
+   },
+   {
+    "price": "0.96",
+    "size": "4491"
+   },
+   {
+    "price": "0.961",
+    "size": "499.98"
+   },
+   {
+    "price": "0.962",
+    "size": "20000"
+   },
+   {
+    "price": "0.963",
+    "size": "3500"
+   },
+   {
+    "price": "0.964",
+    "size": "2252.03"
+   },
+   {
+    "price": "0.965",
+    "size": "3000"
+   },
+   {
+    "price": "0.967",
+    "size": "257"
+   },
+   {
+    "price": "0.969",
+    "size": "397.74"
+   },
+   {
+    "price": "0.97",
+    "size": "1351.3"
+   },
+   {
+    "price": "0.971",
+    "size": "20"
+   },
+   {
+    "price": "0.972",
+    "size": "4474.3"
+   },
+   {
+    "price": "0.973",
+    "size": "2500"
+   },
+   {
+    "price": "0.976",
+    "size": "3248"
+   },
+   {
+    "price": "0.978",
+    "size": "2242.31"
+   },
+   {
+    "price": "0.98",
+    "size": "5.1"
+   },
+   {
+    "price": "0.981",
+    "size": "12.21"
+   },
+   {
+    "price": "0.982",
+    "size": "5595"
+   },
+   {
+    "price": "0.983",
+    "size": "100"
+   },
+   {
+    "price": "0.984",
+    "size": "1900"
+   },
+   {
+    "price": "0.985",
+    "size": "10000"
+   },
+   {
+    "price": "0.986",
+    "size": "17600"
+   },
+   {
+    "price": "0.987",
+    "size": "11918.29"
+   },
+   {
+    "price": "0.988",
+    "size": "3151.78"
+   },
+   {
+    "price": "0.989",
+    "size": "6477.12"
+   },
+   {
+    "price": "0.99",
+    "size": "15047.48"
+   },
+   {
+    "price": "0.991",
+    "size": "11860.76"
+   },
+   {
+    "price": "0.992",
+    "size": "5252.65"
+   },
+   {
+    "price": "0.993",
+    "size": "143.59"
+   }
+  ],
+  "asks": [
+   {
+    "price": "0.999",
+    "size": "1323598.08"
+   },
+   {
+    "price": "0.998",
+    "size": "2623946.31"
+   },
+   {
+    "price": "0.997",
+    "size": "593939.14"
+   },
+   {
+    "price": "0.996",
+    "size": "16139.18"
+   },
+   {
+    "price": "0.995",
+    "size": "1720.12"
+   }
+  ],
+  "min_order_size": "5",
+  "tick_size": "0.001",
+  "neg_risk": true,
+  "last_trade_price": "0.994"
+ },
+ "closed_no_market": {
+  "id": "6803011",
+  "question": "Will Matt McCarty lead the 2026 Austin Championship following the second round?",
+  "slug": "2026-austin-championship-second-round-leader-matt-mccarty",
+  "endDate": "2026-11-15T00:00:00Z",
+  "closed": true,
+  "outcomes": "[\"Yes\", \"No\"]",
+  "outcomePrices": "[\"0\", \"1\"]",
+  "clobTokenIds": "[\"43227371105806570429908170470898026031488263551545494873951732101474555306963\", \"7738028407534245178988788153990102010985780720472148007605902333103844930015\"]",
+  "bestAsk": 0.001,
+  "feesEnabled": true,
+  "feeType": "sports_fees_v3",
+  "feeSchedule": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.15
+  },
+  "umaResolutionStatus": "resolved",
+  "umaResolutionStatuses": "[\"proposed\", \"proposed\"]",
+  "closedTime": "2026-11-13 20:14:51.82128+00"
+ }
+}

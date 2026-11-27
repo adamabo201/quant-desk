@@ -1,0 +1,12 @@
+hypothesis = "Antonacci GEM: own the stronger of US/international equities while it beats T-bills, else intermediate Treasuries."
+strategy = "dual_momentum"
+universe = ["SPY", "EFA", "IEF", "BIL"]
+benchmark = "SPY"
+dev = ["2008-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+[grid]
+lookback = [126, 189, 252]
+rebalance = [5, 21]

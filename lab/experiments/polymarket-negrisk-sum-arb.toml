@@ -1,0 +1,41 @@
+# Pre-registered 2026-11-15 (QUEUE row 73, issue #2199), before any set was priced from a tape. Data only (ADR 0026):
+# Polymarket has no demo, so no order or signing code exists for it and a study kind never trades.
+# Read before this file: the gamma event list (no prices used) to size the universe, and one event's tape (22501) to
+# time the v2 feed; no sum, gap or P&L was computed. ADR 0040 (proposed, PR #2938) puts studies outside the spent-window
+# rule (decision 4); the holdout below is pinned and no look has used it for this hypothesis. Earlier Polymarket studies
+# (polymarket_maker, polymarket_favourite, polymarket_smart_money) read 2025-26 binary tapes for other hypotheses.
+hypothesis = "In Polymarket negRisk events the YES asks of all mutually exclusive outcomes sometimes sum to less than $1 (or the YES bids to more than $1, so the NO set costs less than legs - 1), and buying the full set at tape-confirmed prices after each leg's stressed taker fee and 1c slippage locks a profit at resolution: the rebalancing arbitrage Saguillo, Ghafouri, Kiffer & Suarez-Tangil 2025 ('Unravelling the Probabilistic Forest: Arbitrage in Prediction Markets', arXiv 2508.03474) measure on Polymarket's chain data."
+kind = "kalshi_study"   # the registry's prediction-market study kind; this one reads Polymarket data only
+study = "polymarket_negrisk"
+strategy = "negrisk_full_set"
+universe = ["Polymarket closed, non-augmented negRisk events (gamma events/keyset, endDate 2025-01-01..2026-11-14), event volume $10k..$20M, >= 2 markets, every market resolved; every such event, no draw (data-api v2 event taker tapes)"]
+benchmark = "polymarket_trade_price"
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-31"]
+live = false
+notes = "Study (python -m lab.research.studies.polymarket_negrisk). Windows split on the decision minute; a dev run cuts every tape at the dev end plus one fill window, so no holdout print is priced. An accounting identity, not a forecast: the open questions are how often a set is confirmed, its size and how long capital is locked. Trade prints only, so a lower bound on the gaps the paper counts on chain. Bar (fixed in advance, QUEUE row 73 plus the desk's cash bar): the dev-selected rule's holdout net > 0 per set after the stressed fees and 1c per leg, event-clustered t >= 2, >= 30 independent events, >= $5,000/yr of profit at the confirmed print sizes, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. Develop bar: the dev-selected rule needs net > 0 per set and event-clustered t >= 2 on dev, else it stops at develop (FAIL) and the holdout is never looked at."
+
+[fixed]
+min_volume = 10000
+max_volume = 20000000
+legs = "every market of the event; a leg is live at minute m when its gamma createdAt <= m < its closedTime. A market created later is not in an earlier set (so a later-added winner is a loss, never hidden); a market closed NO drops out; once a market closes YES the event is decided and no later minute is scanned"
+quotes = "each taker print (data-api v2 /trades?event_id=, taker side) is one side of its leg's book in YES terms: BUY YES at p or SELL NO at 1 - p is a YES ask at p; SELL YES at p or BUY NO at 1 - p is a YES bid at p"
+decision = "at each minute end m with a print on the rule's side: every live leg's last same-side print in [m - lookback, m); the YES set costs sum(ask + slippage + fee(ask)), the NO set sum((1 - bid) + slippage + fee(1 - bid)); flag when the guaranteed payout (1 for YES, live legs - 1 for NO) less that cost >= min_edge, with >= 2 live legs"
+fee = "per leg, rate x P x (1 - P) per share at the bought price P, rate = max(the market's own feeSchedule rate when feesEnabled, its event category's Fee Structure V2 rate): crypto 0.07; sports, esports, economy, culture, weather 0.05; politics, finance, mentions, tech 0.04; geopolitics stressed from 0 to 0.04; no known category tag 0.07"
+slippage = 0.01
+fill_minutes = 15
+executability = "prints are not a book, so a flag is a trade only when the tape confirms it: every live leg fills at its first same-side print in [m, m + fill_minutes), at that print's price + 1c slippage + the stressed fee; a flag with any leg unfilled is counted as unconfirmed and not traded. The decision prints are never fills. Set size = the smallest confirming print (shares); one trade per event and side per fill window"
+pnl = "per set: the live legs' actual resolution payout (YES set: their YES prices at resolution; NO set: 1 - those) less the confirmed cost; per-set mean, equal weight per trade"
+capital = "the confirmed cost per set x size, locked from the decision to the event's last market close (at least 1 hour); a NO set's instant conversion through the negRisk adapter is not credited"
+capacity = "sum of net per set x set size over the window's trades, per year of window"
+clusters = "the gamma event id (t_event, the bar); the decision's UTC date (t_date, reported)"
+min_trades = 30
+min_events = 30
+min_capacity_usd_year = 5000
+selection = "highest dev event-clustered t among rules with >= min_trades confirmed sets and >= min_events events; one holdout look for that rule only, after its research-review"
+diagnostics = "the same rules with each market's own recorded fee, with no slippage, and at the decision quotes with no confirmation (the print-only gap, an upper bound); by event category; not trials"
+
+[grid]
+side = ["yes", "no"]
+lookback_minutes = [15, 60]
+min_edge = [0.005, 0.02]

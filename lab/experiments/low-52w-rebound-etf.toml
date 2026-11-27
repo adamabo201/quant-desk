@@ -1,0 +1,31 @@
+# Research queue row 66 (lab/experiments/QUEUE.md), pre-registered 2026-11-02 and committed alone, before any strategy
+# code, trial row or result for this file exists (owner request 2026-11-02: classic technical signals). Capitulation rebound off the 52-week low. Mean reversion is a closed family in this queue (ibs-reversion, rsi2-pullback and stock-reversal-ls failed): the owner asked for it on 2026-11-02 and it is registered once as an exception, the opposite prediction to the 52-week-high anchor, expected to fail.
+#
+# Windows (ADR 0019 OD2, decided here before any result). etf-sma-trend, sma-trend-broad-replication and the other trend
+# experiments have seen these six funds 2006-2026 (holdout 2018+ included), so no seen era can serve as a holdout: the
+# holdout is a pinned forward window nobody has seen, decision days 2026-11-03 (the first session after registration)
+# through 2027-11-08, 255 NYSE sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after
+# 2027-11-09, after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails
+# the verdict. Dev starts 2006-06-01 (as etf-sma-trend) and ends at the last close before registration (2026-10-30).
+# Parameters are the literature's, fixed, one trial; nothing is tuned on dev.
+hypothesis = "Oversold funds rebound: a fund bought the session its close is the lowest of the trailing 252 and held 21 sessions (De Bondt & Thaler 1985 'Does the stock market overreact?', Journal of Finance; Jegadeesh 1990 'Evidence of predictable behavior of security returns', Journal of Finance, for the one-month reversal) earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout."
+strategy = "low_52w_rebound"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2026-10-30"]
+holdout = ["2026-11-03", "2027-11-08"]
+trial_family = ["ibs-reversion", "rsi2-pullback", "stock-reversal-ls", "etf-sma-trend"]
+cost_bps = 3
+# Stressed: the six funds trade billions a day at 1-2 bp spreads; 8 bp/side is the desk's stress for liquid ETFs
+# (etf-sma-trend). A switch into or out of a fund is one one-way trade. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: close <= the lowest close of the trailing 252 sessions (today included), per fund; bought at the next open, held 21 sessions from the latest such close, then cash; equal weight 1/N over funds with a price, so exposure is small outside sell-offs. Grid: one trial (hold = 21, the one-month reversal horizon). Deflation: trial_family = ibs-reversion (72), rsi2-pullback (9), stock-reversal-ls (4) and etf-sma-trend (54). Expected weakness, stated before any result: the events cluster in a handful of episodes (2008-09, 2011, 2015-16, 2018, 2020, 2022), so there are about eight independent observations on six funds and a deflated Sharpe of 0.90 is out of reach; buying a new low in a downtrend is catching a falling knife (George & Hwang predict continuation for stocks far from their highs; time-series momentum, Moskowitz, Ooi & Pedersen 2012, predicts the same for funds). Most likely a FAIL at develop. Decision rule, fixed here: the registry gate at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial's stressed dev CAGR minus the mean 13-week T-bill over the dev dates (cash_hurdle.cash_rate, Yahoo ^IRX) is >= +0.02 AND its stressed dev Sharpe is above the equal-weight six funds'; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above the equal-weight six funds' over the same sessions; a PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EW and does not trade. Overlap, measured before develop and reported, not a gate: lab/studies/signal_overlap.py gives the dev-window daily-return correlation with Faber's 200-session SMA rule on the same funds; a PASS with correlation above 0.90 is the etf-sma-trend sleeve again and the risk-officer is told so. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision, and live = false stays until a separate risk-reviewed PR flips it."
+
+[fixed]
+window = 252
+rebalance = 1
+
+[grid]
+hold = [21]

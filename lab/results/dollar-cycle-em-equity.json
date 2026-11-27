@@ -1,0 +1,75 @@
+{
+ "experiment": "dollar-cycle-em-equity",
+ "hypothesis": "The dollar is the price of global risk-taking: a falling dollar loosens cross-border credit and lifts emerging-market assets, a rising one tightens it (Bruno & Shin 2015 'Cross-border banking and global liquidity', Review of Economic Studies; Avdjiev, Du, Koch & Shin 2019 'The dollar, bank leverage, and deviations from covered interest parity', AER: Insights; Lustig, Roussanov & Verdelhan 2014 'Countercyclical currency risk premia', Journal of Financial Economics): holding emerging-market equities (EEM) while the ICE US Dollar Index (Yahoo DX-Y.NYB) is below its trailing 126- or 252-session average, and Treasury bills (BIL) otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold EEM.",
+ "strategy": "dollar_em",
+ "universe": [
+  "EEM",
+  "BIL"
+ ],
+ "benchmark": "EEM",
+ "dev": [
+  "1995-01-03",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T12:40:21+00:00",
+ "trials": 2,
+ "selected": {
+  "series": "DX-Y.NYB",
+  "publication_lag_sessions": 2,
+  "max_stale_sessions": 10,
+  "rebalance": 21,
+  "risky": "EEM",
+  "safe": "BIL",
+  "window": 252
+ },
+ "dev_stats": {
+  "start": "1995-01-03",
+  "end": "2026-10-22",
+  "days": 8005,
+  "cagr": 0.073396,
+  "vol": 0.162083,
+  "sharpe": 0.518571,
+  "sortino": 0.516268,
+  "max_dd": -0.356809,
+  "t_stat": 3.178225,
+  "psr": 0.998,
+  "hit_rate": 0.565503,
+  "sr_per_period": 0.032667,
+  "calmar": 0.2057,
+  "turnover_per_year": 3.085072,
+  "cost_drag_per_year": 0.002468,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.085719,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9966,
+ "dev_benchmark": {
+  "start": "1995-01-03",
+  "end": "2026-10-22",
+  "days": 8005,
+  "cagr": 0.064023,
+  "vol": 0.253015,
+  "sharpe": 0.371559,
+  "sortino": 0.488454,
+  "max_dd": -0.664343,
+  "t_stat": 2.345779,
+  "psr": 0.982147,
+  "hit_rate": 0.531807,
+  "sr_per_period": 0.023406,
+  "calmar": 0.096371
+ },
+ "grid_sharpes": [
+  0.519,
+  0.434
+ ]
+}

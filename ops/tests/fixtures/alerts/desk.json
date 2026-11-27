@@ -1,0 +1,257 @@
+{
+ "accounts": {
+  "ai_ideas": {},
+  "alpaca_strategy": {},
+  "kalshi_demo": {
+   "at": "2026-09-26T12:13:37+00:00",
+   "entry_gate": {
+    "bets": [],
+    "blocked": false,
+    "cause": null,
+    "reason": null,
+    "since": null
+   },
+   "env": "demo"
+  },
+  "last_run": {
+   "at": "2026-09-26T00:10:46.000000+00:00"
+  },
+  "okx_demo": {
+   "at": "2026-09-26T12:13:36+00:00",
+   "env": "demo",
+   "error": null,
+   "keys": true
+  },
+  "perps": {
+   "at": "2026-09-26T12:13:36+00:00",
+   "env": "demo"
+  },
+  "sleeves": {},
+  "theses": {}
+ },
+ "alphas": [
+  {
+   "id": "crypto-trend",
+   "name": "Crypto trend",
+   "risk": {
+    "drawdown": 0.0,
+    "kill": -0.25
+   },
+   "state": "INCUBATE"
+  },
+  {
+   "id": "crypto-trend-basket",
+   "name": "Crypto basket trend",
+   "risk": {
+    "drawdown": 0.0,
+    "kill": -0.25
+   },
+   "state": "INCUBATE"
+  },
+  {
+   "id": "etf-sma-trend",
+   "name": "ETF SMA trend",
+   "risk": {
+    "drawdown": 0.0,
+    "kill": null
+   },
+   "state": "PASS"
+  },
+  {
+   "id": "etf-tsmom-ls",
+   "name": "ETF momentum long/short",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "PASS"
+  },
+  {
+   "id": "ai-ideas",
+   "name": "AI ideas",
+   "risk": {
+    "drawdown": null,
+    "kill": -0.15
+   },
+   "state": "AI"
+  },
+  {
+   "id": "ai_forecast",
+   "name": "AI forecasts",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "AI"
+  },
+  {
+   "id": "cross_venue",
+   "name": "Kalshi vs Polymarket",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "DEMO"
+  },
+  {
+   "id": "event_consensus",
+   "name": "Sportsbook consensus",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "SHADOW"
+  },
+  {
+   "id": "crypto_fair",
+   "name": "Kalshi crypto fair value",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "SHADOW"
+  },
+  {
+   "id": "asset_fair",
+   "name": "Kalshi index fair value",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "DEMO"
+  },
+  {
+   "id": "weather_fair",
+   "name": "Kalshi weather",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "SHADOW"
+  },
+  {
+   "id": "range_arb",
+   "name": "Kalshi range arb",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "SHADOW"
+  },
+  {
+   "id": "news_drift",
+   "name": "News drift",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "SHADOW"
+  },
+  {
+   "id": "kalshi-hedge",
+   "name": "Kalshi bet hedge",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "OVERLAY"
+  },
+  {
+   "id": "crypto-trend-atr-stop",
+   "name": "crypto-trend-atr-stop",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "RESEARCH"
+  },
+  {
+   "id": "crypto-trend-basket-atr-stop",
+   "name": "crypto-trend-basket-atr-stop",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "RESEARCH"
+  },
+  {
+   "id": "etf-sma-trend-volmanaged",
+   "name": "etf-sma-trend-volmanaged",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "RESEARCH"
+  },
+  {
+   "id": "ibs-reversion",
+   "name": "ibs-reversion",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "RESEARCH"
+  },
+  {
+   "id": "perp-funding-carry",
+   "name": "perp-funding-carry",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "RESEARCH"
+  },
+  {
+   "id": "sma-trend-broad-replication",
+   "name": "sma-trend-broad-replication",
+   "risk": {
+    "drawdown": null,
+    "kill": null
+   },
+   "state": "RESEARCH"
+  }
+ ],
+ "at": "2026-09-26T12:14:07+00:00",
+ "venues": [
+  {
+   "at": "2026-09-26T12:12:17+00:00",
+   "connected": true,
+   "env": "paper",
+   "id": "alpaca",
+   "keys": true,
+   "name": "Alpaca"
+  },
+  {
+   "at": "2026-09-26T12:13:37+00:00",
+   "connected": true,
+   "env": "demo",
+   "id": "kalshi",
+   "keys": true,
+   "name": "Kalshi"
+  },
+  {
+   "at": "2026-09-26T12:13:36+00:00",
+   "connected": true,
+   "env": "demo",
+   "id": "okx",
+   "keys": true,
+   "name": "OKX"
+  },
+  {
+   "at": null,
+   "connected": null,
+   "env": "demo",
+   "id": "bybit",
+   "keys": true,
+   "name": "Bybit"
+  },
+  {
+   "at": null,
+   "connected": null,
+   "env": "testnet",
+   "id": "binance",
+   "keys": true,
+   "name": "Binance"
+  }
+ ]
+}

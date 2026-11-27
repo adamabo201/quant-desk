@@ -1,0 +1,88 @@
+{
+ "experiment": "sector-52w-high-rotation",
+ "hypothesis": "Investors anchor on the 52-week high and under-react to good news near it (George & Hwang 2004 'The 52-week high and momentum investing', Journal of Finance; Li & Yu 2012 'Investor attention, psychological anchors, and stock return predictability', Journal of Financial Economics), so holding long-only, equal-weight, the top k (2 or 3) of the nine SPDR sectors ranked by close over the highest close of the trailing 252 sessions, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than the equal-weight nine sectors.",
+ "strategy": "sector_52w_high",
+ "universe": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "benchmark": "EW",
+ "dev": [
+  "2000-01-03",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T15:15:59+00:00",
+ "trials": 34,
+ "selected": {
+  "window": 252,
+  "rebalance": 21,
+  "top": 3
+ },
+ "dev_stats": {
+  "start": "2000-01-03",
+  "end": "2026-10-22",
+  "days": 6742,
+  "cagr": 0.062665,
+  "vol": 0.167656,
+  "sharpe": 0.446523,
+  "sortino": 0.582265,
+  "max_dd": -0.430203,
+  "t_stat": 2.547701,
+  "psr": 0.989302,
+  "hit_rate": 0.539158,
+  "sr_per_period": 0.028128,
+  "calmar": 0.145663,
+  "turnover_per_year": 9.867695,
+  "cost_drag_per_year": 0.007894,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.08341,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.1324,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2026-10-22",
+  "days": 6742,
+  "cagr": 0.091741,
+  "vol": 0.181457,
+  "sharpe": 0.574713,
+  "sortino": 0.717785,
+  "max_dd": -0.525305,
+  "t_stat": 3.324174,
+  "psr": 0.998433,
+  "hit_rate": 0.549244,
+  "sr_per_period": 0.036204,
+  "calmar": 0.174643
+ },
+ "grid_sharpes": [
+  0.447,
+  0.387
+ ],
+ "deflation": {
+  "trial_family": [
+   "sector-momentum",
+   "sector-rs-ls"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 34,
+  "n_trials": 34,
+  "var_floor": 6.9154805e-06
+ }
+}

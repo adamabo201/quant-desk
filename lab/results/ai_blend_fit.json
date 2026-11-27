@@ -1,0 +1,23 @@
+{
+ "study": "ai_blend",
+ "preregistration": "lab/research/studies/ai_blend_preregistration.md",
+ "fitted_at": "2026-11-23",
+ "e8_window_start": "2026-11-20",
+ "n": 13,
+ "sha256": "05ef6e3a65da466fe7eb4b2ea0f60eb1612cdd5e552ed7a232e0d575a2f0c771",
+ "blend": {
+  "w": 0.0,
+  "tested": false,
+  "fit_brier": 0.07657499999999999,
+  "clipped_p_brier": 0.16114615384615386,
+  "mid_brier": 0.07657499999999999,
+  "reading": "not tested: w = 0, the blend is the mid, which is E8's own question"
+ },
+ "recalibration": {
+  "alpha": 0.15290721220414788,
+  "beta": 1.0840397409310019,
+  "tested": true,
+  "converged": true,
+  "gradient_norm": 0.0
+ }
+}

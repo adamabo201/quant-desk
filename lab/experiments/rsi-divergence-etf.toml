@@ -1,0 +1,20 @@
+hypothesis = "Regular RSI divergence (Wilder 1978) marks exhausted momentum ahead of a short-horizon reversal (the short-term reversal of Jegadeesh 1990 and Lehmann 1990, and the technical-rule evidence of Brock, Lakonishok & LeBaron 1992 and Lo, Mamaysky & Wang 2000), so on liquid US, sector and country equity ETFs a confirmed bullish divergence (price lower swing low, RSI(14) higher low) bought and a confirmed bearish one (price higher swing high, RSI lower high) sold short earns a positive return after stressed costs and borrow."
+strategy = "rsi_divergence"
+universe = ["SPY", "QQQ", "IWM", "DIA", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY", "EFA", "EEM", "EWJ", "EWG", "EWU"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Issue #605 (owner request, 2026-10-07). Pre-registered signal (lab/strategies_divergence.py): RSI(14) Wilder; swing points on closes with a fixed k-bar rule (a swing low is strictly below the k closes before it and at or below the k after it; highs mirror), known only at the close k bars later, when the signal is generated; regular divergence between two consecutive swings 10-60 bars apart (lower low with higher RSI: long; higher high with lower RSI: short); entry only while RSI is on its side of 50; exit on RSI crossing 50 or max_hold bars; one equal slot per ETF (gross <= 1). next_open execution (decided at the close, filled at the next open), so no 15-minutes-early check is needed. Grid: pivot {3,5} x max_hold {10,20} x trend filter {none, 200d SMA} = 8 trials. Costs 3 bp/side, stressed to 8 bp; shorts pay the stressed 1%/yr ETF borrow. The holdout runs once, only if the selected dev DSR >= 0.90. Honest prior: peer-reviewed evidence for RSI divergence itself is thin; the cited papers support short-term reversal and some technical rules, not this pattern. The 2018+ holdout of these ETFs was seen by other experiments (IBS, sector momentum, trend), never with this signal. live = false: a PASS only makes it eligible; trading it is a separate decision."
+[fixed]
+rsi_n = 14
+min_gap = 10
+max_gap = 60
+exit_level = 50.0
+min_history = 60
+[grid]
+pivot = [3, 5]
+max_hold = [10, 20]
+trend_window = [0, 200]

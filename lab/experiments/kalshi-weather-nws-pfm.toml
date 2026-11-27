@@ -1,0 +1,10 @@
+hypothesis = "Public-information efficiency: if Kalshi daily-high prices under-react to the NWS forecasters' published point forecast for the settlement station (Point Forecast Matrices), bracket odds from that forecast plus a per-station error distribution fitted on past forecast-vs-observed highs beat the Kalshi mid at D-1 22:00 local, net of stressed taker fees and a 1c spread."
+kind = "kalshi_study"
+study = "kalshi_weather_nws"
+strategy = "weather_fair"
+universe = ["KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHAUS", "KXHIGHDEN", "KXHIGHLAX", "KXHIGHPHIL", "KXHIGHTATL", "KXHIGHTBOS", "KXHIGHTDAL", "KXHIGHTDC", "KXHIGHTEWR", "KXHIGHTLV", "KXHIGHTMIN", "KXHIGHTNOLA", "KXHIGHTOKC", "KXHIGHTPHX", "KXHIGHTSATX", "KXHIGHTSDF", "KXHIGHTSEA", "KXHIGHTSFO", "KXHIGHTSAN", "KXHIGHTTTN"]
+benchmark = "kalshi_mid"
+dev = ["2025-04-01", "2026-02-18"]
+holdout = ["2026-02-19", "2026-09-22"]
+live = false
+notes = "Kalshi study (python -m lab.studies.kalshi_weather_nws): rule grid theta x side on discovery, one holdout look; bar = holdout net > 0 after stressed costs, >= 50 independent events, event- and date-clustered t >= 2. The weather_fair scanner shadow-trades it and reaches the demo account only if its own forward scorecard turns promising."

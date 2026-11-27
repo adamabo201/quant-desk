@@ -1,0 +1,22 @@
+# Phase O2 of the repository reorganization (#2231 ops/docs plan step 2): the
+# owner-PC scripts move into ops/pc/, and the two read-only scripts the PC improve loop allows by path
+# (agent_registry.py, actions_minutes.py, held back by O3) into ops/github/. Paths only: the dotted name
+# `python -m ops.alpaca`, the sys.path lines of the ops tests that import a moved script by bare name, and each moved
+# script's own repo-root lookup are hand edits (the phase file's Deviations). The owner re-registers the Windows
+# tasks in the hour of the merge (the PR body). Run: python3 ops/repo_move.py --no-import ops/repo_moves/O2.toml
+
+[paths]
+"ops/pc_loop.ps1" = "ops/pc/pc_loop.ps1"
+"ops/pc_loop.sh" = "ops/pc/pc_loop.sh"
+"ops/pc_runner.ps1" = "ops/pc/pc_runner.ps1"
+"ops/pc_runner.sh" = "ops/pc/pc_runner.sh"
+"ops/local_env.ps1" = "ops/pc/local_env.ps1"
+"ops/local_watch.ps1" = "ops/pc/local_watch.ps1"
+"ops/wsl_setup.sh" = "ops/pc/wsl_setup.sh"
+"ops/research_local.sh" = "ops/pc/research_local.sh"
+"ops/trials_guard.py" = "ops/pc/trials_guard.py"
+"ops/llm_ingest.py" = "ops/pc/llm_ingest.py"
+"ops/alpaca.py" = "ops/pc/alpaca.py"
+"ops/drill_kill_switch.py" = "ops/pc/drill_kill_switch.py"
+"ops/agent_registry.py" = "ops/github/agent_registry.py"
+"ops/actions_minutes.py" = "ops/github/actions_minutes.py"

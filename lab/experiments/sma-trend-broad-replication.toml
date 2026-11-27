@@ -1,0 +1,13 @@
+hypothesis = "Replication: the Faber trend rule with frozen parameters (150d SMA, 2% band, monthly) on a broader 10-asset universe."
+strategy = "sma_trend"
+live = false
+universe = ["SPY", "IWM", "EFA", "EEM", "IEF", "TLT", "LQD", "DBC", "GLD", "VNQ"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+[fixed]
+window = 150
+band = 0.02
+rebalance = 21

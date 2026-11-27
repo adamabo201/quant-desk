@@ -1,0 +1,21 @@
+hypothesis = "Cross-sectional 12-1 month momentum (Jegadeesh & Titman 1993) in US large caps, long the top and short the bottom quantile with volatility-managed exposure (Barroso & Santa-Clara 2015; Daniel & Moskowitz 2016), earns a positive premium after stressed costs and 3%/yr borrow without momentum crashes."
+strategy = "xs_momentum_ls"
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Universe = the three-pillar list: roughly the early-2016 S&P 100 still listed with Yahoo history in Sept 2026 (91 names). Survivorship: before 2016 every name is a known future mega-cap, so dev losers were destined to recover (biases dev against momentum's short leg and toward reversal); names acquired or delisted after 2016 are missing from the holdout. Dollar neutral (0.5 long / 0.5 short), gross <= 1, monthly rebalance, stocks enter after 252 days of history."
+[fixed]
+lookback = 252
+skip = 21
+rebalance = 21
+vol_window = 126
+max_gross = 1.0
+min_history = 252
+[grid]
+quantile = [0.1, 0.2, 0.3]
+target_vol = [0.05, 0.08]

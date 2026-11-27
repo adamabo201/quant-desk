@@ -1,0 +1,74 @@
+{
+ "experiment": "crypto-weekend-reversal",
+ "hypothesis": "Weekend liquidity-provision reversal in crypto (Nagel 2012, 'Evaporating Liquidity'; the weekend/Monday anomaly of Caporale & Plastun 2019): BTC/ETH moves over the thin-liquidity weekend (Friday to Sunday UTC close, when CME, spot-ETF creations and most institutional desks are shut) partly reverse once weekday liquidity returns, so fading a large weekend move on perpetual futures from the Monday UTC open earns a positive return after stressed taker fees, spread and funding.",
+ "strategy": "crypto_weekend_reversal",
+ "universe": [
+  "BTC/USD",
+  "ETH/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2018-01-01",
+  "2021-12-31"
+ ],
+ "holdout_window": [
+  "2022-01-01",
+  null
+ ],
+ "cost_bps": 7,
+ "stress_cost_bps": 12,
+ "developed_at": "2026-09-27T14:17:33+00:00",
+ "trials": 4,
+ "selected": {
+  "vol_window": 30,
+  "min_history": 60,
+  "hold": 5,
+  "z": 0.0
+ },
+ "dev_stats": {
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "days": 1461,
+  "cagr": -0.286841,
+  "vol": 0.673971,
+  "sharpe": -0.150872,
+  "sortino": -0.176116,
+  "max_dd": -0.90492,
+  "t_stat": -0.312673,
+  "psr": 0.380967,
+  "hit_rate": 0.403831,
+  "sr_per_period": -0.007897,
+  "calmar": -0.316979,
+  "turnover_per_year": 104.178645,
+  "cost_drag_per_year": 0.125014,
+  "avg_long": 0.306602,
+  "avg_short": 0.408661,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": -0.032123,
+  "long_gross_per_year": 0.212514,
+  "short_gross_per_year": -0.221274,
+  "avg_exposure": 0.715264
+ },
+ "dev_dsr": 0.1608,
+ "dev_benchmark": {
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "days": 1461,
+  "cagr": 0.354566,
+  "vol": 0.773531,
+  "sharpe": 0.788004,
+  "sortino": 1.038111,
+  "max_dd": -0.811848,
+  "t_stat": 1.584392,
+  "psr": 0.940182,
+  "hit_rate": 0.524983,
+  "sr_per_period": 0.041246,
+  "calmar": 0.43674
+ },
+ "grid_sharpes": [
+  -0.151,
+  -0.578,
+  -0.756,
+  -0.903
+ ]
+}

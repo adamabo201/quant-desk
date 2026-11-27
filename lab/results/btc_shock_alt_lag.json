@@ -1,0 +1,838 @@
+{
+ "experiment": "btc-shock-alt-lag",
+ "run_at": "2026-11-25T03:05:35+00:00",
+ "verdict": "FAIL-costs",
+ "verdict_line": "untradable: every rule's mean gross per trade is below 56 bp ({\"hold_minutes\": 15, \"k\": 3.0} -0.36 bp, {\"hold_minutes\": 60, \"k\": 3.0} 2.08 bp, {\"hold_minutes\": 15, \"k\": 4.0} 2.37 bp, {\"hold_minutes\": 60, \"k\": 4.0} 6.7 bp); the holdout is never read (net per event -27.35 bp, event t -10.335, date t -9.575 vs > 0 and >= 2.0; lag minus control 0.23 bp, t 0.146 vs > 0 and >= 2.0; events 2517 vs >= 300; sleeve over the T-bill -145.3% vs >= 3%; dev DSR 0.00 vs >= 0.9)",
+ "reasons": [
+  "net per event -27.35 bp, event t -10.335, date t -9.575 vs > 0 and >= 2.0",
+  "lag minus control 0.23 bp, t 0.146 vs > 0 and >= 2.0",
+  "events 2517 vs >= 300",
+  "sleeve over the T-bill -145.3% vs >= 3%",
+  "dev DSR 0.00 vs >= 0.9"
+ ],
+ "contaminated": false,
+ "summary": {
+  "verdict_reason": "untradable: every rule's mean gross per trade is below 56 bp ({\"hold_minutes\": 15, \"k\": 3.0} -0.36 bp, {\"hold_minutes\": 60, \"k\": 3.0} 2.08 bp, {\"hold_minutes\": 15, \"k\": 4.0} 2.37 bp, {\"hold_minutes\": 60, \"k\": 4.0} 6.7 bp); the holdout is never read: net per event -27.35 bp, event t -10.335, date t -9.575 vs > 0 and >= 2.0; lag minus control 0.23 bp, t 0.146 vs > 0 and >= 2.0; events 2517 vs >= 300; sleeve over the T-bill -145.3% vs >= 3%; dev DSR 0.00 vs >= 0.9",
+  "bar": "cost-first stop (best mean gross per trade >= 56 bp), then net per event > 0 with event and date t >= 2, lag minus control > 0 with t >= 2, >= 300 events, sleeve >= T-bill + 3%/yr, dev DSR >= 0.90 with the family; all at 28 bp a round trip"
+ },
+ "selected": {
+  "hold_minutes": 60,
+  "k": 4.0
+ },
+ "dev_dsr": 0.0,
+ "dev_bar_passed": false,
+ "trials": {
+  "this_run": 4,
+  "own": 4,
+  "deflation": 18
+ },
+ "stops": {
+  "costs": {
+   "stopped": true,
+   "threshold_bp": 56.0,
+   "{\"hold_minutes\": 15, \"k\": 3.0}": {
+    "coin_trades": 31363,
+    "mean_gross_bp": -0.36,
+    "ok": false
+   },
+   "{\"hold_minutes\": 60, \"k\": 3.0}": {
+    "coin_trades": 19777,
+    "mean_gross_bp": 2.08,
+    "ok": false
+   },
+   "{\"hold_minutes\": 15, \"k\": 4.0}": {
+    "coin_trades": 19578,
+    "mean_gross_bp": 2.37,
+    "ok": false
+   },
+   "{\"hold_minutes\": 60, \"k\": 4.0}": {
+    "coin_trades": 14247,
+    "mean_gross_bp": 6.7,
+    "ok": false
+   }
+  }
+ },
+ "dev": {
+  "window": [
+   "2022-01-01",
+   "2026-11-13"
+  ],
+  "selected": {
+   "start": "2022-01-01",
+   "end": "2026-11-13",
+   "days": 1778,
+   "cagr": -0.769913,
+   "vol": 0.330337,
+   "sharpe": -4.277862,
+   "sortino": -5.584611,
+   "max_dd": -0.999213,
+   "t_stat": -9.028318,
+   "psr": 0.0,
+   "hit_rate": 0.303586,
+   "sr_per_period": -0.223914,
+   "calmar": -0.77052,
+   "ann_return": -1.413138,
+   "events": 2517,
+   "coin_trades": 14247,
+   "mean_gross_bp": 6.7,
+   "mean_net_bp": -27.35,
+   "t_event": -10.335,
+   "t_date": -9.575,
+   "events_with_control": 2402,
+   "lag_minus_control_bp": 0.23,
+   "t_control": 0.146,
+   "no_lag_events": 2053,
+   "skipped_coin_events": 63259,
+   "beyond_data": 0,
+   "late_exits": 4,
+   "final_exits": 1,
+   "late_final_mean_net_bp": 298.61,
+   "overlapping_coin_trades": 0,
+   "no_funding_read_coin_trades": 351,
+   "no_funding_read_events": 27,
+   "excess_over_cash": -1.452738
+  },
+  "all": {
+   "{\"hold_minutes\": 15, \"k\": 3.0}": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.982797,
+    "vol": 0.366789,
+    "sharpe": -10.835183,
+    "sortino": -13.600894,
+    "max_dd": -1.0,
+    "t_stat": -22.367544,
+    "psr": 0.0,
+    "hit_rate": 0.159718,
+    "sr_per_period": -0.567139,
+    "calmar": -0.982797,
+    "ann_return": -3.974225,
+    "events": 6734,
+    "coin_trades": 31363,
+    "mean_gross_bp": -0.36,
+    "mean_net_bp": -28.75,
+    "t_event": -27.297,
+    "t_date": -24.455,
+    "events_with_control": 6573,
+    "lag_minus_control_bp": 0.01,
+    "t_control": 0.014,
+    "no_lag_events": 7109,
+    "skipped_coin_events": 192788,
+    "beyond_data": 0,
+    "late_exits": 4,
+    "final_exits": 0,
+    "late_final_mean_net_bp": -37.95,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 780,
+    "no_funding_read_events": 60,
+    "excess_over_cash": -4.013825
+   },
+   "{\"hold_minutes\": 60, \"k\": 3.0}": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.919439,
+    "vol": 0.415527,
+    "sharpe": -5.831976,
+    "sortino": -7.168733,
+    "max_dd": -0.999995,
+    "t_stat": -13.220139,
+    "psr": 0.0,
+    "hit_rate": 0.284447,
+    "sr_per_period": -0.30526,
+    "calmar": -0.919444,
+    "ann_return": -2.423346,
+    "events": 4209,
+    "coin_trades": 19777,
+    "mean_gross_bp": 2.08,
+    "mean_net_bp": -28.05,
+    "t_event": -13.665,
+    "t_date": -13.2,
+    "events_with_control": 4107,
+    "lag_minus_control_bp": -1.03,
+    "t_control": -0.808,
+    "no_lag_events": 4626,
+    "skipped_coin_events": 122545,
+    "beyond_data": 0,
+    "late_exits": 5,
+    "final_exits": 0,
+    "late_final_mean_net_bp": -48.27,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 455,
+    "no_funding_read_events": 35,
+    "excess_over_cash": -2.462946
+   },
+   "{\"hold_minutes\": 15, \"k\": 4.0}": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.856326,
+    "vol": 0.282826,
+    "sharpe": -6.710545,
+    "sortino": -9.986706,
+    "max_dd": -0.999921,
+    "t_stat": -14.963945,
+    "psr": 1.4e-05,
+    "hit_rate": 0.197893,
+    "sr_per_period": -0.351246,
+    "calmar": -0.856394,
+    "ann_return": -1.897918,
+    "events": 3486,
+    "coin_trades": 19578,
+    "mean_gross_bp": 2.37,
+    "mean_net_bp": -26.52,
+    "t_event": -16.41,
+    "t_date": -15.096,
+    "events_with_control": 3335,
+    "lag_minus_control_bp": 0.81,
+    "t_control": 0.987,
+    "no_lag_events": 2771,
+    "skipped_coin_events": 86770,
+    "beyond_data": 0,
+    "late_exits": 1,
+    "final_exits": 0,
+    "late_final_mean_net_bp": -12.72,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 468,
+    "no_funding_read_events": 36,
+    "excess_over_cash": -1.937518
+   },
+   "{\"hold_minutes\": 60, \"k\": 4.0}": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.769913,
+    "vol": 0.330337,
+    "sharpe": -4.277862,
+    "sortino": -5.584611,
+    "max_dd": -0.999213,
+    "t_stat": -9.028318,
+    "psr": 0.0,
+    "hit_rate": 0.303586,
+    "sr_per_period": -0.223914,
+    "calmar": -0.77052,
+    "ann_return": -1.413138,
+    "events": 2517,
+    "coin_trades": 14247,
+    "mean_gross_bp": 6.7,
+    "mean_net_bp": -27.35,
+    "t_event": -10.335,
+    "t_date": -9.575,
+    "events_with_control": 2402,
+    "lag_minus_control_bp": 0.23,
+    "t_control": 0.146,
+    "no_lag_events": 2053,
+    "skipped_coin_events": 63259,
+    "beyond_data": 0,
+    "late_exits": 4,
+    "final_exits": 1,
+    "late_final_mean_net_bp": 298.61,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 351,
+    "no_funding_read_events": 27,
+    "excess_over_cash": -1.452738
+   }
+  },
+  "secondary": {
+   "entry_t_plus_0m": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.766234,
+    "vol": 0.317858,
+    "sharpe": -4.4056,
+    "sortino": -5.443242,
+    "max_dd": -0.999153,
+    "t_stat": -9.462388,
+    "psr": 0.0,
+    "hit_rate": 0.312351,
+    "sr_per_period": -0.2306,
+    "calmar": -0.766884,
+    "ann_return": -1.400356,
+    "events": 2517,
+    "coin_trades": 14247,
+    "mean_gross_bp": 6.76,
+    "mean_net_bp": -27.1,
+    "t_event": -10.385,
+    "t_date": -9.865,
+    "events_with_control": 2402,
+    "lag_minus_control_bp": 1.75,
+    "t_control": 1.112,
+    "no_lag_events": 2053,
+    "skipped_coin_events": 63258,
+    "beyond_data": 0,
+    "late_exits": 1,
+    "final_exits": 0,
+    "late_final_mean_net_bp": -120.51,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 351,
+    "no_funding_read_events": 27
+   },
+   "entry_t_plus_3m": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.770298,
+    "vol": 0.315416,
+    "sharpe": -4.498824,
+    "sortino": -5.774442,
+    "max_dd": -0.999218,
+    "t_stat": -9.688978,
+    "psr": 0.0,
+    "hit_rate": 0.301752,
+    "sr_per_period": -0.235479,
+    "calmar": -0.7709,
+    "ann_return": -1.419002,
+    "events": 2516,
+    "coin_trades": 14239,
+    "mean_gross_bp": 6.03,
+    "mean_net_bp": -27.47,
+    "t_event": -10.784,
+    "t_date": -10.074,
+    "events_with_control": 2401,
+    "lag_minus_control_bp": 0.4,
+    "t_control": 0.266,
+    "no_lag_events": 2054,
+    "skipped_coin_events": 63272,
+    "beyond_data": 0,
+    "late_exits": 3,
+    "final_exits": 1,
+    "late_final_mean_net_bp": 84.99,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 351,
+    "no_funding_read_events": 27
+   },
+   "hedged": {
+    "start": "2022-01-01",
+    "end": "2026-11-13",
+    "days": 1778,
+    "cagr": -0.965539,
+    "vol": 0.270796,
+    "sharpe": -12.241277,
+    "sortino": -12.755899,
+    "max_dd": -1.0,
+    "t_stat": -23.507712,
+    "psr": 0.0,
+    "hit_rate": 0.104382,
+    "sr_per_period": -0.640738,
+    "calmar": -0.965539,
+    "ann_return": -3.314894,
+    "events": 2517,
+    "coin_trades": 14247,
+    "mean_gross_bp": 3.96,
+    "mean_net_bp": -64.15,
+    "t_event": -36.104,
+    "t_date": -30.004,
+    "events_with_control": 2402,
+    "lag_minus_control_bp": -4.74,
+    "t_control": -2.875,
+    "no_lag_events": 2053,
+    "skipped_coin_events": 63259,
+    "beyond_data": 0,
+    "late_exits": 4,
+    "final_exits": 1,
+    "late_final_mean_net_bp": 260.01,
+    "overlapping_coin_trades": 0,
+    "no_funding_read_coin_trades": 351,
+    "no_funding_read_events": 27
+   },
+   "by_coin": {
+    "ADA": {
+     "trades": 1006,
+     "mean_gross_bp": 1.1,
+     "mean_net_bp": -27.0
+    },
+    "ALGO": {
+     "trades": 1182,
+     "mean_gross_bp": 1.38,
+     "mean_net_bp": -26.73
+    },
+    "ATOM": {
+     "trades": 1043,
+     "mean_gross_bp": 9.14,
+     "mean_net_bp": -18.97
+    },
+    "AVAX": {
+     "trades": 1108,
+     "mean_gross_bp": 5.09,
+     "mean_net_bp": -23.02
+    },
+    "AXS": {
+     "trades": 1138,
+     "mean_gross_bp": 6.51,
+     "mean_net_bp": -21.93
+    },
+    "BCH": {
+     "trades": 812,
+     "mean_gross_bp": 13.54,
+     "mean_net_bp": -14.51
+    },
+    "BNB": {
+     "trades": 508,
+     "mean_gross_bp": 10.98,
+     "mean_net_bp": -16.98
+    },
+    "DOGE": {
+     "trades": 1071,
+     "mean_gross_bp": 8.75,
+     "mean_net_bp": -19.36
+    },
+    "DOT": {
+     "trades": 966,
+     "mean_gross_bp": 2.54,
+     "mean_net_bp": -25.55
+    },
+    "ETH": {
+     "trades": 540,
+     "mean_gross_bp": 6.85,
+     "mean_net_bp": -21.22
+    },
+    "FTM": {
+     "trades": 91,
+     "mean_gross_bp": -9.27,
+     "mean_net_bp": -37.25
+    },
+    "FTT": {
+     "trades": 76,
+     "mean_gross_bp": 91.95,
+     "mean_net_bp": 56.7
+    },
+    "HBAR": {
+     "trades": 57,
+     "mean_gross_bp": 7.65,
+     "mean_net_bp": -20.38
+    },
+    "ICP": {
+     "trades": 190,
+     "mean_gross_bp": 13.34,
+     "mean_net_bp": -14.66
+    },
+    "LINK": {
+     "trades": 990,
+     "mean_gross_bp": 6.98,
+     "mean_net_bp": -21.13
+    },
+    "LTC": {
+     "trades": 35,
+     "mean_gross_bp": -4.71,
+     "mean_net_bp": -32.79
+    },
+    "LUNA": {
+     "trades": 75,
+     "mean_gross_bp": -6.41,
+     "mean_net_bp": -34.45
+    },
+    "MANA": {
+     "trades": 67,
+     "mean_gross_bp": 21.94,
+     "mean_net_bp": -6.0
+    },
+    "MATIC": {
+     "trades": 690,
+     "mean_gross_bp": 7.12,
+     "mean_net_bp": -21.02
+    },
+    "NEAR": {
+     "trades": 65,
+     "mean_gross_bp": 7.75,
+     "mean_net_bp": -20.22
+    },
+    "SAND": {
+     "trades": 71,
+     "mean_gross_bp": 9.84,
+     "mean_net_bp": -18.1
+    },
+    "SHIB": {
+     "trades": 1111,
+     "mean_gross_bp": 3.75,
+     "mean_net_bp": -24.37
+    },
+    "SOL": {
+     "trades": 57,
+     "mean_gross_bp": 5.37,
+     "mean_net_bp": -22.63
+    },
+    "TRX": {
+     "trades": 34,
+     "mean_gross_bp": 6.66,
+     "mean_net_bp": -21.37
+    },
+    "UNI": {
+     "trades": 1121,
+     "mean_gross_bp": 7.67,
+     "mean_net_bp": -20.42
+    },
+    "VET": {
+     "trades": 55,
+     "mean_gross_bp": 14.46,
+     "mean_net_bp": -13.61
+    },
+    "XLM": {
+     "trades": 47,
+     "mean_gross_bp": -1.01,
+     "mean_net_bp": -29.1
+    },
+    "XRP": {
+     "trades": 41,
+     "mean_gross_bp": 26.55,
+     "mean_net_bp": -1.5
+    }
+   },
+   "by_year": {
+    "2022": {
+     "events": 670,
+     "mean_net_bp": -25.44,
+     "t_event": -4.295
+    },
+    "2023": {
+     "events": 472,
+     "mean_net_bp": -29.78,
+     "t_event": -6.421
+    },
+    "2024": {
+     "events": 552,
+     "mean_net_bp": -29.98,
+     "t_event": -4.757
+    },
+    "2025": {
+     "events": 427,
+     "mean_net_bp": -25.76,
+     "t_event": -4.284
+    },
+    "2026": {
+     "events": 396,
+     "mean_net_bp": -25.73,
+     "t_event": -4.474
+    }
+   },
+   "late_and_final_exits": [
+    {
+     "coin": "FTT",
+     "t": "2022-11-14 03:01:00",
+     "group": "control",
+     "kind": "final",
+     "minutes": "never",
+     "net_bp": 1497.08,
+     "gross_bp": 1525.08
+    },
+    {
+     "coin": "ALGO",
+     "t": "2023-08-23 21:48:00",
+     "group": "lag",
+     "kind": "late",
+     "minutes": 1,
+     "net_bp": -58.61,
+     "gross_bp": -30.61
+    },
+    {
+     "coin": "ALGO",
+     "t": "2024-10-24 21:29:00",
+     "group": "lag",
+     "kind": "late",
+     "minutes": 1,
+     "net_bp": 20.9,
+     "gross_bp": 48.9
+    },
+    {
+     "coin": "ALGO",
+     "t": "2024-10-27 19:29:00",
+     "group": "control",
+     "kind": "late",
+     "minutes": 1,
+     "net_bp": 15.18,
+     "gross_bp": 43.18
+    },
+    {
+     "coin": "AXS",
+     "t": "2026-09-19 15:43:00",
+     "group": "control",
+     "kind": "late",
+     "minutes": 1,
+     "net_bp": 18.51,
+     "gross_bp": 47.26
+    }
+   ],
+   "lag_minus_control_without_late_exits": {
+    "events_with_control": 2402,
+    "lag_minus_control_bp": 0.31,
+    "t_control": 0.202
+   }
+  }
+ },
+ "dev_lookahead": {
+  "status": "unchecked",
+  "reason": "event study on minute bars, no registry Signal: the time joins (sigma and beta end at t - 5, the residual reads t - 5 and t, entry at t + 1, the control side from r_btc only) are unit-tested and mutation-checked in tests/research/studies/test_btc_shock_alt_lag.py"
+ },
+ "data": {
+  "BTC": {
+   "symbol": "BTCUSDT",
+   "bars": 2604652,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "ETH": {
+   "symbol": "ETHUSDT",
+   "bars": 2604747,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "BNB": {
+   "symbol": "BNBUSDT",
+   "bars": 2604746,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "SOL": {
+   "symbol": "SOLUSDT",
+   "bars": 2597546,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5463,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "ADA": {
+   "symbol": "ADAUSDT",
+   "bars": 2604747,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "XRP": {
+   "symbol": "XRPUSDT",
+   "bars": 2597547,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "LUNA": {
+   "symbol": "LUNAUSDT",
+   "bars": 226983,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2022-05-12 15:32:00",
+   "funding_prints": 490,
+   "funding_months_missing": 53,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "DOT": {
+   "symbol": "DOTUSDT",
+   "bars": 2604731,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "AVAX": {
+   "symbol": "AVAXUSDT",
+   "bars": 2604737,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "DOGE": {
+   "symbol": "DOGEUSDT",
+   "bars": 2604745,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "SHIB": {
+   "symbol": "1000SHIBUSDT",
+   "bars": 2604737,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "MATIC": {
+   "symbol": "MATICUSDT",
+   "bars": 1451971,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2024-09-04 08:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2024-09-04 09:00:00"
+  },
+  "LTC": {
+   "symbol": "LTCUSDT",
+   "bars": 2597544,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "LINK": {
+   "symbol": "LINKUSDT",
+   "bars": 2604744,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "UNI": {
+   "symbol": "UNIUSDT",
+   "bars": 2604261,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "ALGO": {
+   "symbol": "ALGOUSDT",
+   "bars": 2601983,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "NEAR": {
+   "symbol": "NEARUSDT",
+   "bars": 2597246,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "BCH": {
+   "symbol": "BCHUSDT",
+   "bars": 2604720,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "TRX": {
+   "symbol": "TRXUSDT",
+   "bars": 2597524,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "ATOM": {
+   "symbol": "ATOMUSDT",
+   "bars": 2604641,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "XLM": {
+   "symbol": "XLMUSDT",
+   "bars": 2597171,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "MANA": {
+   "symbol": "MANAUSDT",
+   "bars": 2588996,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "AXS": {
+   "symbol": "AXSUSDT",
+   "bars": 2603558,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 6405,
+   "funding_months_missing": 0,
+   "series_ended_at": null
+  },
+  "FTT": {
+   "symbol": "FTTUSDT",
+   "bars": 306122,
+   "first_bar": "2022-04-15 03:30:00",
+   "last_bar": "2022-11-14 04:00:00",
+   "funding_prints": 3522,
+   "funding_months_missing": 20,
+   "series_ended_at": "2022-11-14 04:01:00"
+  },
+  "VET": {
+   "symbol": "VETUSDT",
+   "bars": 2593769,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "SAND": {
+   "symbol": "SANDUSDT",
+   "bars": 2596997,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "FTM": {
+   "symbol": "FTMUSDT",
+   "bars": 1623187,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2025-01-06 09:00:00",
+   "funding_prints": 3890,
+   "funding_months_missing": 16,
+   "series_ended_at": "2022-02-26 00:00:00"
+  },
+  "ICP": {
+   "symbol": "ICPUSDT",
+   "bars": 2446010,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 4566,
+   "funding_months_missing": 9,
+   "series_ended_at": "2022-06-10 09:01:00"
+  },
+  "HBAR": {
+   "symbol": "HBARUSDT",
+   "bars": 2596456,
+   "first_bar": "2021-12-01 00:00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "funding_prints": 5388,
+   "funding_months_missing": 0,
+   "series_ended_at": "2022-02-26 00:00:00"
+  }
+ },
+ "cash_rate_dev": 0.0396,
+ "code_commit": "6e34430f80277d5c4684a582d8794589bee6983e",
+ "holdout_look_from": "2027-05-17",
+ "runtime_seconds": 194,
+ "requests": {
+  "requests": 0,
+  "retries": 0
+ }
+}

@@ -1,0 +1,23 @@
+# Pre-registered 2026-11-19 by the local idea loop (lab/local_ideas.py, ADR 0036).
+hypothesis = "Sectoral momentum in emerging markets should hold as documented by Jiang, Li & Wang (2021) for equities. Emerging market ETFs may exhibit similar patterns due to their volatility and growth potential."
+strategy = "vol_managed"
+universe = ["EEM", "EWZ"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+notes = "Proposed by the local model qwen3:14b on 2026-11-19 from the template bond-momentum-volmanaged-replication (lab/local_ideas.py, ADR 0036); its citation is a paper a committed experiment cites, but that it documents this effect is unverified until the research-review checks it. Why: Emerging markets are volatile and growth-oriented, making them potentially suitable for momentum strategies."
+trial_family = ["etf-sma-trend-volmanaged", "bond-momentum-volmanaged-replication"]
+live = false
+
+[fixed]
+base = "sma_trend"
+window = 150
+band = 0.02
+rebalance = 21
+scale_rebalance = 5
+power = 2
+
+[grid]
+target_vol = [0.1, 0.2]

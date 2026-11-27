@@ -1,0 +1,31 @@
+{
+ "crypto_session": {
+  "due_by": "01:10 UTC",
+  "executed_today": true,
+  "expected": true,
+  "last": "2026-09-26",
+  "missed": false,
+  "today": "2026-09-26"
+ },
+ "heartbeat": "2026-09-26T12:13:37+00:00",
+ "ok": true,
+ "scan_cycle": {
+  "fast": {
+   "at": "2026-09-26T12:12:45+00:00",
+   "failed": false,
+   "seconds": 0.0
+  },
+  "full": {
+   "at": "2026-09-26T12:12:45+00:00",
+   "failed": false,
+   "seconds": 28.0
+  },
+  "last": {
+   "at": "2026-09-26T12:12:45+00:00",
+   "failed": false,
+   "kind": "full",
+   "seconds": 28.0
+  }
+ },
+ "source": "0000000"
+}

@@ -1,0 +1,114 @@
+{
+ "experiment": "sector-momentum-volmanaged-bonds-replication",
+ "hypothesis": "Sector-specific bond momentum effects survive under risk control, as demonstrated by Koijen, Moskowitz, Pedersen & Vrugt (2018); volatility management should enhance consistency in sector returns.",
+ "strategy": "vol_managed",
+ "universe": [
+  "TLT",
+  "IEF"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-21T16:33:22+00:00",
+ "trials": 16,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.15
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.027036,
+  "vol": 0.082243,
+  "sharpe": 0.365472,
+  "sortino": 0.487663,
+  "max_dd": -0.19162,
+  "t_stat": 1.341515,
+  "psr": 0.893434,
+  "hit_rate": 0.528751,
+  "sr_per_period": 0.023023,
+  "calmar": 0.141093,
+  "turnover_per_year": 1.991583,
+  "cost_drag_per_year": 0.001593,
+  "avg_long": 0.696709,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.03148,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.696709
+ },
+ "dev_dsr": 0.6402,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.530341,
+  "sortino": 0.645644,
+  "max_dd": -0.551894,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.365,
+  0.293
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 1.0,
+  "median_sharpe": 0.2927,
+  "sharpe": 0.3655
+ },
+ "dev_drawdown": {
+  "historical": -0.19162,
+  "median": -0.181036,
+  "p95": -0.306803,
+  "share_deeper": 0.43,
+  "returns": 2917,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.008844,
+  "rf_days": 2917,
+  "sharpe": 0.257933,
+  "t_stat": 0.946837,
+  "alpha_ann": 0.038444,
+  "beta": -0.181362,
+  "alpha_t": 1.83302
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend-volmanaged",
+   "bond-momentum-volmanaged-replication"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 16,
+  "n_trials": 16,
+  "var_floor": 1.0497361999999996e-05
+ }
+}

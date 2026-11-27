@@ -1,0 +1,51 @@
+# Research queue row 29 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists and before any copper or gold price was read for it. From the queue refill of
+# 2026-10-23 (PR #1278), a public-scan follow-up.
+#
+# Windows (ADR 0019 OD2, decided here before any result). IEF/VFITX 1992+ was seen (treasury-curve-duration,
+# macro-momentum-duration, bond-equity-cross-momentum and the pre-sample replications), and no unseen pre-sample exists.
+# As dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen. Yahoo's continuous
+# copper and gold futures (HG=F, GC=F) start in 2000-08, so dev runs from 2001-03-01 (126 sessions of warm-up) to the
+# last close before registration (2026-10-22).
+#
+# Grid, 2 trials: lookback = 63 or 126 sessions for the ratio's change. The monthly check is frozen. Deflated together
+# with treasury-curve-duration's 3 trials and macro-momentum-duration's 2 (trial_family, 7 in all): the same funds and the
+# same monthly IEF-or-BIL form.
+#
+# Overlap kill-check, run before develop (study lab/studies/copper_gold_overlap.py, dev window only, no returns of this
+# rule): at each monthly check inside dev, each trial's state (IEF held or not) is compared with treasury-curve-duration's
+# at its dev-selected config (window 252) and with macro-momentum-duration's at its dev-selected config (need both). If
+# every trial agrees with either comparator on more than 80% of dev checks, the row stops as a re-run of that rule and
+# develop is not run. The study also records the mean 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): IEF's returns over dev are known (the 2000-2020 bond bull market, 2022's
+# -15%); the commodity cycles of 2003-08 and 2009-11, the 2008 crash and the 2020-22 copper rally are known to the
+# researcher in outline; the ratio's later popularity as a 10-year yield proxy (2017+ commentary) was formed on this same
+# period. Dev is a check that the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "The copper-to-gold price ratio tracks growth expectations, and Treasury yields follow growth expectations with a lag (popularised by Gundlach; Erb & Harvey 2006 'The strategic and tactical value of commodity futures', Financial Analysts Journal 62(2), on commodity prices and the business cycle), so holding IEF while the ratio's trailing change over 63 or 126 sessions is negative, else BIL, checked monthly, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold IEF."
+strategy = "copper_gold_duration"
+universe = ["IEF", "BIL"]
+signal_symbols = ["HG=F", "GC=F"]
+proxies = {IEF = "VFITX", BIL = "VFISX"}
+benchmark = "IEF"
+dev = ["2001-03-01", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["treasury-curve-duration", "macro-momentum-duration"]
+cost_bps = 3
+# Stressed: IEF and BIL trade hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the desk's stress
+# for liquid ETFs (treasury-curve-duration, macro-momentum-duration). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal, point in time: ratio = HG=F close (USD per pound) / GC=F close (USD per troy ounce), Yahoo continuous front-month futures, on the rows of the NYSE price panel; a missing futures close (a CME holiday, a data gap) keeps the last ratio, for at most 5 rows, after which the ratio is missing. Change = ratio today / ratio lookback rows earlier - 1. Rule: IEF at 1.0 when the change is strictly negative, else BIL at 1.0; a missing change (not warm, or a stale ratio): BIL; a fund without a price that day gets 0 (cash). Roll jumps of either future fall inside the ratio and are not adjusted (a known noise; both legs roll on different months). Checked every 21 sessions, held in between; executed at the next open (the engine's convention). Grid: lookback = 63 or 126 (2 trials). DSR deflation: trial_family = treasury-curve-duration (3) and macro-momentum-duration (2), 7 in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs IEF, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.01; stressed Sharpe above buy-and-hold IEF's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.01; (2) holdout stressed Sharpe above buy-and-hold IEF's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-IEF and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: row 26 found slow macro growth signals barely beat bills in IEF; a price ratio is faster but noisier, and half the time out of IEF gives up its carry: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+copper = "HG=F"
+gold = "GC=F"
+max_stale = 5
+rebalance = 21
+
+[grid]
+lookback = [63, 126]

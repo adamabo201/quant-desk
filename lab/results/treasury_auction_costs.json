@@ -1,0 +1,27 @@
+{
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "experiment": "treasury-auction-cycle",
+ "stop": true,
+ "stressed_round_trip": 0.0032,
+ "tbill_mean_dev": 0.0251,
+ "tbill_reason": null,
+ "window": {
+  "3": {
+   "auctions": 311,
+   "hit_rate": 0.5209,
+   "mean_gain": 0.000619,
+   "median_gain": 5.3e-05,
+   "t_stat": 1.645
+  },
+  "5": {
+   "auctions": 311,
+   "hit_rate": 0.5466,
+   "mean_gain": 0.000633,
+   "median_gain": 0.000728,
+   "t_stat": 1.358
+  }
+ }
+}

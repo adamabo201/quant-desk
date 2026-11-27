@@ -1,0 +1,53 @@
+# Research queue row 30 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. From the queue refill of 2026-10-23 (PR #1278), a public-scan follow-up:
+# sector-momentum and sector-rs-ls ranked sectors by raw return; momentum on market-adjusted (residual) returns is
+# untested here.
+#
+# Windows (ADR 0019 OD2, decided here before any result). The nine original SPDR sectors (listed December 1998) and SPY
+# were seen 2000+ by sector-momentum, sector-rs-ls, sector-52w-high-rotation, lowvol-sectors and curve-slope-sector-tilt,
+# and no pre-sample exists. As sector-52w-high-rotation (#1212) did, the holdout is a pinned forward window nobody has
+# seen. Dev starts on 2002-01-02, the first month with 756 sessions (36 months) of history for every fund (the signal's
+# regression warm-up), and ends at the last close before registration (2026-10-22). XLRE (2015) and XLC (2018) are left
+# out so the universe is the same nine funds through the whole dev window.
+#
+# Grid, 2 trials: top k = 3 or 4. Everything else is frozen: the 36-month regression, the 12-1 month scoring window, the
+# monthly check. Deflated together with sector-momentum's 24, sector-rs-ls's 8 and sector-52w-high-rotation's 2 trials
+# (trial_family, 36 in all): the same funds, the same monthly top-k form.
+#
+# Overlap kill-check, run before develop (study lab/studies/sector_residual_overlap.py, dev window only, no returns): at
+# each monthly check inside dev, the top-k set by residual momentum is compared with sector_momentum's top-k set at its
+# dev-selected config (lookback 126, skip 21, lab/results/sector-momentum.json) with the same k and no trend filter. If
+# the share of held slots in common is above 70% for every k, the row stops as a re-run of sector momentum and develop
+# is not run. The study also records the mean 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the sector funds' raw-return leadership over 2000-2026 was seen through the
+# experiments above; buy-and-hold sector and SPY returns over dev are known (the 2000-02 tech bust, 2008 financials,
+# 2014-15 energy, the 2020 crash, 2022). Blitz, Huij & Martens (2011) report residual momentum on US stocks 1930-2009,
+# which overlaps this dev; the researcher has not seen it computed on the SPDR sectors. Dev is a check that the rule is
+# not dead on arrival; the forward holdout is the only test.
+hypothesis = "Momentum measured on returns net of the market factor is cleaner than raw momentum, because raw winners are partly high-beta bets that crash in reversals (Blitz, Huij & Martens 2011 'Residual momentum', Journal of Empirical Finance 18(3); Blitz, Hanauer & Vidojevic 2020 'The idiosyncratic momentum anomaly', International Review of Economics & Finance), so holding long-only, equal-weight, the top k (3 or 4) of the nine SPDR sectors ranked by their volatility-scaled 12-1 month residual return against SPY, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY."
+strategy = "sector_residual_momentum"
+universe = ["SPY", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+benchmark = "SPY"
+dev = ["2002-01-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["sector-momentum", "sector-rs-ls", "sector-52w-high-rotation"]
+cost_bps = 3
+# Stressed: each sector SPDR trades hundreds of millions to billions of dollars a day at 1-cent spreads (1-2 bp);
+# 8 bp/side is the desk's stress for liquid ETFs (sector-momentum, sector-52w-high-rotation). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal at close t, from daily total returns (Yahoo adjusted closes): for each sector, beta_t and alpha_t are the OLS slope and intercept of its daily return on SPY's over the 756 sessions ending at t (all 756 needed). Over the scoring window, the sessions from t-251 to t-21 (the 12-1 month window: 231 returns), residual e_s = r_s - alpha_t - beta_t x m_s; score = the sum of e_s over the window divided by the standard deviation of e_s over the same window (Blitz, Huij & Martens' volatility scaling). Rule: at each check, the k sectors with the highest score get weight 1/k each, the rest 0; SPY is the regressor only and always gets 0; ties are broken by universe order (alphabetical); a sector without a score (not warm, or without a price that day) is not ranked and gets 0 (cash if fewer than k are ranked: their weight stays 1/k, the rest is cash). A decision at close t executes at the next open (the engine's convention). Checked every 21 sessions, held in between. Grid: top = 3 or 4 (2 trials). DSR deflation: trial_family = sector-momentum (24), sector-rs-ls (8) and sector-52w-high-rotation (2), 36 trials in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above buy-and-hold SPY's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-SPY and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: sector momentum has not beaten SPY in this lab (sector-momentum failed its holdout, sector-52w-high-rotation failed develop), nine sectors give a small cross-section, and residualising tilts toward low-beta sectors that lag in bull markets: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+market = "SPY"
+regression = 756
+lookback = 252
+skip = 21
+rebalance = 21
+
+[grid]
+top = [3, 4]

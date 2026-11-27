@@ -1,0 +1,23 @@
+hypothesis = "News vs no-news (Chan 2003, 'Stock price reaction to news and no-news: drift and reversal'; Tetlock 2010): among the desk brief's big liquid US names, a large market-adjusted daily move that comes with material company news keeps drifting in its direction over the next 1-4 weeks while a large move without news partly reverses, so trading continuation after news moves and reversal after no-news moves (or either side, or the long leg alone) beats the equal-weight universe after stressed costs and borrow."
+strategy = "news_drift"
+universe = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "JPM", "V", "MA", "LLY", "UNH", "XOM", "CVX", "JNJ", "PG", "HD", "COST", "WMT", "ABBV", "MRK", "KO", "PEP", "BAC", "WFC", "GS", "MS", "ORCL", "CRM", "ADBE", "AMD", "INTC", "QCOM", "TXN", "MU", "AMAT", "LRCX", "NFLX", "DIS", "CMCSA", "T", "VZ", "TMUS", "CSCO", "IBM", "NOW", "UBER", "PLTR", "PANW", "CRWD", "ANET", "MCD", "SBUX", "NKE", "LOW", "TJX", "BKNG", "CAT", "DE", "GE", "RTX", "BA", "LMT", "HON", "UPS", "UNP", "LIN", "NEE", "DUK", "SO", "PLD", "AMT", "TMO", "DHR", "ABT", "ISRG", "AMGN", "GILD", "PFE", "BMY", "CVS", "CI", "BLK", "SCHW", "AXP", "C", "SPGI", "COIN", "MSTR", "HOOD", "SMCI", "DELL", "ARM", "SNOW", "SHOP", "PYPL"]
+signal_symbols = ["SPY"]
+benchmark = "EW"
+report_benchmarks = ["SPY"]
+dev = ["2015-07-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Universe: intel.BIG_NAMES, the ~100 liquid US names the brief's standouts use, chosen in Sept 2026. That is survivorship- and hindsight-biased (NVDA, PLTR, SMCI, MSTR are in because they became big; names that shrank or were acquired are absent); names enter when their Yahoo history starts. The equal-weight benchmark shares the bias; SPY is reported alongside. A replication on the 2016 large-cap universe was planned for a passing rule and not run, because the rule failed its development DSR. News: Alpaca/Benzinga headlines from 2015, company-specific (<=3 tickers) and material by intel.CATEGORIES (importance >= 2), published after the previous close and before the 16:00 ET close of the move day; trades at the next open. Event: |return - SPY return| >= 2 trailing (60-day) standard deviations. Each event gets 1/20 of capital (gross capped at 1); shorts pay a stressed 3%/yr borrow. Research only (live = false): trading it needs the news cache refreshed in production before the open."
+[fixed]
+z = 2.0
+vol_window = 60
+max_positions = 20
+market = "SPY"
+max_symbols = 3
+min_importance = 2
+[grid]
+mode = ["news", "nonews", "both"]
+hold = [5, 20]
+long_only = [false, true]

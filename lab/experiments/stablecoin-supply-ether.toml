@@ -1,0 +1,47 @@
+# Research queue row 50 (lab/experiments/QUEUE.md, #1331), pre-registered 2026-10-24 and committed alone, before any
+# trial row or result for this file exists. No new code: the strategy is `stablecoin_supply` (row 46) with its asset
+# set to ETH, and the signal snapshots are row 46's (lab/data_snapshots/coinmetrics/usdt_SplyCur.csv, usdc_SplyCur.csv),
+# both unchanged.
+#
+# Why: stablecoin-supply-bitcoin met its develop bar (#1330) and waits on a forward holdout. A frozen rule that also
+# beats buy-and-hold on a second large coin is better evidence than a second grid on the first.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read). ETH/USD is Binance ETHUSDT daily, which starts
+# 2017-08-17; no proxy is spliced. Dev runs from that day to 2026-10-23 (the supply series starts in 2014, so the
+# 28-day comparison exists from the first day). ETH's path was seen by the crypto trend rules, so the holdout is the
+# same pinned forward window as row 46's.
+#
+# One trial: row 46's selected configuration (window 28, lag_days 2), frozen; nothing selected. No trial_family (a
+# frozen replication, as crypto-trend-presample-replication).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows ETH's price path (the 2018 and 2022 bear markets, the
+# 2021 high) and row 46's develop result on BTC, including that its edge came from 2017 on. That is why the rule is
+# frozen and a PASS is read as corroboration of row 46 only, never as a new sleeve or a reason to change any sizing.
+hypothesis = "Stablecoin issuance is dollars arriving to buy crypto (Griffin & Shams 2020), not a Bitcoin-only effect: row 46's selected rule, unchanged (hold the coin while the combined USDT and USDC supply is above its level 28 days earlier, used two days late, else cash), beats buy-and-hold ETH on stressed Sharpe with a shallower max drawdown."
+strategy = "stablecoin_supply"
+universe = ["ETH/USD"]
+benchmark = "ETH/USD"
+dev = ["2017-08-17", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days, as row 46's. The one look is on or after
+# 2027-11-01, after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails
+# the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Out-of-asset replication of stablecoin-supply-bitcoin: its selected configuration (window 28, lag_days 2, chosen on 2015-2026 BTC over 2 trials) is frozen and applied to ETH/USD; 1 trial, no trial_family. Signal and rule exactly as row 46's notes (combined supply dated d used from day d+2; ETH at weight 1.0 while it is strictly above the supply dated 28 days before, else cash; checked every day; next-open execution). Long-only, no leverage. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90 at 1 trial, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs ETH/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the trial beats buy-and-hold ETH (the results json's dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bar: holdout stressed Sharpe and max drawdown both better than buy-and-hold ETH's over the same days. Reading: develop bar met and later a PASS with the report bar -> 'out-of-asset support for row 46'; anything else -> 'row 46's evidence is Bitcoin only', reported beside row 46's holdout look. Nothing trades from this row. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 28
+lag_days = 2
+asset = "ETH/USD"
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# lab/data_snapshots/coinmetrics/usdt_SplyCur.csv and usdc_SplyCur.csv is refreshed once, in a data-only commit before the look, to cover the holdout. Fetch: python -m lab.studies.coinmetrics_fetch usdt SplyCur usdc SplyCur on the research runner.
+# Rows dated on or before the old snapshot end are diffed and any change is listed in that commit. The current
+# vintage is used, as dev did (no ALFRED vintages), and DATA_VERSION is not bumped.
+# Before the look, check that every input's last date reaches the holdout end plus the lag; if one does not, do not
+# look. The signal code carries the last value forward, so a stale file would score one frozen October-2026 state.
+# Same signal and year as stablecoin-supply-bitcoin, so the two looks are not independent evidence. Look on or after
+# 2027-11-08 for the same reason (Coin Metrics posts 3-4 days late).

@@ -1,0 +1,91 @@
+{
+ "experiment": "crypto-momentum-replication",
+ "hypothesis": "Cryptocurrencies exhibit momentum effects as found by Liu, Tsyvinski & Wu (2022); this effect should be present in the crypto universe after transaction costs.",
+ "strategy": "sector_momentum",
+ "universe": [
+  "BIL",
+  "DBC"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-14T00:31:54+00:00",
+ "trials": 28,
+ "selected": {
+  "lookback": 150,
+  "rebalance": 7
+ },
+ "dev_stats": {
+  "start": "2006-09-12",
+  "end": "2017-12-29",
+  "days": 2846,
+  "cagr": 0.008573,
+  "vol": 0.112253,
+  "sharpe": 0.132167,
+  "sortino": 0.187819,
+  "max_dd": -0.468319,
+  "t_stat": 0.459204,
+  "psr": 0.671474,
+  "hit_rate": 0.508439,
+  "sr_per_period": 0.008326,
+  "calmar": 0.018305,
+  "turnover_per_year": 0.177091,
+  "cost_drag_per_year": 0.000142,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.016331,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.172,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.19364,
+  "sharpe": 0.365285,
+  "sortino": 0.473148,
+  "max_dd": -0.551894,
+  "t_stat": 1.817443,
+  "psr": 0.939467,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.132,
+  0.126,
+  -0.015,
+  -0.06
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.007847,
+  "rf_days": 2846,
+  "sharpe": 0.062289,
+  "t_stat": 0.217157,
+  "alpha_ann": -0.015049,
+  "beta": 0.229454,
+  "alpha_t": -0.514741
+ },
+ "deflation": {
+  "trial_family": [
+   "sector-momentum"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 28,
+  "n_trials": 28,
+  "var_floor": 3.816541958333333e-05
+ }
+}

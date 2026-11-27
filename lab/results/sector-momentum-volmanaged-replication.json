@@ -1,0 +1,119 @@
+{
+ "experiment": "sector-momentum-volmanaged-replication",
+ "hypothesis": "Momentum in sector ETFs should hold after volatility management, as documented by Liu & Tsyvinski (2021) for equities. Sectoral momentum may persist even when adjusted for risk.",
+ "strategy": "vol_managed",
+ "universe": [
+  "XLY",
+  "XLK"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-19T00:32:07+00:00",
+ "trials": 16,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.2
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.108621,
+  "vol": 0.118099,
+  "sharpe": 0.932443,
+  "sortino": 1.102907,
+  "max_dd": -0.187546,
+  "t_stat": 3.406652,
+  "psr": 0.99912,
+  "hit_rate": 0.555696,
+  "sr_per_period": 0.058738,
+  "calmar": 0.579168,
+  "turnover_per_year": 1.868571,
+  "cost_drag_per_year": 0.001495,
+  "avg_long": 0.744356,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.112055,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.744356
+ },
+ "dev_dsr": 0.9921,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.53034,
+  "sortino": 0.645643,
+  "max_dd": -0.551895,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.932,
+  0.774
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 1.0,
+  "median_sharpe": 0.7744,
+  "sharpe": 0.9324
+ },
+ "dev_drawdown": {
+  "historical": -0.187546,
+  "median": -0.177059,
+  "p95": -0.277483,
+  "share_deeper": 0.4095,
+  "returns": 2917,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.008844,
+  "rf_days": 2917,
+  "sharpe": 0.857457,
+  "t_stat": 3.129177,
+  "alpha_ann": 0.067898,
+  "beta": 0.351329,
+  "alpha_t": 2.682293
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend-volmanaged",
+   "bond-momentum-volmanaged-replication"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 16,
+  "n_trials": 16,
+  "var_floor": 4.957092450000001e-05
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "research-review (#3460): the cited paper, Liu & Tsyvinski (2021, RFS, cryptocurrency risks and returns), does not document volatility-managed sector momentum, so under ADR 0036 the holdout may not be looked at; the universe (XLY, XLK) was picked with hindsight",
+  "design failure: FAIL 2026-11-23, closed by its research-review, holdout never looked at; recorded from lab/experiments/QUEUE.md row 93 (ADR 0042 B, #3587)"
+ ]
+}

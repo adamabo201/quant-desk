@@ -1,0 +1,79 @@
+name: render-smoke
+
+# Every page of the UI rendered in Chromium at 375, 1024 and 1440 px against the real service (DESK_ENV=dev: no login, no
+# scheduler, no orders, empty temp state, every request outside the loopback origin blocked). A page that throws,
+# stays busy or scrolls sideways fails (qa/staging/render.spec.js). Desk changes had shipped with no browser render.
+# Not a required check yet. On the owner's PC (label `pc`, 2026-11-24, #3478; the GCP runners from 2026-11-02, ADR 0032).
+# Runs on ready PRs touching terminal/static/** or qa/staging/** (#1765), and by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'terminal/static/**'
+      - 'qa/staging/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-smoke-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: pc
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python version from the Dockerfile
+        id: py
+        run: |
+          v=$(bash ops/python_version.sh Dockerfile) || v=""
+          if [ -z "$v" ]; then echo "::error::the Dockerfile's final stage is not built on a python:<X.Y> image"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.py.outputs.version }}
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install the service
+        run: pip install --require-hashes --no-deps -r requirements.lock
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/staging/package-lock.json
+
+      - name: Install pinned QA tooling (no project lifecycle scripts)
+        working-directory: qa/staging
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Install Chromium only
+        working-directory: qa/staging
+        run: |
+          # A self-hosted runner has no root to install Chromium's system libraries; the PC's WSL has them.
+          npx --no-install playwright install chromium
+
+      - name: Every page renders
+        working-directory: qa/staging
+        env:
+          DESK_PYTHON: python
+        run: npx --no-install playwright test --config render.config.js
+
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: render-smoke-${{ github.run_id }}
+          path: qa/staging/render-results/
+          retention-days: 2
+          if-no-files-found: ignore

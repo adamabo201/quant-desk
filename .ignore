@@ -1,0 +1,8 @@
+# Search-only exclusions for ripgrep and Claude Code's Grep/Glob (not git: everything here stays tracked).
+# Generated research output and data snapshots: read them by path when a task needs them. The trial registry
+# (lab/results/trials.jsonl) stays searchable, so "was this hypothesis tried?" still finds it.
+lab/results/*.json
+lab/results/*.jsonl
+!lab/results/trials.jsonl
+lab/results/baselines/
+lab/data/snapshots/

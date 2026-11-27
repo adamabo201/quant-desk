@@ -1,0 +1,45 @@
+# Scoring stage only (owner, 2026-11-11): this experiment scores densities and has no trading rule. Pre-registered
+# 2026-11-11, before the study module exists and before any density was fitted or scored on these ladders.
+# How it differs from the closed "Kalshi taker scanners" family (lab/experiments/QUEUE.md header; row 4 "Kalshi model work stops";
+# kalshi-crypto-vol-fair FAIL, results/kalshi_assets.md "no edge"): those priced one strike at a time with a thin-tailed
+# lognormal and judged a taker rule's P&L per contract. This one scores the whole ladder as one density with proper
+# scoring rules, tests the tail shape (GARCH-t against the same lognormal, which isolates the tails from the vol
+# estimate), places no trade and evaluates no trade rule; ADR 0026 lets new Kalshi work through the gate.
+# Development (2026-07-27..2026-11-10) overlaps windows the earlier studies read: allowed for development, and the
+# reason the holdout is pinned forward. No trial is appended before the study module exists (a later PR).
+hypothesis = "Kalshi financial range ladders misprice the tails of the settlement distribution, through the favourite-longshot bias in the tail brackets (Snowberg & Wolfers 2010) or a normal-shaped ladder that ignores fat-tailed, volatility-clustered returns (Bollerslev 1987), so a GARCH(1,1) Student-t density fitted to the underlying beats the ladder-implied density (each bracket's normalised mid read as its probability, the discrete Breeden & Litzenberger 1978 density) on the mean log score and the ranked probability score at settlement (Gneiting & Raftery 2007)."
+kind = "kalshi_study"
+study = "kalshi_range_density"
+strategy = "range_density"
+universe = ["KXINX", "KXNASDAQ100", "KXBTC", "KXETH"]
+benchmark = "kalshi_ladder_mid"
+# Development: ladders closing in this window, the only window develop reads.
+dev = ["2026-07-27", "2026-11-10"]
+# Holdout pinned forward, by ladder close time: 2026-11-16 (first full week after registration) through 2027-02-12.
+# One look on or after 2027-02-16. The study module (a later PR, with a test) refuses an earlier look without --force,
+# records it as early_look and fails it.
+holdout = ["2026-11-16", "2027-02-12"]
+live = false
+notes = "Study (python -m lab.studies.kalshi_range_density, a later PR), scoring stage only: no order, no trade rule, no P&L, live = false, and a study kind never trades. Data the desk already reads, no new source or key: Kalshi public settled markets and 1-minute candles (lab/studies/kalshi_assets.py loaders and cache), Alpaca 5-minute bars of SPY and QQQ times the settlement ratio of kalshi_assets, Coinbase BTC-USD and ETH-USD 5-minute bars as kalshi_crypto_vol; scanners.sqlite asset_calibration and range_arb signals only as cross-checks of the quote reconstruction. Two trials, the two pre-specified density arms (GARCH-t primary, lognormal comparison); no selection. Bar (fixed in advance, primary arm, pooled over decision times with each series weighted equally, so the hourly crypto ladders cannot carry the daily index ones): holdout mean log-score gain of the fitted density over the ladder density > 0 with event-clustered t >= 2 and date-clustered t >= 2, the mean ranked probability score gain > 0, on >= 200 holdout ladders; fewer ladders is inconclusive. Per-series and per-decision-time results, and the GARCH-t minus lognormal gain (which isolates the tail shape from the vol level), are reported beside the verdict, not tested; a pass with that gain <= 0 is reported as a vol-level, not a tail-shape, result. The verdict covers fully quoted ladders only (see ladder_filter); the share dropped per series is reported. A pass earns, per ADR 0026, a separate, new pre-registered trading experiment whose tape pass then needs a forward shadow before any risk-reviewed demo proposal (the stressed taker fee ceil(0.07 C P (1-P)) and a 1c spread, a T-bill hurdle of >= 2%/yr on capital locked to settlement), never a trade from this one; a fail stops Kalshi range-density work. Interim reports give counts only, never scores. Feasibility counts (no outcomes read) are reported in the study-module PR before any develop run; by this rule a series with fewer than 200 dev ladders quoted two-sided at every decision time is dropped then, before any density is fitted or scored."
+
+[fixed]
+ladder = "every market of one event_ticker with one close time; the open-ended edge brackets are the tails"
+ladder_filter = "every listed bracket has a two-sided quote (0 < bid < ask < 1) at the decision, and the sum of raw mids is in [0.90, 1.15]"
+ladder_density = "bracket mid (bid + ask) / 2, normalised to sum to 1 (overround removed proportionally)"
+quote = "latest 1-minute candle ending at or before the decision within 180 minutes (kalshi_assets.quote_at)"
+decision_times_min = {"KXBTC" = [60, 30], "KXETH" = [60, 30], "KXINX" = [360, 60], "KXNASDAQ100" = [360, 60]}
+level = "SPY or QQQ 1-minute close times the kalshi_assets settlement ratio (index ladders); Coinbase 1-minute close (crypto ladders); bar <= 10 minutes old at the decision, else the ladder is skipped at that time"
+fitted_primary = "GARCH(1,1) with Student-t innovations, maximum likelihood on the last 2,000 in-session 5-minute log returns ending at the decision (index: regular hours, overnight returns dropped; crypto: 24/7), zero mean; the horizon density by simulating 20,000 paths to the close with a fixed seed per ladder, integrated over each bracket"
+fitted_comparison = "lognormal, zero drift, the scanner's model (lab.scanners._prob) with the 1d realized-vol window of kalshi_assets / kalshi_crypto_vol"
+probability_floor = "every bracket probability of every density floored at 1e-4 (lab.calibration.EPS) and renormalised, so a log score is finite"
+log_score = "log of the probability the density gave the bracket that settled YES; gain = fitted minus ladder, per ladder and decision time"
+crps = "ranked probability score over the ordered brackets (the discrete CRPS): sum over bracket edges of (cumulative forecast - cumulative outcome)^2; gain = ladder minus fitted, so positive favours the fitted density"
+clusters = "event_ticker (decision times of one ladder are one cluster) and the ladder close's UTC date"
+pooling = "mean gain per series first (over its ladders and decision times), then the equal-weight mean of the series means; its standard error from the event- and date-clustered variances of the per-series means, series independent; a series with no holdout ladder drops out of the mean"
+min_holdout_ladders = 200
+secondary = "per-series and per-decision-time gains; the GARCH-t minus lognormal log-score gain (tail shape vs vol level); the share of ladders dropped by ladder_filter per series; tail-bracket reliability (implied vs realized frequency of the two edge brackets, pooled); none is a test"
+costs = "none charged: no trade is scored. The follow-up trading experiment, if any, stresses the taker fee ceil(0.07 C P (1-P)) to the cent plus a 1c spread"
+look_after = "2027-02-16"
+
+[grid]
+tail_model = ["garch_t", "lognormal"]

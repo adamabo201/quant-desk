@@ -1,0 +1,9 @@
+# Research lab + automated paper trader. The web service itself is stdlib-only.
+# The input: the image installs requirements.lock; after an edit here run python3 ops/deps_lock.py.
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+cryptography==50.0.2  # Kalshi request signing
+vaderSentiment==3.3.2  # news sentiment
+anthropic==2.12.0  # desk brief (only used when ANTHROPIC_API_KEY is set)
+ccxt==4.5.91  # OKX demo perps (lab.trading.perps); imported lazily, only by the perps job

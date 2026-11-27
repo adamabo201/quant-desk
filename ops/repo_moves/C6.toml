@@ -1,0 +1,22 @@
+# Phase C6 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the shadow scanners and their signal store, the Hyperliquid carry shadow and the tokenized overnight-gap engine move
+# into lab/scanners/; lab/explore/ (the protocol and the committed roster tomls, unchanged) becomes a package holding
+# the explore tier's rules (explore -> roster) and its trader (explore_trader -> trader).
+
+[modules]
+"lab.scanners" = "lab.scanners.engine"
+"lab.hl_carry" = "lab.scanners.hl_carry"
+"lab.tokenized" = "lab.scanners.tokenized"
+"lab.explore" = "lab.explore.roster"
+"lab.explore_trader" = "lab.explore.trader"
+
+[packages]
+"lab.scanners" = "Scanners: the shadow signal scanners and their signal store, the Hyperliquid carry shadow and the tokenized overnight-gap engine."
+"lab.explore" = "The explore tier (lab/explore/PROTOCOL.md): its rules and roster, and the trader that runs it on paper and demo; the committed roster and sleeve cards are the tomls beside them."
+
+[tests]
+stay = [
+  "test_tokenized_equity_weekend_lead.py",  # tests lab.studies.tokenized_equity_weekend_lead (C11)
+  "test_tokenized_gap_execution.py",        # tests live.refresh_tokenized_gap_sleeve (C13)
+  "test_explore_gate.py",                   # tests safety.require_explore_partitioned and the ledger/live callers (C13)
+]

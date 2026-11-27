@@ -1,0 +1,23 @@
+/* Asset identity tiles (asset-identities.js). Loads after theme.css; the older v2.css and desk.css rules still size the
+   slot, this sheet only takes the grey plate, padding and clipping away from tiles that carry their own shape and colour,
+   and draws the plain tile for a ticker the bundle has no mark for (never a brand colour). The selectors are one step
+   more specific than v2.css's `.v2 :is(.mo-instrument, .blot) .asset-identity`, so they win without !important. */
+html .v2 .asset-identity.asset-identity--tile {
+  box-sizing: border-box; width: 28px; height: 28px; flex: 0 0 28px; padding: 0; border-radius: 0; overflow: visible; background: transparent;
+}
+html .v2 .asset-identity.asset-identity--tile svg { display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
+html .v2 .asset-identity.asset-identity--generic {
+  display: inline-flex; box-sizing: border-box; width: 28px; height: 28px; flex: 0 0 28px; padding: 0; border-radius: var(--r-full); overflow: hidden;
+  background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--sep); color: var(--muted);
+}
+html .v2 .asset-identity.asset-identity--generic .asset-identity-fallback { font: 600 var(--t-0)/1 var(--sans); letter-spacing: -.04em; overflow-wrap: normal; white-space: nowrap; }
+.asset-mark.asset-mark--tile { padding: 0; border-radius: 0; overflow: visible; background: transparent; }
+
+/* A ticker with no mark: one of 6 stable tints of its own letters over the neutral tile (#2588), by class because the CSP blocks
+   style attributes. Cool hues only (190 to 315 degrees): red, green and amber mean down, up and warning on this desk. */
+html .v2 .asset-identity--generic.asset-tint-0, .asset-mark--mono.asset-tint-0 { background: color-mix(in srgb, hsl(190 45% 55%) 24%, var(--fill-2)); }
+html .v2 .asset-identity--generic.asset-tint-1, .asset-mark--mono.asset-tint-1 { background: color-mix(in srgb, hsl(215 45% 55%) 24%, var(--fill-2)); }
+html .v2 .asset-identity--generic.asset-tint-2, .asset-mark--mono.asset-tint-2 { background: color-mix(in srgb, hsl(240 45% 55%) 24%, var(--fill-2)); }
+html .v2 .asset-identity--generic.asset-tint-3, .asset-mark--mono.asset-tint-3 { background: color-mix(in srgb, hsl(265 45% 55%) 24%, var(--fill-2)); }
+html .v2 .asset-identity--generic.asset-tint-4, .asset-mark--mono.asset-tint-4 { background: color-mix(in srgb, hsl(290 45% 55%) 24%, var(--fill-2)); }
+html .v2 .asset-identity--generic.asset-tint-5, .asset-mark--mono.asset-tint-5 { background: color-mix(in srgb, hsl(315 45% 55%) 24%, var(--fill-2)); }

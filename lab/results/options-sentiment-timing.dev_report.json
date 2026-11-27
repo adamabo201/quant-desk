@@ -1,0 +1,76 @@
+{
+ "experiment": "options-sentiment-timing",
+ "window": [
+  "2004-11-01",
+  "2017-12-31"
+ ],
+ "stress_cost_bps": 5,
+ "note": "reporting only: the same configs develop ran, not new trials",
+ "spy": {
+  "sharpe": 0.5521,
+  "cagr": 0.0896,
+  "max_dd": -0.5519
+ },
+ "configs": [
+  {
+   "rule": "pc_fear",
+   "hold": 5,
+   "sharpe": 0.3567,
+   "cagr": 0.0375,
+   "max_dd": -0.2525,
+   "t_stat": 1.862,
+   "time_in_market": 0.2043,
+   "entries": 60,
+   "turnover_per_year": 9.84,
+   "cost_drag_per_year": 0.00492,
+   "alpha_ann": -0.0006,
+   "beta": 0.425,
+   "alpha_t": -0.029
+  },
+  {
+   "rule": "skew_cut",
+   "hold": 5,
+   "sharpe": 0.6367,
+   "cagr": 0.0932,
+   "max_dd": -0.4224,
+   "t_stat": 2.691,
+   "time_in_market": 0.7692,
+   "entries": 52,
+   "turnover_per_year": 7.75,
+   "cost_drag_per_year": 0.00388,
+   "alpha_ann": 0.0267,
+   "beta": 0.728,
+   "alpha_t": 1.439
+  },
+  {
+   "rule": "pc_fear",
+   "hold": 21,
+   "sharpe": 0.3157,
+   "cagr": 0.038,
+   "max_dd": -0.4423,
+   "t_stat": 1.396,
+   "time_in_market": 0.4268,
+   "entries": 32,
+   "turnover_per_year": 5.25,
+   "cost_drag_per_year": 0.00262,
+   "alpha_ann": -0.0215,
+   "beta": 0.669,
+   "alpha_t": -0.926
+  },
+  {
+   "rule": "skew_cut",
+   "hold": 21,
+   "sharpe": 0.5373,
+   "cagr": 0.0682,
+   "max_dd": -0.4332,
+   "t_stat": 2.291,
+   "time_in_market": 0.5906,
+   "entries": 25,
+   "turnover_per_year": 3.65,
+   "cost_drag_per_year": 0.00182,
+   "alpha_ann": 0.0171,
+   "beta": 0.57,
+   "alpha_t": 0.779
+  }
+ ]
+}

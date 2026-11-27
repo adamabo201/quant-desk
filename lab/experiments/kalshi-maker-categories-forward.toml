@@ -1,0 +1,30 @@
+# Forward-only shadow (ADR 0023, owner's yes on 2026-10-23). Pre-registered 2026-10-23, before any forward fill exists.
+# The idea came from a diagnostic that was not pre-registered: kalshi-maker-longshot's 2026 holdout by category
+# (lab/results/kalshi_maker.md). Every past window has therefore been seen, so the dev window below is a mechanics
+# replay only: it checks the code, writes no verdict and appends no trial. The one trial is appended once, at the look,
+# on the forward window. No account, no key, no order: Kalshi's public trade tape only. live = false, and a study kind
+# never trades (registry: only kind = "backtest" reaches lab.live.passing).
+hypothesis = "Liquidity providers earn the favourite-longshot premium where takers are least informed (Snowberg & Wolfers 2010; Burgi, Deng & Whelan 2025 on Kalshi makers and takers): in Kalshi's Mentions, Economics and Financials series, the resting side of fills in which the taker paid 20c or less, within 7 days of scheduled expiry, earns a positive return per contract over a forward window, net of a stressed maker fee and a 1c queue-position haircut."
+kind = "kalshi_study"
+study = "kalshi_maker_forward"
+strategy = "maker_longshot_categories"
+universe = ["Kalshi series whose /series category is Mentions, Economics or Financials (KXMVE combos excluded); every fill, not a sample"]
+benchmark = "kalshi_trade_price"
+# Mechanics replay on data kalshi-maker-longshot's holdout already read: not evidence, no verdict, no trial.
+dev = ["2026-09-01", "2026-09-14"]
+# The forward window, by fill created time: 2026-10-24 (the first full day after registration) through 2027-01-22
+# (13 weeks). One look on or after 2027-02-01, when every market with a fill in the window has settled. A look before
+# then is refused without --force and is recorded as early_look, which fails the verdict.
+holdout = ["2026-10-24", "2027-01-22"]
+live = false
+notes = "Study (python -m lab.studies.kalshi_maker_forward), ADR 0023. One rule, one trial, no grid. Market list: every settled market of a series in the three categories (today's /series list at the look) closing in the window plus 8 days; fills from /historical/trades or /markets/trades by ticker. Rules as kalshi-maker-longshot (maker side opposite the taker, stressed maker fee ceil_4dp(0.0175 x 100 x P(1-P))/100 on every series, 1c haircut, weight min(count, 100), capital locked from the fill to the close). Interim status reports only counts (fills, events, markets), never P&L, so the window is not peeked at. Bar (fixed in advance): net > 0 per contract, >= 50 independent events, event- and date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the window + 2%/yr. A pass earns a separate, risk-reviewed proposal for Kalshi demo maker orders; never real money (ADR 0001)."
+
+[fixed]
+categories = ["Mentions", "Economics", "Financials"]
+max_taker_price = 0.20
+max_days_to_expiry = 7
+haircut = 0.01
+weight = "min(count, 100) contracts per fill"
+clusters = "event_ticker (event-clustered t) and the fill's UTC date (date-clustered t)"
+look_after = "2027-02-01"
+diagnostics = "per category and no-haircut variants, reported beside the verdict; not trials"

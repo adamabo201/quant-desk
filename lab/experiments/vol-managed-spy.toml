@@ -1,0 +1,26 @@
+hypothesis = "Volatility-managed portfolios (Moreira & Muir 2017, 'Volatility-managed portfolios', JF; out-of-sample caveat Cederburg, O'Doherty, Wang & Yan 2020, 'On the performance of volatility-managed portfolios', JFE): scaling a buy-and-hold SPY position by (target / trailing 21-day realized vol)^2, capped at 1 (de-risk only), earns a higher Sharpe than holding SPY after stressed costs, because volatility is persistent while expected returns do not rise with it."
+strategy = "vol_managed"
+universe = ["SPY"]
+benchmark = "SPY"
+# QUEUE.md row 70. SPY's whole history was seen by the ETF trend family and the credit filter (ADR 0019 OD2), so dev
+# takes every seen session after the 252-session warm-up of the buy-and-hold base, and the holdout is a pinned forward
+# window: decision days 2026-11-10 (the first session after registration) through 2027-11-05, one look on or after
+# 2027-11-08 after one research-review.
+dev = ["1994-03-01", "2026-11-06"]
+holdout = ["2026-11-10", "2027-11-05"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Base: dual_momentum with risky = ['SPY'], safe = 'SPY', cash = 'SPY', which holds SPY at 100% after its 252-session lookback (a buy-and-hold base, no new code). Overlay: lab.strategies_news.vol_managed, scale = min(1, (target_vol / realized 21-day vol)^2), refreshed weekly; the rest is idle cash, which lab/backtest.py credits at 0%, so the T-bill comparison is conservative. Grid: target_vol only (3 trials; window 21 and power 2 are Moreira & Muir's). Worth trading only if the forward holdout Sharpe beats buy-and-hold SPY's and the return stays >= +3%/yr over the 13-week T-bill after stressed costs, plus the registry bar. A develop pass is followed by row 71, the same rule frozen on EFA (2026-10-24 lesson), before any sizing."
+[fixed]
+base = "dual_momentum"
+risky = ["SPY"]
+safe = "SPY"
+cash = "SPY"
+lookback = 252
+rebalance = 21
+vol_window = 21
+scale_rebalance = 5
+power = 2
+[grid]
+target_vol = [0.10, 0.12, 0.15]

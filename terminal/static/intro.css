@@ -1,0 +1,23 @@
+/* The home page: a hero, the record in one window with a sparkline, four page cards. The frame, window and tile styles
+   come from /site.css and the tokens from /theme.css; this sheet adds only what the home page alone needs. */
+.intro { --t-hero: clamp(46px, 11vw, 76px); }
+.intro .btn.primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+.intro .btn.primary:hover { background: var(--text-2); border-color: var(--text-2); }
+.hero { padding-block: var(--sp-8) var(--sp-7); text-align: center; display: grid; justify-items: center; gap: var(--sp-5); }
+.chip { display: inline-flex; align-items: center; gap: var(--sp-3); min-height: 32px; padding-inline: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-full); background: var(--panel); color: var(--text-2); font-size: var(--t-0); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); }
+.intro h1 { font-size: var(--t-hero); font-weight: 700; letter-spacing: var(--track-display); line-height: 1.02; }
+.soft { color: var(--muted); }
+.lede { max-width: 54ch; color: var(--text-2); font-size: var(--t-2); }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-3); }
+.block { margin-top: var(--sp-8); }
+.spark { display: block; width: 100%; height: 120px; }
+.spark path { fill: none; stroke: var(--up); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.spark .zero { stroke: var(--line-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.more { color: var(--cyan); font-weight: 600; font-size: var(--t-1); }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+.cards a { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-5); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text); text-decoration: none; transition: background var(--dur-1) var(--ease-out); }
+.cards a:hover { background: var(--panel-2); }
+.cards h2 { font-size: var(--t-2); }
+.cards p { color: var(--text-2); font-size: var(--t-1); }
+@media (max-width: 640px) { .hero { padding-block: var(--sp-7) var(--sp-6); } .block { margin-top: var(--sp-7); } .cards { grid-template-columns: 1fr; } }

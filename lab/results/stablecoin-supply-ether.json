@@ -1,0 +1,69 @@
+{
+ "experiment": "stablecoin-supply-ether",
+ "hypothesis": "Stablecoin issuance is dollars arriving to buy crypto (Griffin & Shams 2020), not a Bitcoin-only effect: row 46's selected rule, unchanged (hold the coin while the combined USDT and USDC supply is above its level 28 days earlier, used two days late, else cash), beats buy-and-hold ETH on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "stablecoin_supply",
+ "universe": [
+  "ETH/USD"
+ ],
+ "benchmark": "ETH/USD",
+ "dev": [
+  "2017-08-17",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T04:11:09+00:00",
+ "trials": 1,
+ "selected": {
+  "window": 28,
+  "lag_days": 2,
+  "asset": "ETH/USD"
+ },
+ "dev_stats": {
+  "start": "2017-09-05",
+  "end": "2026-10-23",
+  "days": 3336,
+  "cagr": 0.609279,
+  "vol": 0.759906,
+  "sharpe": 1.010901,
+  "sortino": 1.222078,
+  "max_dd": -0.675021,
+  "t_stat": 3.110559,
+  "psr": 0.998808,
+  "hit_rate": 0.517186,
+  "sr_per_period": 0.052913,
+  "calmar": 0.902608,
+  "turnover_per_year": 8.971823,
+  "cost_drag_per_year": 0.035887,
+  "avg_long": 0.729317,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.804132,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.729317
+ },
+ "dev_dsr": 0.9988,
+ "dev_benchmark": {
+  "start": "2017-08-18",
+  "end": "2026-10-23",
+  "days": 3354,
+  "cagr": 0.252334,
+  "vol": 0.860361,
+  "sharpe": 0.697354,
+  "sortino": 0.959808,
+  "max_dd": -0.939655,
+  "t_stat": 2.100189,
+  "psr": 0.982376,
+  "hit_rate": 0.510289,
+  "sr_per_period": 0.036501,
+  "calmar": 0.268539
+ },
+ "grid_sharpes": [
+  1.011
+ ]
+}

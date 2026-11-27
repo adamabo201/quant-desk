@@ -1,0 +1,843 @@
+{
+ "experiment": "kalshi-weather-nws-pfm",
+ "verdict": "no edge",
+ "run_at": "2026-09-25T16:12:39+00:00",
+ "contaminated": false,
+ "previous_holdouts": [],
+ "summary": {
+  "verdict_reason": "The discovery-selected rule loses money on the holdout after stressed fees and a 1c spread. On Brier the Kalshi mid beats the model in both halves: the market already prices more than the NWS point forecast.",
+  "bar": "holdout of the discovery-selected rule: net P&L > 0 after stressed costs, >= 50 independent events, event- and date-clustered t >= 2 (the scanner \"promising\" / AGENTS.md go-live bar)",
+  "error_model": {
+   "params": {
+    "KXHIGHAUS": {
+     "bias": 0.216,
+     "sd": 2.511,
+     "n": 324
+    },
+    "KXHIGHCHI": {
+     "bias": 1.25,
+     "sd": 2.576,
+     "n": 324
+    },
+    "KXHIGHDEN": {
+     "bias": 0.241,
+     "sd": 2.848,
+     "n": 324
+    },
+    "KXHIGHLAX": {
+     "bias": -0.134,
+     "sd": 2.635,
+     "n": 322
+    },
+    "KXHIGHMIA": {
+     "bias": 0.373,
+     "sd": 1.542,
+     "n": 319
+    },
+    "KXHIGHNY": {
+     "bias": 0.199,
+     "sd": 2.271,
+     "n": 322
+    },
+    "KXHIGHPHIL": {
+     "bias": 1.17,
+     "sd": 2.456,
+     "n": 324
+    },
+    "KXHIGHTATL": {
+     "bias": 1.016,
+     "sd": 2.707,
+     "n": 321
+    },
+    "KXHIGHTBOS": {
+     "bias": 0.627,
+     "sd": 2.858,
+     "n": 322
+    },
+    "KXHIGHTDAL": {
+     "bias": 0.4,
+     "sd": 2.82,
+     "n": 320
+    },
+    "KXHIGHTDC": {
+     "bias": 0.1,
+     "sd": 2.818,
+     "n": 320
+    },
+    "KXHIGHTEWR": {
+     "bias": 0.425,
+     "sd": 2.662,
+     "n": 322
+    },
+    "KXHIGHTLV": {
+     "bias": 0.081,
+     "sd": 1.768,
+     "n": 322
+    },
+    "KXHIGHTMIN": {
+     "bias": 0.269,
+     "sd": 2.53,
+     "n": 324
+    },
+    "KXHIGHTNOLA": {
+     "bias": 0.287,
+     "sd": 2.231,
+     "n": 324
+    },
+    "KXHIGHTOKC": {
+     "bias": 0.464,
+     "sd": 2.67,
+     "n": 321
+    },
+    "KXHIGHTPHX": {
+     "bias": 0.015,
+     "sd": 1.821,
+     "n": 324
+    },
+    "KXHIGHTSAN": {
+     "bias": -0.33,
+     "sd": 2.527,
+     "n": 321
+    },
+    "KXHIGHTSATX": {
+     "bias": -0.065,
+     "sd": 2.501,
+     "n": 324
+    },
+    "KXHIGHTSDF": {
+     "bias": 0.019,
+     "sd": 2.852,
+     "n": 322
+    },
+    "KXHIGHTSEA": {
+     "bias": 0.062,
+     "sd": 2.337,
+     "n": 322
+    },
+    "KXHIGHTSFO": {
+     "bias": -0.341,
+     "sd": 2.898,
+     "n": 320
+    },
+    "KXHIGHTTTN": {
+     "bias": -0.362,
+     "sd": 2.422,
+     "n": 323
+    }
+   },
+   "median_sd": 2.53,
+   "median_bias": 0.22,
+   "n_discovery_days": 7411,
+   "decision": "D-1 22:00 local clock",
+   "fitted_on": "dates < 2026-02-19"
+  },
+  "caveats": [
+   "Forecast high = max(PFM daytime Max, 3-hourly PFM temperatures inside the climate day): the Max covers only 7am\u20137pm while the settlement high covers midnight to midnight local standard time. This construction was fixed after inspecting forecast-vs-CLI errors (no prices) on part of the archive, where pre-frontal midnight highs and a column-dating bug in mid-day updates showed up; per-station bias/sd absorb the rest.",
+   "Forecast coverage: 12,418 of 12,420 station-days have a PFM Max public at the decision; median forecast age 4.9h (the afternoon issuance), 90th pct 8.7h.",
+   "Full-window PFM skill (reported, not used for fitting): MAE 1.88\u00b0F after per-station bias, raw bias +0.16\u00b0F over 12,375 station-days.",
+   "Quotes are hourly candle closes (top of book, no size); fills of 1 contract at the stressed price are assumed. Median quote staleness 0.0h, 90th pct 0.0h; median spread 2.0c; median prior-24h volume 822 contracts per bracket.",
+   "The earlier study (`kalshi_weather`, no edge) already examined these market dates with model forecasts at other times, so the holdout period is not unseen data in the broad sense; this experiment's forecast, decision time and rules are new.",
+   "Settlement moved from the NWS Daily Climate Report to The Weather Company in Aug 2026; the IEM CLI archive agreed with Kalshi's settled value on every checked event (kalshi_weather), and P&L uses Kalshi's own result.",
+   "KXHIGHTHOU (Houston Hobby) is excluded: Hobby is not a PFM point."
+  ],
+  "runtime_seconds": 3
+ },
+ "sample": {
+  "window": [
+   "2025-04-01",
+   "2026-09-22"
+  ],
+  "split": "2026-02-19",
+  "series": 23,
+  "markets": 13468,
+  "events": 2245,
+  "observations": 12035,
+  "events_by_half": {
+   "discovery": 833,
+   "holdout": 1400
+  },
+  "observations_by_half": {
+   "discovery": 4423,
+   "holdout": 7612
+  },
+  "forecast_age_h_median": 4.75,
+  "skipped": {
+   "one_sided": 1387,
+   "not_open": 42,
+   "event_not_exactly_one_yes": 1
+  }
+ },
+ "brier": {
+  "discovery": {
+   "other": {
+    "markets": 2781,
+    "events": 824,
+    "brier_model": 0.1181,
+    "brier_market_mid": 0.1057,
+    "brier_blend_50_50": 0.109,
+    "model_minus_market": 0.0124,
+    "t_event": 7.22
+   },
+   "tight": {
+    "markets": 1642,
+    "events": 700,
+    "brier_model": 0.1688,
+    "brier_market_mid": 0.1498,
+    "brier_blend_50_50": 0.156,
+    "model_minus_market": 0.01894,
+    "t_event": 7.66
+   },
+   "all": {
+    "markets": 4423,
+    "events": 833,
+    "brier_model": 0.1369,
+    "brier_market_mid": 0.1221,
+    "brier_blend_50_50": 0.1265,
+    "model_minus_market": 0.01483,
+    "t_event": 10.73
+   }
+  },
+  "holdout": {
+   "other": {
+    "markets": 3422,
+    "events": 1355,
+    "brier_model": 0.0892,
+    "brier_market_mid": 0.0757,
+    "brier_blend_50_50": 0.0792,
+    "model_minus_market": 0.01356,
+    "t_event": 8.94
+   },
+   "tight": {
+    "markets": 4190,
+    "events": 1338,
+    "brier_model": 0.1723,
+    "brier_market_mid": 0.1499,
+    "brier_blend_50_50": 0.1568,
+    "model_minus_market": 0.02245,
+    "t_event": 12.2
+   },
+   "all": {
+    "markets": 7612,
+    "events": 1400,
+    "brier_model": 0.135,
+    "brier_market_mid": 0.1165,
+    "brier_blend_50_50": 0.1219,
+    "model_minus_market": 0.01845,
+    "t_event": 14.93
+   }
+  }
+ },
+ "rules": {
+  "configs_evaluated": 12,
+  "min_trades": 150,
+  "selected": {
+   "theta": 0.1,
+   "sides": "yes_only"
+  },
+  "selected_discovery": {
+   "theta": 0.1,
+   "sides": "yes_only",
+   "trades": 282,
+   "events": 235,
+   "days": 98,
+   "mean_pnl": -0.06496,
+   "t_event": -5.01,
+   "t_date": -4.62,
+   "hit_rate": 0.0603,
+   "win_rate": 0.0603,
+   "total_pnl": -18.32,
+   "mean_pnl_touch_unstressed": -0.04961,
+   "brier_model": 0.0995,
+   "brier_mid": 0.0494,
+   "mean_edge_claimed": 0.1592,
+   "mean_cost": 0.1139,
+   "yes_trades": 282,
+   "no_trades": 0,
+   "event_cluster95": [
+    -0.09011,
+    -0.03901
+   ],
+   "worst_day_pnl": -0.95,
+   "max_drawdown": -18.52,
+   "median_spread": 0.02,
+   "by_series": {
+    "KXHIGHAUS": {
+     "n": 17,
+     "mean_pnl": -0.1012
+    },
+    "KXHIGHCHI": {
+     "n": 37,
+     "mean_pnl": -0.063
+    },
+    "KXHIGHDEN": {
+     "n": 28,
+     "mean_pnl": -0.04
+    },
+    "KXHIGHLAX": {
+     "n": 65,
+     "mean_pnl": -0.0595
+    },
+    "KXHIGHMIA": {
+     "n": 40,
+     "mean_pnl": -0.063
+    },
+    "KXHIGHNY": {
+     "n": 43,
+     "mean_pnl": -0.0912
+    },
+    "KXHIGHPHIL": {
+     "n": 35,
+     "mean_pnl": -0.0506
+    },
+    "KXHIGHTDC": {
+     "n": 5,
+     "mean_pnl": -0.098
+    },
+    "KXHIGHTLV": {
+     "n": 4,
+     "mean_pnl": -0.1775
+    },
+    "KXHIGHTMIN": {
+     "n": 1,
+     "mean_pnl": -0.05
+    },
+    "KXHIGHTPHX": {
+     "n": 3,
+     "mean_pnl": 0.1767
+    },
+    "KXHIGHTSEA": {
+     "n": 3,
+     "mean_pnl": -0.0933
+    },
+    "KXHIGHTSFO": {
+     "n": 1,
+     "mean_pnl": -0.07
+    }
+   },
+   "by_side": {
+    "yes": {
+     "n": 282,
+     "mean_pnl": -0.065
+    }
+   }
+  },
+  "grid_discovery": [
+   {
+    "theta": 0.0,
+    "sides": "both",
+    "trades": 2819,
+    "events": 818,
+    "days": 107,
+    "mean_pnl": -0.04975,
+    "t_event": -7.44,
+    "t_date": -7.18,
+    "hit_rate": 0.3838,
+    "win_rate": 0.3838,
+    "total_pnl": -140.25,
+    "mean_pnl_touch_unstressed": -0.0348,
+    "brier_model": 0.1555,
+    "brier_mid": 0.1328
+   },
+   {
+    "theta": 0.0,
+    "sides": "yes_only",
+    "trades": 1341,
+    "events": 768,
+    "days": 107,
+    "mean_pnl": -0.05479,
+    "t_event": -8.09,
+    "t_date": -8.58,
+    "hit_rate": 0.0783,
+    "win_rate": 0.0783,
+    "total_pnl": -73.48,
+    "mean_pnl_touch_unstressed": -0.03903,
+    "brier_model": 0.082,
+    "brier_mid": 0.0644
+   },
+   {
+    "theta": 0.0,
+    "sides": "no_only",
+    "trades": 1478,
+    "events": 802,
+    "days": 107,
+    "mean_pnl": -0.04518,
+    "t_event": -5.39,
+    "t_date": -4.87,
+    "hit_rate": 0.661,
+    "win_rate": 0.661,
+    "total_pnl": -66.77,
+    "mean_pnl_touch_unstressed": -0.03095,
+    "brier_model": 0.2222,
+    "brier_mid": 0.1948
+   },
+   {
+    "theta": 0.03,
+    "sides": "both",
+    "trades": 1977,
+    "events": 759,
+    "days": 107,
+    "mean_pnl": -0.05948,
+    "t_event": -7.06,
+    "t_date": -6.8,
+    "hit_rate": 0.3703,
+    "win_rate": 0.3703,
+    "total_pnl": -117.6,
+    "mean_pnl_touch_unstressed": -0.04481,
+    "brier_model": 0.181,
+    "brier_mid": 0.1492
+   },
+   {
+    "theta": 0.03,
+    "sides": "yes_only",
+    "trades": 884,
+    "events": 627,
+    "days": 107,
+    "mean_pnl": -0.05138,
+    "t_event": -6.04,
+    "t_date": -5.69,
+    "hit_rate": 0.0792,
+    "win_rate": 0.0792,
+    "total_pnl": -45.42,
+    "mean_pnl_touch_unstressed": -0.03577,
+    "brier_model": 0.0895,
+    "brier_mid": 0.0655
+   },
+   {
+    "theta": 0.03,
+    "sides": "no_only",
+    "trades": 1093,
+    "events": 730,
+    "days": 107,
+    "mean_pnl": -0.06604,
+    "t_event": -5.88,
+    "t_date": -5.6,
+    "hit_rate": 0.6057,
+    "win_rate": 0.6057,
+    "total_pnl": -72.18,
+    "mean_pnl_touch_unstressed": -0.05212,
+    "brier_model": 0.2551,
+    "brier_mid": 0.2169
+   },
+   {
+    "theta": 0.05,
+    "sides": "both",
+    "trades": 1571,
+    "events": 692,
+    "days": 107,
+    "mean_pnl": -0.06901,
+    "t_event": -7.25,
+    "t_date": -6.69,
+    "hit_rate": 0.3539,
+    "win_rate": 0.3539,
+    "total_pnl": -108.42,
+    "mean_pnl_touch_unstressed": -0.05444,
+    "brier_model": 0.1919,
+    "brier_mid": 0.1529
+   },
+   {
+    "theta": 0.05,
+    "sides": "yes_only",
+    "trades": 689,
+    "events": 522,
+    "days": 107,
+    "mean_pnl": -0.05858,
+    "t_event": -6.36,
+    "t_date": -5.76,
+    "hit_rate": 0.0697,
+    "win_rate": 0.0697,
+    "total_pnl": -40.36,
+    "mean_pnl_touch_unstressed": -0.04305,
+    "brier_model": 0.09,
+    "brier_mid": 0.06
+   },
+   {
+    "theta": 0.05,
+    "sides": "no_only",
+    "trades": 882,
+    "events": 649,
+    "days": 107,
+    "mean_pnl": -0.07717,
+    "t_event": -5.77,
+    "t_date": -5.46,
+    "hit_rate": 0.576,
+    "win_rate": 0.576,
+    "total_pnl": -68.06,
+    "mean_pnl_touch_unstressed": -0.06334,
+    "brier_model": 0.2716,
+    "brier_mid": 0.2254
+   },
+   {
+    "theta": 0.1,
+    "sides": "both",
+    "trades": 770,
+    "events": 463,
+    "days": 107,
+    "mean_pnl": -0.0891,
+    "t_event": -6.34,
+    "t_date": -5.87,
+    "hit_rate": 0.3455,
+    "win_rate": 0.3455,
+    "total_pnl": -68.61,
+    "mean_pnl_touch_unstressed": -0.07488,
+    "brier_model": 0.2338,
+    "brier_mid": 0.17
+   },
+   {
+    "theta": 0.1,
+    "sides": "yes_only",
+    "trades": 282,
+    "events": 235,
+    "days": 98,
+    "mean_pnl": -0.06496,
+    "t_event": -5.01,
+    "t_date": -4.62,
+    "hit_rate": 0.0603,
+    "win_rate": 0.0603,
+    "total_pnl": -18.32,
+    "mean_pnl_touch_unstressed": -0.04961,
+    "brier_model": 0.0995,
+    "brier_mid": 0.0494
+   },
+   {
+    "theta": 0.1,
+    "sides": "no_only",
+    "trades": 488,
+    "events": 420,
+    "days": 106,
+    "mean_pnl": -0.10305,
+    "t_event": -5.15,
+    "t_date": -4.98,
+    "hit_rate": 0.5102,
+    "win_rate": 0.5102,
+    "total_pnl": -50.29,
+    "mean_pnl_touch_unstressed": -0.08949,
+    "brier_model": 0.3115,
+    "brier_mid": 0.2397
+   }
+  ],
+  "bonferroni_t": 2.87,
+  "note": "0 of 12 discovery rules had positive net P&L, 0 with event t \u2265 2 (Bonferroni bar \u2248 2.87)."
+ },
+ "holdout": {
+  "selected": {
+   "theta": 0.1,
+   "sides": "yes_only",
+   "trades": 761,
+   "events": 621,
+   "days": 72,
+   "mean_pnl": -0.04629,
+   "t_event": -5.42,
+   "t_date": -5.19,
+   "hit_rate": 0.0631,
+   "win_rate": 0.0631,
+   "total_pnl": -35.23,
+   "mean_pnl_touch_unstressed": -0.03075,
+   "brier_model": 0.0958,
+   "brier_mid": 0.0569,
+   "mean_edge_claimed": 0.1488,
+   "mean_cost": 0.0985,
+   "yes_trades": 761,
+   "no_trades": 0,
+   "event_cluster95": [
+    -0.06213,
+    -0.02915
+   ],
+   "worst_day_pnl": -1.8,
+   "max_drawdown": -34.02,
+   "median_spread": 0.01,
+   "by_series": {
+    "KXHIGHAUS": {
+     "n": 41,
+     "mean_pnl": -0.0468
+    },
+    "KXHIGHCHI": {
+     "n": 46,
+     "mean_pnl": -0.0528
+    },
+    "KXHIGHDEN": {
+     "n": 39,
+     "mean_pnl": -0.0428
+    },
+    "KXHIGHLAX": {
+     "n": 56,
+     "mean_pnl": -0.0739
+    },
+    "KXHIGHMIA": {
+     "n": 48,
+     "mean_pnl": -0.0379
+    },
+    "KXHIGHNY": {
+     "n": 46,
+     "mean_pnl": -0.0707
+    },
+    "KXHIGHPHIL": {
+     "n": 56,
+     "mean_pnl": 0.0109
+    },
+    "KXHIGHTATL": {
+     "n": 38,
+     "mean_pnl": -0.0042
+    },
+    "KXHIGHTBOS": {
+     "n": 39,
+     "mean_pnl": -0.0041
+    },
+    "KXHIGHTDAL": {
+     "n": 41,
+     "mean_pnl": -0.0866
+    },
+    "KXHIGHTDC": {
+     "n": 28,
+     "mean_pnl": -0.0589
+    },
+    "KXHIGHTEWR": {
+     "n": 2,
+     "mean_pnl": -0.135
+    },
+    "KXHIGHTLV": {
+     "n": 39,
+     "mean_pnl": -0.09
+    },
+    "KXHIGHTMIN": {
+     "n": 30,
+     "mean_pnl": -0.0737
+    },
+    "KXHIGHTNOLA": {
+     "n": 42,
+     "mean_pnl": -0.0767
+    },
+    "KXHIGHTOKC": {
+     "n": 28,
+     "mean_pnl": 0.0004
+    },
+    "KXHIGHTPHX": {
+     "n": 25,
+     "mean_pnl": -0.0808
+    },
+    "KXHIGHTSAN": {
+     "n": 2,
+     "mean_pnl": -0.15
+    },
+    "KXHIGHTSATX": {
+     "n": 40,
+     "mean_pnl": -0.0932
+    },
+    "KXHIGHTSDF": {
+     "n": 1,
+     "mean_pnl": -0.06
+    },
+    "KXHIGHTSEA": {
+     "n": 40,
+     "mean_pnl": 0.0022
+    },
+    "KXHIGHTSFO": {
+     "n": 34,
+     "mean_pnl": 0.0038
+    }
+   },
+   "by_side": {
+    "yes": {
+     "n": 761,
+     "mean_pnl": -0.0463
+    }
+   }
+  },
+  "grid_diagnostic": {
+   "note": "every grid rule on the holdout, NOT used for selection",
+   "rules": [
+    {
+     "theta": 0.0,
+     "sides": "both",
+     "trades": 5359,
+     "events": 1375,
+     "days": 72,
+     "mean_pnl": -0.05665,
+     "t_event": -12.02,
+     "t_date": -11.76,
+     "hit_rate": 0.3266,
+     "win_rate": 0.3266,
+     "total_pnl": -303.57,
+     "mean_pnl_touch_unstressed": -0.04146,
+     "brier_model": 0.1541,
+     "brier_mid": 0.1268
+    },
+    {
+     "theta": 0.0,
+     "sides": "yes_only",
+     "trades": 2853,
+     "events": 1346,
+     "days": 72,
+     "mean_pnl": -0.05212,
+     "t_event": -12.06,
+     "t_date": -12.1,
+     "hit_rate": 0.0655,
+     "win_rate": 0.0655,
+     "total_pnl": -148.69,
+     "mean_pnl_touch_unstressed": -0.036,
+     "brier_model": 0.0745,
+     "brier_mid": 0.0572
+    },
+    {
+     "theta": 0.0,
+     "sides": "no_only",
+     "trades": 2506,
+     "events": 1364,
+     "days": 72,
+     "mean_pnl": -0.0618,
+     "t_event": -9.91,
+     "t_date": -9.76,
+     "hit_rate": 0.6237,
+     "win_rate": 0.6237,
+     "total_pnl": -154.88,
+     "mean_pnl_touch_unstressed": -0.04766,
+     "brier_model": 0.2447,
+     "brier_mid": 0.2062
+    },
+    {
+     "theta": 0.03,
+     "sides": "both",
+     "trades": 3951,
+     "events": 1323,
+     "days": 72,
+     "mean_pnl": -0.06158,
+     "t_event": -10.64,
+     "t_date": -10.76,
+     "hit_rate": 0.3166,
+     "win_rate": 0.3166,
+     "total_pnl": -243.29,
+     "mean_pnl_touch_unstressed": -0.04668,
+     "brier_model": 0.1758,
+     "brier_mid": 0.1401
+    },
+    {
+     "theta": 0.03,
+     "sides": "yes_only",
+     "trades": 2011,
+     "events": 1232,
+     "days": 72,
+     "mean_pnl": -0.04765,
+     "t_event": -9.06,
+     "t_date": -9.55,
+     "hit_rate": 0.0681,
+     "win_rate": 0.0681,
+     "total_pnl": -95.83,
+     "mean_pnl_touch_unstressed": -0.03176,
+     "brier_model": 0.0813,
+     "brier_mid": 0.0591
+    },
+    {
+     "theta": 0.03,
+     "sides": "no_only",
+     "trades": 1940,
+     "events": 1279,
+     "days": 72,
+     "mean_pnl": -0.07601,
+     "t_event": -9.27,
+     "t_date": -9.46,
+     "hit_rate": 0.5742,
+     "win_rate": 0.5742,
+     "total_pnl": -147.46,
+     "mean_pnl_touch_unstressed": -0.06215,
+     "brier_model": 0.2738,
+     "brier_mid": 0.2241
+    },
+    {
+     "theta": 0.05,
+     "sides": "both",
+     "trades": 3241,
+     "events": 1258,
+     "days": 72,
+     "mean_pnl": -0.06577,
+     "t_event": -10.07,
+     "t_date": -9.93,
+     "hit_rate": 0.3138,
+     "win_rate": 0.3138,
+     "total_pnl": -213.16,
+     "mean_pnl_touch_unstressed": -0.05101,
+     "brier_model": 0.1889,
+     "brier_mid": 0.1468
+    },
+    {
+     "theta": 0.05,
+     "sides": "yes_only",
+     "trades": 1576,
+     "events": 1073,
+     "days": 72,
+     "mean_pnl": -0.04702,
+     "t_event": -7.93,
+     "t_date": -8.26,
+     "hit_rate": 0.0654,
+     "win_rate": 0.0654,
+     "total_pnl": -74.11,
+     "mean_pnl_touch_unstressed": -0.03122,
+     "brier_model": 0.0835,
+     "brier_mid": 0.0573
+    },
+    {
+     "theta": 0.05,
+     "sides": "no_only",
+     "trades": 1665,
+     "events": 1199,
+     "days": 72,
+     "mean_pnl": -0.08351,
+     "t_event": -8.81,
+     "t_date": -8.72,
+     "hit_rate": 0.5489,
+     "win_rate": 0.5489,
+     "total_pnl": -139.05,
+     "mean_pnl_touch_unstressed": -0.06975,
+     "brier_model": 0.2886,
+     "brier_mid": 0.2316
+    },
+    {
+     "theta": 0.1,
+     "sides": "both",
+     "trades": 1808,
+     "events": 976,
+     "days": 72,
+     "mean_pnl": -0.06492,
+     "t_event": -6.99,
+     "t_date": -6.07,
+     "hit_rate": 0.3225,
+     "win_rate": 0.3225,
+     "total_pnl": -117.37,
+     "mean_pnl_touch_unstressed": -0.05053,
+     "brier_model": 0.2189,
+     "brier_mid": 0.159
+    },
+    {
+     "theta": 0.1,
+     "sides": "yes_only",
+     "trades": 761,
+     "events": 621,
+     "days": 72,
+     "mean_pnl": -0.04629,
+     "t_event": -5.42,
+     "t_date": -5.19,
+     "hit_rate": 0.0631,
+     "win_rate": 0.0631,
+     "total_pnl": -35.23,
+     "mean_pnl_touch_unstressed": -0.03075,
+     "brier_model": 0.0958,
+     "brier_mid": 0.0569
+    },
+    {
+     "theta": 0.1,
+     "sides": "no_only",
+     "trades": 1047,
+     "events": 897,
+     "days": 72,
+     "mean_pnl": -0.07845,
+     "t_event": -5.79,
+     "t_date": -5.05,
+     "hit_rate": 0.511,
+     "win_rate": 0.511,
+     "total_pnl": -82.14,
+     "mean_pnl_touch_unstressed": -0.06491,
+     "brier_model": 0.3084,
+     "brier_mid": 0.2332
+    }
+   ]
+  }
+ }
+}

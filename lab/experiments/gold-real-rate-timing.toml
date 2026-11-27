@@ -1,0 +1,56 @@
+# Research queue row 13 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. A new family for the lab: no earlier experiment used a real-rate signal or timed
+# gold on its own driver.
+#
+# Windows (ADR 0019 OD2, decided here before any result). The row offers dev 2005-2015 with a 2016-2026 holdout only if
+# OD2 allows it for GLD; it does not. GLD's whole listed history has been seen: 2006-06..2017 in the development windows
+# of the ETF trend family (etf-sma-trend and its atr-stop, ls and volmanaged variants, sma-trend-broad-replication,
+# etf-tsmom, etf-tsmom-ls, momentum-turning-points, donchian-breakout-ls, discovery-null-calibration), 2008-06..2017 in
+# consensus-etf-vote(-ls), commodity-trend-carry-ls and multi-asset-trend-ls, 2001..2017 in etf-pairs-statarb, and
+# 2018+ in the holdouts of all of them. A pre-sample window was weighed and refused: DFII10 starts 2003-01-02 and GLD
+# lists 2004-11-18, and the only gold proxy before then (GC=F) was seen through 2006-05 by the two pre-sample
+# replications' holdouts (etf-sma-trend-presample-replication, etf-tsmom-ls-presample-replication); 2013-2017 is inside
+# the trend family's dev windows. As treasury-curve-duration (#1049) did, the holdout is therefore a pinned forward
+# window nobody has seen, and dev takes every seen session the signal and GLD both cover (more data, and it includes
+# the 2022-24 break the row expects to hurt).
+#
+# Proxies: BIL lists 2007-05-30; before it BIL <- VFISX (Vanguard Short-Term Treasury Investor, 1-3 year Treasuries,
+# Yahoo first close 1991-10-28) as credit-spread-equity-filter (#1145) did, spliced by registry.splice_proxies. It is
+# not a bill fund: over 1992-2006 it compounded about 1.3%/yr above the mean ^IRX, so the safe leg is biased UP while
+# held in 2005-01..2007-05 (about 29 of 262 dev months). GLD needs no proxy: dev starts after its listing.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): no experiment has used DFII10 or any real-rate signal. Buy-and-hold GLD over
+# the dev window is known. The researcher knows the textbook pattern (gold rose 2005-11 as real yields fell to and below
+# zero, fell 2013 with the taper tantrum's real-yield jump, rose 2019-20 as real yields fell again) and that the
+# relation broke in 2022-24 (real yields rose about 250 bp while gold held and then made new highs on central-bank
+# buying). Dev is therefore read as a check that the rule is not dead on arrival, not as evidence; the forward holdout
+# is the only test.
+hypothesis = "Gold's price moves against the real interest rate, its opportunity cost (Erb & Harvey 2013 'The Golden Dilemma', Financial Analysts Journal; Barsky, Epstein, Lafont-Rubin & Levy 2021 'What Drives Gold Prices?', Chicago Fed Letter 464): holding gold (GLD) while the FRED 10-year TIPS real yield (DFII10) as published is below its trailing 63-observation mean, and Treasury bills (BIL) otherwise, earns at least 1.5%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold GLD."
+strategy = "gold_real_rate"
+universe = ["GLD", "BIL"]
+proxies = {BIL = "VFISX"}
+benchmark = "GLD"
+# DFII10 starts 2003-01-02, so the 63-observation mean is warm by 2003-04; GLD's first full month is 2005-01. Dev ends
+# the session before registration.
+dev = ["2005-01-03", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 265 NYSE
+# sessions (>= the 250-day bar). The one look is on or after 2027-11-01. A look before then needs --force, is recorded
+# as holdout.early_look and fails the verdict. Before the look the committed DFII10 snapshot is refreshed once to cover
+# the window (data only, fetched as fredgraph.csv, no code or rule change).
+holdout = ["2026-10-26", "2027-10-29"]
+cost_bps = 3
+# Stressed: GLD trades over $1bn a day at a 1-cent spread on a ~$250 share (well under 1 bp) and BIL several hundred
+# million; 8 bp/side is the desk's stress for liquid ETFs (dual-momentum, treasury-curve-duration). Proxy rows fill at
+# the next close (open = close), a full day late. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: FRED DFII10 (daily, percent; the Board's H.15 market yield on 10-year Treasury inflation-indexed securities, constant maturity; keyless fredgraph.csv fetched 2026-10-23 and committed as lab/data_snapshots/fred/DFII10.csv because FRED times out from the research runner, read via lab.data.fred). H.15 yields are not revised in practice, so the series as fetched is the series as known. Point in time: an observation dated d is used only from the second NYSE session after d (as treasury-curve-duration and credit-spread-equity-filter), so a decision at close t sees observations dated t-2 sessions or earlier. Blank holiday rows are dropped before any window. Rule, frozen, 1 trial: on each observation, risk-on if the real yield is strictly below the arithmetic mean of the trailing 63 valid observations (itself included); GLD at weight 1.0 while risk-on, else BIL at weight 1.0; BIL too when the mean is not warm or the latest usable observation is more than 10 sessions old. Checked every 21 sessions (monthly, the cadence of the sibling FRED timing rules), executed at the next open. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90 at 1 trial, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs GLD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND dev already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill >= +0.015, stressed Sharpe above buy-and-hold GLD's); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis, Yahoo ^IRX) >= +0.015; (2) holdout stressed Sharpe above buy-and-hold GLD's Sharpe over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-GLD and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: alpha t >= 1 against GLD is a high bar for a rule that holds GLD about half the time, the 63-session mean is noisy, and the relation broke in 2022-24 while gold rallied: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "DFII10"
+window = 63
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+risky = "GLD"
+safe = "BIL"

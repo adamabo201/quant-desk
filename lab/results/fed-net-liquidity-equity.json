@@ -1,0 +1,84 @@
+{
+ "experiment": "fed-net-liquidity-equity",
+ "hypothesis": "Equities rise when the Fed adds dollar liquidity (the net-liquidity rule widely shared on finance X since 2020; no peer-reviewed test), so holding SPY while Fed net liquidity (total assets minus the Treasury General Account minus overnight reverse repo) is above its level 13 (or 26) weeks earlier, else BIL, checked weekly, earns a higher stressed Sharpe than buy-and-hold SPY with a shallower max drawdown and at least 2%/yr over the 13-week T-bill.",
+ "strategy": "net_liquidity",
+ "universe": [
+  "SPY",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2003-07-01",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-24T03:28:49+00:00",
+ "trials": 11,
+ "selected": {
+  "release_lag_days": 1,
+  "rebalance": 5,
+  "lookback": 26
+ },
+ "dev_stats": {
+  "start": "2003-07-01",
+  "end": "2026-10-23",
+  "days": 5867,
+  "cagr": 0.045587,
+  "vol": 0.109823,
+  "sharpe": 0.460912,
+  "sortino": 0.455552,
+  "max_dd": -0.418637,
+  "t_stat": 2.520784,
+  "psr": 0.986535,
+  "hit_rate": 0.570163,
+  "sr_per_period": 0.029035,
+  "calmar": 0.108893,
+  "turnover_per_year": 20.61701,
+  "cost_drag_per_year": 0.016494,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.066978,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.8217,
+ "dev_benchmark": {
+  "start": "2003-07-01",
+  "end": "2026-10-23",
+  "days": 5867,
+  "cagr": 0.112185,
+  "vol": 0.184725,
+  "sharpe": 0.668134,
+  "sortino": 0.819284,
+  "max_dd": -0.551894,
+  "t_stat": 3.756411,
+  "psr": 0.999338,
+  "hit_rate": 0.553446,
+  "sr_per_period": 0.042088,
+  "calmar": 0.203273
+ },
+ "grid_sharpes": [
+  0.461,
+  0.326
+ ],
+ "deflation": {
+  "trial_family": [
+   "credit-spread-equity-filter",
+   "growth-trend-equity-timing",
+   "oil-shock-equity-timing",
+   "fed-policy-stance-equity",
+   "consumer-sentiment-contrarian"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 11,
+  "n_trials": 11,
+  "var_floor": 3.6193031999999985e-05
+ }
+}

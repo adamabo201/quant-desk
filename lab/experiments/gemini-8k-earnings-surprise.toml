@@ -1,0 +1,37 @@
+# Research queue row 68 (lab/experiments/QUEUE.md), pre-registered 2026-11-05 for issue #1764.
+# Research rule: a model knows what followed its training date, so past filings leak the future.
+# Only filings accepted strictly after the model cutoff (or forward shadow) count.
+
+hypothesis = "Large language models (Gemini) reading SEC Form 8-K Item 2.02 earnings releases extract a fundamental surprise score that predicts post-earnings announcement drift on S&P 500 members, strictly on filings accepted after the model training cutoff date, earning at least 2%/yr over SPY after stressed trading and borrow costs."
+kind = "equity_study"
+study = "gemini_8k_earnings"
+strategy = "gemini_8k_earnings"
+universe = ["S&P 500 members on the event date (lab/studies/earnings_drift_data.py)"]
+benchmark = "SPY"
+dev = ["2024-09-01", "2025-06-30"]
+holdout = ["2025-07-01", "2026-10-31"]
+live = false
+notes = "Pre-registered to solve the post-training leakage problem of LLM-based earnings scoring (issue #1764). Historical filings prior to 2024-09-01 are strictly barred because LLMs have memorized subsequent quarterly performance and price trajectories. Free SEC EDGAR Item 2.02 filings; prompt outputs structured JSON surprise score [-1.0, 1.0]. Zero trading before develop bar, holdout look, research review, and owner decision."
+
+[fixed]
+event = "First Form 8-K with Item 2.02 in 20 calendar days at EDGAR acceptance time strictly >= 2024-09-01T00:00:00Z (post-training cutoff fence)"
+cutoff_fence = "2024-09-01T00:00:00Z"
+model = "gemini-2.0-flash"
+scoring = "Structured JSON score in [-1.0, 1.0] from earnings press release text: positive >= 0.35, negative <= -0.35"
+reaction = "Close-to-close return on the reaction session minus SPY return"
+entry = "The close of the session AFTER the reaction session, never the reaction itself"
+exit = "The close hold sessions after entry, or the last close if the name stops trading first"
+position = "Long stock minus SPY on positive surprise; short stock minus inverse SPY on negative surprise (in long_short rules)"
+portfolio = "Equal weight across active event positions each session; cash when no active position"
+cost_bps_per_side = 6
+hedge_cost_bps_per_side = 1
+short_borrow_annual = 0.03
+min_events = 50
+develop_bar = "Selected rule dev monthly t >= 2.0, dev Sharpe >= 0.5, excess over SPY >= 2%/yr after costs"
+holdout_bar = "Sharpe >= 0.6, monthly t >= 2.0, max drawdown better than -35%, at least 50 events"
+worth_trading = "At least 2%/yr excess return over SPY after stressed costs"
+
+[grid]
+threshold = [0.35, 0.50]
+hold = [20, 60]
+sides = ["long", "long_short"]

@@ -1,0 +1,36 @@
+# GitHub closes issues automatically only on the default branch; our feature PRs merge into develop.
+name: issues
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [develop]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  close-linked:
+    # Only a merged PR whose text names a closing keyword starts a runner (2026-10-23: 85 of these one-minute jobs in
+    # nine hours, most of them for PRs that close nothing). contains() is case-insensitive and only reads the text;
+    # ops/github/issue_closure.py still parses it strictly from the event file, never from an expression.
+    if: >-
+      ${{ github.event.pull_request.merged
+          && (contains(github.event.pull_request.body, 'closes #')
+              || contains(github.event.pull_request.body, 'fixes #')
+              || contains(github.event.pull_request.body, 'resolves #')) }}
+    runs-on: ubuntu-24.04-arm   # ADR 0021: off x64; it holds issues: write, so never the self-hosted runner
+    timeout-minutes: 3
+    steps:
+      # A merged closed PR's github.sha is its merged base commit, never the PR head checkout.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: ops/github/issue_closure.py
+          sparse-checkout-cone-mode: false
+      - name: Close explicitly named issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ops/github/issue_closure.py

@@ -1,0 +1,77 @@
+hypothesis = "Forecast combination beats selection (Bates & Granger 1969; Timmermann 2006; Rapach, Strauss & Zhou 2010), and value and momentum hedge each other (Asness, Moskowitz & Pedersen 2013), so holding an ETF only when at least 3 of 4 canonical votes (Faber 200-day trend, 12-1 momentum, the regime-1 cross-asset risk score, 5-year-reversal value) call it bullish, with none dissenting, beats each vote alone and the mean vote after stressed costs."
+strategy = "consensus_vote"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+signal_symbols = ["cboe:VIX", "cboe:VIX3M", "HYG", "RSP", "UUP"]
+benchmark = "SPY"
+dev = ["2008-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = """\
+Pre-registered for #613 (program 2026-10-07, workstream B1, tracking #612). live = false: the live flip is B4, a \
+separate risk-reviewed PR under the OD1 cap. \
+VOTES, per asset and day, each -1, 0 or +1, from closes up to day t, traded at the next open; a vote abstains (0) \
+while its input is warming up or missing. \
+V1 trend (Faber 2007): sign(close / SMA200 - 1). \
+V2 momentum (Jegadeesh & Titman 1993; Asness, Moskowitz & Pedersen 2013): close[t-21] / close[t-252] - 1, \
+cross-sectional terciles among the n assets that have it: the top floor(n/3) +1, the bottom floor(n/3) -1, the rest 0. \
+V3 regime: the lab.regime regime-1 risk score, round(50 x the mean of the current components' z-scores, each rounded \
+to 2 decimals and clipped to +-2; none with fewer than 3 components), over its 8 non-crypto scored components (VIX \
+level, VIX/VIX3M term, credit HYG/IEF, breadth RSP/SPY, small caps IWM/SPY, stocks vs bonds SPY/TLT, dollar UUP, gold \
+GLD/SPY); VIX and VIX3M are CBOE's histories through lab.data 'cboe:' (the source regime.py serves live), not Yahoo \
+^VIX. Label +1 at score >= 25, -1 at <= -25, else 0, times the asset's regime_signs entry (+1 risk assets and DBC, -1 \
+TLT and IEF, 0 LQD and GLD). \
+V4 value (Asness, Moskowitz & Pedersen 2013): minus the 1260-day return, terciles as V2. \
+TERCILE TIES (V2 and V4; amended before any run or trial row, after Astra's red team of PR #644; votes, grid, costs, \
+windows and N unchanged): the n assets with a score today (not NaN) form one total order, score descending, ties \
+broken by the universe order SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, DBC, VNQ (an earlier asset ranks above a \
+later one with an equal score); the first floor(n/3) of that order vote +1 and the last floor(n/3) vote -1, so the \
+two groups are disjoint (3/5/3 on 11 assets even when every score is equal); an asset without a score abstains (0) \
+and is not counted in n; with fewer than 3 scored assets every vote is 0. \
+RULES (the grid, selectable): 3of4 = long (+1) when at least 3 votes are +1 and none is -1; 3of4-scaled = the same \
+entry with conviction n(+1)/4 (0.75 or 1); 4of4 = long when all 4 votes are +1. \
+SIZING: conviction x inverse 63-day vol / the sum of the inverse vols of every asset that has one, the book scaled to \
+a 10% annual vol target on its 63-day realized vol, gross <= 1.0, targets changed every 21 rows \
+(lab.strategies._every; no phase variants), next_open execution. \
+REFERENCES (counted as trials by lab/studies/consensus.py --references before develop; never selectable, never in \
+the grid): V1, V2, V3 and V4 alone (long while the vote is +1) and the mean vote (conviction max((V1+V2+V3+V4)/4, 0), \
+an abstaining vote counts 0), same sizing. N = 3 + 5 = 8. \
+DEV CONDITIONS for the one holdout look, all required, else a dev FAIL with no holdout: registry dev DSR >= 0.90; \
+family DSR >= 0.90 (lab/studies/family.py over the distinct trials of the family below plus both consensus \
+experiments); paired HAC t >= 1.0 of the selected config's stressed daily net minus the mean vote's; CPCV PBO < 0.5 \
+over the grid (10 folds, 2 test folds, purge 5, embargo 21). The look also waits for OD1 (#611) and for Astra's blind \
+replication of the selected config's dev Sharpe (within 0.02). \
+DEV REPORT (amended before any run or trial row, after the review of PR #644; hypothesis, votes, grid, costs, \
+windows, N, family and bars unchanged): both consensus experiments' counted references and grids complete before \
+either dev report, so each family DSR reads both experiments' trials; the dev decision is recorded once, by the \
+first saved dev report; a later report on different evaluated inputs (another report identity: code, runtime, \
+panel, trial rows or family ledger) is refused, never written over the first, and is reviewed separately. \
+FAMILY for the family DSR: etf-sma-trend, etf-sma-trend-atr-stop, etf-sma-trend-ls, etf-sma-trend-volmanaged, \
+etf-tsmom, etf-tsmom-ls, multi-asset-trend-ls, dual-momentum, sector-momentum, vix-term-regime-ls, \
+sma-trend-broad-replication, momentum-turning-points, commodity-trend-carry-ls, country-momentum-ls, sector-rs-ls; \
+plus consensus-etf-vote and consensus-etf-vote-ls. \
+CAVEAT: new only for the combination question. Trend, momentum and regime inputs already drove experiments whose \
+2018+ holdout was seen on this universe, so the holdout is not blind to the components; only whether agreement beats \
+the components and their mean is new. Canonical parameters only (the desk's selected trend parameters have CPCV PBO \
+0.64 and 0.89). Costs stressed at 8 bp/side (3 bp base).\
+"""
+
+[fixed]
+assets = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+short_rule = "none"
+sma_window = 200
+mom_lookback = 252
+mom_skip = 21
+value_lookback = 1260
+regime_threshold = 25
+regime_signs = {SPY = 1, QQQ = 1, IWM = 1, EFA = 1, EEM = 1, VNQ = 1, DBC = 1, TLT = -1, IEF = -1, LQD = 0, GLD = 0}
+vix = "cboe:VIX"
+vix3m = "cboe:VIX3M"
+target_vol = 0.10
+vol_window = 63
+max_gross = 1.0
+rebalance = 21
+
+[grid]
+rule = ["3of4", "3of4-scaled", "4of4"]

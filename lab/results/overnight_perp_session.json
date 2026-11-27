@@ -1,0 +1,99 @@
+{
+ "experiment": "overnight-perp-session",
+ "study": "overnight_perp_session",
+ "developed_at": "2026-11-13T13:43:03+00:00",
+ "sample": {
+  "dev": {
+   "names": [
+    "AAPL",
+    "AMD",
+    "CRCL",
+    "CRWV",
+    "GOOGL",
+    "HOOD",
+    "LLY",
+    "MSFT",
+    "MU",
+    "NVDA",
+    "ORCL",
+    "PLTR",
+    "QQQ",
+    "SPY",
+    "TSLA",
+    "TSM"
+   ],
+   "name_nights": 2497
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "direction": "follow",
+    "threshold_bp": 50,
+    "sessions": 200,
+    "active_sessions": 177,
+    "mean_bps": -30.68,
+    "sharpe": -3.582,
+    "t_stat": -3.191,
+    "hit_rate": 0.412,
+    "cagr": -0.5052,
+    "max_dd": -0.45
+   },
+   {
+    "direction": "follow",
+    "threshold_bp": 100,
+    "sessions": 200,
+    "active_sessions": 138,
+    "mean_bps": -35.79,
+    "sharpe": -2.55,
+    "t_stat": -2.272,
+    "hit_rate": 0.42,
+    "cagr": -0.4796,
+    "max_dd": -0.4414
+   },
+   {
+    "direction": "fade",
+    "threshold_bp": 50,
+    "sessions": 200,
+    "active_sessions": 177,
+    "mean_bps": -13.32,
+    "sharpe": -1.56,
+    "t_stat": -1.389,
+    "hit_rate": 0.379,
+    "cagr": -0.2704,
+    "max_dd": -0.2559
+   },
+   {
+    "direction": "fade",
+    "threshold_bp": 100,
+    "sessions": 200,
+    "active_sessions": 138,
+    "mean_bps": -8.21,
+    "sharpe": -0.588,
+    "t_stat": -0.524,
+    "hit_rate": 0.428,
+    "cagr": -0.158,
+    "max_dd": -0.243
+   }
+  ],
+  "selected": {
+   "direction": "fade",
+   "threshold_bp": 100,
+   "sessions": 200,
+   "active_sessions": 138,
+   "mean_bps": -8.21,
+   "sharpe": -0.588,
+   "t_stat": -0.524,
+   "hit_rate": 0.428,
+   "cagr": -0.158,
+   "max_dd": -0.243
+  },
+  "cleared_develop_bar": false,
+  "tbill": 0.0364
+ },
+ "summary": {
+  "verdict_reason": "Dev window (2025-10-14..2026-07-31, 16 names): best of 4 rules is fade >= 100 bp: Sharpe -0.588, t -0.524, 138 active nights, -8.21 bp net per active night, CAGR -15.80% vs T-bill 3.64%. Develop bar NOT MET (t < 2.0, under 2%/yr over cash or too few nights); holdout refused."
+ },
+ "verdict": "develop bar",
+ "holdout": null
+}

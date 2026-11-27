@@ -1,0 +1,36 @@
+hypothesis = "Perpetual-futures funding carry (the crypto basis/cash-and-carry premium paid by leveraged longs to delta-neutral arbitrageurs; He, Manela, Ross & von Wachter 2022 'Fundamentals of Perpetual Futures', Schmeling, Schrimpf & Todorov 2023 'Crypto Carry'): holding BTC/ETH/SOL spot long and the same venue's USDT perpetual short (or the reverse, with borrowed coin, when funding is negative) earns the funding rate net of stressed taker fees, spreads, borrow, margin top-ups and the capital tied up in two legs."
+kind = "crypto_study"
+study = "funding_carry"
+strategy = "funding_carry"
+universe = ["BTC", "ETH", "SOL"]
+benchmark = "BTC/USD"
+instrument = "perp"
+dev = ["2022-01-01", "2023-12-31"]
+holdout = ["2024-01-01", "2026-09-24"]
+live = false
+notes = "Study (python -m lab.studies.funding_carry). Mainnet public data only: funding events from Binance USD-M, OKX (monthly CDN files + API), Bybit v5 and Hyperliquid (from 2023-05); daily 00:00 UTC closes of each venue's spot and perp. Hyperliquid has no deep spot for these coins over the window, so its spot leg is Binance spot (capital split across two venues, margin moved by transfer). Gate = the registry backtest bar unchanged (dev DSR >= 0.90 over every trial of this experiment, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 holdout days, one look). Reported against a cash rate too, because the capital could sit in T-bills."
+
+[fixed]
+venues = ["binance", "okx", "bybit", "hyperliquid"]
+coins = ["BTC", "ETH", "SOL"]
+decision = "00:00 UTC daily; signal uses funding events stamped <= the decision; the position earns funding events in (D 00:00, D+1 00:00]"
+perp_margin_fraction = 0.5          # perp leg posted at 2x leverage, no cross-margin credit for the spot leg (stressed)
+spot_margin_fraction = 0.5          # reverse carry: collateral for the borrowed coin
+capital_per_notional = 1.5          # capital = notional x (1 + 0.5), both directions
+rebalance_move = 0.20               # re-size both legs and move margin when price moves 20% from the last reference
+transfer_cost_bp = 1.0              # per margin transfer, on the transferred amount (cross-venue: Hyperliquid perp + Binance spot)
+cost_stress = 2.0                   # stressed cost per fill = 2 x (published base-tier taker fee + assumed half-spread)
+half_spread_bp = {BTC = 0.5, ETH = 0.5, SOL = 1.0}
+taker_fee_bp = {binance_spot = 10.0, binance_perp = 5.0, okx_spot = 10.0, okx_perp = 5.0, bybit_spot = 10.0, bybit_perp = 5.5, hyperliquid_perp = 4.5}
+borrow_apr_stressed = {BTC = 0.10, ETH = 0.10, SOL = 0.20}
+portfolio = "equal capital per coin with data on the day; a venue's trial window starts on its first day with all three coins"
+selection = "highest dev Sharpe (stressed) across every venue x rule trial; one holdout look for that trial; every other trial's holdout is reported as a diagnostic only"
+capacity = "1% of current perp open interest summed over the three coins (public snapshot at run time), capped by 2% of 24h perp volume"
+trials = "36 = 4 venues x (always + 2 lookbacks x 2 thresholds x 2 reverse settings); the grid keys other than venue apply to filter only"
+
+[grid]
+venue = ["binance", "okx", "bybit", "hyperliquid"]
+rule = ["always", "filter"]
+lookback_days = [3, 14]             # filter only: trailing mean funding (APR)
+enter_apr = [0.0, 0.10]             # filter only: enter normal carry above this APR, exit below 0
+reverse = [false, true]             # filter only: reverse carry when APR < -(borrow + enter_apr), exit above -borrow

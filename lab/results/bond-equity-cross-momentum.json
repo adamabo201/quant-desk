@@ -1,0 +1,82 @@
+{
+ "experiment": "bond-equity-cross-momentum",
+ "hypothesis": "Bond markets lead stocks because cross-market capital rebalances slowly: past bond returns predict equity returns with a positive sign and past equity returns predict bond returns with a negative sign (Pitkajarvi, Suominen & Vaittinen 2020 'Cross-asset signals and time series momentum', Journal of Financial Economics 136(1)), so holding SPY only when both SPY's and IEF's trailing 12-month returns beat T-bills (else BIL), alone or 50/50 with a bond leg that holds IEF when IEF's 12-month return beats T-bills and SPY's does not (else BIL), checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY.",
+ "strategy": "bond_equity_xmom",
+ "universe": [
+  "SPY",
+  "IEF",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1992-11-02",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T15:36:42+00:00",
+ "trials": 50,
+ "selected": {
+  "lookback": 252,
+  "rebalance": 21,
+  "arm": "both"
+ },
+ "dev_stats": {
+  "start": "1992-11-02",
+  "end": "2026-10-22",
+  "days": 8552,
+  "cagr": 0.057185,
+  "vol": 0.060508,
+  "sharpe": 0.94946,
+  "sortino": 1.011644,
+  "max_dd": -0.179539,
+  "t_stat": 6.512988,
+  "psr": 1.0,
+  "hit_rate": 0.586624,
+  "sr_per_period": 0.05981,
+  "calmar": 0.318512,
+  "turnover_per_year": 1.856408,
+  "cost_drag_per_year": 0.001485,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.058905,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9981,
+ "dev_benchmark": {
+  "start": "1992-11-02",
+  "end": "2026-10-22",
+  "days": 8552,
+  "cagr": 0.109023,
+  "vol": 0.184601,
+  "sharpe": 0.653013,
+  "sortino": 0.833711,
+  "max_dd": -0.551894,
+  "t_stat": 4.431997,
+  "psr": 0.999925,
+  "hit_rate": 0.544073,
+  "sr_per_period": 0.041136,
+  "calmar": 0.197543
+ },
+ "grid_sharpes": [
+  0.949,
+  0.679
+ ],
+ "deflation": {
+  "trial_family": [
+   "etf-tsmom",
+   "etf-sma-trend"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 50,
+  "n_trials": 50,
+  "var_floor": 0.0001449253125000001
+ }
+}

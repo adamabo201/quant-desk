@@ -1,0 +1,91 @@
+{
+ "experiment": "commodity-momentum-replication",
+ "hypothesis": "Commodities exhibit momentum effects similar to equities, as documented by Jiang, Li & Wang (2021); this should hold in the commodity ETF universe after transaction costs.",
+ "strategy": "sector_momentum",
+ "universe": [
+  "DBC",
+  "TLT"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-14T00:31:50+00:00",
+ "trials": 28,
+ "selected": {
+  "lookback": 252,
+  "rebalance": 21
+ },
+ "dev_stats": {
+  "start": "2003-08-01",
+  "end": "2017-12-29",
+  "days": 3630,
+  "cagr": 0.037995,
+  "vol": 0.102729,
+  "sharpe": 0.414386,
+  "sortino": 0.640974,
+  "max_dd": -0.318746,
+  "t_stat": 1.655909,
+  "psr": 0.941966,
+  "hit_rate": 0.511724,
+  "sr_per_period": 0.026104,
+  "calmar": 0.119202,
+  "turnover_per_year": 0.138843,
+  "cost_drag_per_year": 0.000111,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.042995,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.7658,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.19364,
+  "sharpe": 0.365285,
+  "sortino": 0.473148,
+  "max_dd": -0.551894,
+  "t_stat": 1.817443,
+  "psr": 0.939467,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.414,
+  0.411,
+  0.356,
+  0.328
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.011777,
+  "rf_days": 3630,
+  "sharpe": 0.299801,
+  "t_stat": 1.199924,
+  "alpha_ann": 0.025815,
+  "beta": 0.053226,
+  "alpha_t": 1.016735
+ },
+ "deflation": {
+  "trial_family": [
+   "sector-momentum"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 28,
+  "n_trials": 28,
+  "var_floor": 7.071168666666663e-06
+ }
+}

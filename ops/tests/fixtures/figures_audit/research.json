@@ -1,0 +1,11 @@
+{
+ "leaderboard": {
+  "total_trials": 623,
+  "experiments": [
+   {
+    "experiment": "etf-sma-trend",
+    "verdict": "INCUBATE"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+hypothesis = "US equities earn a disproportionate share of returns around month-end (last trading day to third of the next month)."
+strategy = "turn_of_month"
+universe = ["SPY"]
+benchmark = "SPY"
+dev = ["1994-01-01", "2012-12-31"]
+holdout = ["2013-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+[grid]
+before = [1, 2, 3]
+after = [2, 3, 4]

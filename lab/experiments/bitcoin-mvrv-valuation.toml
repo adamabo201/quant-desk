@@ -1,0 +1,48 @@
+# Research queue row 45 (lab/experiments/QUEUE.md, #1326), pre-registered 2026-10-24 and committed alone, before any
+# code, data snapshot, trial row or result for this file exists. No MVRV value has been read for this row: the step 0
+# study (#1327, run 40058075297, lab/results/coinmetrics_coverage.json) recorded only date spans and gap counts.
+#
+# Why: the best-known Bitcoin valuation ratio on crypto X (Mahmudov & Puell 2018); its signal compares price with what
+# holders paid on chain, not price with past price, so it sits beside bitcoin-hash-ribbons in the on-chain family. It
+# has no peer-reviewed test.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read). BTC's daily path over 2014-2026 was seen by the crypto
+# trend rules and bitcoin-hash-ribbons, so the holdout is a pinned forward window nobody has seen. Dev runs from
+# 2014-09-17 (the first Yahoo BTC-USD close) to 2026-10-23. MVRV starts 2010-07-18, so the 4-year window is warm about
+# two months before dev starts; the rule holds BTC before it is warm (bitcoin-hash-ribbons showed that a start in cash
+# flatters a Sharpe over a falling first year).
+#
+# Signal data: Coin Metrics community API, asset btc, metric CapMVRVCur (market cap over realized cap, daily). The
+# runner fetches it (this container cannot) in a study that writes only the series into lab/results; that file is then
+# copied, unchanged, into lab/data_snapshots/ in a data-only commit before develop. Coin Metrics may restate history,
+# so the snapshot is the record.
+#
+# Grid, 2 trials (exit_quantile 0.8 or 0.9): leave BTC for cash when MVRV is above that quantile of its trailing 4-year
+# daily values; return to BTC when MVRV falls below their median. Everything else is frozen. Deflated with the crypto
+# timing rules through trial_family (crypto-trend, crypto-risk-regime, bitcoin-hash-ribbons).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows BTC's price path and that MVRV's promoters cite its
+# readings near the 2013, 2017 and 2021 tops and the 2015, 2018-19 and 2022 bottoms. That is why the rule is frozen to
+# two exits, the dev bar requires beating buy-and-hold BTC on both Sharpe and drawdown, and the only test is forward.
+hypothesis = "Bitcoin is expensive when its market value is far above what holders paid (Mahmudov & Puell 2018, MVRV): holding BTC except from the day MVRV rises above the 80th (or 90th) percentile of its trailing 4-year values until it falls below their median beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown."
+strategy = "mvrv_valuation"
+universe = ["BTC/USD"]
+proxies = {"BTC/USD" = "BTC-USD"}
+benchmark = "BTC/USD"
+dev = ["2014-09-17", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days (crypto trades every day; >= the 250-day
+# bar). The one look is on or after 2027-11-01, after one research-review. A look before then needs --force, is
+# recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+trial_family = ["crypto-trend", "crypto-risk-regime", "bitcoin-hash-ribbons"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Signal: Coin Metrics community CapMVRVCur for btc, daily. Point in time: the value dated d is used from day d+2 (lag_days = 2), so a decision at the close of day t sees values dated t-2 or earlier; a day without a value carries the last one. Window: the latest 1461 valid daily values (about 4 years, itself included); not warm before 1461 exist. Rule (a state held day to day): start in BTC; while in BTC, move to cash (weight 0) on the first day the latest usable MVRV is strictly above the exit_quantile quantile of the window; while in cash, return to BTC (weight 1.0) on the first day it is strictly below the window's median; before the window is warm: BTC. Quantiles are pandas' linear interpolation. Checked every day; executed at the next open (the engine's convention; before 2017-08-17 the proxy's open equals its close, so fills land a day late). Long-only, no leverage. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial beats buy-and-hold BTC (the results json's dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold BTC's over the same days; (2) holdout stressed Sharpe above crypto-trend's frozen configuration's (lookback 112, rebalance 14, target_vol 0.4) on BTC/USD alone over the same days. A registry PASS that misses either is recorded in QUEUE.md as FAIL-BTC or FAIL-trend and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: each cycle's top has come at a lower MVRV than the last, so a trailing-quantile exit may fire early and miss the run-up; the forward year may hold no exit at all, making the holdout buy-and-hold BTC: alpha t >= 1 is unlikely: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 1461
+lag_days = 2
+
+[grid]
+exit_quantile = [0.8, 0.9]

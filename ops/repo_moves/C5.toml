@@ -1,0 +1,16 @@
+# Phase C5 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the calendars the desk schedules by (FOMC days and official release times, the NYSE and bond-market calendars,
+# large-company earnings and the event schedule) and the committed release table move into lab/calendars/.
+
+[modules]
+"lab.calendars" = "lab.calendars.events"
+"lab.nyse_calendar" = "lab.calendars.nyse"
+"lab.bond_calendar" = "lab.calendars.bond"
+"lab.earnings_calendar" = "lab.calendars.earnings"
+"lab.event_schedule" = "lab.calendars.schedule"
+
+[paths]
+"lab/release_calendar.json" = "lab/calendars/release_calendar.json"
+
+[packages]
+"lab.calendars" = "Calendars: FOMC days and official release times with the committed release table, the NYSE and bond-market calendars, large-company earnings and the event schedule."

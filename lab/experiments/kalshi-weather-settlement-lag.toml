@@ -1,0 +1,28 @@
+hypothesis = "Settlement lag on daily-high weather contracts: Kalshi's KXHIGH markets keep trading until 01:00 local the next day although the day's high is almost always set by mid-afternoon, so in the evening the residual longshot brackets stay overpriced (the favourite-longshot bias, Snowberg & Wolfers 2010, on an outcome that is physically decided but not yet published), and buying the evening favourite at the ask earns a positive return per contract net of the stressed taker fee and a 1c spread."
+kind = "kalshi_study"
+study = "kalshi_weather_lag"
+strategy = "weather_evening_favourite"
+universe = ["Kalshi KXHIGH* daily-high series settled on a US climate site (lab.studies.kalshi_weather.STATIONS)"]
+benchmark = "kalshi_quote"
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-15"]
+live = false
+notes = "Kalshi study (python -m lab.studies.kalshi_weather_lag), pre-registered 2026-10-23 before any evening quote or P&L was read. Event date D from the event ticker; every 2nd calendar date (all cities on that date), because Kalshi's historical candle endpoint is one request per ticker. Quotes: the latest hourly candle ending at or before t and at most 6 hours old, two-sided (0 < bid < ask < 1). The earlier weather studies (kalshi_weather, kalshi_weather_nws) used decisions on D-1 14:00 and D 08:00 over 2025-04..2026-09; no evening quote of day D was read, but those windows overlap. The settlement source changed during the sample (NWS climate report, later The Weather Company per the current rules text); both are reports published after the climate day. Bar (fixed in advance): the dev-selected rule's holdout net > 0 per contract after the stressed fee and spread, >= 50 independent events (city-days), event- and date-clustered t >= 2, and annualized return on capital >= the mean 13-week T-bill over the holdout + 2%/yr. A pass earns an ADR and a forward demo shadow, never live money."
+
+[fixed]
+sample_every_n_days = 2
+decision = "t = D at the local clock hour (the city's own time zone, daylight time when in force)"
+max_quote_age_hours = 6
+favourite = "YES if the candle mid >= min_favourite_price, NO if the mid <= 1 - min_favourite_price, else no trade"
+entry = "the favourite side's ask (YES: yes_ask; NO: 1 - yes_bid) + 1c; skip if the stressed price > 0.99"
+fee = "taker ceil_4dp(0.07 x 100 x P x (1 - P)) / 100 per contract (a 100-lot fill, lab.kalshi.fee_per_contract)"
+pnl = "per contract: 1 if the favourite side wins else 0, minus the stressed price and the fee; one trade per market per rule"
+capital = "the stressed price, locked from t to the market's close"
+clusters = "event_ticker (city-day, event-clustered t) and D (date-clustered t)"
+min_trades = 200
+min_events = 100
+selection = "highest dev event-clustered t among rules with >= min_trades trades and >= min_events events; one holdout look for that rule only"
+
+[grid]
+decision_hour = [18, 21]
+min_favourite_price = [0.85, 0.95]

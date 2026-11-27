@@ -1,0 +1,158 @@
+{
+ "pr": 214,
+ "environment": {
+  "python": "3.12.3",
+  "numpy_real": "2.5.3",
+  "numpy_control": "2.4.6",
+  "pandas": "3.0.6",
+  "code_base": "develop b32aa04 (includes #126 dev-end truncation)"
+ },
+ "etf_cache_sha256": {
+  "DBC.parquet": "d4a26f89c5d613826315cf204fb0403c4076c586ff6177207c8b35fcc85fc427",
+  "DIA.parquet": "f4ff4b98593a2cdaf1d5250eca1902329a1b8fdaf1a042e633aa79a8dfda3927",
+  "EEM.parquet": "799e3f70e0adffad45f202cba6acf9b9feb5e609d288c260b78ec0e91d378341",
+  "EFA.parquet": "ea89b95e5f3cbe6e45c2eac620f778eabb3cea9457f22ab7cc5f585cfb10ca82",
+  "GLD.parquet": "073e700282812739267bb0615a1240ec40a5701e5a004248435493c0e1e26e8e",
+  "IEF.parquet": "4bea7cd55a59ce4158cf1bb22e0239d66f52e984e64f3298a90d50d94ef6e09b",
+  "IWM.parquet": "0b5da4325f35415177c3bf7d5fee11d47436e9e6dd5a23be59a824a8e16c2b39",
+  "LQD.parquet": "95d3f97bd6cce407f63e812677d314d11777fcfa46b6a02c598e2666bfa88306",
+  "QQQ.parquet": "d84d49796be62af2e1b87c92af3eb92ce519074d3dda82131a0a5bedf35497b2",
+  "SPY.parquet": "6b2d50f163fefb788d4752aa434f5b2081d820e56730f499006cd8aae20440c6",
+  "TLT.parquet": "f78b27bb4a91c48d035054fa2851f50b1f57c19a25cb7063182ebf7a57546a68",
+  "VNQ.parquet": "32cf4cdf848abde44b7c412f121cdfa7b9c396244bafa5282ad102f685f64a20"
+ },
+ "crypto_standin_cache_sha256": {
+  "AAVE-USD.parquet": "982cb066ea9fea59d5e6a91c504b0daf50c6e382ff0d6803ae1995c1f9eb5de5",
+  "ADA-USD.parquet": "46596a434bef076656b6edca121a391b67094cbaa55dd5fbed26444cb33ee450",
+  "ARB-USD.parquet": "35a7287d7826f5a026a934ac4d5c91eba04ba7530b0a3fac16548abd3cc1bba2",
+  "AVAX-USD.parquet": "8af44aab633ca602c99ff3af8d69ac9ee8a020bfc2b7e1dce101d48eab76ee66",
+  "BAT-USD.parquet": "8d52301e03a55d851781850b3c7cc596772fea4ef72fccb00a00118d682974b3",
+  "BCH-USD.parquet": "6389f66dde11780ee3035bd29b70b966d614a9086971fe7485d5c02224c29f69",
+  "BONK-USD.parquet": "2627b76aa20106b6149e0d24cbbe8dcb97c5befb60f7748161ceb5c85e276abf",
+  "BTC-USD.parquet": "29a9a6ef74e427a11f713cb3e19d1d6c58fbe7fc1c90d19e2aef70d996a21a69",
+  "CRV-USD.parquet": "2eb98c65d8aa6a05cfd47f5da18c933d893e070458dafe78edda42f330fa4e7d",
+  "DOGE-USD.parquet": "2b93e41ae85dab10cb70188b5dd5596cb370c1e3836d07a4ffe74346f0053e17",
+  "DOT-USD.parquet": "87006c334458f8dcc402d413cc95d99f4b5d342361a73e88c99a9810862bb964",
+  "ETH-USD.parquet": "fecdf56c2ad30dae8c35e0e59d27ca72109ce7f952dc6e79775c080e72dc3acc",
+  "FIL-USD.parquet": "d392cc65434ca630290221faf1d6cc1a7a48df4192f86e9a4b03b93514deb75b",
+  "LDO-USD.parquet": "35a949036bd6a1b24d940b1e17b9ec39528844e93e1155806ea335851fa44797",
+  "LINK-USD.parquet": "77993570593403634a73bbdd3569fe54f99296d8bcb16d469e078a5ee011feaa",
+  "LTC-USD.parquet": "855a58cb32b3934dfbd6bbbb1e941b6770076917f82e859f686f76820c8a891e",
+  "ONDO-USD.parquet": "90cfe3de534b663165a135787a5d99dbb46660035abb984d3b359ec93e6adb32",
+  "RENDER-USD.parquet": "453eda418a6cacea8f61fdc4ebd7ac22572eda9d185bcf7ec7eddf4789a31bcc",
+  "SHIB-USD.parquet": "eadea874dd343c75a4a9c88aa75533a0d276b657e254612f5a7610a34a2997f9",
+  "SKY-USD.parquet": "a9486124eebf070f151ba43553137ebdce599f8e8051fb45ba0d49b70dfb5102",
+  "SOL-USD.parquet": "d4c3f2c01b15d4542ea320b14d8326a95e961a7096e1815e27c04014b6fa5c85",
+  "SUSHI-USD.parquet": "c01315bcdd3cea4d26b3fb645dad5f26fbd8a8731c3b5aec2d053a7f2399ae94",
+  "WIF-USD.parquet": "165445af3b1338a69b0524bc5d70897e4ef25a2109d02df067fc80bab546540e",
+  "XRP-USD.parquet": "cd7539abdba39f7adbc29feb7c8e6828203b928438029daee6352f3a3d93d2fc",
+  "XTZ-USD.parquet": "29f62810895027de591208fa0f1d6c95f91ee480abc6dbdbf4c59da81e5a0ddb",
+  "YFI-USD.parquet": "9ff559352173a3dd3d4e6539b677f10952c220e480927d0a8080e9eda754210c"
+ },
+ "etf_rows": {
+  "etf-sma-trend": {
+   "configs": 18,
+   "rows_sha256_numpy246": "64c6fc1a1608b6f94c9c6d2f5afd75ef3a8a5562388782ea1a83654bf2d85236",
+   "rows_sha256_numpy253": "64c6fc1a1608b6f94c9c6d2f5afd75ef3a8a5562388782ea1a83654bf2d85236"
+  },
+  "etf-sma-trend-volmanaged": {
+   "configs": 6,
+   "rows_sha256_numpy246": "95a438b1b8642dff44892d6052ca465cfa5033609c5c8338db122ccd8ad7f541",
+   "rows_sha256_numpy253": "95a438b1b8642dff44892d6052ca465cfa5033609c5c8338db122ccd8ad7f541"
+  },
+  "etf-tsmom-ls": {
+   "configs": 4,
+   "rows_sha256_numpy246": "58469fbb3d3f5c344526af724bfb4e8a2d92e42c95f5124efc28bd975b7e4597",
+   "rows_sha256_numpy253": "58469fbb3d3f5c344526af724bfb4e8a2d92e42c95f5124efc28bd975b7e4597"
+  },
+  "ibs-reversion": {
+   "configs": 24,
+   "rows_sha256_numpy246": "4e60523663129541ac74de17aa00b6f26e7afef3f2a157e6b55e5fac4c9c5a83",
+   "rows_sha256_numpy253": "4e60523663129541ac74de17aa00b6f26e7afef3f2a157e6b55e5fac4c9c5a83"
+  },
+  "sma-trend-broad-replication": {
+   "configs": 1,
+   "rows_sha256_numpy246": "fb44f72ed0a1b4cdbd09224b521ab80ccb3120eee17c845a1d4afa0da488f8c7",
+   "rows_sha256_numpy253": "fb44f72ed0a1b4cdbd09224b521ab80ccb3120eee17c845a1d4afa0da488f8c7"
+  }
+ },
+ "crypto_standin": {
+  "crypto-trend": {
+   "configs": 16,
+   "net_sha256_numpy246": "87c52eaf6afd91e7a0718322466c6e0ac238c3eba6405908f7606b7080b2b2ef",
+   "net_sha256_numpy253": "87c52eaf6afd91e7a0718322466c6e0ac238c3eba6405908f7606b7080b2b2ef"
+  },
+  "crypto-trend-atr-stop": {
+   "configs": 72,
+   "net_sha256_numpy246": "37aa2e68a46997753ce317dae66f28cee156248c638a9cf2a02a3a14832a1f57",
+   "net_sha256_numpy253": "37aa2e68a46997753ce317dae66f28cee156248c638a9cf2a02a3a14832a1f57"
+  },
+  "crypto-trend-basket": {
+   "configs": 12,
+   "net_sha256_numpy246": "4f001ebcee1b16bbb89b2f0a809d2d5e4009251bed51f0159c0ecb608faa0c63",
+   "net_sha256_numpy253": "4f001ebcee1b16bbb89b2f0a809d2d5e4009251bed51f0159c0ecb608faa0c63"
+  },
+  "crypto-trend-basket-atr-stop": {
+   "configs": 72,
+   "net_sha256_numpy246": "3906313fca187e49cd377adb238fb837bc354c315101474b44e07a561e102dd3",
+   "net_sha256_numpy253": "3906313fca187e49cd377adb238fb837bc354c315101474b44e07a561e102dd3"
+  }
+ },
+ "experiments": {
+  "etf-sma-trend": {
+   "recorded_sharpe": 0.718537,
+   "recorded_dsr": 0.9679,
+   "recorded_trials": 18,
+   "rerun_sharpe": 0.718536,
+   "dsr_at_rerun": 0.9616,
+   "trials_at_rerun": 36,
+   "dsr_full_record": 0.9577,
+   "trials_full_record": 54
+  },
+  "etf-sma-trend-volmanaged": {
+   "recorded_sharpe": 0.662096,
+   "recorded_dsr": 0.981,
+   "recorded_trials": 6,
+   "rerun_sharpe": 0.662095,
+   "dsr_at_rerun": 0.9792,
+   "trials_at_rerun": 12,
+   "dsr_full_record": 0.9783,
+   "trials_full_record": 18
+  },
+  "etf-tsmom-ls": {
+   "recorded_sharpe": 0.592017,
+   "recorded_dsr": 0.9656,
+   "recorded_trials": 4,
+   "rerun_sharpe": 0.592016,
+   "dsr_at_rerun": 0.9615,
+   "trials_at_rerun": 8,
+   "dsr_full_record": 0.9593,
+   "trials_full_record": 12
+  },
+  "ibs-reversion": {
+   "recorded_sharpe": 0.682199,
+   "recorded_dsr": 0.9219,
+   "recorded_trials": 24,
+   "rerun_sharpe": 0.683343,
+   "dsr_at_rerun": 0.89,
+   "trials_at_rerun": 48,
+   "dsr_full_record": 0.8681,
+   "trials_full_record": 72,
+   "decomposition": {
+    "recorded": 0.682199,
+    "full_panel_fresh_data": 0.683163,
+    "dev_truncated_fresh_data": 0.683343
+   }
+  },
+  "sma-trend-broad-replication": {
+   "recorded_sharpe": 0.7419,
+   "recorded_dsr": 0.9939,
+   "recorded_trials": 1,
+   "rerun_sharpe": 0.7419,
+   "dsr_at_rerun": 0.9939,
+   "trials_at_rerun": 2,
+   "dsr_full_record": 0.9939,
+   "trials_full_record": 3
+  }
+ }
+}

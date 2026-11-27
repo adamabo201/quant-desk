@@ -1,0 +1,57 @@
+# Research queue row 26 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any data, code,
+# trial row or result for this file exists. From the public-ideas scan (docs/research/2026-10-23-public-ideas-scan.md):
+# macro momentum for duration; treasury-curve-duration (row 7) times IEF by the curve slope only.
+#
+# Windows (ADR 0019 OD2, decided here before any result). IEF/VFITX 1997+ was seen (treasury-curve-duration,
+# etf-tsmom-ls, the pre-sample replications) and no unseen pre-sample with a T-bill fund exists (VFISX and VFITX list
+# 1991-10-28). As dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen; dev runs
+# from 1992-01-02 to the last close before registration (2026-10-22).
+#
+# Signal data: FRED UNRATENSA (committed by growth-trend-equity-timing, #1228, unchanged) and FRED CPIAUCNS (monthly
+# CPI-U, not seasonally adjusted, not revised), committed as a snapshot lab/data_snapshots/fred/CPIAUCNS.csv in the next
+# commit, before any code or result: data only, the fredgraph.csv body as fetched on 2026-10-23 (1913-01..2026-09;
+# 2025-10 is blank, never published after the 2025 government shutdown).
+#
+# Grid, 2 trials: need = "either" (IEF when growth OR inflation momentum is down) or "both" (only when both are down).
+# Release lags and the 12-month windows are frozen. Deflated together with treasury-curve-duration's 3 trials
+# (trial_family, 5 in all): the same funds and the same monthly IEF-or-BIL form.
+#
+# Overlap kill-check, run before develop (study lab/studies/macro_momentum_overlap.py, dev window only, no returns of
+# this rule): at each monthly check inside dev, each trial's state (IEF held or not) is compared with
+# treasury-curve-duration's at its dev-selected config (window 252, lab/results/treasury-curve-duration.json). If they
+# agree on more than 80% of dev checks for every trial, the row stops as a re-run of the slope rule and develop is not
+# run. The study also records the mean 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): IEF's returns over dev are known (the 1994 sell-off, the 2000-2020 bond bull
+# market, 2022's -15%); the unemployment and inflation paths around the 2001, 2008 and 2020 recessions and the 2021-22
+# inflation shock are known to the researcher; treasury-curve-duration's dev (2007-06..2026-09) showed when the curve
+# slope favoured IEF. Brooks (2017) reports macro momentum on 1970-2016, which overlaps this dev. Dev is a check that the
+# rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "Bonds rally when growth and inflation trends turn down, and those trends persist because macro data is slow (Brooks 2017 'A half century of macro momentum', AQR; Hurst, Ooi & Pedersen 2017 'A century of evidence on trend-following investing', Journal of Portfolio Management; Ilmanen 2011 'Expected Returns'), so holding IEF when unemployment's 12-month average is above its level a year earlier and/or CPI inflation year on year is below its level a year earlier (trial either or both), else BIL, checked monthly with each print used only after its release, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold IEF."
+strategy = "macro_momentum_duration"
+universe = ["IEF", "BIL"]
+proxies = {IEF = "VFITX", BIL = "VFISX"}
+benchmark = "IEF"
+dev = ["1992-01-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after refreshing both
+# snapshots once to cover the window (data only) and one research-review. A look before then needs --force, is recorded
+# as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["treasury-curve-duration"]
+cost_bps = 3
+# Stressed: IEF and BIL trade hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the desk's stress
+# for liquid ETFs (treasury-curve-duration). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signals, point in time; blank observations dropped. Growth momentum down: the mean of the latest 12 usable UNRATENSA observations is strictly above the same mean 12 months earlier (both means need 12 observations; with a gap, the mean is over the 12 latest observations at or before the month in question). Inflation momentum down: CPIAUCNS year-on-year inflation (the observation over the one dated 12 months before, minus 1) is strictly below the same figure dated 12 months earlier. An UNRATENSA observation dated the 1st of month M is used from the first NYSE session on or after the 12th of M+1 (BLS Employment Situation); a CPIAUCNS observation from the first session on or after the 20th of M+1 (the CPI release falls on the 10th-15th; 2025-09's came on 2025-10-24 and 2025-11's on 2025-12-18 after the shutdown, which this rule treats as usable from 2025-10-20, a known 4-session lead in one month). A month whose figure cannot be formed (missing observation): that signal is not down. Rule: IEF at 1.0 when the trial's condition holds (either: at least one signal down; both: both down), else BIL at 1.0; before both signals are warm: BIL; a fund without a price that day gets 0 (cash). Checked every 21 sessions, held in between; executed at the next open (the engine's convention). Grid: need = either or both (2 trials). DSR deflation: trial_family = treasury-curve-duration (3), 5 in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs IEF, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.01; stressed Sharpe above buy-and-hold IEF's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.01; (2) holdout stressed Sharpe above buy-and-hold IEF's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-IEF and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: IEF earned most of its dev return in a 30-year bond bull market that any rule holding IEF often shares; a rule out of IEF part of the time gives up carry; 2022 shows inflation momentum turning late: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+growth_series = "UNRATENSA"
+inflation_series = "CPIAUCNS"
+growth_release_day = 12
+inflation_release_day = 20
+rebalance = 21
+
+[grid]
+need = ["either", "both"]

@@ -1,0 +1,82 @@
+{
+ "experiment": "spy-vrp-timing",
+ "hypothesis": "The variance risk premium, one-month implied variance (VIX squared) minus the past month's realised variance, predicts S&P 500 returns over the following one to three months (Bollerslev, Tauchen & Zhou 2009, RFS), so holding SPY only when, or in proportion to how much, the premium is high against its own history, and going flat or short when it is low, beats buy-and-hold SPY on a risk-adjusted basis after stressed costs and borrow.",
+ "strategy": "vrp_timing",
+ "universe": [
+  "SPY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1994-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 2,
+ "stress_cost_bps": 5,
+ "developed_at": "2026-10-07T16:23:40+00:00",
+ "trials": 8,
+ "selected": {
+  "asset": "SPY",
+  "vix": "^VIX",
+  "rv_window": 21,
+  "smooth": 5,
+  "threshold": 0.5,
+  "min_history": 252,
+  "off": "flat",
+  "rebalance": 21,
+  "rule": "scale"
+ },
+ "dev_stats": {
+  "start": "1994-06-01",
+  "end": "2017-12-29",
+  "days": 5940,
+  "cagr": 0.061148,
+  "vol": 0.116007,
+  "sharpe": 0.569677,
+  "sortino": 0.670125,
+  "max_dd": -0.324444,
+  "t_stat": 3.144646,
+  "psr": 0.997107,
+  "hit_rate": 0.546649,
+  "sr_per_period": 0.035886,
+  "calmar": 0.18847,
+  "turnover_per_year": 3.523526,
+  "cost_drag_per_year": 0.001762,
+  "avg_long": 0.497301,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.067948,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.497301
+ },
+ "dev_dsr": 0.7816,
+ "dev_benchmark": {
+  "start": "1994-06-01",
+  "end": "2017-12-29",
+  "days": 5940,
+  "cagr": 0.097893,
+  "vol": 0.187361,
+  "sharpe": 0.592193,
+  "sortino": 0.770554,
+  "max_dd": -0.551895,
+  "t_stat": 3.377118,
+  "psr": 0.997971,
+  "hit_rate": 0.543375,
+  "sr_per_period": 0.037305,
+  "calmar": 0.177376
+ },
+ "grid_sharpes": [
+  0.57,
+  0.455,
+  0.399,
+  0.261,
+  0.131,
+  0.017,
+  -0.101,
+  -0.221
+ ]
+}

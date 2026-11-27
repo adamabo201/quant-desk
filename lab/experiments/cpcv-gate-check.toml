@@ -1,0 +1,24 @@
+hypothesis = "Backtest overfitting (Bailey, Borwein, López de Prado & Zhu 2017, 'The Probability of Backtest Overfitting'; López de Prado 2018, combinatorial purged cross-validation): if the gate's development-stage evidence (Deflated Sharpe >= 0.90) is not an artefact of picking the best configuration of the grid, then repeating each PASS/INCUBATE experiment's own grid selection under combinatorial purged CV on its development window gives a probability of backtest overfitting below 0.5 and a positive stressed Sharpe on at least 8 of the 9 CPCV paths."
+kind = "gate_study"
+study = "cpcv_gate"
+strategy = "cpcv_gate"
+universe = ["crypto-trend", "crypto-trend-basket", "crypto-trend-atr-stop", "crypto-trend-basket-atr-stop", "etf-sma-trend", "etf-sma-trend-volmanaged", "etf-tsmom-ls", "ibs-reversion", "sma-trend-broad-replication"]
+benchmark = "none"
+dev = ["2000-01-01", "2022-12-31"]
+holdout = ["none"]
+live = false
+notes = "Diagnostic of the research gate, not a strategy (python -m lab.studies.cpcv_gate; skfolio from requirements-research.txt). Each target is re-scored on its own development window only (prices cut at its dev end), with its own current grid and stressed costs; no holdout data is read. Result: agree or disagree with the current gate per target. No gate change here: a disagreement is a recommendation for a separate, risk-reviewed change that adds CPCV as an extra, tightening check for future trials only. The bars and the live allocation rules are unchanged."
+
+[fixed]
+targets = "every kind = backtest experiment whose results/<name>.json verdict is PASS or INCUBATE on 2026-09-26 (the universe above). perp-funding-carry (PASS, a crypto_study with its own module) is out of scope: its trials are not registry backtests"
+returns = "registry.simulate(exp, prices cut at exp.dev[1], config, exp.stress_cost_bps).net sliced to exp.dev, for every configuration of exp.configs() (the experiment's current grid)"
+cv = "skfolio.model_selection.CombinatorialPurgedCV"
+n_folds = 10
+n_test_folds = 2                 # C(10,2) = 45 splits, 9 backtest paths
+purged_size = 5                  # rows removed next to each test fold
+embargo_size = 21                # rows removed after each test fold
+selection = "highest stressed net Sharpe on the training rows (the gate's own selection rule)"
+pbo = "Bailey et al. 2017 logit: omega = rank of the selected configuration's test-rows Sharpe among all configurations / (M + 1), lambda = ln(omega / (1 - omega)); PBO = share of splits with lambda <= 0"
+paths = "the selected configurations' test-fold returns stitched into 9 full-length paths (skfolio get_path_ids); annualized Sharpe per path (lab.metrics.sharpe)"
+agree = "CPCV supports the gate's dev evidence if PBO < 0.5 (not applicable with one configuration) and >= 8 of 9 paths have Sharpe > 0; otherwise the target is flagged as a disagreement"
+trials = "one row per target in results/trials.jsonl (experiment cpcv-gate-check): one CPCV configuration applied to nine experiments; the targets' own trial counts are not touched"

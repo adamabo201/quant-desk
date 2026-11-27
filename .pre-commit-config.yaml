@@ -1,0 +1,24 @@
+# Local checks before each commit (2026-11-01, tools review), so a lint or changelog slip is caught in seconds on your
+# machine instead of in a CI run. Every hook runs a tool already in the project's .venv (language: system), so
+# nothing is downloaded. Set up once: `.venv/bin/pip install pre-commit && .venv/bin/pre-commit install`
+# (Windows: .venv\Scripts\). Skip once with `git commit --no-verify` only when you know why.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (the same rules as ci)
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: changelog
+        name: changelog fragments (ops/changelog.py --check)
+        entry: python ops/changelog.py --check
+        language: system
+        files: ^(changelog\.d/|CHANGELOG\.md$)
+        pass_filenames: false
+      - id: agent-registry
+        name: agents and skills registry (ops/github/agent_registry.py)
+        entry: python ops/github/agent_registry.py --no-git
+        language: system
+        files: ^\.claude/(agents|skills|registry\.json)
+        pass_filenames: false

@@ -1,0 +1,34 @@
+{
+ "all_over_limit": false,
+ "checks": 417,
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "experiment": "macro-momentum-duration",
+ "limit": 0.8,
+ "need": {
+  "both": {
+   "agreement": 0.6763,
+   "ief_share": 0.199,
+   "over_limit": false
+  },
+  "either": {
+   "agreement": 0.6067,
+   "ief_share": 0.6475,
+   "over_limit": false
+  }
+ },
+ "slope_config": {
+  "max_stale_sessions": 10,
+  "publication_lag_sessions": 2,
+  "rebalance": 21,
+  "risky": "IEF",
+  "safe": "BIL",
+  "series": "T10Y3M",
+  "window": 252
+ },
+ "slope_ief_share": 0.4652,
+ "tbill_mean_dev": 0.0251,
+ "tbill_reason": null
+}

@@ -1,0 +1,508 @@
+/* Desk (the home page; its rules are in docs/product/ui-spec.md). Loads after v2.css and reuses its tokens and classes.
+   Reading order: account briefing, strategies, positions, then bot activity beside equity and exposure.
+   Market commentary has its home on Markets. Below 1024 px these sections use one column. */
+
+.desk-market-link { margin: 0 0 8px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.desk-reviews { margin-top: 10px; }
+.desk-reviews summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.desk-detail, .desk-stamp { display: block; color: var(--muted); font: 12px/1.5 var(--sans); overflow-wrap: anywhere; }
+.desk-stamp { color: var(--dim); }
+.desk-source-health { margin: 8px 0; font-size: 12px; overflow-wrap: anywhere; }
+.desk-references { margin-top: 10px; }
+.desk-references summary { cursor: pointer; color: var(--muted); font-size: 12px; padding: 6px 0; }
+.quote-age, .stop-distance { display: block; color: var(--muted); font: 12px/1.25 var(--sans); white-space: normal; overflow-wrap: anywhere; }
+.quote-age.warn, .warn .stop-distance { color: var(--amber-2); }
+.stop-rule { white-space: normal; font: 12px/1.25 var(--sans); }
+/* briefing: primary exceptions and account context, with links to their evidence */
+.d-brief .v-body { padding: 12px 16px 10px; }
+.bf { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.bf-l { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 12px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--sep); }
+.bf-l:first-child { padding-top: 0; } .bf-l:last-child { border-bottom: 0; }
+.bf-k { padding-top: 3px; font: 700 12px/1.4 var(--sans); color: var(--muted); }
+.bf-t { min-width: 0; max-width: 118ch; }
+.bf-s.warn-s { color: var(--amber-2); }
+.cites { white-space: nowrap; }
+.cite { display: inline-block; min-width: 16px; margin-left: 3px; padding: 0 4px; font: 600 12px/15px var(--mono); text-align: center; color: var(--cyan); background: rgba(56, 189, 248, .1); border: 1px solid rgba(56, 189, 248, .35); border-radius: 8px; vertical-align: 2px; }
+.cite:hover { text-decoration: none; background: rgba(56, 189, 248, .22); color: var(--text); }
+.flash { animation: flash 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+tr.flash > td { animation: flash 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes flash { 0%, 35% { background: rgba(56, 189, 248, .18); } 100% { background: transparent; } }
+
+/* AI analyst: violet, labelled, apart from the facts */
+.d-ai { border-color: rgba(167, 139, 250, .35); }
+.d-ai .v-bar { border-bottom-color: rgba(167, 139, 250, .25); }
+.d-ai .v-bar h2 { color: var(--violet); }
+/* Beside the briefing the analyst takes the briefing's height (height 0, min-height 100% of the grid area) and
+   scrolls inside it; below 1024 px it takes its own height. */
+.d-ai .v-body { font-size: 12px; color: var(--text-2); }
+.ai-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; }
+.ai-col { min-width: 0; }
+.ai-tag { margin-left: 6px; color: var(--muted); font: 12px var(--mono); }
+.ai-passed .sym { color: var(--text-2); }
+.ai-sources { margin-top: 8px; } .ai-sources summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+/* Method agreement (lab/desk/agreement.py): a coloured badge per instrument, each method's view as a chip. */
+.ag-counts { margin: 0 0 6px; font: 600 12px var(--mono); color: var(--muted); }
+.ag-list { list-style: none; margin: 0 0 6px; padding: 0; }
+.ag-row { padding: 6px 0 6px 8px; border-bottom: 1px solid var(--line); box-shadow: inset 2px 0 0 var(--line); min-width: 0; }
+.ag-row:last-child { border-bottom: 0; }
+.ag-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0 0 3px; }
+.ag-badge { padding: 0 5px; border: 1px solid currentColor; border-radius: 3px; font: 600 12px var(--sans); }
+.ag-sym { font: 600 12px var(--sans); color: var(--text); overflow-wrap: anywhere; min-width: 0; }
+.ag-held { color: var(--muted); font-size: 12px; }
+.ag-votes { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 12px; }
+.ag-vote b { font-weight: 600; color: var(--text-2); }
+.ag-text { margin: 3px 0 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.ag-opposed .ag-badge, span.ag-opposed { color: var(--down); } .ag-row.ag-opposed { box-shadow: inset 2px 0 0 var(--down); }
+.ag-split .ag-badge, span.ag-split { color: var(--amber); } .ag-row.ag-split { box-shadow: inset 2px 0 0 var(--amber); }
+.ag-agree .ag-badge, span.ag-agree { color: var(--up); } .ag-row.ag-agree { box-shadow: inset 2px 0 0 var(--up); }
+.ag-single .ag-badge, span.ag-single { color: var(--muted); }
+.ag-badge.ag-watch { color: var(--violet); }
+.ag-more summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.ag-basis { margin: 6px 0 0; color: var(--dim); font-size: 12px; overflow-wrap: anywhere; }
+.ai-h { margin: 0 0 6px; color: var(--text); font-weight: 600; }
+.ai-p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ai-p b { color: var(--violet); font-weight: 600; margin-right: 4px; }
+.ai-counts { margin: 0 0 4px; font: 600 12px var(--mono); color: var(--muted); }
+.ai-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.ai-list li { padding: 4px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.ai-list li:last-child { border-bottom: 0; }
+.ai-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0 0 1px; min-width: 0; }
+.ai-n .vc { margin: 0; }
+.ai-list .sym { font: 600 12px var(--sans); color: var(--text); overflow-wrap: anywhere; min-width: 0; }
+.ai-list .st { margin-left: 0; }
+.ai-list li > span { display: block; min-width: 0; overflow-wrap: anywhere; }
+.d-ai h3 { margin: 8px 0 4px; font-size: 12px; color: var(--dim); }
+.ai-src { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+.ai-src li { display: flex; gap: 6px; min-width: 0; padding: 1px 0; }
+.ai-src .n { flex: none; width: 14px; font: 600 12px var(--mono); color: var(--violet); }
+.ai-src a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+
+/* the blotter */
+.blot th { padding: 0; }
+.blot .sort { width: 100%; padding: 6px 8px; border: 0; border-radius: 0; background: none; font: 600 12px var(--sans); color: var(--dim); text-align: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.blot th.n .sort { text-align: right; }
+.blot .sort:hover, .blot .sort.on { color: var(--text-2); }
+.blot .sort i { margin-left: 3px; font-style: normal; color: var(--amber); }
+.blot td { height: 26px; }
+.blot tr.pos.nochart { cursor: default; }
+.blot .gsum td { height: 30px; background: var(--bg-1); color: var(--text); font-weight: 600; border-top: 1px solid var(--line-2); }
+.blot .g-n { margin-left: 6px; font: 500 12px var(--mono); color: var(--dim); flex: none; }
+.blot .gsum .vc + .nm { margin-left: 4px; }
+.blot tbody.demo td { color: var(--muted); }
+.blot tbody.demo .gsum td { color: var(--text-2); }
+.blot .part { margin-left: 5px; font: 12px var(--mono); color: var(--dim); flex: none; }
+.blot .nx { display: flex; gap: 5px; align-items: baseline; min-width: 0; }
+.blot .nx > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blot .nx small { flex: none; font: 12px var(--mono); color: var(--muted); }
+.blot .nx-act { color: var(--cyan); font-weight: 600; }
+.blot .nmb .nev { flex: none; }
+/* No cut text in the blotter: names (a Kalshi question), strategies, group and total labels and the next action
+   wrap onto a second line instead of an ellipsis; a demo tag is a badge that never shrinks. */
+.blot td.c-name, .blot td.c-strat, .blot td.c-next { white-space: normal; height: auto; padding-top: 4px; padding-bottom: 4px; }
+.blot .nmb { flex-wrap: wrap; gap: 2px 0; }
+.blot .nmb .nm, .blot .nmb .g-l { overflow: visible; white-space: normal; text-overflow: clip; overflow-wrap: anywhere; min-width: 0; }
+.blot .nmb .st { margin-left: 6px; }
+/* A held asset's ticker (bold) over its name (small, muted, one line cut with an ellipsis; the full name is the title). */
+.blot .nmb .nm-stack { display: flex; flex-direction: column; flex: 1 1 8ch; min-width: 0; overflow: hidden; line-height: 1.2; }
+.blot .nmb .nm-stack .nm-tk { font-weight: 700; }
+.blot .nmb .nm-full { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 12px/1.25 var(--sans); color: var(--muted); }
+@media (max-width: 640px) { .blot .nmb .nm-full { font-size: 12px; } }
+.blot .nmb .nev.lead { margin: 0 0 0 6px; }
+.blot td.c-strat span { overflow-wrap: anywhere; }
+.blot .nx { flex-wrap: wrap; }
+.blot .nx > span { white-space: normal; overflow: visible; }
+.blot .g-apart { margin-left: 6px; font: 500 12px var(--mono); color: var(--amber); flex: none; }
+.blot tr.gsum.one td { height: 26px; }
+.blot tfoot td { height: 30px; }
+
+@media (max-width: 1023px) {
+  .ai-cols { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (max-width: 640px) {
+  .bf { font-size: 13.5px; line-height: 1.5; }
+  .bf-l { grid-template-columns: minmax(0, 1fr); }
+  .bf-k { padding: 0 0 1px; }
+  .d-brief .v-body { padding: 10px 12px 8px; }
+  .blot .pm { display: none; }
+  .blot .sort { padding-left: 6px; padding-right: 6px; }
+  .blot .nx { flex-direction: column; gap: 0; line-height: 1.15; }
+  .blot .nx > span, .blot .nx small { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Risk rows retain a compact reading line; per-sleeve stops never share a price or trigger. */
+.d-brief .desk-stamp { margin-bottom: 6px; }
+.stop-sleeve { display: block; white-space: normal; line-height: 1.3; }
+.stop-sleeve + .stop-sleeve { margin-top: 4px; }
+.stop-sleeve > .stop-owner { display: block; font: 12px/1.25 var(--sans); color: var(--muted); }
+.blot .nx .nx-condition { flex-basis: 100%; white-space: normal; font: 12px/1.3 var(--sans); }
+.blot [data-desk-exception="true"] > td:first-child { box-shadow: inset 2px 0 var(--amber); }
+.desk-basket-summary td { white-space: normal; }
+.desk-warming { margin: 5px 0; color: var(--amber-2); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .bf { font-size: 12px; line-height: 1.4; }
+}
+
+/* Keep the Desk dense without reserving hidden table columns or suppressing exceptions. */
+.v2 :is(.dk, .desk-home) .blot td { padding-top: 1px; padding-bottom: 1px; }
+/* Sort buttons already have their own padding; avoid a second tall header gutter. */
+.v2 :is(.dk, .desk-home) .blot th { padding-top: 2px; padding-bottom: 2px; }
+.v2 :is(.dk, .desk-home) .blot .nmb { gap: 1px 3px; }
+.v2 :is(.dk, .desk-home) .blot .gsum .nmb { gap: 3px 5px; }
+.v2 :is(.dk, .desk-home) .blot .desk-basket-summary > td { padding: 3px 8px; }
+.blot .nx-condition summary { cursor: pointer; font: 12px/1.3 var(--sans); white-space: normal; }
+.blot .nx-condition p { margin: 5px 0 0; font: 12px/1.4 var(--sans); white-space: normal; }
+.desk-mobile-stale { display: none; }
+@media (max-width: 1199px) {
+  .desk-mobile-stale { display: block; font: 12px/1.2 var(--sans); }
+}
+
+/* Group totals span the visible table width; only instrument rows use narrow columns. */
+.v2 :is(.dk, .desk-home) .blot .gsum > td { padding: 4px 8px; }
+.desk-group-summary { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 3px 16px; }
+.desk-group-summary .desk-group-toggle { width: auto; max-width: 100%; padding: 0; min-width: 0; }
+.desk-group-figures { display: flex; flex-wrap: wrap; gap: 3px 14px; color: var(--muted); font: 12px/1.4 var(--mono); }
+.desk-group-figures > span { white-space: normal; }
+@media (max-width: 640px) {
+  .v2 :is(.dk, .desk-home) .blot .asset-identity { display: none; }
+  .desk-group-figures { gap: 3px 10px; font-size: 12px; }
+  .v2 :is(.dk, .desk-home) .d-blot .v-tools { gap: 6px; }
+  .desk-sort-control > span { display: none; }
+}
+
+/* Round 3: the answer and three cited risks lead on every width. More figures stay one disclosure away. */
+.desk-answer { margin: 0 0 8px; color: var(--text); font: 600 13px/1.45 var(--sans); overflow-wrap: anywhere; }
+.desk-more-kpis summary, .desk-watch summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+.desk-more-kpis, .desk-watch { margin: 5px 0 8px; }
+.desk-watch ul { margin: 5px 0; padding-left: 16px; font: 12px/1.4 var(--sans); }
+.desk-watch li { margin: 4px 0; overflow-wrap: anywhere; }
+.desk-watch time { color: var(--violet); }
+.stop-rule { display: block; }
+@media (max-width: 1199px) {
+  .desk .stop-sleeve, .desk .stop-rule { font-size: 12px; line-height: 1.2; }
+  .desk .stop-sleeve + .stop-sleeve { margin-top: 2px; }
+  .desk .stop-distance { font-size: 12px; }
+}
+@media (max-width: 640px) {
+  .desk-answer { font-size: 12px; }
+  .desk .stop-owner, .desk .stop-distance { font-size: 12px; }
+  .v2 .desk { gap: 6px; }
+  .v2 :is(.dk, .desk-home) .blot td { padding-top: 0; padding-bottom: 0; }
+  .v2 :is(.dk, .desk-home) .v-bar { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* Overnight risk and grouped decisions retain four equally bounded primary facts. */
+.desk-cash-day, .desk-risk-scenarios { margin: 5px 0; font: 12px/1.4 var(--sans); }
+.desk-cash-day summary, .desk-risk-scenarios summary { cursor: pointer; color: var(--muted); }
+.desk-risk-scenarios ul { padding-left: 16px; }
+.desk-paging-chip { display: inline-block; color: var(--muted); font: 12px/1.4 var(--sans); border: 1px solid var(--line); padding: 1px 5px; }
+
+/* #788: portfolio facts stay primary; essential holdings use contained scrolling instead of disappearing. */
+.desk-account-label { margin: 0 0 2px; color: var(--text); font: 600 12px/1.4 var(--sans); }
+.desk-position-help { margin: 0 0 12px; color: var(--muted); font: 12px/1.4 var(--sans); }
+.desk-position-scroll:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+
+/* The Desk positions table at every width (#2142). No column has a pixel width: the table lays itself out (auto) inside
+   .desk-position-scroll, which is a size container. Lower-priority columns (p2, then p3, from desk-view.js COLS) give way as
+   the panel narrows, so All details fits 1024 to 2560 px without a sideways scroll; below 900 px each position is a stacked
+   card that carries every column, labelled. Group subtotals start at the left and never run wider than the scroller. */
+.v2 :is(.dk, .desk-home) .desk-position-scroll { overflow-x: auto; overscroll-behavior-x: contain; container-type: inline-size; }
+.v2 :is(.dk, .desk-home) .blot td { padding-top: 5px; padding-bottom: 5px; }
+.v2 :is(.dk, .desk-home) .blot { table-layout: auto; width: 100%; }
+.v2 :is(.dk, .desk-home) .blot td.c-sleeve, .v2 :is(.dk, .desk-home) .blot td.c-stop { white-space: normal; height: auto; }
+.v2 :is(.dk, .desk-home) .blot td.c-name { min-width: 14ch; }
+.v2 :is(.dk, .desk-home) .blot td.c-next { min-width: 16ch; }
+.v2 :is(.dk, .desk-home) .blot td.c-sleeve, .v2 :is(.dk, .desk-home) .blot td.c-stop { min-width: 12ch; }
+/* The ticker column stays put when the table scrolls sideways; it takes the row's own colour, and draws its edge only
+   where the table can scroll (a dark stripe on a table that fits read as a separate block). */
+.v2 :is(.dk, .desk-home) .blot .c-name { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+.v2 :is(.dk, .desk-home) .blot th.c-name { z-index: 2; background: var(--bg-1); }
+@media (max-width: 1023px) { .v2 :is(.dk, .desk-home) .blot .c-name { box-shadow: 1px 0 0 var(--line-2); } }
+.v2 :is(.dk, .desk-home) .blot tr.row:hover td.c-name { background: var(--panel-2); }
+.v2 :is(.dk, .desk-home) .blot tr.row.sel td.c-name, .v2 :is(.dk, .desk-home) .blot tr.row.open td.c-name { background: var(--panel-3); }
+/* The group header (OKX demo, Alpaca paper) stays at the left too. Its cell must not clip (`.tbl td` hides overflow),
+   or the sticky header is pinned to the cell and scrolls away while the rows' pinned tickers stay (owner, phone,
+   2026-10-23: "the BTC perp is overriding the OKX demo menu"). It paints above the pinned ticker cells. */
+.v2 :is(.dk, .desk-home) .blot tr.gsum > td { overflow: visible; }
+.v2 :is(.dk, .desk-home) .blot .desk-group-summary { position: sticky; left: 8px; z-index: 2; max-width: calc(100cqw - 16px); }
+.desk-mobile-money { display: none; }
+/* Room for Position, by the panel's own width: below 1520 px the row's % of equity, open day P&L, target and age give way
+   (each group header keeps its open day figure), below 1180 px its Strategy, entry and sleeve plan too (the
+   group-by-strategy view and the row's drawer name them). */
+@container (max-width: 1519px) { .blot :is(th, td).p3 { display: none; } }
+@container (max-width: 1179px) { .blot :is(th, td):is(.p2, .c-entry) { display: none; } }
+@media (max-width: 640px) {
+  .v2 :is(.dk, .desk-home) .blot td { font-size: 12px; }
+  .desk-mobile-money { display: block; font: 12px/1.25 var(--mono); color: var(--text-2); white-space: nowrap; }
+}
+
+/* The simple positions view (owner, 2026-10-14): seven columns that fit the panel, no horizontal scroll on a desktop.
+   On a phone each position is a card: ticker and profit on top, shares and price, then strategy and exit plan. */
+.v2 :is(.dk, .desk-home) .blot-simple .c-strat { display: table-cell; }
+.v2 :is(.dk, .desk-home) .blot-simple { min-width: 0; }
+.blot-simple .c-pnl small, .blot-simple .c-mark small { display: block; font: 12px/1.2 var(--mono); }
+.blot-simple .exit-plan { display: flex; flex-direction: column; gap: 1px; min-width: 0; white-space: normal; line-height: 1.25; }
+.blot-simple .exit-plan span + span { color: var(--muted); font-size: 12px; }
+.blot-simple .exit-plan .warn { color: var(--amber-2); }
+.v2 :is(.dk, .desk-home) .blot-simple td.c-exit { white-space: normal; height: auto; }
+@media (max-width: 640px) {
+  .v2 :is(.dk, .desk-home) .desk-position-scroll:has(.blot-simple) { overflow-x: visible; }
+  .v2 .desk table.blot-simple, .v2 :is(.dk, .desk-home) .blot-simple tbody { display: block; width: 100% !important; }
+  .v2 :is(.dk, .desk-home) .blot-simple thead { display: none; }
+  .v2 :is(.dk, .desk-home) .blot-simple tr.gsum { display: block; }
+  .v2 :is(.dk, .desk-home) .blot-simple tr.gsum > td { display: block; width: auto !important; }
+  .v2 :is(.dk, .desk-home) .blot-simple tr.desk-basket-summary, .v2 :is(.dk, .desk-home) .blot-simple tr.desk-basket-summary > td { display: block; }
+  /* A position is four short lines: ticker | profit; side, shares @ price; strategy; exit plan (33 rows once ran 6,000 px).
+     The name spans the flexible track, so a long full name never widens the side and price columns. */
+  .v2 :is(.dk, .desk-home) .blot-simple tr.row { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; grid-template-areas: "name name name name pnl" "side qty mark . pnl" "strat strat strat strat strat" "exit exit exit exit exit";
+    gap: 2px 8px; align-items: baseline; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .v2 :is(.dk, .desk-home) .blot-simple tr.row > td { display: block; width: auto !important; height: auto; padding: 0; border: 0; position: static; box-shadow: none; background: none; text-align: left; white-space: normal; font-size: 12px; }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-name { grid-area: name; } .v2 :is(.dk, .desk-home) .blot-simple td.c-pnl { grid-area: pnl; text-align: right; font-size: 13px; }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-side { grid-area: side; } .v2 :is(.dk, .desk-home) .blot-simple td.c-qty { grid-area: qty; } .v2 :is(.dk, .desk-home) .blot-simple td.c-mark { grid-area: mark; }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-strat { grid-area: strat; } .v2 :is(.dk, .desk-home) .blot-simple td.c-exit { grid-area: exit; }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-mark::before { content: "@ "; color: var(--dim); }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-qty, .v2 :is(.dk, .desk-home) .blot-simple td.c-mark { font: 12px var(--mono); }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-mark small.quote-age { display: inline; margin-left: 6px; font: 12px var(--mono); }  /* "@ 0.306 stale" on one line */
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-side { font-size: 12px; }
+  .v2 :is(.dk, .desk-home) .blot-simple td.c-strat { font-size: 12px; }
+  .v2 :is(.dk, .desk-home) .blot-simple .nm-full { font-size: 12px; }
+}
+
+/* The road to real money: one count, then one chip per precondition (D.realMoney); green only when met. */
+.rm { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
+.rm-head { display: flex; align-items: center; min-height: var(--tap); margin: 0; font-size: 12px; cursor: pointer; }
+.rm-chips { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; }
+.rm-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font: 12px var(--mono); color: var(--text-2); text-decoration: none; }
+.rm-chip b { font: 600 12px var(--sans); color: var(--text); }
+body.v2 a.rm-chip { color: var(--text-2); }
+.rm-chip.up, .rm-chip.up b, body.v2 a.rm-chip.up { color: var(--up); } .rm-chip.muted b { color: var(--muted); }
+a.rm-chip:hover, a.rm-chip:focus-visible { text-decoration: underline; }
+/* Where the desk trades: one chip per venue with an order path (D.venuePresence); muted when it holds and does nothing. */
+.vp { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 6px; font: 12px var(--mono); color: var(--text-2); }
+.vp-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; }
+.vp-chip b { font: 600 12px var(--sans); color: var(--text); } .vp-chip.muted b { color: var(--muted); }
+/* ---------------------------------------------------------------- Desk: the sentence, four figures, chart and side, positions */
+.v2 .dk { display: grid; gap: var(--gap); align-items: stretch; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: "stats stats" "chart side" "strat april" "pos pos"; }
+.dk-stats { grid-area: stats; min-width: 0; }
+.v2 .dk > * { min-width: 0; margin: 0; }
+.dk-chart { grid-area: chart; display: flex; }
+.dk-chart > .v-panel { flex: 1; min-width: 0; margin: 0; }
+.dk-side { grid-area: side; }
+.v2 .dk > #strategies { grid-area: strat; }
+.v2 .dk > #april { grid-area: april; }
+.v2 .dk > .dk-positions, .v2 .dk > .d-blot { grid-area: pos; }
+.dk-spark { display: block; width: 100%; height: 18px; }
+.dk-spark path { fill: none; stroke: var(--ghost-1); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.v2 .dk-chart .chart.ch-eq { height: clamp(13.5rem, 17vw, 26rem); min-height: 0; }
+.v2 .dk-side h2 { margin: 0 0 var(--sp-3); color: var(--text); font: 600 var(--t-2)/1.25 var(--sans); }
+.v2 .dk-side h2 ~ h2 { margin-top: var(--sp-5); }
+.v2 .dk-side h2.dk-attn { color: var(--amber); }
+.dk-action { display: block; margin-top: var(--sp-1); color: var(--amber); font: 500 var(--t-0)/1.4 var(--sans); }
+.v2 .dk-side h2.dk-watch-h { color: var(--text); }
+.dk-lines { margin: 0; padding: 0; list-style: none; }
+.dk-lines li { padding: var(--sp-2) 0; color: var(--text-2); font: 400 var(--t-1)/1.45 var(--sans); overflow-wrap: anywhere; }
+.v2 .dk-lines a { color: var(--text); }
+.v2 .dk-lines a:hover { color: var(--cyan); text-decoration: none; }
+/* "N more" under Needs you, and the one-line Next chip to Trades: the plan's home. */
+.dk-more-line { margin: var(--sp-2) 0 0; font-size: var(--t-1); }
+.dk-more-line > summary { cursor: pointer; color: var(--muted); }
+.dk-next { margin: var(--sp-4) 0 0; font: 400 var(--t-1)/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+.v2 .dk-side .dk-attn ~ .dk-next, .v2 .dk-side .dk-more-line ~ .dk-next { padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.v2 .dk-next a { color: var(--text); }
+.v2 .dk-next a:hover { color: var(--cyan); text-decoration: none; }
+/* The April 2027 test (desk-view aprilTestBody, the Desk and Research): one sentence, the four figures as the stat strip, one foot line; amber only when not yet or out of time. */
+.apr-h { margin: 0 0 var(--sp-3); color: var(--text); font: 600 var(--t-2)/1.25 var(--sans); }
+.apr-line { margin: 0 0 var(--sp-4); font: 400 var(--t-1)/1.45 var(--sans); }
+.v2 .apr-line a { display: flex; align-items: center; min-height: var(--tap); color: var(--text-2); }
+.v2 .apr-line a:hover { color: var(--cyan); text-decoration: none; }
+.apr-s { color: var(--text); } .apr-s.up { color: var(--up); } .apr-s.warn { color: var(--amber); }
+.v2 .apr .apr-strip { border: 0; border-radius: 0; }
+.apr-foot { margin: var(--sp-3) 0 0; color: var(--muted); font: 400 var(--t-0)/1.5 var(--sans); }
+@media (min-width: 768px) and (max-width: 1023px) { .v2 .apr .apr-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } .v2 .apr .apr-strip .stat:last-child:nth-child(3n+1), .v2 .apr .apr-strip .stat:last-child:nth-child(3n+2) { grid-column: auto; } }
+/* The strategies table: name, value, day, drawdown against its loss limit (a meter, amber from half used), one state word. */
+.v2 .tbl.dk-strat .dk-st-risk { min-width: 9rem; }
+.v2 .tbl.dk-strat .stat-meter { margin: var(--sp-2) 0 0 auto; max-width: 8rem; }
+.v2 .tbl.dk-table.dk-strat :is(th, td):first-child { padding-left: var(--sp-3); }
+.v2 .tbl.dk-strat .dk-st-name a { display: inline-flex; align-items: center; min-width: var(--tap); min-height: var(--tap); color: var(--text); }
+.v2 .tbl.dk-strat .dk-st-name a:hover { color: var(--cyan); text-decoration: none; }
+.v2 .tbl.dk-strat .dk-st-state { color: var(--text-2); }
+.v2 .tbl.dk-strat .dk-st-state .warn, .v2 .tbl.dk-strat .dk-st-risk .warn { color: var(--amber); }
+.dk-positions .v-tools { display: flex; gap: var(--sp-3); margin-left: auto; }
+.v2 .tbl.dk-table { width: 100%; table-layout: auto; }
+.v2 .tbl.dk-table th { height: 32px; padding: 0 var(--sp-4) 0 0; color: var(--muted); font: 400 var(--t-1)/1.2 var(--sans); text-align: left; white-space: nowrap; }
+.v2 .tbl.dk-table th.n { padding-right: var(--sp-5); text-align: right; }
+.v2 .tbl.dk-table th .sort { min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.v2 .tbl.dk-table th .sort:hover, .v2 .tbl.dk-table th .sort.on { color: var(--text); background: none; }
+.v2 .tbl.dk-table th .sort i { margin-left: var(--sp-1); font-style: normal; }
+.v2 .tbl.dk-table td { height: 40px; padding: 0 var(--sp-4) 0 0; color: var(--text-2); font: 400 var(--t-1)/1.3 var(--sans); }
+.v2 .tbl.dk-table td.n { padding-right: var(--sp-5); color: var(--text); font: 400 var(--t-1)/1.3 var(--num); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.v2 .tbl.dk-table tr:last-child td { border-bottom: 0; }
+.v2 .tbl.dk-table tr.row { cursor: pointer; }
+.v2 .tbl.dk-table .dk-ticker { white-space: nowrap; }
+@media (min-width: 768px) { .v2 .tbl.dk-table td { height: 56px; } }
+.v2 .tbl.dk-table .dk-ticker a.nm { color: var(--text); font-weight: 600; }
+/* The position mark: a bundled logo or a grey monogram in one fixed square, so every name lines up. */
+.asset-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; overflow: hidden; border-radius: var(--r-full); background: var(--fill-2); color: var(--text-2); font: 600 var(--t-0)/1 var(--sans); }
+.asset-mark svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.asset-mark--issuer, .asset-mark--underlying { border-radius: var(--r-sm); background: var(--text); padding: var(--sp-2); }
+.asset-mark--mono { color: var(--muted); }
+.dk-pos { display: inline-flex; align-items: center; gap: var(--sp-4); min-width: 0; }
+.dk-id { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.dk-id-top { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); }
+.dk-full { overflow: hidden; max-width: 22ch; color: var(--muted); font: 400 var(--t-0)/1.3 var(--sans); text-overflow: ellipsis; white-space: nowrap; }
+.dk-side { padding: 0 var(--sp-3); border: 1px solid var(--sep); border-radius: var(--r-full); color: var(--text-2); font: 500 var(--t-0)/1.5 var(--sans); }
+.dk-side-short { color: var(--text); border-color: var(--line-2); }
+.dk-size-v, .dk-pnl > span { display: block; }
+.dk-size-q, .dk-pnl small { display: block; color: var(--muted); font: 400 var(--t-0)/1.3 var(--num); font-variant-numeric: tabular-nums; }
+.dk-pnl small.up { color: var(--up); } .dk-pnl small.down { color: var(--down); }
+.v2 .tbl.dk-table .dk-ticker a.nm:hover { color: var(--cyan); text-decoration: none; }
+.v2 .tbl.dk-table .dk-exit { color: var(--text-2); }
+.v2 .tbl.dk-table .dk-strategy a { color: var(--text-2); }
+.v2 .tbl.dk-table .dk-strategy a:hover { color: var(--cyan); text-decoration: none; }
+.dk-expo { margin: var(--sp-4) 0 0; color: var(--text-2); font: 400 var(--t-1)/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+.dk-more { margin-top: var(--sp-3); }
+.dk-more > summary { min-height: 32px; display: inline-flex; align-items: center; color: var(--cyan); font: 500 var(--t-1)/1 var(--sans); cursor: pointer; list-style: none; }
+.dk-more > summary::-webkit-details-marker { display: none; }
+.v2 .dk-positions .tbl-wrap { margin: 0; }
+.v2 .dk-more .lines { margin: 0; }
+.v2 .dk-more .lines li { padding-inline: 0; }
+.v2 .dk-accounts .nm { flex: 1 1 auto; width: auto; }
+.v2 .dk-more .v-panel { margin: var(--sp-3) 0 0; border: 0; background: none; }
+.v2 .dk-more .v-bar { padding: 0; }
+.v2 .dk-more .v-body { padding: var(--sp-3) 0 0; }
+.dk-sub-h { margin: var(--sp-5) 0 var(--sp-3); color: var(--text); font: 600 var(--t-2)/1.25 var(--sans); }
+.dk-accounts li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-5); padding: var(--sp-2) 0; font-size: var(--t-1); }
+@media (min-width: 1440px) { .v2 .dk { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); } }
+@media (max-width: 1023px) {
+  .v2 .dk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stats" "side" "april" "chart" "strat" "pos"; }
+}
+@media (max-width: 767px) {
+  .v2 .dk-chart .chart.ch-eq { height: 180px; }
+  /* A position is a row: logo, ticker, side and name on the left; P&L over size on the right; its exit plan under both. The strategy opens with the drawer. */
+  .v2 .tbl.dk-table, .v2 .tbl.dk-table tbody { display: block; }
+  .v2 .tbl.dk-table thead, .v2 .tbl.dk-table .dk-strategy { display: none; }
+  .v2 .tbl.dk-table tr.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tick pnl" "tick value" "exit exit"; gap: var(--sp-1) var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--sep); }
+  .v2 .tbl.dk-table tr.row:last-child { border-bottom: 0; }
+  .v2 .tbl.dk-table td { display: block; height: auto; padding: 0; border: 0; }
+  .v2 .tbl.dk-table td.n { padding: 0; }
+  .v2 .tbl.dk-table .dk-ticker { grid-area: tick; } .v2 .tbl.dk-table .dk-value { grid-area: value; }
+  .v2 .tbl.dk-table .dk-exit { grid-area: exit; color: var(--muted); } .v2 .tbl.dk-table .dk-pnl { grid-area: pnl; }
+  /* A strategy is a card: name and state, then value and day, then the drawdown against its loss limit. */
+  .v2 .tbl.dk-table.dk-strat tr.row { grid-template-areas: "name state" "value day" "ret ret" "risk risk"; align-items: baseline; }
+  .v2 .tbl.dk-table.dk-strat td.dk-st-ret { grid-area: ret; }
+  .v2 .tbl.dk-table.dk-strat td.dk-st-name { grid-area: name; } .v2 .tbl.dk-table.dk-strat td.dk-st-state { grid-area: state; text-align: right; }
+  .v2 .tbl.dk-table.dk-strat tr.row { padding-inline: var(--sp-3); column-gap: var(--sp-5); }
+  .v2 .tbl.dk-table.dk-strat td:first-child { padding-left: 0; }
+  .v2 .tbl.dk-table.dk-strat td.dk-st-value { grid-area: value; text-align: left; } .v2 .tbl.dk-table.dk-strat td.dk-st-day { grid-area: day; text-align: right; } .v2 .tbl.dk-table.dk-strat td.dk-st-risk { grid-area: risk; text-align: left; }
+  .v2 .tbl.dk-strat :is(td.dk-st-value, td.dk-st-day, td.dk-st-risk, td.dk-st-ret)::before { content: attr(data-label); display: block; color: var(--muted); font: 400 var(--t-0)/1.4 var(--sans); }
+  .v2 .tbl.dk-strat .stat-meter { margin-left: 0; max-width: none; }
+}
+/* Touch: every Desk control is a 44 px target. A phone is "max-width 767" whether or not the browser reports a
+   coarse pointer; inline links in a sentence (the answer, source chips) and the stat cards (one link over the whole card)
+   keep their text size. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .dk-more > summary, .v2 .dk-more-line > summary, .v2 #page details.sources > summary { display: flex; align-items: center; min-height: 44px; }
+  .v2 .dk-lines li { padding-block: 0; }
+  .v2 .dk-lines a, .v2 .dk-next a { display: flex; align-items: center; min-height: 44px; }
+  .v2 .dk :is(.v-tools, .seg-ctl) :is(.btn, button), .v2 .dk .v-tools select { min-height: 44px; }
+  .v2 .dk-positions .v-tools { flex-wrap: wrap; row-gap: var(--sp-3); }
+  .v2 .tbl.dk-table .dk-ticker a.nm { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+  /* A long title (a Kalshi market) wraps under its mark; it is never cut. */
+  .v2 .tbl.dk-table .dk-ticker { display: flex; align-items: center; flex-wrap: wrap; white-space: normal; overflow: visible; }
+  .dk-pos { white-space: normal; }
+  .dk-id-top { min-width: 0; }
+  .v2 .tbl.dk-table .dk-ticker a.nm { white-space: normal; flex: 1 1 var(--tap); }
+  .v2 .tbl.dk-table tr.row { align-items: center; padding-block: 0 var(--sp-3); }
+  .dk-export-bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-5); }
+  .dk-export-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+  .v2 .blot .gsum button, .v2 .blot .desk-group-toggle { min-height: 44px; }
+}
+.v2 .dk-chart .chart.ch-eq.ch-none { height: auto; }
+/* The equity range buttons sit over the chart; what the range shows (basis, first day, marked flows) sits under it. */
+.v2 .dk-chart .eq-ctl { display: flex; justify-content: flex-start; margin-bottom: var(--sp-3); }
+.v2 .dk-chart .eq-caption { margin-top: var(--sp-3); }
+.v2 .dk-chart .eq-caption p { margin: 0 0 var(--sp-2); color: var(--text-2); font: 400 var(--t-0)/1.4 var(--sans); overflow-wrap: anywhere; }
+.v2 .dk-chart .eq-caption p.muted { color: var(--muted); }
+/* The range's return beside SPY and T-bills (M.rangeReturn, served by /api/equity): one line between the buttons and the chart. */
+.v2 .dk-chart .eq-return { margin: 0 0 var(--sp-3); color: var(--text-2); font: 400 var(--t-1)/1.4 var(--num); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.v2 .dk-chart .eq-return b { color: var(--text); font-weight: 600; }
+.v2 .dk-chart .eq-return b.up { color: var(--up); } .v2 .dk-chart .eq-return b.down { color: var(--down); }
+/* A strategy's return beside its benchmark and the T-bills (D.returnBeside, desk-view besideHtml): its own return, then the others over the same sessions. */
+.v2 .beside { display: inline-block; max-width: 100%; text-align: left; }
+.v2 .beside .beside-own { font: 600 var(--t-1)/1.3 var(--num); font-variant-numeric: tabular-nums; }
+.v2 .beside small { display: block; color: var(--muted); font: 400 var(--t-0)/1.4 var(--num); font-variant-numeric: tabular-nums; }
+.v2 .tbl.dk-strat .dk-st-ret { min-width: 11rem; }
+.v2 #page .rs-table .rs-record .beside small { white-space: normal; }
+/* What's next on Research: date, experiment, event and phase on one row; a phone stacks the event and phase under the name. */
+.v2 .rs-next li { display: grid; grid-template-columns: 11ch minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .8fr); gap: var(--sp-4); align-items: center; min-height: 36px; padding-block: var(--sp-1); }
+.v2 .rs-next time { color: var(--text); font: 400 var(--t-1)/1.3 var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v2 .rs-next .nm { width: auto; min-height: 0; white-space: normal; overflow: visible; }
+.v2 .rs-next span { color: var(--text-2); font-size: var(--t-1); }
+.v2 .rs-next span.muted { color: var(--muted); }
+.v2 .dk-more .rs-next { margin-inline: -12px; }
+
+/* ---------------------------------------------------------------- Tidy pages: Markets, Trades, Research, System */
+.pg-folds { margin-top: var(--gap); border: 1px solid var(--sep); border-radius: var(--r-md); background: var(--surface-1); }
+.pg-fold + .pg-fold { border-top: 1px solid var(--sep); }
+.pg-fold > summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: 0 var(--sp-5); color: var(--text); font: 500 var(--t-1)/1.3 var(--sans); cursor: pointer; list-style: none; }
+.pg-fold > summary::-webkit-details-marker { display: none; }
+.pg-fold > summary::after { content: "›"; margin-left: auto; color: var(--muted); transition: transform var(--dur-2) var(--ease-out); }
+.pg-fold[open] > summary::after { transform: rotate(90deg); }
+.pg-fold-n { color: var(--muted); font-weight: 400; }
+.v2 .pg-fold > .v-panel { margin: 0; border: 0; border-radius: 0; background: none; }
+.v2 .pg-fold > .v-panel > .v-bar > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.v2 .pg-fold > .v-panel > .v-bar:not(:has(.v-tag, .v-tools)) { display: none; }
+.pg-filter { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--muted); font: 400 var(--t-1)/1 var(--sans); }
+.v2 .pg-filter select { min-height: 32px; padding: 0 var(--sp-3); border: 1px solid var(--sep); border-radius: var(--r-sm); background: var(--surface-1); color: var(--text); font: 400 var(--t-1)/1 var(--sans); }
+.v2 .mk-grid { display: grid; gap: var(--gap); align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--gap); }
+.v2 .mk-grid > * { min-width: 0; margin: 0; }
+.v2 .mk-regime-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }  /* the regime beside the inputs that add up to it */
+.rs-record-link { margin-inline-start: var(--sp-2); color: var(--accent); font-size: var(--t-0); text-decoration: none; white-space: nowrap; }
+.rs-record-link:hover { text-decoration: underline; }
+.v2 .market-regime .regime-answer { margin: 0 0 var(--sp-3); color: var(--text); font: 400 var(--t-1)/1.45 var(--sans); }
+.v2 .regime-chart { max-width: 480px; margin: 0 0 var(--sp-2); }
+.v2 .regime-chart .rg-lbl { font: 400 var(--t-1) var(--sans); font-variant-numeric: tabular-nums; }
+.v2 .regime-chart .rg-now { font-weight: 600; }
+.v2 .mk-more > *:not(summary), .v2 .mk-more > .v-panel { margin-top: var(--sp-5); }
+.v2 .mk-more .tbl-wrap { margin: 0; }
+.v2 [data-market-more-context] { display: grid; gap: var(--gap); min-width: 0; }
+.v2 .rs-sleeves .tbl-wrap { margin: 0; }
+.v2 .rs-table td.dk-exit { color: var(--text-2); }
+.export-line { margin-top: var(--sp-4); }
+.dk-export-bar { margin: var(--sp-4) 0 0; color: var(--muted); font: 400 var(--t-0)/1.5 var(--sans); }
+.dk-export-bar a { color: var(--text-2); }
+@media (max-width: 1023px) {
+  .v2 .mk-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  /* The chart's viewBox scales down on a phone: larger units keep its labels readable. */
+  .v2 .regime-chart .rg-lbl { font-size: calc(var(--t-1) * 1.3); }
+  .v2 .tbl.rs-table tr.row { grid-template-areas: "tick pnl" "exit value"; }
+  /* Orders: the depth sketch took the action's width; the action and its side read first. */
+  .v2 #orders .act ~ * { display: none; }
+  .v2 #health td span { white-space: normal; }
+  /* What's next: the date beside the name, the event and phase under it. */
+  .v2 .rs-next li { grid-template-columns: 11ch minmax(0, 1fr); gap: 0 var(--sp-4); }
+  .v2 .rs-next .nm { display: inline-flex; align-items: center; justify-content: flex-start; min-height: var(--tap); }
+  .v2 .rs-next li > span { grid-column: 2; }
+}
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 .pg-filter select { min-height: 44px; }
+}
+/* All details below 900 px: a stacked card per position, every column a labelled pair (nothing is dropped or scrolled). */
+@media (max-width: 899px) {
+  .v2 :is(.dk, .desk-home) .desk-position-scroll:has(.blot:not(.blot-simple)) { overflow-x: visible; }
+  .v2 .blot:not(.blot-simple), .v2 .blot:not(.blot-simple) tbody { display: block; width: 100%; }
+  .v2 .blot:not(.blot-simple) thead { display: none; }
+  .v2 .blot:not(.blot-simple) tr.gsum, .v2 .blot:not(.blot-simple) tr.gsum > td, .v2 .blot:not(.blot-simple) tr.desk-basket-summary, .v2 .blot:not(.blot-simple) tr.desk-basket-summary > td { display: block; width: auto; }
+  .v2 .blot:not(.blot-simple) tr.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-6); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--sep); }
+  .v2 .blot:not(.blot-simple) tr.row > td { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); min-width: 0; width: auto; height: auto; padding: 0; border: 0; position: static; box-shadow: none; background: none; white-space: normal; text-align: right; }
+  .v2 .blot:not(.blot-simple) tr.row > td::before { content: attr(data-label); flex: none; color: var(--muted); font: 400 var(--t-0)/1.4 var(--sans); text-align: left; }
+  .v2 .blot:not(.blot-simple) tr.row > td:not(.c-name) :is(span, small, div) { text-align: right; }
+  .v2 .blot:not(.blot-simple) tr.row > td.is-empty, .v2 .blot:not(.blot-simple) .desk-mobile-money { display: none; }
+  .v2 .blot:not(.blot-simple) tr.row > td.n { white-space: nowrap; }
+  .v2 .blot:not(.blot-simple) tr.row > td.c-name { grid-column: 1 / -1; justify-content: flex-start; min-height: 44px; align-items: center; text-align: left; }
+  .v2 .blot:not(.blot-simple) tr.row > td.c-name::before { content: none; }
+  .v2 .blot:not(.blot-simple) tr.row > td:is(.c-sleeve, .c-next, .c-strat, .c-stop) { grid-column: 1 / -1; }
+  .v2 .blot:not(.blot-simple) tr.row > td:is(.p2, .p3):not(.is-empty) { display: flex; }
+  .v2 .blot:not(.blot-simple) tr.row > td :is(a.req, a[href]) { display: inline-flex; align-items: center; min-height: 44px; }
+}

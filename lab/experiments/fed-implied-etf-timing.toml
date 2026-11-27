@@ -1,0 +1,32 @@
+hypothesis = "Prediction markets update on Fed news faster than ETFs fully price it (Wolfers & Zitzewitz 2004): a shift in Kalshi-implied FOMC rate moves predicts drift in TLT or SPY entered at the decision session close rather than delayed a session, capturing the drift before initial reaction concludes."
+kind = "kalshi_study"
+study = "fed_implied_etf"
+strategy = "fed_implied_etf_timing"
+universe = ["Kalshi KXFEDDECISION markets as the signal; TLT and SPY as what is traded"]
+benchmark = "buy and hold of the traded ETF"
+dev = ["2023-01-01", "2025-06-30"]
+holdout = ["2025-07-01", "2026-10-31"]
+live = false
+notes = "Pre-registered 2026-11-06 (#1847) to correct the execution timing defect in fed-implied-etf where entering at session i + 1 close entered after reaction completed. This pre-registration tests entering at session i close (entry = 'decision_close'). Stressed costs: 5 bp/side, 1% borrow."
+
+[fixed]
+signal = "expected move for the next meeting: sum of p x move over that meeting's markets, p normalized, H0 = 0, C25 = -25, C26 = -50, H25 = +25, H26 = +50 bp; p is the bid/ask mid, else the last price, of the latest hourly candle at or before 20:00 UTC, which is at or before the 16:00 ET close all year"
+shift = "expected move today minus lookback sessions ago, same meeting only: no signal across a meeting roll"
+direction = "dovish shift (shift <= -threshold): long the ETF. Hawkish (shift >= +threshold): short it"
+entry = "decision_close"
+exit = "the close hold sessions after entry; no new trade while one is open"
+cost_bps_per_side = 5
+short_borrow_annual = 0.01
+clusters = "meeting (event-clustered t)"
+min_trades = 20
+min_meetings = 5
+selection = "highest dev meeting-clustered t among rules with min_trades and min_meetings"
+develop_bar = "selected rule's dev t >= 2.5 (24 rules tried); below it the holdout is never looked at"
+holdout_bar = "mean net return > 0, meeting-clustered t >= 2, at least 20 trades, and annualized net return over the holdout >= its mean 13-week T-bill + 2%/yr"
+worth_trading = "at least 2%/yr over T-bills after costs"
+
+[grid]
+target = ["TLT", "SPY"]
+lookback = [1, 3, 5]
+threshold_bp = [2, 5]
+hold = [1, 5]

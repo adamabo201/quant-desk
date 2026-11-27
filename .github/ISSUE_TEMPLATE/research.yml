@@ -1,0 +1,58 @@
+name: Research experiment
+description: A new trading idea through the research gate (AGENTS.md research rules). Owner is the quant-researcher.
+labels: ["type:research", "role:quant-researcher", "area:research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One hypothesis per experiment. A failed experiment is not tweaked and relabelled; a genuinely different
+        hypothesis is a new issue and a new `lab/experiments/<name>.toml`. The spec is committed (pre-registered)
+        before anything runs; every configuration is a trial in the append-only `lab/results/trials.jsonl`;
+        the holdout is looked at once.
+  - type: input
+    id: hypothesis
+    attributes:
+      label: Hypothesis (one sentence)
+      description: Names the economic effect or the paper.
+    validations:
+      required: true
+  - type: input
+    id: experiment
+    attributes:
+      label: Experiment file
+      placeholder: lab/experiments/<name>.toml
+    validations:
+      required: true
+  - type: textarea
+    id: prereg
+    attributes:
+      label: Pre-registration
+      description: Universe, venues, horizon, signal, execution rule (close, next open, maker/taker), the parameter grid (every point is a trial), dev window and holdout window.
+    validations:
+      required: true
+  - type: textarea
+    id: costs
+    attributes:
+      label: Costs (stressed)
+      description: Fees and spread per side per venue (Alpaca crypto ~25 bp/side plus spread; Kalshi taker ceil(0.07·C·P·(1−P))), funding, borrow, transfer limits.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Sources (mainnet public data for signals), point-in-time caveats, DATA_VERSION.
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision rule
+      description: What result means PASS, INCUBATE or FAIL under the existing bars (the bars are not changed for this idea). For close-executed signals, the 15-minutes-early timing check.
+    validations:
+      required: true
+  - type: dropdown
+    id: prio
+    attributes:
+      label: Priority
+      options: [P0, P1, P2]
+    validations:
+      required: true

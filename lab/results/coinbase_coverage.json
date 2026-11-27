@@ -1,0 +1,13 @@
+{
+ "BTC-USD": {
+  "days": 3355,
+  "ends_on_time": true,
+  "missing_days": 0,
+  "ok": true,
+  "span": [
+   "2017-08-17",
+   "2026-10-23"
+  ],
+  "starts_on_time": true
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "experiment": "stablecoin-supply-bitcoin",
+ "hypothesis": "New stablecoin issuance is dollars arriving to buy crypto (Griffin & Shams 2020): holding BTC while the combined USDT and USDC supply is above its level 28 (or 91) days earlier, else cash, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "stablecoin_supply",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2015-01-06",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T03:38:24+00:00",
+ "trials": 34,
+ "selected": {
+  "lag_days": 2,
+  "window": 28
+ },
+ "dev_stats": {
+  "start": "2015-01-10",
+  "end": "2026-10-23",
+  "days": 4304,
+  "cagr": 0.592216,
+  "vol": 0.586077,
+  "sharpe": 1.089888,
+  "sortino": 1.210472,
+  "max_dd": -0.656832,
+  "t_stat": 3.774925,
+  "psr": 0.999895,
+  "hit_rate": 0.520647,
+  "sr_per_period": 0.057047,
+  "calmar": 0.901626,
+  "turnover_per_year": 8.480483,
+  "cost_drag_per_year": 0.033922,
+  "avg_long": 0.663801,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.672746,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.663801
+ },
+ "dev_dsr": 0.9412,
+ "dev_benchmark": {
+  "start": "2015-01-06",
+  "end": "2026-10-23",
+  "days": 4308,
+  "cagr": 0.609665,
+  "vol": 0.664769,
+  "sharpe": 1.052514,
+  "sortino": 1.384043,
+  "max_dd": -0.831871,
+  "t_stat": 3.617533,
+  "psr": 0.999828,
+  "hit_rate": 0.524031,
+  "sr_per_period": 0.055091,
+  "calmar": 0.732885
+ },
+ "grid_sharpes": [
+  1.09,
+  0.935
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons",
+   "bitcoin-mvrv-valuation"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 34,
+  "n_trials": 34,
+  "var_floor": 3.290227200000001e-05
+ }
+}

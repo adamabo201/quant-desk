@@ -1,0 +1,112 @@
+/* Economy (economy.js, docs/product/ui-spec.md "Economy"): the answer lines, the release calendar and the implied odds. Tokens only (theme.css); numbers are neutral ink: none of them is our profit.
+   Amber marks attention (a flag, a surprise, a major release), as everywhere else. */
+.v2 .econ-lines { display: grid; gap: 4px; margin: 8px 0 0; }
+.v2 .econ-lines > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.v2 .econ-lines dt { color: var(--muted); font: 600 12px var(--mono); }
+.v2 .econ-lines dd { margin: 0; color: var(--text-2); font-size: 13px; overflow-wrap: anywhere; }
+.v2 .econ-lines dd a { white-space: nowrap; }
+
+/* ---- the release calendar: day headers, then time | release | consensus | our book (stacked on a phone) */
+.v2 .econ-day { margin: 10px 0 4px; color: var(--amber-2); font: 700 12px/1.2 var(--mono); }
+.v2 .econ-cal { list-style: none; margin: 0 -12px; padding: 0; }
+.v2 .econ-cal-row { display: grid; grid-template-columns: 70px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 8px 12px; border-top: 1px solid var(--line); min-width: 0; }
+.v2 .econ-cal-row.econ-major { box-shadow: inset 2px 0 0 var(--amber); }
+.v2 .econ-cal-row time { color: var(--text); font: 600 12.5px/1.3 var(--mono); }
+.v2 .econ-cal-row time small { display: block; color: var(--dim); font-size: 12px; }
+.v2 .econ-cal-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.v2 .econ-cal-what b { color: var(--text); font-weight: 600; }
+.v2 .econ-cal-row small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.v2 .econ-imp { color: var(--amber); font-size: 12px; line-height: 1.4; }
+.v2 .econ-cal-cons span { color: var(--dim); font: 600 12px var(--mono); }
+.v2 .econ-cal-cons b { color: var(--text); font: 600 12px/1.3 var(--mono); }
+/* Held exposure wraps as chips (ten holdings are three short rows, not a ten-row column); notes keep a full line. */
+.v2 .econ-cal-row > .econ-cal-book { flex-flow: row wrap; align-items: flex-start; align-content: flex-start; gap: 0; }
+.v2 .econ-cal-book > small { flex-basis: 100%; }
+.v2 .econ-cal-book .catalyst-hit { margin: 0 4px 2px 0; }
+@media (max-width: 767px) {
+  .v2 .econ-cal-row { grid-template-columns: 56px minmax(0, 1fr); }
+  .v2 .econ-cal-cons, .v2 .econ-cal-book { grid-column: 2; }
+  .v2 .econ-cal-cons { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+}
+
+/* ---- the odds tables */
+.v2 .econ-odds td b { display: block; color: var(--text); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.v2 .econ-odds td small { display: block; color: var(--dim); font-size: 12px; white-space: normal; }
+.v2 .econ-odds td:first-child { white-space: normal; min-width: 0; }
+.v2 .econ-fomc { margin: 0 0 8px; color: var(--text-2); font-size: 12.5px; }
+.v2 .econ-fomc b { margin-right: 6px; color: var(--amber-2); font: 700 12px var(--mono); }
+.v2 .econ-flag { color: var(--amber); font-weight: 600; }
+.v2 .econ-anchors { margin-top: 8px; }
+
+.v2 .econ-odds td { height: auto; padding-top: 6px; padding-bottom: 6px; vertical-align: top; line-height: 1.35; }
+.v2 .econ-odds td:first-child b { font-family: var(--sans); white-space: normal; }
+.v2 .tbl-wrap + .cap { margin-top: 8px; }
+
+/* ---- Kalshi beside Polymarket: the per-side odds and the agree / disagree mark */
+.v2 .econ-fed-path td small { display: block; color: var(--dim); font-size: 12px; }
+.v2 .econ-fed-path td { white-space: normal; vertical-align: top; }
+.v2 .econ-sides span { display: inline-block; min-width: 26px; font: 600 12px var(--mono); }
+.v2 .econ-sides small { display: block; color: var(--dim); font: 600 12px var(--mono); }
+/* Phones: cut, hold and hike stay on one line per venue (they wrapped as "CUT HOLD / HIKE"). */
+@media (max-width: 639px) { .v2 .econ-fed-path td.econ-sides { white-space: nowrap; } .v2 .econ-sides span { min-width: 24px; } .v2 .econ-fed-path th, .v2 .econ-fed-path td { padding-left: 4px; padding-right: 4px; } .v2 .econ-fed-path th:first-child { width: 84px; } .v2 .econ-fed-path th:last-child { width: 60px; } }
+.v2 .econ-venues { color: var(--muted); font: 600 12px var(--mono); }
+.v2 small.econ-venues.econ-venues-split, .v2 .econ-cal-cons small.econ-venues-split { color: var(--amber); }
+.v2 .econ-lines dd.econ-driver.warn { color: var(--amber); }
+.v2 .econ-lines dd.econ-driver + dd.econ-driver { grid-column: 2; }
+/* Phone: the question gets the room; each price column fits its cents and band ("34¢–64¢"), so a question wraps to
+   two or three lines, not five. */
+/* The question carries the row: numeric columns take what their cents need and the market gets the rest. */
+@media (min-width: 640px) { .v2 .econ-odds th.n { width: 104px; } .v2 .econ-odds th.n:last-child { width: 64px; } }
+.v2 .econ-odds td:first-child small { margin-top: 3px; }
+.v2 .econ-odds td:first-child b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.v2 .econ-odds + .econ-anchors, .v2 .tbl-wrap + .econ-anchors { margin-top: 16px; }
+@media (max-width: 639px) { .v2 .econ-odds th.n { width: 64px; } .v2 .econ-odds th.n:last-child { width: 40px; } .v2 .econ-odds td.n small { white-space: nowrap; } }
+
+/* ---- the analyst's call (analyst-view.js analystCallHtml, docs/product/ui-spec.md "Markets"): the call, then what it rests on, then what the desk did. Tokens only. */
+.v2 .ac { margin: 0 0 var(--sp-6); padding: 0 0 var(--sp-5); border-bottom: 1px solid var(--sep); }
+/* The frame spans the page like every answer block; its text holds 80 characters (render.spec "answer text"). */
+.v2 .ac > :not(h2), .v2 .ac-chain, .v2 .ac-chain > li { max-inline-size: 80ch; }
+.v2 .ac-who { margin: 0 0 var(--sp-2); color: var(--muted); font: 500 var(--fs-12)/1.4 var(--sans); }
+.v2 .ac-who.warn { color: var(--amber); }
+.v2 .ac-call { margin: 0 0 var(--sp-2); font: 600 var(--fs-22)/1.25 var(--sans); letter-spacing: var(--track-tight); max-inline-size: 60ch; }
+.v2 .ac-sum { margin: 0 0 var(--sp-2); color: var(--text-2); font: 400 var(--fs-15)/1.5 var(--sans); }
+/* The summary is two lines until tapped (three on a phone); the headline above already carries the call. */
+.v2 .ac-sum-d > summary { list-style: none; cursor: pointer; }
+.v2 .ac-sum-d > summary::-webkit-details-marker { display: none; }
+.v2 .ac-sum-d:not([open]) .ac-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.v2 .ac-sum-d > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: var(--r-xs); }
+@media (max-width: 767px) { .v2 .ac-sum-d:not([open]) .ac-sum { -webkit-line-clamp: 3; } }
+.v2 .ac-then { margin: 0; color: var(--muted); font: 400 var(--fs-12)/1.45 var(--sans); }
+.v2 .ac-then b { font-family: var(--num); font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 500; }
+.v2 .ac-h { margin: var(--sp-5) 0 var(--sp-2); color: var(--muted); font: 600 var(--fs-12)/1.3 var(--sans); }
+.v2 .ac-chain { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--sep); }
+.v2 .ac-chain > li { border-bottom: 1px solid var(--sep); min-width: 0; }
+.v2 .ac-chain > li > .ac-pt { margin: 0; padding: var(--sp-2) 0; }
+.v2 .ac-step > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 12px; align-items: center; gap: var(--sp-3); min-height: 36px; padding: var(--sp-2) 0; cursor: pointer; list-style: none; }
+.v2 .ac-step > summary::-webkit-details-marker { display: none; }
+.v2 .ac-step > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); transition: transform var(--dur-1) var(--ease-out); justify-self: center; }
+.v2 .ac-step[open] > summary::after { transform: rotate(45deg); }
+.v2 .ac-step > summary:hover .ac-pt b { color: var(--cyan); }
+.v2 .ac-step > summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: var(--r-xs); }
+.v2 .ac-pt { margin: 0; min-width: 0; color: var(--text-2); font: 400 var(--fs-13)/1.5 var(--sans); }
+.v2 .ac-pt b { color: var(--text); font-weight: 600; }
+.v2 .ac-step:not([open]) .ac-pt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.v2 .ac-cnt { color: var(--muted); font: 400 var(--fs-12)/1.3 var(--num); white-space: nowrap; }
+.v2 .ac-cnt.none { color: var(--ghost-3, var(--muted)); }
+.v2 .ac-cnt.act { color: var(--cyan); }
+.v2 .ac-step > :not(summary) { margin-inline-start: 0; }
+.v2 .ac-step[open] { padding-bottom: var(--sp-3); }
+.v2 .ac-evs, .v2 .ac-acts, .v2 .ac-did { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); font: 400 var(--fs-12)/1.45 var(--sans); }
+.v2 .ac-ev { display: grid; grid-template-columns: var(--sp-5) minmax(0, 1fr); gap: var(--sp-3); color: var(--text-2); }
+.v2 .ac-ev.old { color: var(--muted); }
+.v2 .ac-n { color: var(--muted); font-family: var(--num); font-variant-numeric: tabular-nums; }
+.v2 .ac-ev small, .v2 .ac-none { color: var(--muted); font-size: var(--fs-12); }
+.v2 .ac-none { margin: 0; }
+.v2 .ac-acts { margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--fill-1); border-radius: var(--r-sm); color: var(--text-2); }
+.v2 .ac-did { color: var(--text-2); font-size: var(--fs-13); }
+.v2 .ac a, .v2 .ac-did a { color: var(--cyan); text-decoration: none; }
+.v2 .ac a:hover { text-decoration: underline; }
+@media (max-width: 767px) { .v2 .ac-evs, .v2 .ac-acts, .v2 .ac-did { gap: var(--sp-5); } .v2 .ac-step > summary { min-height: 44px; grid-template-columns: minmax(0, 1fr) 12px; } .v2 .ac-step > summary .ac-cnt { display: none; } }  /* a 44 px hit box on each link (theme.css a.src-link) needs the room */
+.v2 .ac-more-li { list-style: none; }
+.v2 .ac-more > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--muted); font-size: var(--t-1); }
+.v2 .ac-more > ol { margin: 0; padding: 0; }

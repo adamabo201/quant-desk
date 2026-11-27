@@ -1,0 +1,26 @@
+{
+ "all_over_limit": false,
+ "checks": 268,
+ "dev": [
+  "2004-01-02",
+  "2026-10-22"
+ ],
+ "experiment": "breakeven-tips-rotation",
+ "limit": 0.8,
+ "lookback": {
+  "126": {
+   "agreement": 0.806,
+   "over_limit": true,
+   "tip_share": 0.5128
+  },
+  "63": {
+   "agreement": 0.6642,
+   "over_limit": false,
+   "tip_share": 0.5458
+  }
+ },
+ "momentum_sessions": 126,
+ "momentum_tip_share": 0.5261,
+ "tbill_mean_dev": 0.0175,
+ "tbill_reason": null
+}

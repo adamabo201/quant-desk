@@ -1,0 +1,90 @@
+{
+ "experiment": "vol-managed-spy",
+ "hypothesis": "Volatility-managed portfolios (Moreira & Muir 2017, 'Volatility-managed portfolios', JF; out-of-sample caveat Cederburg, O'Doherty, Wang & Yan 2020, 'On the performance of volatility-managed portfolios', JFE): scaling a buy-and-hold SPY position by (target / trailing 21-day realized vol)^2, capped at 1 (de-risk only), earns a higher Sharpe than holding SPY after stressed costs, because volatility is persistent while expected returns do not rise with it.",
+ "strategy": "vol_managed",
+ "universe": [
+  "SPY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1994-03-01",
+  "2026-11-06"
+ ],
+ "holdout_window": [
+  "2026-11-10",
+  "2027-11-05"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-09T16:49:36+00:00",
+ "trials": 3,
+ "selected": {
+  "base": "dual_momentum",
+  "risky": [
+   "SPY"
+  ],
+  "safe": "SPY",
+  "cash": "SPY",
+  "lookback": 252,
+  "rebalance": 21,
+  "vol_window": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.12
+ },
+ "dev_stats": {
+  "start": "1994-03-01",
+  "end": "2026-11-06",
+  "days": 8228,
+  "cagr": 0.068642,
+  "vol": 0.097827,
+  "sharpe": 0.727743,
+  "sortino": 0.93004,
+  "max_dd": -0.331404,
+  "t_stat": 4.617517,
+  "psr": 0.999979,
+  "hit_rate": 0.545067,
+  "sr_per_period": 0.045843,
+  "calmar": 0.207126,
+  "turnover_per_year": 3.325799,
+  "cost_drag_per_year": 0.002661,
+  "avg_long": 0.689295,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.073992,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.689295
+ },
+ "dev_dsr": 1.0,
+ "dev_benchmark": {
+  "start": "1994-03-01",
+  "end": "2026-11-06",
+  "days": 8228,
+  "cagr": 0.107431,
+  "vol": 0.187563,
+  "sharpe": 0.637986,
+  "sortino": 0.816056,
+  "max_dd": -0.551894,
+  "t_stat": 4.24255,
+  "psr": 0.999861,
+  "hit_rate": 0.545221,
+  "sr_per_period": 0.040189,
+  "calmar": 0.194659
+ },
+ "grid_sharpes": [
+  0.728,
+  0.708,
+  0.702
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.024656,
+  "rf_days": 8228,
+  "sharpe": 0.475696,
+  "t_stat": 3.017604,
+  "alpha_ann": 0.008381,
+  "beta": 0.401615,
+  "alpha_t": 0.87983
+ }
+}

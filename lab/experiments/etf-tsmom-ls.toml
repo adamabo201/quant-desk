@@ -1,0 +1,16 @@
+hypothesis = "Time-series momentum both ways (Moskowitz, Ooi & Pedersen 2012): across equity, bond, credit, gold, commodity and REIT ETFs, going long assets with a positive 6-12 month return and short those with a negative one, inverse-vol weighted at a 10% vol target, earns a premium after stressed costs and borrow that the long-or-cash version (etf-tsmom) leaves on the table in falling markets."
+strategy = "tsmom_ls"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Long/short counterpart of etf-tsmom (same universe and windows). Shorts pay a stressed 1%/yr ETF borrow on overnight short exposure; gross exposure capped at 1 (no leverage). Signal is the raw trailing return, not the excess over T-bills."
+[fixed]
+target_vol = 0.10
+max_gross = 1.0
+[grid]
+lookback = [126, 252]
+rebalance = [5, 21]

@@ -1,0 +1,12 @@
+hypothesis = "Connors RSI(2): short oversold dips inside a 200-day uptrend revert within days."
+strategy = "rsi2"
+universe = ["SPY", "QQQ", "IWM", "DIA"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+[grid]
+entry = [5, 10, 20]
+exit_sma = [3, 5, 10]

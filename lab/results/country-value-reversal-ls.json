@@ -1,0 +1,184 @@
+{
+ "experiment": "country-value-reversal-ls",
+ "hypothesis": "National stock markets overreact and mean-revert over three to five years (Richards 1997 'Winner-loser reversals in national stock market indices: can they be explained?', Journal of Finance 52(5); Balvers, Wu & Gilliland 2000 'Mean reversion across national stock markets and parametric contrarian investment strategies', Journal of Finance 55(2)), and this long-horizon reversal is a price-only proxy for value, which Asness, Moskowitz & Pedersen (2013 'Value and momentum everywhere', Journal of Finance 68(3)) find correlated about -0.5 with momentum within asset classes (on country indices they measure value by book-to-market, and use the 5-year reversal outside equities), so a dollar-neutral book long the country ETFs with the lowest trailing 3- or 5-year total return and short those with the highest, rebalanced monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs and borrow with a daily-return correlation to each live trend sleeve (etf-sma-trend, etf-tsmom-ls) no higher than +0.3.",
+ "strategy": "st_reversal_ls",
+ "universe": [
+  "SPY",
+  "EWJ",
+  "EWG",
+  "EWU",
+  "EWC",
+  "EWA",
+  "EWH",
+  "EWS",
+  "EWZ",
+  "EWT",
+  "EWY",
+  "EWW",
+  "EWP",
+  "EWI",
+  "EWQ",
+  "EWL",
+  "EWN",
+  "EWD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-01-03",
+  "2026-11-13"
+ ],
+ "holdout_window": [
+  "2026-12-01",
+  "2027-12-03"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 12,
+ "developed_at": "2026-11-23T15:02:29+00:00",
+ "trials": 17,
+ "selected": {
+  "rebalance": 21,
+  "max_gross": 1.0,
+  "lookback": 1260,
+  "quantile": 0.3
+ },
+ "dev_stats": {
+  "start": "2006-01-03",
+  "end": "2026-11-13",
+  "days": 5250,
+  "cagr": -0.013494,
+  "vol": 0.058076,
+  "sharpe": -0.204906,
+  "sortino": -0.30925,
+  "max_dd": -0.36186,
+  "t_stat": -0.942072,
+  "psr": 0.175045,
+  "hit_rate": 0.488,
+  "sr_per_period": -0.012908,
+  "calmar": -0.037291,
+  "turnover_per_year": 2.6688,
+  "cost_drag_per_year": 0.003203,
+  "avg_long": 0.5,
+  "avg_short": 0.5,
+  "borrow_drag_per_year": 0.010025,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.04809,
+  "short_gross_per_year": -0.046721,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.0078,
+ "dev_benchmark": {
+  "start": "2006-01-03",
+  "end": "2026-11-13",
+  "days": 5250,
+  "cagr": 0.110304,
+  "vol": 0.191922,
+  "sharpe": 0.641329,
+  "sortino": 0.783394,
+  "max_dd": -0.551895,
+  "t_stat": 3.420315,
+  "psr": 0.998229,
+  "hit_rate": 0.551461,
+  "sr_per_period": 0.0404,
+  "calmar": 0.199865
+ },
+ "grid_sharpes": [
+  -0.205,
+  -0.228,
+  -0.25,
+  -0.32
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "lookback",
+   "quantile"
+  ],
+  "n": 2,
+  "share_positive": 0.0,
+  "median_sharpe": -0.274,
+  "sharpe": -0.2049
+ },
+ "dev_drawdown": {
+  "historical": -0.36186,
+  "median": -0.360521,
+  "p95": -0.54914,
+  "share_deeper": 0.4935,
+  "returns": 5250,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_grid_edge": [
+  "lookback",
+  "quantile"
+ ],
+ "dev_random_entry": {
+  "sharpe": -0.2049,
+  "null_median": -0.2074,
+  "null_p95": 0.0643,
+  "percentile": 0.51,
+  "reps": 200,
+  "seed": 3092
+ },
+ "dev_lookahead": {
+  "config": {
+   "rebalance": 21,
+   "max_gross": 1.0,
+   "lookback": 1260,
+   "quantile": 0.3
+  },
+  "at": "2026-11-23T15:02:32+00:00",
+  "truncation": {
+   "status": "pass",
+   "dates": [
+    "2006-01-03",
+    "2008-12-24",
+    "2011-12-14",
+    "2014-12-09",
+    "2017-11-30",
+    "2020-11-23",
+    "2023-11-15",
+    "2026-11-12"
+   ],
+   "max_gap": 0.0,
+   "atol": 1e-09,
+   "mismatched": [],
+   "mismatched_count": 0,
+   "cut": "close of the date"
+  },
+  "warmup": {
+   "status": "pass",
+   "starts": {
+    "1995-12-27": 0.0
+   },
+   "compared_from": "2006-01-03",
+   "bars": 2520,
+   "phase": 21,
+   "max_gap": 0.0,
+   "atol": 0.001,
+   "mismatched": [],
+   "mismatched_count": 0
+  },
+  "status": "pass"
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.017087,
+  "rf_days": 5250,
+  "sharpe": -0.498989,
+  "t_stat": -2.288636,
+  "alpha_ann": -0.026504,
+  "beta": -0.023423,
+  "alpha_t": -2.104087
+ },
+ "deflation": {
+  "trial_family": [
+   "country-momentum-ls",
+   "stock-reversal-ls",
+   "low-52w-rebound-etf"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 17,
+  "n_trials": 17,
+  "var_floor": 9.831524249999999e-06
+ }
+}

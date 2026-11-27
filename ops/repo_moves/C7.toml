@@ -1,0 +1,25 @@
+# Phase C7 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the books move into lab/accounting/: the fills ledger, the fill NAV books, the reconciliation and its daily
+# census, order, activity and snapshot reads, the cost and short-cost reports, the mark basis and the forward
+# benchmark. Names are kept (none repeats the package name).
+
+[modules]
+"lab.ledger" = "lab.accounting.ledger"
+"lab.fill_nav" = "lab.accounting.fill_nav"
+"lab.reconcile" = "lab.accounting.reconcile"
+"lab.census" = "lab.accounting.census"
+"lab.orders_census" = "lab.accounting.orders_census"
+"lab.activities" = "lab.accounting.activities"
+"lab.snapshot" = "lab.accounting.snapshot"
+"lab.costs" = "lab.accounting.costs"
+"lab.short_costs" = "lab.accounting.short_costs"
+"lab.marks_basis" = "lab.accounting.marks_basis"
+"lab.forward_benchmark" = "lab.accounting.forward_benchmark"
+
+[packages]
+"lab.accounting" = "Accounting: the books. The fills ledger, the fill NAV books, the broker reconciliation and its daily census, order, activity and snapshot reads, the cost and short-cost reports, the mark basis and the forward benchmark."
+
+[tests]
+stay = [
+  "test_reconcile_history.py",  # tests live.reconcile_history, the live intraday reconciler (C13)
+]

@@ -1,0 +1,152 @@
+# Pre-registered 2026-11-15 (#2945), QUEUE row 88, before the study module exists and before any 1-minute bar was
+# downloaded for it. ADR 0040 (proposed in #2938) is followed as if merged: this is a study (outside its rule), and the
+# holdout is forward anyway. registered = 2026-11-15; the top-level `registered` key is added when #2938's registry
+# field merges (develop's Experiment refuses unknown keys today).
+# Seen data, disclosed: the crypto trend and carry experiments read these coins' daily bars and funding over the dev
+# window; crypto-intraday-momentum read BTC 30-minute bars; cross-venue-dislocation read BTC/ETH/SOL 1-minute bars
+# 2026-05..09 across venues. No cross-coin 1-minute lead-lag has been measured by this desk.
+hypothesis = "Common news reaches the most-watched asset first and diffuses slowly to the rest (the large-to-small cross-autocorrelation of Lo & MacKinlay 1990, 'When Are Contrarian Profits Due to Stock Market Overreaction?', RFS 3(2); slow adjustment to common information, Brennan, Jegadeesh & Swaminathan 1993, RFS 6(4); Hou 2007, RFS 20(4)), so after a move of at least k sigma in the BTC-USDT perp over five minutes, the alt perps that have moved less than their beta implies keep catching up over the next 15 or 60 minutes, by more than four stressed taker fills and more than alts that had already caught up."
+kind = "crypto_study"
+study = "btc_shock_alt_lag"
+strategy = "btc_shock_alt_lag"
+universe = ["ETH", "BNB", "SOL", "ADA", "XRP", "LUNA", "DOT", "AVAX", "DOGE", "SHIB", "MATIC", "LTC", "LINK", "UNI", "ALGO", "NEAR", "BCH", "TRX", "ATOM", "XLM", "MANA", "AXS", "FTT", "VET", "SAND", "FTM", "ICP", "HBAR"]
+benchmark = "BTC"
+instrument = "perp"
+dev = ["2022-01-01", "2026-11-13"]
+holdout = ["2026-11-16", "2027-05-14"]
+live = false
+notes = """QUEUE row 88, issue #2945, one of seven ideas the owner asked for in a desk session on 2026-11-15 (recorded in
+issue #2945; no ledger line). Study (python -m
+lab.research.studies.btc_shock_alt_lag, a later PR with a unit test of the minute join), run with
+ops/pc/research_local.sh. A directional perps rule: AGENTS.md "a new directional perps strategy passes the gate
+first", and the explore tier takes no directional perps, so nothing trades it before a PASS and a risk review.
+
+What the desk already learned, applied here. crypto-intraday-momentum (FAIL-costs): a daily round trip cost five
+times the gross edge, so this study keeps that row's cost-first stop (below) and trades only on rare shocks, not on a
+clock. cross-venue-dislocation (inconclusive, 0 trades): the same coin's price across venues never moved apart by
+more than four fills; this is a lag across coins on one venue, not across venues. Not momentum on one asset and not
+mean reversion: the trade is toward BTC's move in a coin that has not yet followed it, judged against a control of
+coins that already had. Deflated with crypto-intraday-momentum and cross-venue-dislocation.
+
+Universe: crypto-funding-carry-xs's candidate list, frozen there in 2022-01-01 market-cap order (survivorship-safe,
+LUNA and FTT in), less BTC and less the coins without a Binance USDT-M perp 1-minute kline on 2021-12-17 (that study's
+point-in-time listing check; CRO fails it; SHIB trades as 1000SHIBUSDT).
+Gaps: a span where BTCUSDT also has no bar (an exchange outage) is skipped for every coin and ends no series; a coin's
+own gap of more than 60 minutes while BTCUSDT trades ends that coin's series.
+Data: data.binance.vision USDT-M 1-minute klines (futures/um, the archive keeps delisted symbols) for BTCUSDT and
+each coin, and the same archive's funding. Binance is the data; OKX demo perps would be the venue, whose 1-minute
+prices the forward check compares.
+Clock: UTC; a 1-minute bar is labelled by its start; "at t" is the close of the bar ending at t.
+Event: t runs over every minute end (a rolling window, not a 5-minute grid); r_btc = the BTC perp log return over
+(t - 5, t]; sigma = the standard deviation of the 288 non-overlapping 5-minute returns in the 24 hours ending at t - 5;
+an event when |r_btc| >= k x sigma. After an event, no new event until the hold has ended. An event with no lagging
+coin trades nothing and does not count toward the event minimums (the report gives how many there were).
+Lag: per coin, beta = the OLS slope of its 5-minute returns on BTC's over the 30 days ending at t - 5 (at least 4,000
+pairs, else the coin is skipped); residual = beta x r_btc - r_coin over (t - 5, t]. Lagging coins: residual in the
+direction of r_btc and |residual| >= fixed.min_residual_bps. Trade: each lagging coin in the direction of r_btc,
+equal weight, gross 1 of the sleeve, entered at the close of the bar ending t + 1 (one minute of latency), exited at
+the close of the bar ending t + 1 + H. Control: the event's other coins (residual against r_btc or below the
+threshold), traded the same way; lag P&L minus control P&L per event.
+Costs (stressed): 5 bp taker plus 2 bp slippage per side x 2 = 14 bp/side, 28 bp a round trip; funding on every
+archive funding print stamped inside (entry, exit] of a hold, at its rate with backtest.FUNDING_STRESS (Binance moved
+some contracts to 4-hourly or hourly settlement, so no fixed 00/08/16 UTC schedule is assumed).
+Cost-first stop (row 27's rule): all four trials are appended to trials.jsonl at develop before the stop is read, and
+dev reports the mean gross return per trade of every rule; if the best is below 2 x the stressed round trip (56 bp),
+the row stops as untradable and the holdout is never read. A stopped row still counts its four trials.
+Expected outcome, stated before any data: the stop very likely fires. Lagging coins are admitted from a 28 bp
+residual, while the stop needs a 56 bp mean gross per trade, so most of the residual would have to be caught up within
+the hold, after a minute's latency, for the row to go on.
+Grid and trials: k x H = 4 trials. Selection: the highest dev event-clustered t of net per-event return.
+DSR: this study's per-period Sharpe is that of the daily sleeve series (UTC days, 0 on days with no trade; 365 a
+year), stored as sr_per_period on its trial rows; family rows that store none use their annualised Sharpe over the
+root of fixed.deflation_annualisation (365 for both, daily crypto series).
+Develop bar (all, else FAIL): net per event > 0 with event-clustered t >= 2.0 and date-clustered t >= 2.0; lag minus
+control > 0 with t >= 2.0; >= 300 events; sleeve return minus the mean 13-week T-bill >= +3%/yr (row 27's intraday
+bar); DSR >= registry.DEFAULT_PROMOTION min_dsr with the family.
+Holdout bar (forward, fixed now; one look on or after fixed.look_after, HOLDOUT_REVIEW required, earlier only with
+--force as early_look, which fails): net per event > 0, event-clustered t >= 2.0; lag minus control t >= 1.5; >= 100
+events; sleeve return >= T-bill + 3%/yr; max drawdown better than -20%.
+Worth trading only at >= T-bill + 3%/yr on sleeve capital: an intraday taker rule has to clear more than the daily
+rules' 2%.
+Secondary, not trials: entry at t (zero latency, an upper bound) and t + 3; the hedged form (short BTC at beta);
+per-coin and per-year tables; OKX vs Binance 1-minute prices over the holdout."""
+
+[fixed]
+family = "crypto_intraday"
+deflation_family = ["crypto-intraday-momentum", "cross-venue-dislocation"]
+deflation_annualisation = {"crypto-intraday-momentum" = 365, "cross-venue-dislocation" = 365}
+event_clock = "every minute end"
+move_minutes = 5
+sigma_window_minutes = 1440
+beta_window_days = 30
+min_beta_pairs = 4000
+min_residual_bps = 28
+entry_latency_minutes = 1
+cost_bps = 7
+cost_stress = 2.0
+cost_first_stop_multiple = 2.0
+funding_stress = "backtest.FUNDING_STRESS"
+min_excess_over_cash = 0.03
+develop_t = 2.0
+holdout_t = 2.0
+control_t_develop = 2.0
+control_t_holdout = 1.5
+min_dev_events = 300
+min_holdout_events = 100
+holdout_max_dd = -0.20
+look_after = "2027-05-17"
+
+[grid]
+k = [3.0, 4.0]
+hold_minutes = [15, 60]
+
+# Amendment 2026-11-23 (#3462): readings of the rules above where they are silent, fixed before the study module
+# ran and before any 1-minute bar was downloaded for it. No rule, window, cost, grid or bar changes.
+# - Minute join: a bar is labelled by its start, so the bar starting 12:04 is the close "at 12:05".
+# - Sigma: the sample standard deviation (ddof 1) of the 288 non-overlapping 5-minute returns whose windows end at
+#   t - 5, t - 10, ..., t - 1440 (anchored on the event minute, not the clock). A missing BTC bar anywhere in those
+#   24 hours (closes t - 1445 .. t - 5) gives no event at t.
+# - Beta: the OLS slope (with intercept) on the same anchoring over 30 days, returns ending t - 5 .. t - 43200 (8,640
+#   pairs when complete); a pair counts only when the coin and BTC both have both bars; under 4,000 pairs the coin is
+#   skipped for that event. Computed only at event minutes.
+# - Events are gated on BTC alone: the next event minute t' satisfies t' >= t + 1 + H, so an event with no lagging
+#   coin still starts its hold. The minimums count only events with a lagging coin; the others are reported.
+# - Eligibility uses only bars at or before entry: t - 5, t, t + 1 and enough beta pairs. Nothing after t + 1 drops a
+#   coin. A coin with no bar at t + 1 + H exits at its first close after that; if its series never prints again (within
+#   the data the pass reads), at the last close of its series. Lag and control alike. A series ended by the 60-minute
+#   rule takes no new event but finishes an open trade this way. These late and final exits are listed separately
+#   (coin, event time, minutes from t + 1 + H to the exit bar or "never", the trade's return) with their count and
+#   mean return; when any is in a lagging set, lag minus control is also reported, as a secondary line, with every
+#   late or final trade (lag and control) left out.
+# - Amendment 2026-11-23, after the download and before any develop run (no trial, no return read): a bar with zero
+#   volume is no bar. Found at the fetch: the archive keeps printing flat zero-volume bars for a delisted symbol
+#   (FTMUSDT at 0.7702 from 2025-01-06 on, FTTUSDT in 2022-12), which would read as a coin standing still after every
+#   BTC shock. Dropped when a file is parsed, for BTC and every coin, so the gap, eligibility and exit rules above
+#   apply to traded minutes only.
+# - Gaps: minutes where BTC also has no bar neither count toward a coin's 60-minute gap nor break it; minutes before
+#   a coin's first bar are no gap.
+# - Late exits do not move the event gating, so a late coin can still be open at the next event. The daily sleeve
+#   books each lagging coin-trade's net / (lagging coins in its event) on its own exit's UTC date.
+# - Renamed or delisted symbols: the toml's symbol as the archive names it (<COIN>USDT, SHIB as 1000SHIBUSDT, no
+#   scaling: only log returns are read). When it stops the series ends; no successor (LUNA2, POL, S) is spliced.
+# - Lag minus control: per event, the equal-weight mean net of the lagging coins minus that of the other eligible
+#   coins, both traded in r_btc's direction with the same entry, exit, costs and funding. An event with no control
+#   coin counts for net per event, not for lag minus control (count reported).
+# - Per-event net: the equal-weight mean over the lagging coins of side x (exit / entry - 1), less 28 bp, less
+#   stressed funding. The cost-first stop's mean gross per trade is the mean over lagging coin-trades before costs and
+#   funding. A residual is compared with 28 bp after rounding to 1e-9 bp; closes are held as float32
+#   (about 7 significant digits), so a residual within about 0.01 bp of 28 bp can fall on either side.
+# - Funding: archive prints are stamped a few milliseconds after settlement; stamps are floored to the minute, so a
+#   print at the entry minute is not charged and one at the exit minute is. Only monthly funding files are read and
+#   only for months before the window's last month (that month's file would hold prints after the window), so holds
+#   in the last month pay no funding; the report counts them.
+# - Clusters: event-clustered t is the t of the per-event nets; date-clustered t sums them per UTC entry date first.
+# - Windows: events at minute ends from the window's first day 00:00 to its last day 23:59 whose scheduled exit is
+#   inside the data read. Bars are read from 2021-12-01 (holdout: 31 days before its start); nothing after the
+#   window's last day 23:59 UTC is requested. A coin with no bar from its scheduled exit to the end of the data read
+#   takes the final exit at its last close.
+# - DSR: the selected rule's daily sleeve series against own rows' sr_per_period and the family rows' (their
+#   annualised Sharpe over the root of fixed.deflation_annualisation when they store none; None still counts in N),
+#   with the own trials' variance as floor (as perp-crowding-funding-oi and crypto-intraday-momentum do).
+# - Hedged secondary: short BTC at beta per lagging coin; the BTC leg (|beta| of the notional) pays 28 bp a round trip
+#   and stressed funding too.

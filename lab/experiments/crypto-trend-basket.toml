@@ -1,0 +1,18 @@
+hypothesis = "Per-coin trend following across ~30 Alpaca coins (hold each coin's inverse-vol share only while it is above its own SMA, weekly/biweekly rebalance with a hysteresis band) delivers BTC-like returns with far smaller drawdowns and positive alpha after 30-40 bp/side costs."
+strategy = "crypto_trend_basket"
+universe = ["AAVE/USD", "ADA/USD", "ARB/USD", "AVAX/USD", "BAT/USD", "BCH/USD", "BONK/USD", "BTC/USD", "CRV/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "FIL/USD", "GRT/USD", "HYPE/USD", "LDO/USD", "LINK/USD", "LTC/USD", "ONDO/USD", "PEPE/USD", "POL/USD", "RENDER/USD", "SHIB/USD", "SKY/USD", "SOL/USD", "SUSHI/USD", "TRUMP/USD", "UNI/USD", "WIF/USD", "XRP/USD", "XTZ/USD", "YFI/USD"]
+benchmark = "BTC/USD"
+dev = ["2019-10-01", "2022-12-31"]
+holdout = ["2023-01-01"]
+cost_bps = 30
+stress_cost_bps = 40
+notes = "Universe = Alpaca-tradable USD coins as of Sept 2026 (PAXG excluded: tokenized gold, not a crypto risk asset). Binance USDT daily history; dev starts once 9 coins have data. Survivorship caveat: coins delisted before 2026 (LUNA, FTT, ...) are absent, which flatters dev results."
+[fixed]
+vol_window = 30
+min_history = 90
+[grid]
+window = [50, 100, 200]
+band = [0.0, 0.05]
+rebalance = [7, 14]
+[promotion]
+max_holdout_dd = -0.45

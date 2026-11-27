@@ -1,0 +1,93 @@
+{
+ "experiment": "sector-residual-momentum",
+ "hypothesis": "Momentum measured on returns net of the market factor is cleaner than raw momentum, because raw winners are partly high-beta bets that crash in reversals (Blitz, Huij & Martens 2011 'Residual momentum', Journal of Empirical Finance 18(3); Blitz, Hanauer & Vidojevic 2020 'The idiosyncratic momentum anomaly', International Review of Economics & Finance), so holding long-only, equal-weight, the top k (3 or 4) of the nine SPDR sectors ranked by their volatility-scaled 12-1 month residual return against SPY, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY.",
+ "strategy": "sector_residual_momentum",
+ "universe": [
+  "SPY",
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2002-01-02",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T22:56:49+00:00",
+ "trials": 36,
+ "selected": {
+  "market": "SPY",
+  "regression": 756,
+  "lookback": 252,
+  "skip": 21,
+  "rebalance": 21,
+  "top": 4
+ },
+ "dev_stats": {
+  "start": "2002-01-02",
+  "end": "2026-10-22",
+  "days": 6242,
+  "cagr": 0.098698,
+  "vol": 0.187384,
+  "sharpe": 0.596294,
+  "sortino": 0.747425,
+  "max_dd": -0.550491,
+  "t_stat": 3.427659,
+  "psr": 0.998405,
+  "hit_rate": 0.545658,
+  "sr_per_period": 0.037563,
+  "calmar": 0.179291,
+  "turnover_per_year": 4.622557,
+  "cost_drag_per_year": 0.003698,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.115315,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.377,
+ "dev_benchmark": {
+  "start": "2002-01-02",
+  "end": "2026-10-22",
+  "days": 6242,
+  "cagr": 0.099361,
+  "vol": 0.188941,
+  "sharpe": 0.595956,
+  "sortino": 0.74578,
+  "max_dd": -0.551895,
+  "t_stat": 3.444761,
+  "psr": 0.99846,
+  "hit_rate": 0.549912,
+  "sr_per_period": 0.037542,
+  "calmar": 0.180036
+ },
+ "grid_sharpes": [
+  0.596,
+  0.585
+ ],
+ "deflation": {
+  "trial_family": [
+   "sector-momentum",
+   "sector-rs-ls",
+   "sector-52w-high-rotation"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 36,
+  "n_trials": 36,
+  "var_floor": 2.464020000000009e-07
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "experiment": "spy-vol-regime",
+ "hypothesis": "The options market's volatility regime sizes S&P 500 exposure: an inverted VIX term structure at the short end (VIX9D above VIX) or the one-to-three-month slope (VIX above VIX3M) marks stress with poor risk-adjusted equity returns (Johnson 2017, 'Risk Premia and the VIX Term Structure', JFQA; Simon & Campasano 2014, JOD), a positive variance risk premium (VIX squared above realized variance) predicts higher index returns (Bollerslev, Tauchen & Zhou 2009, RFS), and an extreme SKEW reflects bid-up crash insurance (Bollen & Whaley 2004, JF), so a SPY weight that rises with the share of these signals in their risk-on state, decided on the close and traded at the next open, beats buy-and-hold SPY risk-adjusted, with positive alpha, after stressed costs.",
+ "strategy": "vol_regime",
+ "universe": [
+  "SPY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2011-02-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 2,
+ "stress_cost_bps": 5,
+ "developed_at": "2026-11-13T13:10:21+00:00",
+ "trials": 38,
+ "selected": {
+  "asset": "SPY",
+  "vix": "cboe:VIX",
+  "vix9d": "cboe:VIX9D",
+  "vix3m": "cboe:VIX3M",
+  "skew": "cboe:SKEW",
+  "rv_window": 21,
+  "skew_window": 252,
+  "skew_q": 0.9,
+  "components": "all",
+  "floor": 0.5,
+  "smooth": 5
+ },
+ "dev_stats": {
+  "start": "2011-02-01",
+  "end": "2017-12-29",
+  "days": 1741,
+  "cagr": 0.120412,
+  "vol": 0.126623,
+  "sharpe": 0.961518,
+  "sortino": 1.23521,
+  "max_dd": -0.16414,
+  "t_stat": 2.821283,
+  "psr": 0.993574,
+  "hit_rate": 0.551784,
+  "sr_per_period": 0.06057,
+  "calmar": 0.733596,
+  "turnover_per_year": 4.366456,
+  "cost_drag_per_year": 0.002183,
+  "avg_long": 0.926862,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.123581,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.926862
+ },
+ "dev_dsr": 0.6803,
+ "dev_benchmark": {
+  "start": "2011-02-01",
+  "end": "2017-12-29",
+  "days": 1741,
+  "cagr": 0.134588,
+  "vol": 0.141489,
+  "sharpe": 0.963536,
+  "sortino": 1.216523,
+  "max_dd": -0.186055,
+  "t_stat": 2.85841,
+  "psr": 0.9936,
+  "hit_rate": 0.551903,
+  "sr_per_period": 0.060697,
+  "calmar": 0.723378
+ },
+ "grid_sharpes": [
+  0.962,
+  0.957,
+  0.948,
+  0.941,
+  0.932,
+  0.912,
+  0.894,
+  0.878
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.002088,
+  "rf_days": 1741,
+  "sharpe": 0.945052,
+  "t_stat": 2.773522,
+  "alpha_ann": 0.000338,
+  "beta": 0.888876,
+  "alpha_t": 0.070901
+ },
+ "deflation": {
+  "trial_family": [
+   "spy-putwrite-vrp",
+   "options-strategy-indices",
+   "options-sentiment-timing",
+   "vix-term-regime-ls",
+   "vol-carry",
+   "spy-vrp-timing"
+  ],
+  "experiment_trials": 8,
+  "family_trials": 38,
+  "n_trials": 38,
+  "var_floor": 3.6578357142857136e-06
+ }
+}

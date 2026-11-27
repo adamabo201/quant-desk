@@ -1,0 +1,18 @@
+hypothesis = "Short-term reversal (Lehmann 1990; Jegadeesh 1990): among liquid US large caps, last week's (or month's) losers beat its winners over the next week because liquidity providers are paid for absorbing order flow; a weekly long-losers / short-winners book survives hard-stressed costs (15 bp/side) and 3%/yr borrow."
+strategy = "st_reversal_ls"
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 5
+stress_cost_bps = 15
+live = false
+notes = "Same universe as stock-momentum-ls; its survivorship bias (dev losers were known survivors) flatters reversal in dev. Weekly rebalance at the next open, dollar neutral, gross <= 1. Costs stressed hard because weekly turnover is roughly 50-100x a year."
+[fixed]
+rebalance = 5
+min_history = 252
+max_gross = 1.0
+[grid]
+lookback = [5, 21]
+quantile = [0.1, 0.2]

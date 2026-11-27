@@ -1,0 +1,721 @@
+{
+ "_recorded": "GET /trade-api/v2/events?status=open&with_nested_markets=true&limit=200 on 2026-11-14 ~13:50 UTC, a subset of the 109 pages; rule text and settlement sources dropped, markets cut to the 6 most traded per event",
+ "events": [
+  {
+   "event_ticker": "KXNCAAFGAME-26NOV14TEXLSU",
+   "series_ticker": "KXNCAAFGAME",
+   "title": "Texas vs LSU",
+   "sub_title": "TEX vs LSU (Nov 14)",
+   "category": "Sports",
+   "markets": [
+    {
+     "ticker": "KXNCAAFGAME-26NOV14TEXLSU-TEX",
+     "event_ticker": "KXNCAAFGAME-26NOV14TEXLSU",
+     "status": "active",
+     "yes_bid_dollars": "0.3500",
+     "yes_ask_dollars": "0.3600",
+     "volume_24h_fp": "511215.83",
+     "open_interest_fp": "1152107.73",
+     "close_time": "2026-11-16T20:00:00Z",
+     "yes_sub_title": "Texas",
+     "title": "Texas wins"
+    },
+    {
+     "ticker": "KXNCAAFGAME-26NOV14TEXLSU-LSU",
+     "event_ticker": "KXNCAAFGAME-26NOV14TEXLSU",
+     "status": "active",
+     "yes_bid_dollars": "0.6400",
+     "yes_ask_dollars": "0.6500",
+     "volume_24h_fp": "93158.71",
+     "open_interest_fp": "164405.77",
+     "close_time": "2026-11-16T20:00:00Z",
+     "yes_sub_title": "LSU",
+     "title": "LSU wins"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXNCAAFGAME-26NOV14WAKESMU",
+   "series_ticker": "KXNCAAFGAME",
+   "title": "Wake Forest vs SMU",
+   "sub_title": "WAKE vs SMU (Nov 14)",
+   "category": "Sports",
+   "markets": [
+    {
+     "ticker": "KXNCAAFGAME-26NOV14WAKESMU-SMU",
+     "event_ticker": "KXNCAAFGAME-26NOV14WAKESMU",
+     "status": "active",
+     "yes_bid_dollars": "0.5200",
+     "yes_ask_dollars": "0.5300",
+     "volume_24h_fp": "364152.11",
+     "open_interest_fp": "405746.63",
+     "close_time": "2026-11-16T20:00:00Z",
+     "yes_sub_title": "SMU",
+     "title": "SMU wins"
+    },
+    {
+     "ticker": "KXNCAAFGAME-26NOV14WAKESMU-WAKE",
+     "event_ticker": "KXNCAAFGAME-26NOV14WAKESMU",
+     "status": "active",
+     "yes_bid_dollars": "0.4800",
+     "yes_ask_dollars": "0.4900",
+     "volume_24h_fp": "332351.67",
+     "open_interest_fp": "426557.59",
+     "close_time": "2026-11-16T20:00:00Z",
+     "yes_sub_title": "Wake Forest",
+     "title": "Wake Forest wins"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXNCAAFGAME-26NOV14USCIND",
+   "series_ticker": "KXNCAAFGAME",
+   "title": "USC vs Indiana",
+   "sub_title": "USC vs IND (Nov 14)",
+   "category": "Sports",
+   "markets": [
+    {
+     "ticker": "KXNCAAFGAME-26NOV14USCIND-USC",
+     "event_ticker": "KXNCAAFGAME-26NOV14USCIND",
+     "status": "active",
+     "yes_bid_dollars": "0.2500",
+     "yes_ask_dollars": "0.2600",
+     "volume_24h_fp": "356677.70",
+     "open_interest_fp": "699532.24",
+     "close_time": "2026-11-16T20:00:00Z",
+     "yes_sub_title": "USC",
+     "title": "USC wins"
+    },
+    {
+     "ticker": "KXNCAAFGAME-26NOV14USCIND-IND",
+     "event_ticker": "KXNCAAFGAME-26NOV14USCIND",
+     "status": "active",
+     "yes_bid_dollars": "0.7400",
+     "yes_ask_dollars": "0.7500",
+     "volume_24h_fp": "34173.45",
+     "open_interest_fp": "74844.23",
+     "close_time": "2026-11-16T20:00:00Z",
+     "yes_sub_title": "Indiana",
+     "title": "Indiana wins"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXFEDDECISION-26DEC",
+   "series_ticker": "KXFEDDECISION",
+   "title": "Fed decision in Dec 2026?",
+   "sub_title": "On Dec 9, 2026",
+   "category": "Economics",
+   "markets": [
+    {
+     "ticker": "KXFEDDECISION-26DEC-H26",
+     "event_ticker": "KXFEDDECISION-26DEC",
+     "status": "active",
+     "yes_bid_dollars": "0.1000",
+     "yes_ask_dollars": "0.1100",
+     "volume_24h_fp": "1150389.87",
+     "open_interest_fp": "2333976.25",
+     "close_time": "2026-12-09T18:59:00Z",
+     "yes_sub_title": "Hike >25bps",
+     "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting?"
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-H0",
+     "event_ticker": "KXFEDDECISION-26DEC",
+     "status": "active",
+     "yes_bid_dollars": "0.0300",
+     "yes_ask_dollars": "0.0400",
+     "volume_24h_fp": "315403.45",
+     "open_interest_fp": "2526994.89",
+     "close_time": "2026-12-09T18:59:00Z",
+     "yes_sub_title": "Fed maintains rate",
+     "title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?"
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-H25",
+     "event_ticker": "KXFEDDECISION-26DEC",
+     "status": "active",
+     "yes_bid_dollars": "0.8800",
+     "yes_ask_dollars": "0.8900",
+     "volume_24h_fp": "179904.38",
+     "open_interest_fp": "1907598.98",
+     "close_time": "2026-12-09T18:59:00Z",
+     "yes_sub_title": "Hike 25bps",
+     "title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?"
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-C25",
+     "event_ticker": "KXFEDDECISION-26DEC",
+     "status": "active",
+     "yes_bid_dollars": "0.0000",
+     "yes_ask_dollars": "0.0100",
+     "volume_24h_fp": "138801.74",
+     "open_interest_fp": "855452.58",
+     "close_time": "2026-12-09T18:59:00Z",
+     "yes_sub_title": "Cut 25bps",
+     "title": "Will the Federal Reserve Cut rates by 25bps at their December 2026 meeting?"
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-C26",
+     "event_ticker": "KXFEDDECISION-26DEC",
+     "status": "active",
+     "yes_bid_dollars": "0.0000",
+     "yes_ask_dollars": "0.0100",
+     "volume_24h_fp": "19264.01",
+     "open_interest_fp": "342391.23",
+     "close_time": "2026-12-09T18:59:00Z",
+     "yes_sub_title": "Cut >25bps",
+     "title": "Will the Federal Reserve Cut rates by >25bps at their December 2026 meeting?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXAAAGASW-26NOV16",
+   "series_ticker": "KXAAAGASW",
+   "title": "US gas prices this week",
+   "sub_title": "On Nov 16, 2026",
+   "category": "Economics",
+   "markets": [
+    {
+     "ticker": "KXAAAGASW-26NOV16-3.8200",
+     "event_ticker": "KXAAAGASW-26NOV16",
+     "status": "active",
+     "yes_bid_dollars": "0.0400",
+     "yes_ask_dollars": "0.0600",
+     "volume_24h_fp": "109424.52",
+     "open_interest_fp": "62871.56",
+     "close_time": "2026-11-16T04:59:00Z",
+     "yes_sub_title": "Above 3.8200",
+     "title": "Will average **gas prices** be above $3.8200?"
+    },
+    {
+     "ticker": "KXAAAGASW-26NOV16-3.8000",
+     "event_ticker": "KXAAAGASW-26NOV16",
+     "status": "active",
+     "yes_bid_dollars": "0.9800",
+     "yes_ask_dollars": "0.9900",
+     "volume_24h_fp": "62421.19",
+     "open_interest_fp": "49068.40",
+     "close_time": "2026-11-16T04:59:00Z",
+     "yes_sub_title": "Above 3.8000",
+     "title": "Will average **gas prices** be above $3.8000?"
+    },
+    {
+     "ticker": "KXAAAGASW-26NOV16-3.8100",
+     "event_ticker": "KXAAAGASW-26NOV16",
+     "status": "active",
+     "yes_bid_dollars": "0.8600",
+     "yes_ask_dollars": "0.8800",
+     "volume_24h_fp": "50088.81",
+     "open_interest_fp": "22105.58",
+     "close_time": "2026-11-16T04:59:00Z",
+     "yes_sub_title": "Above 3.8100",
+     "title": "Will average **gas prices** be above $3.8100?"
+    },
+    {
+     "ticker": "KXAAAGASW-26NOV16-3.8400",
+     "event_ticker": "KXAAAGASW-26NOV16",
+     "status": "active",
+     "yes_bid_dollars": "0.0100",
+     "yes_ask_dollars": "0.0200",
+     "volume_24h_fp": "31712.29",
+     "open_interest_fp": "62974.54",
+     "close_time": "2026-11-16T04:59:00Z",
+     "yes_sub_title": "Above 3.8400",
+     "title": "Will average **gas prices** be above $3.8400?"
+    },
+    {
+     "ticker": "KXAAAGASW-26NOV16-3.7900",
+     "event_ticker": "KXAAAGASW-26NOV16",
+     "status": "active",
+     "yes_bid_dollars": "0.9800",
+     "yes_ask_dollars": "1.0000",
+     "volume_24h_fp": "30305.26",
+     "open_interest_fp": "28749.92",
+     "close_time": "2026-11-16T04:59:00Z",
+     "yes_sub_title": "Above 3.7900",
+     "title": "Will average **gas prices** be above $3.7900?"
+    },
+    {
+     "ticker": "KXAAAGASW-26NOV16-3.7800",
+     "event_ticker": "KXAAAGASW-26NOV16",
+     "status": "active",
+     "yes_bid_dollars": "0.9800",
+     "yes_ask_dollars": "1.0000",
+     "volume_24h_fp": "7225.65",
+     "open_interest_fp": "40142.07",
+     "close_time": "2026-11-16T04:59:00Z",
+     "yes_sub_title": "Above 3.7800",
+     "title": "Will average **gas prices** be above $3.7800?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+   "series_ticker": "KXTRUMPADMINLEAVE",
+   "title": "Who will leave their role in the Trump administration in 2026?",
+   "sub_title": "before 2027",
+   "category": "Politics",
+   "markets": [
+    {
+     "ticker": "KXTRUMPADMINLEAVE-26DEC31-HLUT",
+     "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.5000",
+     "yes_ask_dollars": "0.5200",
+     "volume_24h_fp": "225710.54",
+     "open_interest_fp": "411023.59",
+     "close_time": "2027-01-01T14:59:00Z",
+     "yes_sub_title": "Howard Lutnick",
+     "title": "Will Howard Lutnick leaves Secretary of Commerce in before 2027?"
+    },
+    {
+     "ticker": "KXTRUMPADMINLEAVE-26DEC31-KHAS",
+     "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.3500",
+     "yes_ask_dollars": "0.3700",
+     "volume_24h_fp": "83460.18",
+     "open_interest_fp": "43244.78",
+     "close_time": "2027-01-01T14:59:00Z",
+     "yes_sub_title": "Kevin Hassett",
+     "title": "Will Kevin Hassett leaves Director of the National Economic Council in before 2027?"
+    },
+    {
+     "ticker": "KXTRUMPADMINLEAVE-26DEC31-SDUF",
+     "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.2100",
+     "yes_ask_dollars": "0.2300",
+     "volume_24h_fp": "47343.48",
+     "open_interest_fp": "44310.03",
+     "close_time": "2027-01-01T14:59:00Z",
+     "yes_sub_title": "Sean Duffy",
+     "title": "Will Sean Duffy leaves Secretary of Transportation in before 2027?"
+    },
+    {
+     "ticker": "KXTRUMPADMINLEAVE-26DEC31-PHEG",
+     "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.1600",
+     "yes_ask_dollars": "0.1800",
+     "volume_24h_fp": "17428.81",
+     "open_interest_fp": "841763.57",
+     "close_time": "2027-01-01T14:59:00Z",
+     "yes_sub_title": "Pete Hegseth",
+     "title": "Will Pete Hegseth leaves Secretary of Defense in before 2027?"
+    },
+    {
+     "ticker": "KXTRUMPADMINLEAVE-26DEC31-MRUB",
+     "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.0950",
+     "yes_ask_dollars": "0.1000",
+     "volume_24h_fp": "12582.27",
+     "open_interest_fp": "290844.52",
+     "close_time": "2027-01-01T14:59:00Z",
+     "yes_sub_title": "Marco Rubio",
+     "title": "Will Marco Rubio leaves Secretary of State in before 2027?"
+    },
+    {
+     "ticker": "KXTRUMPADMINLEAVE-26DEC31-SBES",
+     "event_ticker": "KXTRUMPADMINLEAVE-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.0910",
+     "yes_ask_dollars": "0.1100",
+     "volume_24h_fp": "11420.61",
+     "open_interest_fp": "66100.49",
+     "close_time": "2027-01-01T14:59:00Z",
+     "yes_sub_title": "Scott Bessent",
+     "title": "Will Scott Bessent leaves Secretary of the Treasury in before 2027?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+   "series_ticker": "KXGROUNDSTOPCAUSE",
+   "title": "What caused the FAA's nationwide ground stop?",
+   "sub_title": "Before Dec 1, 2026",
+   "category": "Politics",
+   "markets": [
+    {
+     "ticker": "KXGROUNDSTOPCAUSE-26DEC01-SMRT",
+     "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+     "status": "active",
+     "yes_bid_dollars": "0.1300",
+     "yes_ask_dollars": "0.1500",
+     "volume_24h_fp": "102609.20",
+     "open_interest_fp": "52763.38",
+     "close_time": "2026-12-01T04:59:00Z",
+     "yes_sub_title": "SMART system",
+     "title": "Will it be confirmed that a problem with the FAA's SMART air traffic management system caused the FAA's nationwide ground stop on Nov 13?"
+    },
+    {
+     "ticker": "KXGROUNDSTOPCAUSE-26DEC01-ANYC",
+     "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+     "status": "active",
+     "yes_bid_dollars": "0.9600",
+     "yes_ask_dollars": "0.9800",
+     "volume_24h_fp": "79782.47",
+     "open_interest_fp": "54393.49",
+     "close_time": "2026-12-01T04:59:00Z",
+     "yes_sub_title": "Specific cause confirmed",
+     "title": "Will it be confirmed that a specific identified malfunction, error, damage or other event caused the FAA's nationwide ground stop on Nov 13?"
+    },
+    {
+     "ticker": "KXGROUNDSTOPCAUSE-26DEC01-UPGR",
+     "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+     "status": "active",
+     "yes_bid_dollars": "0.8700",
+     "yes_ask_dollars": "0.8800",
+     "volume_24h_fp": "79258.94",
+     "open_interest_fp": "26240.32",
+     "close_time": "2026-12-01T04:59:00Z",
+     "yes_sub_title": "Maintenance/upgrade",
+     "title": "Will it be confirmed that maintenance, an upgrade or another planned change to an FAA or contractor system caused the FAA's nationwide ground stop on Nov 13?"
+    },
+    {
+     "ticker": "KXGROUNDSTOPCAUSE-26DEC01-SOFT",
+     "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+     "status": "active",
+     "yes_bid_dollars": "0.6900",
+     "yes_ask_dollars": "0.7200",
+     "volume_24h_fp": "57458.14",
+     "open_interest_fp": "19649.98",
+     "close_time": "2026-12-01T04:59:00Z",
+     "yes_sub_title": "Software/config error",
+     "title": "Will it be confirmed that a software or configuration error caused the FAA's nationwide ground stop on Nov 13?"
+    },
+    {
+     "ticker": "KXGROUNDSTOPCAUSE-26DEC01-LHX",
+     "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+     "status": "active",
+     "yes_bid_dollars": "0.6600",
+     "yes_ask_dollars": "0.6900",
+     "volume_24h_fp": "56391.86",
+     "open_interest_fp": "21688.03",
+     "close_time": "2026-12-01T04:59:00Z",
+     "yes_sub_title": "L3Harris",
+     "title": "Will it be confirmed that a failure in a network or system run by L3Harris caused the FAA's nationwide ground stop on Nov 13?"
+    },
+    {
+     "ticker": "KXGROUNDSTOPCAUSE-26DEC01-VEND",
+     "event_ticker": "KXGROUNDSTOPCAUSE-26DEC01",
+     "status": "active",
+     "yes_bid_dollars": "0.8600",
+     "yes_ask_dollars": "0.8700",
+     "volume_24h_fp": "53339.44",
+     "open_interest_fp": "13292.61",
+     "close_time": "2026-12-01T04:59:00Z",
+     "yes_sub_title": "Contractor failure",
+     "title": "Will it be confirmed that a failure at a telecommunications carrier or other FAA contractor caused the FAA's nationwide ground stop on Nov 13?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXBTC50VS100-BTC-26DEC31",
+   "series_ticker": "KXBTC50VS100",
+   "title": "Will BTC hit $50,000 before $100,000?",
+   "sub_title": "Before Dec 31, 2026 at 11:59 PM ET",
+   "category": "Crypto",
+   "markets": [
+    {
+     "ticker": "KXBTC50VS100-BTC-26DEC31",
+     "event_ticker": "KXBTC50VS100-BTC-26DEC31",
+     "status": "active",
+     "yes_bid_dollars": "0.1600",
+     "yes_ask_dollars": "0.1800",
+     "volume_24h_fp": "142915.91",
+     "open_interest_fp": "1620528.75",
+     "close_time": "2027-01-01T04:59:00Z",
+     "yes_sub_title": "50,000 first",
+     "title": "Will BTC hit $50,000 before $100,000 by Dec 31, 2026?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXGTEMP-26",
+   "series_ticker": "KXGTEMP",
+   "title": "Will 2026 be the hottest year ever?",
+   "sub_title": "In 2026",
+   "category": "Climate and Weather",
+   "markets": [
+    {
+     "ticker": "KXGTEMP-26-P0",
+     "event_ticker": "KXGTEMP-26",
+     "status": "active",
+     "yes_bid_dollars": "0.9040",
+     "yes_ask_dollars": "0.9070",
+     "volume_24h_fp": "16905.07",
+     "open_interest_fp": "134158.27",
+     "close_time": "2027-01-01T04:59:00Z",
+     "yes_sub_title": "Hottest",
+     "title": "Will 2026 be the hottest year on record?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXFEATURE-26GTA6",
+   "series_ticker": "KXFEATURE",
+   "title": "Grand Theft Auto VI: The Album · Features",
+   "sub_title": "Grand Theft Auto VI: The Album",
+   "category": "Entertainment",
+   "markets": [
+    {
+     "ticker": "KXFEATURE-26GTA6-BAD",
+     "event_ticker": "KXFEATURE-26GTA6",
+     "status": "active",
+     "yes_bid_dollars": "0.0900",
+     "yes_ask_dollars": "0.1100",
+     "volume_24h_fp": "119035.00",
+     "open_interest_fp": "165407.24",
+     "close_time": "2026-12-31T04:59:00Z",
+     "yes_sub_title": "Bad Bunny",
+     "title": "Will Bad Bunny be featured on Grand Theft Auto VI: The Album?"
+    },
+    {
+     "ticker": "KXFEATURE-26GTA6-PIN",
+     "event_ticker": "KXFEATURE-26GTA6",
+     "status": "active",
+     "yes_bid_dollars": "0.9900",
+     "yes_ask_dollars": "1.0000",
+     "volume_24h_fp": "10783.59",
+     "open_interest_fp": "18326.35",
+     "close_time": "2026-12-31T04:59:00Z",
+     "yes_sub_title": "PinkPantheress",
+     "title": "Will PinkPantheress be featured on Grand Theft Auto VI: The Album?"
+    },
+    {
+     "ticker": "KXFEATURE-26GTA6-21S",
+     "event_ticker": "KXFEATURE-26GTA6",
+     "status": "active",
+     "yes_bid_dollars": "0.0200",
+     "yes_ask_dollars": "0.0300",
+     "volume_24h_fp": "9242.13",
+     "open_interest_fp": "23831.82",
+     "close_time": "2026-12-31T04:59:00Z",
+     "yes_sub_title": "21 Savage",
+     "title": "Will 21 Savage be featured on Grand Theft Auto VI: The Album?"
+    },
+    {
+     "ticker": "KXFEATURE-26GTA6-DUA",
+     "event_ticker": "KXFEATURE-26GTA6",
+     "status": "active",
+     "yes_bid_dollars": "0.8900",
+     "yes_ask_dollars": "0.9100",
+     "volume_24h_fp": "9162.84",
+     "open_interest_fp": "22057.33",
+     "close_time": "2026-12-31T04:59:00Z",
+     "yes_sub_title": "Dua Lipa",
+     "title": "Will Dua Lipa be featured on Grand Theft Auto VI: The Album?"
+    },
+    {
+     "ticker": "KXFEATURE-26GTA6-LAN",
+     "event_ticker": "KXFEATURE-26GTA6",
+     "status": "active",
+     "yes_bid_dollars": "0.9500",
+     "yes_ask_dollars": "0.9600",
+     "volume_24h_fp": "7602.05",
+     "open_interest_fp": "21931.37",
+     "close_time": "2026-12-31T04:59:00Z",
+     "yes_sub_title": "Lana Del Rey",
+     "title": "Will Lana Del Rey be featured on Grand Theft Auto VI: The Album?"
+    },
+    {
+     "ticker": "KXFEATURE-26GTA6-KAL",
+     "event_ticker": "KXFEATURE-26GTA6",
+     "status": "active",
+     "yes_bid_dollars": "0.9400",
+     "yes_ask_dollars": "0.9500",
+     "volume_24h_fp": "7567.22",
+     "open_interest_fp": "18973.16",
+     "close_time": "2026-12-31T04:59:00Z",
+     "yes_sub_title": "Kali Uchis",
+     "title": "Will Kali Uchis be featured on Grand Theft Auto VI: The Album?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+   "series_ticker": "KXNFLRECYDS",
+   "title": "Pittsburgh vs Cincinnati: Receiving Yards",
+   "sub_title": "PIT vs CIN (Nov 15)",
+   "category": "Sports",
+   "markets": [
+    {
+     "ticker": "KXNFLRECYDS-26NOV15PITCIN-PITDMETCALF4-50",
+     "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+     "status": "active",
+     "yes_bid_dollars": "0.5500",
+     "yes_ask_dollars": "0.5600",
+     "volume_24h_fp": "7538.75",
+     "open_interest_fp": "7536.62",
+     "close_time": "2026-11-18T01:20:00Z",
+     "yes_sub_title": "DK Metcalf: 50+",
+     "title": "DK Metcalf: 50+ receiving yards"
+    },
+    {
+     "ticker": "KXNFLRECYDS-26NOV15PITCIN-PITJWARREN30-25",
+     "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+     "status": "active",
+     "yes_bid_dollars": "0.5100",
+     "yes_ask_dollars": "0.5200",
+     "volume_24h_fp": "2334.75",
+     "open_interest_fp": "2332.19",
+     "close_time": "2026-11-18T01:20:00Z",
+     "yes_sub_title": "Jaylen Warren: 25+",
+     "title": "Jaylen Warren: 25+ receiving yards"
+    },
+    {
+     "ticker": "KXNFLRECYDS-26NOV15PITCIN-PITGBERNARD17-50",
+     "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+     "status": "active",
+     "yes_bid_dollars": "0.5200",
+     "yes_ask_dollars": "0.5300",
+     "volume_24h_fp": "1604.78",
+     "open_interest_fp": "2316.78",
+     "close_time": "2026-11-18T01:20:00Z",
+     "yes_sub_title": "Germie Bernard: 50+",
+     "title": "Germie Bernard: 50+ receiving yards"
+    },
+    {
+     "ticker": "KXNFLRECYDS-26NOV15PITCIN-CINCBROWN30-25",
+     "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+     "status": "active",
+     "yes_bid_dollars": "0.4600",
+     "yes_ask_dollars": "0.4900",
+     "volume_24h_fp": "1230.15",
+     "open_interest_fp": "1230.15",
+     "close_time": "2026-11-18T01:20:00Z",
+     "yes_sub_title": "Chase Brown: 25+",
+     "title": "Chase Brown: 25+ receiving yards"
+    },
+    {
+     "ticker": "KXNFLRECYDS-26NOV15PITCIN-CINMGESICKI88-25",
+     "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+     "status": "active",
+     "yes_bid_dollars": "0.4900",
+     "yes_ask_dollars": "0.5000",
+     "volume_24h_fp": "480.01",
+     "open_interest_fp": "480.01",
+     "close_time": "2026-11-18T01:20:00Z",
+     "yes_sub_title": "Mike Gesicki: 25+",
+     "title": "Mike Gesicki: 25+ receiving yards"
+    },
+    {
+     "ticker": "KXNFLRECYDS-26NOV15PITCIN-CINDMEYERS81-20",
+     "event_ticker": "KXNFLRECYDS-26NOV15PITCIN",
+     "status": "active",
+     "yes_bid_dollars": "0.5000",
+     "yes_ask_dollars": "0.5200",
+     "volume_24h_fp": "199.00",
+     "open_interest_fp": "199.00",
+     "close_time": "2026-11-18T01:20:00Z",
+     "yes_sub_title": "Dohnte Meyers: 20+",
+     "title": "Dohnte Meyers: 20+ receiving yards"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXELONMARS-99",
+   "series_ticker": "KXELONMARS",
+   "title": "Will Elon Musk visit Mars in his lifetime?",
+   "sub_title": "Before 2099",
+   "category": "Science and Technology",
+   "markets": [
+    {
+     "ticker": "KXELONMARS-99",
+     "event_ticker": "KXELONMARS-99",
+     "status": "active",
+     "yes_bid_dollars": "0.1000",
+     "yes_ask_dollars": "0.1200",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "40117.34",
+     "close_time": "2099-08-01T04:59:00Z",
+     "yes_sub_title": "Mars",
+     "title": "Will Elon Musk visit Mars before Aug 1, 2099?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXJUDGMENT-METANM32",
+   "series_ticker": "KXJUDGMENT",
+   "title": "Will Meta's $25 billion New Mexico penalty be cut on appeal?",
+   "sub_title": "Before 2032",
+   "category": "Politics",
+   "markets": [
+    {
+     "ticker": "KXJUDGMENT-METANM32",
+     "event_ticker": "KXJUDGMENT-METANM32",
+     "status": "active",
+     "yes_bid_dollars": "0.0200",
+     "yes_ask_dollars": "0.8900",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "77.54",
+     "close_time": "2032-01-01T04:59:00Z",
+     "yes_sub_title": "Before 2032",
+     "title": "Will Meta's $25 billion New Mexico penalty be cut on appeal?"
+    }
+   ]
+  },
+  {
+   "event_ticker": "KXJPMCEONEW",
+   "series_ticker": "KXJPMCEONEW",
+   "title": "Who will replace Jamie Dimon as JPMorgan CEO?",
+   "sub_title": "Before 2030",
+   "category": "Companies",
+   "markets": [
+    {
+     "ticker": "KXJPMCEONEW-30-JP",
+     "event_ticker": "KXJPMCEONEW",
+     "status": "active",
+     "yes_bid_dollars": "0.1500",
+     "yes_ask_dollars": "0.2400",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "258.00",
+     "close_time": "2030-01-01T15:00:00Z",
+     "yes_sub_title": "Jennifer Piepszak",
+     "title": "Will Jennifer Piepszak succeed Jamie Dimon as CEO of JPMorgan?"
+    },
+    {
+     "ticker": "KXJPMCEONEW-30-ML",
+     "event_ticker": "KXJPMCEONEW",
+     "status": "active",
+     "yes_bid_dollars": "0.0100",
+     "yes_ask_dollars": "0.0800",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "3960.17",
+     "close_time": "2030-01-01T15:00:00Z",
+     "yes_sub_title": "Marianne Lake",
+     "title": "Will Marianne Lake succeed Jamie Dimon as CEO of JPMorgan?"
+    },
+    {
+     "ticker": "KXJPMCEONEW-30-DP",
+     "event_ticker": "KXJPMCEONEW",
+     "status": "active",
+     "yes_bid_dollars": "0.2900",
+     "yes_ask_dollars": "0.3600",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "305.57",
+     "close_time": "2030-01-01T15:00:00Z",
+     "yes_sub_title": "Doug Petno",
+     "title": "Will Doug Petno succeed Jamie Dimon as CEO of JPMorgan?"
+    },
+    {
+     "ticker": "KXJPMCEONEW-30-TR",
+     "event_ticker": "KXJPMCEONEW",
+     "status": "active",
+     "yes_bid_dollars": "0.4300",
+     "yes_ask_dollars": "0.5000",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "1493.00",
+     "close_time": "2030-01-01T15:00:00Z",
+     "yes_sub_title": "Troy Rohrbaugh",
+     "title": "Will Troy Rohrbaugh succeed Jamie Dimon as CEO of JPMorgan?"
+    }
+   ]
+  }
+ ],
+ "cursor": "",
+ "milestones": []
+}

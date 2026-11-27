@@ -1,0 +1,14 @@
+hypothesis = "Faber's trend rule with a short leg (Faber 2007; Moskowitz, Ooi & Pedersen 2012 on trends persisting in both directions): shorting each asset class while it trades below its long moving average, instead of holding cash, adds return and diversification after stressed costs and borrow."
+strategy = "sma_trend_ls"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "A different hypothesis from etf-sma-trend (short instead of cash), not a relabel: its own file, grid and trial count. Caveat: the 2018+ holdout of the long-only rule on this universe was already seen (PASS), so this holdout is not blind to how the long side did. Shorts pay a stressed 1%/yr borrow."
+[grid]
+window = [100, 150, 200]
+band = [0.0, 0.02]
+rebalance = [5, 21]

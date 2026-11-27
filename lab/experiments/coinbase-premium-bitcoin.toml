@@ -1,0 +1,39 @@
+# Research queue row 51 (lab/experiments/QUEUE.md, #1331), pre-registered 2026-10-24 and committed alone, before any
+# code, data snapshot, trial row or result for this file exists. No Coinbase price has been read: the step 0 study
+# (run 40061417207, lab/results/coinbase_coverage.json) recorded only the candle dates and gap count.
+#
+# Why: the 'Coinbase premium' (Coinbase's BTC-USD price above offshore BTC-USDT) is a staple of crypto X dashboards,
+# read as US buyers leading the market; no peer-reviewed test of it as a timing rule exists. Makarov & Schoar 2020
+# ('Trading and arbitrage in cryptocurrency markets', JFE 135(2)) document persistent cross-exchange price gaps that
+# move with buying pressure in one region.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read). Both series start 2017-08-17; dev runs from the first
+# day with a full 7-day average to 2026-10-23. BTC's path was seen by the crypto rules, so the holdout is the same
+# pinned forward window as rows 46-50.
+#
+# Signal data: Coinbase Exchange public daily candles for BTC-USD (UTC days), fetched by the research runner into
+# lab/results and copied, unchanged, into lab/data_snapshots/coinbase/ in a data-only commit before the code. The
+# traded price and the other side of the premium is the desk's BTC/USD series (Binance BTCUSDT daily from 2017-08-17).
+#
+# One trial (window 7 days, frozen). Deflated with the crypto timing rules through trial_family.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows BTC's path and has read that the premium turned
+# negative in parts of 2018, 2022 and early 2025 and positive in late 2020 and 2024 (charts on X); no series was
+# computed. That is why the rule is frozen to one window and the only test is the forward holdout.
+hypothesis = "US buyers lead Bitcoin (the 'Coinbase premium' shared on X; Makarov & Schoar 2020 on regional price gaps): holding BTC while the 7-day average of Coinbase's BTC-USD close over Binance's BTC-USDT close, minus 1, is above zero, else cash, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown."
+strategy = "coinbase_premium"
+universe = ["BTC/USD"]
+benchmark = "BTC/USD"
+dev = ["2017-08-23", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days. The one look is on or after 2027-11-01,
+# after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+trial_family = ["crypto-trend", "crypto-risk-regime", "bitcoin-hash-ribbons", "bitcoin-mvrv-valuation", "stablecoin-supply-bitcoin", "bitcoin-network-growth", "us-m2-bitcoin"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Signal: premium on UTC day d = Coinbase BTC-USD close on d / BTC/USD close on d - 1 (a day missing either has none). Rule: BTC at weight 1.0 while the mean of the last `window` daily premiums (all `window` must exist) is strictly above 0, else cash (weight 0); cash before the first full window. Both closes are known at the end of day d, so the state on day d is used from day d (lag_days 0) and executed at the next open (the engine's convention). Checked every day. Long-only, no leverage. The premium partly reflects the USDT/USD rate, not demand; that is part of the claim being tested, not corrected. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the trial beats buy-and-hold BTC (the results json's dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold BTC's over the same days; (2) holdout stressed Sharpe above crypto-trend's frozen configuration's (lookback 112, rebalance 14, target_vol 0.4) on BTC/USD alone over the same days. A registry PASS that misses either is recorded in QUEUE.md as FAIL-BTC or FAIL-trend and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the premium is small and flips sign often, so the rule switches many times a year and pays costs; expected FAIL at the develop bar. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 7
+lag_days = 0

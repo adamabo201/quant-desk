@@ -1,0 +1,31 @@
+hypothesis = "Cross-exchange price dislocations (the law of one price across fragmented crypto venues; Makarov & Schoar 2020): when the same coin's price on two of Binance, OKX, Bybit and Coinbase (spot) or Binance, OKX and Bybit (USDT perps) departs from its trailing-day normal gap by more than the stressed round-trip cost, selling the rich venue and buying the cheap one from pre-positioned inventory, filled one minute later, earns the convergence net of four stressed taker fills."
+kind = "crypto_study"
+study = "xvenue_dislocation"
+strategy = "xvenue_dislocation"
+universe = ["BTC", "ETH", "SOL"]
+benchmark = "none"
+instrument = "spot+perp"
+dev = ["2026-05-27", "2026-08-06"]
+holdout = ["2026-08-07", "2026-09-23"]
+live = false
+notes = "Study (python -m lab.studies.xvenue_dislocation). Mainnet public 1-minute bars, 120 days (dev = first 72 days, holdout = last 48). We are not HFT: a gap seen on the close of minute t fills at the close of minute t+1. Minutes where either venue printed no trade are skipped (stale closes). Coinbase BTC-USD is converted to USDT with Coinbase USDT-USD. Hyperliquid is excluded: its API serves only the latest ~5000 one-minute candles. Inventory: coin and USDT pre-positioned on every venue, no transfer per trade; the net coin drift per venue is reported as the transfer need. Bar (fixed in advance, the scanner 'promising' / AGENTS go-live bar): holdout net > 0 after stressed costs, >= 50 independent trade days, date-clustered t >= 2."
+
+[fixed]
+window = ["2026-05-27", "2026-09-24"]
+spot_venues = ["binance", "okx", "bybit", "coinbase"]
+perp_venues = ["binance", "okx", "bybit"]
+normal_gap = "median of ln(Pa/Pb) over the previous 1440 minutes (bars strictly before t)"
+latency = "signal at the close of minute t, entry fill at the close of minute t+1, exit fill at the close of the minute after the exit signal"
+exit = "|gap| <= 0.25 x round-trip cost, or max_hold minutes"
+cost_stress = 2.0
+round_trip = "4 fills: stressed per-fill cost = 2 x (taker + half-spread) on each venue, twice"
+half_spread_bp = {BTC = 0.5, ETH = 0.5, SOL = 1.0}
+taker_fee_bp = {binance_spot = 10.0, okx_spot = 10.0, bybit_spot = 10.0, coinbase_spot = 40.0, binance_perp = 5.0, okx_perp = 5.0, bybit_perp = 5.5}
+one_position = "one open position per coin x venue pair"
+min_trades = 30
+selection = "highest dev date-clustered t among rules with >= min_trades dev trades (else highest dev mean); one holdout look"
+
+[grid]
+market = ["spot", "perp"]
+k_cost = [1.0, 1.5, 2.0]            # entry when |gap| > k x stressed round-trip cost
+max_hold_min = [5, 60]

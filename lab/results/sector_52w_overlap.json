@@ -1,0 +1,25 @@
+{
+ "all_over_limit": false,
+ "dev": [
+  "2000-01-03",
+  "2026-10-22"
+ ],
+ "experiment": "sector-52w-high-rotation",
+ "limit": 0.8,
+ "tbill_mean_dev": 0.0193,
+ "tbill_reason": null,
+ "top": {
+  "2": {
+   "checks": 321,
+   "identical": 0.1028,
+   "over_limit": false,
+   "slots_in_common": 0.3178
+  },
+  "3": {
+   "checks": 321,
+   "identical": 0.0748,
+   "over_limit": false,
+   "slots_in_common": 0.4372
+  }
+ }
+}

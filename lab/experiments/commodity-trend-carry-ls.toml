@@ -1,0 +1,26 @@
+hypothesis = "Commodity futures returns are predicted by their own trend (Moskowitz, Ooi & Pedersen 2012) and by the slope of the futures curve (Erb & Harvey 2006; Koijen, Moskowitz, Pedersen & Vrugt 2018 'Carry'), so a vol-targeted long/short book of liquid commodity ETFs (gold, silver, crude, natural gas, agriculture, copper) that is long in uptrends and short in downtrends, with crude and natural gas also tilted by the roll yield read from front-month vs 12-month funds (USO vs USL, UNG vs UNL), earns a premium after stressed costs and borrow."
+strategy = "trend_carry_ls"
+universe = ["GLD", "SLV", "USO", "UNG", "DBA", "CPER"]
+signal_symbols = ["USL", "UNL"]
+benchmark = "SPY"
+report_benchmarks = ["DBC"]
+dev = ["2008-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 5
+stress_cost_bps = 12
+borrow = {default = 0.02, UNG = 0.05, DBA = 0.05, CPER = 0.05}
+live = false
+notes = "New asset class for the lab: no earlier experiment traded USO, UNG, SLV, DBA or CPER. USL (listed Dec 2007) and UNL (Jan 2010) are signal-only: too thin to trade (~$1M/day), but their prices carry the 12-month strip; before UNL lists, UNG uses trend alone. USO changed its roll in April 2020 (spread over later months), so its carry gap is weaker in the holdout. CPER lists Nov 2011 and joins after its lookback. Borrow stressed at 2%/yr (5% for UNG, DBA and CPER); costs stressed at 12 bp/side because DBA and CPER trade ~$20-30M/day. Benchmark SPY for the bar, like the other ETF sleeves; DBC reported. GLD's 2018+ path was already seen by the ETF trend sleeves, so the holdout is not fully blind for gold."
+
+[fixed]
+assets = ["GLD", "SLV", "USO", "UNG", "DBA", "CPER"]
+pairs = {USO = "USL", UNG = "UNL"}
+target_vol = 0.10
+vol_window = 63
+carry_window = 63
+max_gross = 1.0
+
+[grid]
+lookback = [126, 252]
+rebalance = [5, 21]
+carry = [false, true]

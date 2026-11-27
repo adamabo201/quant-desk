@@ -1,0 +1,759 @@
+{
+ "experiment": "okx-futures-basis-carry",
+ "run_at": "2026-11-08T20:55:45+00:00",
+ "verdict": "blocked (data)",
+ "dev_bar_passed": false,
+ "verdict_line": "blocked: 16 dev contract(s) not covered; no trial appended",
+ "missing": [
+  "BTC-USD-211231: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-220325: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-220624: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-220930: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-221230: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-230331: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-230630: cover 0.0, settles False (None), spot8 True",
+  "BTC-USD-230929: cover 0.338, settles True (2023-09-29 07:59:00), spot8 True",
+  "ETH-USD-211231: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-220325: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-220624: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-220930: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-221230: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-230331: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-230630: cover 0.0, settles False (None), spot8 True",
+  "ETH-USD-230929: cover 0.338, settles True (2023-09-29 07:59:00), spot8 True"
+ ],
+ "file_reports": {
+  "BTC": {
+   "2021-09": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2021-10": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2021-11": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2021-12": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-01": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-02": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-03": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-04": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-05": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-06": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-07": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-08": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-09": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-10": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-11": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2022-12": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-01": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-02": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-03": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-04": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-05": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-06": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-07": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-08": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-230825",
+     "BTC-USD-230901",
+     "BTC-USD-230908",
+     "BTC-USD-230929",
+     "BTC-USD-231229",
+     "BTC-USD-251017",
+     "BTC-USD-251114",
+     "BTC-USD-251128",
+     "BTC-USD-260626"
+    ]
+   },
+   "2023-09": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-230901",
+     "BTC-USD-230908",
+     "BTC-USD-230915",
+     "BTC-USD-230922",
+     "BTC-USD-230929",
+     "BTC-USD-231006",
+     "BTC-USD-231013",
+     "BTC-USD-231229",
+     "BTC-USD-240329"
+    ]
+   },
+   "2023-10": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-231006",
+     "BTC-USD-231013",
+     "BTC-USD-231020",
+     "BTC-USD-231027",
+     "BTC-USD-231103",
+     "BTC-USD-231110",
+     "BTC-USD-231229",
+     "BTC-USD-240329"
+    ]
+   },
+   "2023-11": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-231103",
+     "BTC-USD-231110",
+     "BTC-USD-231117",
+     "BTC-USD-231124",
+     "BTC-USD-231201",
+     "BTC-USD-231208",
+     "BTC-USD-231229",
+     "BTC-USD-240126",
+     "BTC-USD-240329",
+     "BTC-USD-240628"
+    ]
+   },
+   "2023-12": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "BTC-USD-231201",
+     "BTC-USD-231208",
+     "BTC-USD-231215",
+     "BTC-USD-231222",
+     "BTC-USD-231229",
+     "BTC-USD-240105",
+     "BTC-USD-240112",
+     "BTC-USD-240126",
+     "BTC-USD-240223",
+     "BTC-USD-240329",
+     "BTC-USD-240628"
+    ]
+   }
+  },
+  "ETH": {
+   "2021-09": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2021-10": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2021-11": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2021-12": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-01": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-02": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-03": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-04": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-05": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-06": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-07": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-08": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-09": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-10": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-11": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2022-12": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-01": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-02": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-03": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-04": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-05": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-06": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-07": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-08": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-230825",
+     "ETH-USD-230901",
+     "ETH-USD-230908",
+     "ETH-USD-230929",
+     "ETH-USD-231229",
+     "ETH-USD-251121",
+     "ETH-USD-251226",
+     "ETH-USD-260327",
+     "ETH-USD-260626"
+    ]
+   },
+   "2023-09": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-230901",
+     "ETH-USD-230908",
+     "ETH-USD-230915",
+     "ETH-USD-230922",
+     "ETH-USD-230929",
+     "ETH-USD-231006",
+     "ETH-USD-231013",
+     "ETH-USD-231229",
+     "ETH-USD-240329"
+    ]
+   },
+   "2023-10": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-231006",
+     "ETH-USD-231013",
+     "ETH-USD-231020",
+     "ETH-USD-231027",
+     "ETH-USD-231103",
+     "ETH-USD-231110",
+     "ETH-USD-231229",
+     "ETH-USD-240329"
+    ]
+   },
+   "2023-11": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-231103",
+     "ETH-USD-231110",
+     "ETH-USD-231117",
+     "ETH-USD-231124",
+     "ETH-USD-231201",
+     "ETH-USD-231208",
+     "ETH-USD-231229",
+     "ETH-USD-240329"
+    ]
+   },
+   "2023-12": {
+    "files": 1,
+    "unresolved": [],
+    "names": [
+     "ETH-USD-231201",
+     "ETH-USD-231208",
+     "ETH-USD-231215",
+     "ETH-USD-231222",
+     "ETH-USD-231229",
+     "ETH-USD-240105",
+     "ETH-USD-240112",
+     "ETH-USD-240329",
+     "ETH-USD-240628"
+    ]
+   }
+  }
+ },
+ "requests": {
+  "requests": 148,
+  "retries": 0
+ },
+ "coverage": {
+  "BTC": {
+   "BTC-USD-211231": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-220325": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-220624": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-220930": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-221230": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-230331": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-230630": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "BTC-USD-230929": {
+    "cover": 0.338,
+    "last_bar": "2023-09-29 07:59:00",
+    "settles": true,
+    "spot8": true
+   },
+   "BTC-USD-231229": {
+    "cover": 1.0,
+    "last_bar": "2023-12-29 07:59:00",
+    "settles": true,
+    "spot8": true
+   }
+  },
+  "ETH": {
+   "ETH-USD-211231": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-220325": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-220624": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-220930": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-221230": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-230331": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-230630": {
+    "cover": 0.0,
+    "last_bar": null,
+    "settles": false,
+    "spot8": true
+   },
+   "ETH-USD-230929": {
+    "cover": 0.338,
+    "last_bar": "2023-09-29 07:59:00",
+    "settles": true,
+    "spot8": true
+   },
+   "ETH-USD-231229": {
+    "cover": 1.0,
+    "last_bar": "2023-12-29 07:59:00",
+    "settles": true,
+    "spot8": true
+   }
+  }
+ }
+}

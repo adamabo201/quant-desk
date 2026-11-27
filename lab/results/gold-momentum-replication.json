@@ -1,0 +1,91 @@
+{
+ "experiment": "gold-momentum-replication",
+ "hypothesis": "Gold exhibits long-term trend effects similar to sector ETFs, as documented by Hurst, Ooi & Pedersen (2017); this should hold in the gold ETF universe after costs.",
+ "strategy": "sector_momentum",
+ "universe": [
+  "GLD",
+  "DBC"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-14T00:31:55+00:00",
+ "trials": 28,
+ "selected": {
+  "lookback": 63,
+  "rebalance": 7
+ },
+ "dev_stats": {
+  "start": "2005-02-22",
+  "end": "2017-12-29",
+  "days": 3238,
+  "cagr": 0.050659,
+  "vol": 0.164936,
+  "sharpe": 0.382194,
+  "sortino": 0.534075,
+  "max_dd": -0.514161,
+  "t_stat": 1.38448,
+  "psr": 0.914101,
+  "hit_rate": 0.519926,
+  "sr_per_period": 0.024076,
+  "calmar": 0.098528,
+  "turnover_per_year": 0.155652,
+  "cost_drag_per_year": 0.000125,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.062876,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.703,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.19364,
+  "sharpe": 0.365285,
+  "sortino": 0.473148,
+  "max_dd": -0.551894,
+  "t_stat": 1.817443,
+  "psr": 0.939467,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.382,
+  0.369,
+  0.339,
+  0.316
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.011589,
+  "rf_days": 3238,
+  "sharpe": 0.312005,
+  "t_stat": 1.132455,
+  "alpha_ann": 0.030197,
+  "beta": 0.239705,
+  "alpha_t": 0.692156
+ },
+ "deflation": {
+  "trial_family": [
+   "sector-momentum"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 28,
+  "n_trials": 28,
+  "var_floor": 3.5157030000000025e-06
+ }
+}

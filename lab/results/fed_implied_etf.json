@@ -1,0 +1,321 @@
+{
+ "experiment": "fed-implied-etf",
+ "study": "fed_implied_etf",
+ "developed_at": "2026-11-03T19:47:18+00:00",
+ "sample": {
+  "dev": {
+   "meetings": 21,
+   "sessions": 624
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "target": "TLT",
+    "lookback": 1,
+    "threshold_bp": 2,
+    "hold": 1,
+    "trades": 44,
+    "meetings": 11,
+    "mean_net_bps": -29.27,
+    "t_meeting": -2.738,
+    "hit_rate": 0.364,
+    "total_net_pct": -12.269
+   },
+   {
+    "target": "TLT",
+    "lookback": 1,
+    "threshold_bp": 2,
+    "hold": 5,
+    "trades": 25,
+    "meetings": 10,
+    "mean_net_bps": -44.21,
+    "t_meeting": -0.895,
+    "hit_rate": 0.36,
+    "total_net_pct": -10.953
+   },
+   {
+    "target": "TLT",
+    "lookback": 1,
+    "threshold_bp": 5,
+    "hold": 1,
+    "trades": 7,
+    "meetings": 5,
+    "mean_net_bps": -26.35,
+    "t_meeting": -0.519,
+    "hit_rate": 0.429,
+    "total_net_pct": -1.887
+   },
+   {
+    "target": "TLT",
+    "lookback": 1,
+    "threshold_bp": 5,
+    "hold": 5,
+    "trades": 5,
+    "meetings": 5,
+    "mean_net_bps": 21.44,
+    "t_meeting": 0.287,
+    "hit_rate": 0.6,
+    "total_net_pct": 1.02
+   },
+   {
+    "target": "TLT",
+    "lookback": 3,
+    "threshold_bp": 2,
+    "hold": 1,
+    "trades": 82,
+    "meetings": 12,
+    "mean_net_bps": -25.41,
+    "t_meeting": -1.93,
+    "hit_rate": 0.402,
+    "total_net_pct": -19.154
+   },
+   {
+    "target": "TLT",
+    "lookback": 3,
+    "threshold_bp": 2,
+    "hold": 5,
+    "trades": 33,
+    "meetings": 12,
+    "mean_net_bps": -48.49,
+    "t_meeting": -1.22,
+    "hit_rate": 0.424,
+    "total_net_pct": -15.463
+   },
+   {
+    "target": "TLT",
+    "lookback": 3,
+    "threshold_bp": 5,
+    "hold": 1,
+    "trades": 18,
+    "meetings": 6,
+    "mean_net_bps": -42.03,
+    "t_meeting": -1.374,
+    "hit_rate": 0.333,
+    "total_net_pct": -7.362
+   },
+   {
+    "target": "TLT",
+    "lookback": 3,
+    "threshold_bp": 5,
+    "hold": 5,
+    "trades": 10,
+    "meetings": 6,
+    "mean_net_bps": -33.72,
+    "t_meeting": -0.501,
+    "hit_rate": 0.4,
+    "total_net_pct": -3.461
+   },
+   {
+    "target": "TLT",
+    "lookback": 5,
+    "threshold_bp": 2,
+    "hold": 1,
+    "trades": 102,
+    "meetings": 13,
+    "mean_net_bps": -21.42,
+    "t_meeting": -1.418,
+    "hit_rate": 0.451,
+    "total_net_pct": -20.057
+   },
+   {
+    "target": "TLT",
+    "lookback": 5,
+    "threshold_bp": 2,
+    "hold": 5,
+    "trades": 37,
+    "meetings": 13,
+    "mean_net_bps": -53.86,
+    "t_meeting": -1.267,
+    "hit_rate": 0.432,
+    "total_net_pct": -18.776
+   },
+   {
+    "target": "TLT",
+    "lookback": 5,
+    "threshold_bp": 5,
+    "hold": 1,
+    "trades": 30,
+    "meetings": 7,
+    "mean_net_bps": -29.15,
+    "t_meeting": -2.09,
+    "hit_rate": 0.4,
+    "total_net_pct": -8.442
+   },
+   {
+    "target": "TLT",
+    "lookback": 5,
+    "threshold_bp": 5,
+    "hold": 5,
+    "trades": 14,
+    "meetings": 7,
+    "mean_net_bps": -63.67,
+    "t_meeting": -1.084,
+    "hit_rate": 0.357,
+    "total_net_pct": -8.712
+   },
+   {
+    "target": "SPY",
+    "lookback": 1,
+    "threshold_bp": 2,
+    "hold": 1,
+    "trades": 44,
+    "meetings": 11,
+    "mean_net_bps": -41.7,
+    "t_meeting": -2.389,
+    "hit_rate": 0.25,
+    "total_net_pct": -16.936
+   },
+   {
+    "target": "SPY",
+    "lookback": 1,
+    "threshold_bp": 2,
+    "hold": 5,
+    "trades": 25,
+    "meetings": 10,
+    "mean_net_bps": -34.85,
+    "t_meeting": -0.931,
+    "hit_rate": 0.36,
+    "total_net_pct": -8.961
+   },
+   {
+    "target": "SPY",
+    "lookback": 1,
+    "threshold_bp": 5,
+    "hold": 1,
+    "trades": 7,
+    "meetings": 5,
+    "mean_net_bps": -25.75,
+    "t_meeting": -0.532,
+    "hit_rate": 0.571,
+    "total_net_pct": -1.852
+   },
+   {
+    "target": "SPY",
+    "lookback": 1,
+    "threshold_bp": 5,
+    "hold": 5,
+    "trades": 5,
+    "meetings": 5,
+    "mean_net_bps": -170.62,
+    "t_meeting": -3.576,
+    "hit_rate": 0.0,
+    "total_net_pct": -8.266
+   },
+   {
+    "target": "SPY",
+    "lookback": 3,
+    "threshold_bp": 2,
+    "hold": 1,
+    "trades": 82,
+    "meetings": 12,
+    "mean_net_bps": -18.03,
+    "t_meeting": -1.6,
+    "hit_rate": 0.341,
+    "total_net_pct": -14.541
+   },
+   {
+    "target": "SPY",
+    "lookback": 3,
+    "threshold_bp": 2,
+    "hold": 5,
+    "trades": 33,
+    "meetings": 12,
+    "mean_net_bps": -15.32,
+    "t_meeting": -0.459,
+    "hit_rate": 0.485,
+    "total_net_pct": -5.762
+   },
+   {
+    "target": "SPY",
+    "lookback": 3,
+    "threshold_bp": 5,
+    "hold": 1,
+    "trades": 18,
+    "meetings": 6,
+    "mean_net_bps": -1.37,
+    "t_meeting": -0.059,
+    "hit_rate": 0.444,
+    "total_net_pct": -0.313
+   },
+   {
+    "target": "SPY",
+    "lookback": 3,
+    "threshold_bp": 5,
+    "hold": 5,
+    "trades": 10,
+    "meetings": 6,
+    "mean_net_bps": -20.43,
+    "t_meeting": -0.528,
+    "hit_rate": 0.5,
+    "total_net_pct": -2.233
+   },
+   {
+    "target": "SPY",
+    "lookback": 5,
+    "threshold_bp": 2,
+    "hold": 1,
+    "trades": 102,
+    "meetings": 13,
+    "mean_net_bps": -26.31,
+    "t_meeting": -5.939,
+    "hit_rate": 0.294,
+    "total_net_pct": -24.315
+   },
+   {
+    "target": "SPY",
+    "lookback": 5,
+    "threshold_bp": 2,
+    "hold": 5,
+    "trades": 37,
+    "meetings": 13,
+    "mean_net_bps": -40.29,
+    "t_meeting": -1.595,
+    "hit_rate": 0.351,
+    "total_net_pct": -14.736
+   },
+   {
+    "target": "SPY",
+    "lookback": 5,
+    "threshold_bp": 5,
+    "hold": 1,
+    "trades": 30,
+    "meetings": 7,
+    "mean_net_bps": -15.98,
+    "t_meeting": -1.41,
+    "hit_rate": 0.333,
+    "total_net_pct": -4.774
+   },
+   {
+    "target": "SPY",
+    "lookback": 5,
+    "threshold_bp": 5,
+    "hold": 5,
+    "trades": 14,
+    "meetings": 7,
+    "mean_net_bps": -34.56,
+    "t_meeting": -0.773,
+    "hit_rate": 0.357,
+    "total_net_pct": -5.045
+   }
+  ],
+  "selected": {
+   "target": "SPY",
+   "lookback": 3,
+   "threshold_bp": 2,
+   "hold": 5,
+   "trades": 33,
+   "meetings": 12,
+   "mean_net_bps": -15.32,
+   "t_meeting": -0.459,
+   "hit_rate": 0.485,
+   "total_net_pct": -5.762
+  },
+  "cleared_develop_bar": false
+ },
+ "summary": {
+  "verdict_reason": "Dev-selected: SPY, 3-session shift of 2bp, hold 5: 33 trades, -15.3bp each, t -0.46. Below the develop bar (t >= 2.5): the holdout is not looked at."
+ },
+ "holdout": null,
+ "verdict": "no edge"
+}

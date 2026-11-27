@@ -1,0 +1,506 @@
+[
+  {
+    "symbol": "AAPL",
+    "slug": "apple",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/apple.svg",
+    "sha256": "2a1509dccd25e6d2bc7a11a8e52941077e1a48555e192ce638699b9f083c2a7c",
+    "hex": "000000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "ABBV",
+    "slug": "abbvie",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/abbvie.svg",
+    "sha256": "eb20ce8c39e6fc6c21b24264d106e8b064dd4dcf9537338f39a5e896c811ec2f",
+    "hex": "071D49",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "ABT",
+    "slug": "abbott",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/abbott.svg",
+    "sha256": "ea6c9debb47817832cbafbd8da36a525a2bc2661c354f9e67655bbe071000aaa",
+    "hex": "008FC7",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "ACN",
+    "slug": "accenture",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/accenture.svg",
+    "sha256": "964e365ab8f567532336beadaeeb8b7b4807d3a2ded0c9c5d37875e11e90e4b1",
+    "hex": "A100FF",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "ADBE",
+    "slug": "adobe",
+    "pin": "B",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/3fd92a7d0656c3d780bccdf7b5a3e9b9991dd6e5/icons/adobe.svg",
+    "sha256": "f52f92ca8caa174286ecd26be270f1667dc800f0a5c23af3defba59a24711688",
+    "hex": "FF0000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "AMD",
+    "slug": "amd",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/amd.svg",
+    "sha256": "c4c2f985dc1427aa7a54e3f80ef5ca35dba911bbed184a0dc6def148c1dfa420",
+    "hex": "ED1C24",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "AMZN",
+    "slug": "amazon",
+    "pin": "B",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/3fd92a7d0656c3d780bccdf7b5a3e9b9991dd6e5/icons/amazon.svg",
+    "sha256": "f7ef379d2ea0da19e63e74e394ec6a1423e335ef785a456729da66a840858dbf",
+    "hex": "FF9900",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "ARM",
+    "slug": "arm",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/arm.svg",
+    "sha256": "d2a132ecc901b543ffcb7df21724b269c6b7bcc5c66631b4dc3614a729823259",
+    "hex": "0091BD",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "AVGO",
+    "slug": "broadcom",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/broadcom.svg",
+    "sha256": "1ffeecaac8bf5a6c5a5dc9aa1bd788b80777c81231049fd164dc0157a2c24d1e",
+    "hex": "E31837",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "AXP",
+    "slug": "americanexpress",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/americanexpress.svg",
+    "sha256": "ff353acb8288d8466d45f757dd02106fbf464362a663160edd3f8d3f2347e0f4",
+    "hex": "2E77BC",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "BA",
+    "slug": "boeing",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/boeing.svg",
+    "sha256": "6c8518f4fe0095c15957c287588e48a188a4e8f7421da2a4c99d4021d1e4e1c6",
+    "hex": "1D439C",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "BAC",
+    "slug": "bankofamerica",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/bankofamerica.svg",
+    "sha256": "4af97000b06a925cf8ce6359855de2fbc502c59edcb10d26302e231d86fb8a02",
+    "hex": "012169",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "BKNG",
+    "slug": "bookingdotcom",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/bookingdotcom.svg",
+    "sha256": "53e9239bd4be2035ae34215e2946f1e7ffca3fb64bc551075237b762aa164ad3",
+    "hex": "003A9A",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "CAT",
+    "slug": "caterpillar",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/caterpillar.svg",
+    "sha256": "0da685b81098ec589358f29d66527a8785d17cb59a31a2f2b3b3f1916f80b616",
+    "hex": "FFCD11",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "COIN",
+    "slug": "coinbase",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/coinbase.svg",
+    "sha256": "94dd360e4a750ce3a902c8bd7c83d9db8078bf923e4a040b538d92e0967a9d4d",
+    "hex": "0052FF",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "CRM",
+    "slug": "salesforce",
+    "pin": "B",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/3fd92a7d0656c3d780bccdf7b5a3e9b9991dd6e5/icons/salesforce.svg",
+    "sha256": "9f8adb4f73acb235b2fe1c721f17d915d3559c905d1de9c7b678d76d0687eb08",
+    "hex": "00A1E0",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "CSCO",
+    "slug": "cisco",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/cisco.svg",
+    "sha256": "005c240c62355768860ad0bb19820033bc840ee390192c7139f8777d78291391",
+    "hex": "1BA0D7",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "DE",
+    "slug": "johndeere",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/johndeere.svg",
+    "sha256": "231558168299f994ddb706946873a25aa3978b8bb4537d0069e97b1f6994fc2a",
+    "hex": "367C2B",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "DELL",
+    "slug": "dell",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/dell.svg",
+    "sha256": "be787bc8a294cecf64f7197b36f3f095583b2274f13ab336e7dabfe582353c45",
+    "hex": "007DB8",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "F",
+    "slug": "ford",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/ford.svg",
+    "sha256": "933a0ad57caec864d69c4afb43c316018ebc54bd8e76244ffe545197236299c1",
+    "hex": "00274E",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "FDX",
+    "slug": "fedex",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/fedex.svg",
+    "sha256": "237e19475a22b0b9aea796c68d553097b30c4fefa951166fddbe829e806d26ee",
+    "hex": "4D148C",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "GE",
+    "slug": "generalelectric",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/generalelectric.svg",
+    "sha256": "6a075c90b40f29299fdbb69a35325971e76d77c029ec441382b1771b141c6af2",
+    "hex": "0870D8",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "GM",
+    "slug": "generalmotors",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/generalmotors.svg",
+    "sha256": "e5957f18f6ce6cb554a3e38d766bcfc7e3a820fc8b79834ae65b47e44f5bd4c3",
+    "hex": "0170CE",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "GOOG",
+    "slug": "google",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/google.svg",
+    "sha256": "d8cf9fb2d5e234e03254f1d6400d8cc8160c309b010d031a64f37084b5a21d01",
+    "hex": "4285F4",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "GOOGL",
+    "slug": "google",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/google.svg",
+    "sha256": "d8cf9fb2d5e234e03254f1d6400d8cc8160c309b010d031a64f37084b5a21d01",
+    "hex": "4285F4",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "GS",
+    "slug": "goldmansachs",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/goldmansachs.svg",
+    "sha256": "074aa3ef86e11a67c3822464e4e23532629dc0c8976d5592febe15efc1eaf741",
+    "hex": "7399C6",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "HOOD",
+    "slug": "robinhood",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/robinhood.svg",
+    "sha256": "2f48f18882e7a463dea8edca079c11a2490177b6d7d74fc7ef4d20572068e5f0",
+    "hex": "CCFF00",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "INTC",
+    "slug": "intel",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/intel.svg",
+    "sha256": "25d0d4387af0999eb5dc79b165ecfd7b972ff43047406da533f3207ac92c0a57",
+    "hex": "0071C5",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "KO",
+    "slug": "cocacola",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/cocacola.svg",
+    "sha256": "3c73054978b99314e6c4cb3aa9ffeebe4becf0f66739a3c2771878756cf402ac",
+    "hex": "D00013",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "MA",
+    "slug": "mastercard",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/mastercard.svg",
+    "sha256": "b6e25beff2c54363d6c79d58a7c924cd484908c8f6203388b6c1fe34accfffaa",
+    "hex": "EB001B",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "MCD",
+    "slug": "mcdonalds",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/mcdonalds.svg",
+    "sha256": "35c203615d2d5d61184ea1f4ded91ebbf329a59e7e2d52e0a640f3b8fd8b740a",
+    "hex": "FBC817",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "META",
+    "slug": "meta",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/meta.svg",
+    "sha256": "e3e9db62f59dc477e5917687349b8aa9685b841d40300c1afad60ad85075cd2e",
+    "hex": "0467DF",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "MMM",
+    "slug": "3m",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/3m.svg",
+    "sha256": "20c2d88866f80d38325e81b42cce39887c84f0a4a76e995b1acdf7f003f98485",
+    "hex": "FF0000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "MRK",
+    "slug": "merck",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/merck.svg",
+    "sha256": "0321bfc429ee0425f619821ae2e3c8bd2950b5f84c962ac4b7bb5a1693e884c1",
+    "hex": "007A73",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "MSTR",
+    "slug": "microstrategy",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/microstrategy.svg",
+    "sha256": "463370e80f17dfaa7182739b62ed95ba080df729d26c99534bed856a2fc842ee",
+    "hex": "D9232E",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "NFLX",
+    "slug": "netflix",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/netflix.svg",
+    "sha256": "67dbc495988bd5667a09ed4f56e14db4070a44c7a74e297b146c229f70fd6f6e",
+    "hex": "E50914",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "NKE",
+    "slug": "nike",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/nike.svg",
+    "sha256": "1792451e1b6393bd1d7153830f8aa55a0a49eddd1c3b65ed6fa13c68d7d5a547",
+    "hex": "111111",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "NVDA",
+    "slug": "nvidia",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/nvidia.svg",
+    "sha256": "b0e4cfc12712c840d4d630c9a717200fbd09aeeadbd3faeac13bda2e2ed050b0",
+    "hex": "76B900",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "ORCL",
+    "slug": "oracle",
+    "pin": "B",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/3fd92a7d0656c3d780bccdf7b5a3e9b9991dd6e5/icons/oracle.svg",
+    "sha256": "d355bd1561de9aea08928e662bdce5b4834f0dcb6096aa0b04b4eed23fc1fcb9",
+    "hex": "F80000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "PANW",
+    "slug": "paloaltonetworks",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/paloaltonetworks.svg",
+    "sha256": "47b46a688d2117b938251c0a36568593562a07c221493f9d04bd1e0e536b1456",
+    "hex": "F04E23",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "PLTR",
+    "slug": "palantir",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/palantir.svg",
+    "sha256": "0ea58cb945cc09a7edbb96ca6de7ee3854f16d0a559014e9d3fcb4bdbbbb1cc7",
+    "hex": "101113",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "PYPL",
+    "slug": "paypal",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/paypal.svg",
+    "sha256": "e8ea6928d3386f81dc6d4c1f58b48e7a29d29bb578b2e3dd808638bd97c63d33",
+    "hex": "002991",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "QCOM",
+    "slug": "qualcomm",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/qualcomm.svg",
+    "sha256": "9c061b0000cfdf73bf32964c36976b041509816f991fb9385b2b6f4cca6088e5",
+    "hex": "3253DC",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "SBUX",
+    "slug": "starbucks",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/starbucks.svg",
+    "sha256": "b12ac9042b77a04d88f28e5be655719dd1e321b0b700ea5a280df4e1ca8c23c8",
+    "hex": "006241",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "SHOP",
+    "slug": "shopify",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/shopify.svg",
+    "sha256": "a5ea31f53511bb0b3663cb73ff96eaa8d0451fe9cad586625adfc02b729e4d4d",
+    "hex": "7AB55C",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "SNOW",
+    "slug": "snowflake",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/snowflake.svg",
+    "sha256": "75690c4c666a406278286284f89896e8ef55dd0bfbc791acb910ce40e4a46aa9",
+    "hex": "29B5E8",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "T",
+    "slug": "atandt",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/atandt.svg",
+    "sha256": "50c6ff01370f61d22de20f8c168b85413cfe52def9a53ed4bee32ebc9abe2413",
+    "hex": "009FDB",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "TGT",
+    "slug": "target",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/target.svg",
+    "sha256": "4085202ff6b3e3de8752f93bbc7677f37d7a3e8e868b60dda6a89e120a4f9948",
+    "hex": "CC0000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "TMUS",
+    "slug": "tmobile",
+    "pin": "B",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/3fd92a7d0656c3d780bccdf7b5a3e9b9991dd6e5/icons/tmobile.svg",
+    "sha256": "ee86080f96dc62fbca5e031df942e24ae43b3f52b004003247dbcc936cce5b99",
+    "hex": "E20074",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "TSLA",
+    "slug": "tesla",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/tesla.svg",
+    "sha256": "4b94d9eaf23849d6feec7a9c819e3699a35cbb76045ba7d482d17cbcc97414a5",
+    "hex": "CC0000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "UBER",
+    "slug": "uber",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/uber.svg",
+    "sha256": "8e580232236d43c715637618ce31621f2afc802a22af9b12706dc153c6a52002",
+    "hex": "000000",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "UPS",
+    "slug": "ups",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/ups.svg",
+    "sha256": "175f7a34692e0539d3d52bc4ab69f8461ba68e2cab434345fb2516c6d094b1db",
+    "hex": "150400",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "V",
+    "slug": "visa",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/visa.svg",
+    "sha256": "7cce4eea7b16b6eddf60d7d78b7b814d13ab3001bfa5e184480a7ff4a895e4ad",
+    "hex": "1A1F71",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "VZ",
+    "slug": "verizon",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/verizon.svg",
+    "sha256": "75ba3377920bb28e0ea8616ba4b22b3ca6ad75f8a6787e82ed0c866876a95444",
+    "hex": "CD040B",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "WFC",
+    "slug": "wellsfargo",
+    "pin": "A",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/d4e6ba93e48f178898707f0145ec285f28b64b38/icons/wellsfargo.svg",
+    "sha256": "20624a3e07aafd1e5b0805d36a74f077a3e3eb2c296fcc3ec5ae1b66e7adf94b",
+    "hex": "D71E28",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  },
+  {
+    "symbol": "WMT",
+    "slug": "walmart",
+    "pin": "B",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/3fd92a7d0656c3d780bccdf7b5a3e9b9991dd6e5/icons/walmart.svg",
+    "sha256": "e7deae878c81e93ef8e23de0465795a966043284d2a3e69a2e0044246cc08240",
+    "hex": "0071CE",
+    "basis": "Simple Icons CC0-1.0 path data; trademarks retained"
+  }
+]

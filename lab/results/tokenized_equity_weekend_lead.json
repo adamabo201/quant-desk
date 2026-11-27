@@ -1,0 +1,115 @@
+{
+ "experiment": "tokenized-equity-weekend-lead",
+ "study": "tokenized_equity_weekend_lead",
+ "developed_at": "2026-11-08T20:54:41+00:00",
+ "sample": {
+  "dev": {
+   "mondays": 233
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "assets": [
+     "SPY"
+    ],
+    "threshold": 1.0,
+    "trades": 56,
+    "mean_net_bps": 16.76,
+    "sharpe": 1.31,
+    "t_stat": 1.359,
+    "hit_rate": 0.5,
+    "cagr": 0.0209,
+    "max_dd": -0.0769
+   },
+   {
+    "assets": [
+     "SPY"
+    ],
+    "threshold": 1.5,
+    "trades": 26,
+    "mean_net_bps": 35.35,
+    "sharpe": 2.093,
+    "t_stat": 1.48,
+    "hit_rate": 0.462,
+    "cagr": 0.0205,
+    "max_dd": -0.0431
+   },
+   {
+    "assets": [
+     "SPY"
+    ],
+    "threshold": 2.0,
+    "trades": 16,
+    "mean_net_bps": 42.96,
+    "sharpe": 2.369,
+    "t_stat": 1.314,
+    "hit_rate": 0.562,
+    "cagr": 0.0153,
+    "max_dd": -0.0317
+   },
+   {
+    "assets": [
+     "SPY",
+     "QQQ"
+    ],
+    "threshold": 1.0,
+    "trades": 56,
+    "mean_net_bps": 21.61,
+    "sharpe": 1.536,
+    "t_stat": 1.594,
+    "hit_rate": 0.518,
+    "cagr": 0.027,
+    "max_dd": -0.0777
+   },
+   {
+    "assets": [
+     "SPY",
+     "QQQ"
+    ],
+    "threshold": 1.5,
+    "trades": 26,
+    "mean_net_bps": 44.88,
+    "sharpe": 2.453,
+    "t_stat": 1.735,
+    "hit_rate": 0.5,
+    "cagr": 0.026,
+    "max_dd": -0.0403
+   },
+   {
+    "assets": [
+     "SPY",
+     "QQQ"
+    ],
+    "threshold": 2.0,
+    "trades": 16,
+    "mean_net_bps": 54.17,
+    "sharpe": 2.656,
+    "t_stat": 1.473,
+    "hit_rate": 0.562,
+    "cagr": 0.0193,
+    "max_dd": -0.0306
+   }
+  ],
+  "selected": {
+   "assets": [
+    "SPY",
+    "QQQ"
+   ],
+   "threshold": 2.0,
+   "trades": 16,
+   "mean_net_bps": 54.17,
+   "sharpe": 2.656,
+   "t_stat": 1.473,
+   "hit_rate": 0.562,
+   "cagr": 0.0193,
+   "max_dd": -0.0306
+  },
+  "cleared_develop_bar": false
+ },
+ "summary": {
+  "verdict_reason": "Dev window (2021-01-01..2025-12-31): selected ['SPY', 'QQQ'] at thresh 2.0 (Sharpe 2.656, t 1.473, 16 trades, mean net 54.17 bp, CAGR 1.93% vs T-bill 3.21%). Develop bar NOT MET (t < 2.0 or excess < 2%); holdout refused."
+ },
+ "verdict": "develop bar",
+ "holdout": null
+}

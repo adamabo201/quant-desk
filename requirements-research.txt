@@ -1,0 +1,9 @@
+# Research-only extras on top of requirements.txt. Not installed by the Docker image or CI: the service never imports
+# these. lab/research/studies/cpcv_gate.py and lab/research/studies/allocators.py import skfolio lazily; their tests skip without it.
+#   .venv/bin/pip install --require-hashes --no-deps -r requirements-research.lock (python3 ops/deps_lock.py refreshes it)
+# skfolio 1.14.2 (BSD-3) pulls scikit-learn (BSD-3), scipy (BSD-3), cvxpy-base, clarabel, qdldl, sparsediffpy
+# (Apache-2.0), plotly and narwhals (MIT), joblib, cloudpickle, threadpoolctl (BSD-3): no GPL/AGPL.
+-r requirements.txt
+skfolio==1.14.4
+# lab/research/ml.py imports it directly (the ML strategies in lab/strategies/ml.py); pinned to the version skfolio resolves.
+scikit-learn==1.9.1

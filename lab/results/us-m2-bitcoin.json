@@ -1,0 +1,82 @@
+{
+ "experiment": "us-m2-bitcoin",
+ "hypothesis": "Bitcoin rises when US money supply grows (the 'BTC follows M2' chart shared on X): holding BTC while US M2 (FRED M2SL, each month used from the 25th of the month after) is above its level 3 months earlier, else cash, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "us_m2",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2014-09-17",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T04:10:32+00:00",
+ "trials": 37,
+ "selected": {
+  "lookback": 3,
+  "release_day": 25
+ },
+ "dev_stats": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.461429,
+  "vol": 0.641695,
+  "sharpe": 0.915985,
+  "sortino": 1.12801,
+  "max_dd": -0.831871,
+  "t_stat": 3.183424,
+  "psr": 0.99921,
+  "hit_rate": 0.528926,
+  "sr_per_period": 0.047945,
+  "calmar": 0.554688,
+  "turnover_per_year": 0.412989,
+  "cost_drag_per_year": 0.001652,
+  "avg_long": 0.87599,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.589441,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.87599
+ },
+ "dev_dsr": 0.8234,
+ "dev_benchmark": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.530126,
+  "vol": 0.665053,
+  "sharpe": 0.975945,
+  "sortino": 1.28742,
+  "max_dd": -0.831871,
+  "t_stat": 3.396893,
+  "psr": 0.999619,
+  "hit_rate": 0.522861,
+  "sr_per_period": 0.051083,
+  "calmar": 0.63727
+ },
+ "grid_sharpes": [
+  0.916
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons",
+   "bitcoin-mvrv-valuation",
+   "stablecoin-supply-bitcoin",
+   "bitcoin-network-growth"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 37,
+  "n_trials": 37,
+  "var_floor": null
+ }
+}

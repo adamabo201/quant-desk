@@ -1,0 +1,66 @@
+# Research queue row 16 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. A new family for the lab: no earlier experiment used oil as a signal for stocks.
+#
+# Data (decided here, before any result). Oil is FRED DCOILWTICO (WTI spot, Cushing, EIA; daily since 1986-01-02),
+# fetched keyless from fredgraph.csv on 2026-10-23 and committed as lab/data_snapshots/fred/DCOILWTICO.csv in this same
+# commit, because FRED times out from the research runner; lab.data.fred reads the snapshot. The snapshot ends
+# 2026-10-20 and is refreshed once, before the holdout look, as the only data change allowed. Feasibility read before
+# this file (oil only, no stock return looked at): 9,527 valid observations; FRED's blank rows (holidays and missing
+# days, mostly 1986-2011) are dropped; the longest gap between valid observations is 14 calendar days (1999-09);
+# one non-positive value, -36.98 on 2020-04-20. Cross-check against Yahoo CL=F (front-month NYMEX future, 2000-08-23+,
+# 6,191 common days): level correlation 0.9996, median absolute difference 0.12%; 21-observation changes correlate
+# 0.994 and agree in sign on 98.4% of days; month-end changes correlate 0.996 and agree in sign in 98.4% of 314 months.
+#
+# Proxies, spliced by registry.splice_proxies in the order listed (decided here, before any result):
+#   SPY <- VFINX (Vanguard 500 Index Investor, Yahoo first close 1980-01-02; adjusted closes include dividends), as
+#          credit-spread-equity-filter (#1145) did. SPY lists 1993-01-29.
+#   BIL <- VFISX (Vanguard Short-Term Treasury Investor, Yahoo first close 1991-10-28) as #1145 and
+#          dollar-cycle-em-equity (#1198) did; BIL lists 2007-05-30. VFISX itself starts after dev does, so it is first
+#          extended back with VFSTX (Vanguard Short-Term Investment-Grade, short corporate bonds, Yahoo first close
+#          1982-10-29), the nearest Vanguard short-maturity fund with a 1986 price (VSGBX starts 1987-12-31; Yahoo has
+#          no bill fund with a total-return price that early). Neither is a bill fund: the safe leg is biased UP while
+#          it is held before 2007-05 (VFISX about 1.3%/yr over the mean ^IRX in 1992-2006, #1145; VFSTX also carries
+#          credit risk in 1986-07..1991-10), which flatters this rule, since it holds the safe leg about half the time.
+#
+# Windows (ADR 0019 OD2, decided here before any result). SPY and VFINX 1992+ were seen (credit-spread-equity-filter,
+# spy-vrp-timing and the trend sleeves) and the unseen 1986-91 lies inside the paper's own 1973-2003 sample, so no
+# unseen pre-sample exists. As treasury-curve-duration (#1049) and dollar-cycle-em-equity (#1198) did, the holdout is a
+# pinned forward window nobody has seen, and dev takes every session from 1986-07-01 (the first full month once the
+# oil change is warm and the safe-leg proxy has a price) to the last close before registration.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): no experiment has used oil as a signal. Buy-and-hold SPY over dev is known.
+# The researcher knows the textbook oil episodes (the 1990 Gulf War spike with a stock fall, the 1998-99 rebound with a
+# rally, 2003-08 rising oil with rising stocks, the 2008 spike before the crash, 2014-16 and 2020 oil collapses), and
+# that the effect is published on 1973-2003 data: dev reports the part after publication separately. Dev is a check
+# that the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "Rising oil prices predict lower stock returns over the next month because investors under-react to oil news (Driesprong, Jacobsen & Maat 2008 'Striking oil: Another puzzle?', Journal of Financial Economics; Narayan & Gupta 2015 'Has oil price predicted stock returns for over a century?', Energy Economics): holding the S&P 500 (SPY) unless the latest monthly change of WTI spot (FRED DCOILWTICO) is above zero, or above its trailing 60-month median, and Treasury bills (BIL) otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY."
+strategy = "oil_shock"
+universe = ["SPY", "BIL"]
+proxies = {VFISX = "VFSTX", BIL = "VFISX", SPY = "VFINX"}
+benchmark = "SPY"
+dev = ["1986-07-01", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after refreshing the
+# DCOILWTICO snapshot. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+cost_bps = 3
+# Stressed: SPY and BIL each trade far more than $100m a day at 1-cent spreads (about 1 bp); 8 bp/side is the desk's
+# stress for liquid ETFs (dual-momentum, treasury-curve-duration, #1145). Proxy rows fill at the next close
+# (open = close), a full day late. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: FRED DCOILWTICO (WTI spot, dollars per barrel; EIA spot prices, not revised in practice), read from the committed snapshot via lab.data.fred; blank rows dropped. The monthly change on each valid observation is (p - p21) / |p21|, where p21 is the valid observation 21 places earlier (about one month; the absolute value keeps the sign right around the one negative print of 2020-04-20). Point in time: EIA publishes spot prices with a lag of days, so an observation dated d is used only from the fifth NYSE session after d (publication_lag_sessions = 5), a decision at close t sees observations dated t-5 sessions or earlier, and the signal is stale once more than 15 sessions have passed since the session of its observation (max_stale_sessions = 15, longer than the 14-day 1999 gap plus the lag). Rule, frozen, 2 trials (the grid's hurdle): risk-on (SPY at weight 1.0) when the latest usable monthly change is at or below the hurdle, else BIL at weight 1.0; hurdle 'zero' is 0; hurdle 'median' is the median of the trailing 1,260 valid monthly changes (60 months of 21 observations, itself included), computed once at least 252 exist (12 months; warm by about 1987-02). BIL too when the change or the median is not warm or the observation is stale. Checked every 21 sessions (monthly, the cadence of the sibling timing rules), executed at the next open. Oil is read by the strategy, not put in the traded panel, so oil-only days never become flat SPY days. Develop selects the higher dev Sharpe of the two (registry.develop); the DSR deflates by 2 trials. Post-publication report, pre-registered here and run after develop (lab/studies/oil_shock_periods.py, dev window only, writes lab/results/oil_shock_periods.json, appends no trial row): for both trials and buy-and-hold SPY, stressed CAGR, Sharpe and max drawdown, and the mean 13-week T-bill, on 1986-07-01..2003-12-31 (inside the paper's sample) and 2004-01-02..2026-10-22 (after it; McLean & Pontiff 2016 expect it weaker), and the mean T-bill over the whole dev window. It is reported, not a bar. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected configuration already meets both report bars below on the whole dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates >= +0.02, the study reporting that mean; stressed Sharpe above buy-and-hold SPY's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis, Yahoo ^IRX) >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's Sharpe over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-SPY and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: oil rises in about half of all months, so the rule sits in bills about half the time, and +2%/yr over bills with half the equity exposure needs a large timing effect; published out-of-sample tests find the oil effect weaker after 2003 and in rising-oil booms such as 2003-08: expected FAIL on the cash bar. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "DCOILWTICO"
+lookback = 21
+median_window = 1260
+median_min = 252
+publication_lag_sessions = 5
+max_stale_sessions = 15
+rebalance = 21
+risky = "SPY"
+safe = "BIL"
+
+[grid]
+hurdle = ["zero", "median"]

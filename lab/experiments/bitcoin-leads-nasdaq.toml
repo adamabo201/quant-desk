@@ -1,0 +1,44 @@
+# Research queue row 54 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code,
+# trial row or result for this file exists.
+#
+# Why: 'Bitcoin leads the Nasdaq' (BTC as a 24/7 risk-on gauge) is shared on finance X since 2020; no peer-reviewed
+# test of it as a timing rule exists. It is a cross-asset signal, next to the macro equity-timing rows.
+#
+# Data: QQQ and BIL from the desk's ETF bars (Yahoo); BTC/USD is Binance BTCUSDT daily from 2017-08-17, a signal only
+# (never traded here). The mixed panel keeps exchange days only (lab.data.panel), so the 50-day average is over 50
+# trading sessions (about 70 calendar days). The BTC bar dated d closes at 00:00 UTC on d+1, after QQQ's close on d
+# and before the next New York open, so a next-open trade uses only what was known at the time.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read): dev from 2017-10-30 (BTC's 50th session) to
+# 2026-10-23; QQQ's and BTC's paths were seen by the ETF and crypto rules, so the holdout is a pinned forward window,
+# as the ETF rows'.
+#
+# One trial (window 50 sessions, frozen). Deflated with the macro equity-timing rules through trial_family.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows QQQ's and BTC's paths, that both fell hard in 2022 and
+# in March 2020, and that BTC fell in 2018 while QQQ fell only in its fourth quarter. That is why the rule is frozen
+# to one window and the dev bar requires beating QQQ's own 50-day trend rule.
+hypothesis = "Bitcoin is a 24/7 risk-on gauge for tech stocks (shared on X since 2020): holding QQQ while BTC is above its 50-session average, else BIL, beats buy-and-hold QQQ and QQQ's own 50-session trend rule on stressed Sharpe."
+strategy = "crypto_signal_equity"
+universe = ["QQQ", "BIL"]
+signal_symbols = ["BTC/USD"]
+benchmark = "QQQ"
+dev = ["2017-10-30", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-29, the ETF rows' window (>= 250 sessions). The one look is on or
+# after 2027-11-01, after one research-review. A look before then needs --force, is recorded as holdout.early_look and
+# fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["credit-spread-equity-filter", "growth-trend-equity-timing", "oil-shock-equity-timing", "fed-policy-stance-equity", "consumer-sentiment-contrarian", "fed-net-liquidity-equity"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Rule: QQQ at weight 1.0 while the BTC/USD close is strictly above the mean of its last `window` closes on the panel's sessions (today included; all must exist), else BIL at weight 1.0; before the first full window: BIL. A fund without a price that day gets 0 (cash). Checked every session; executed at the next open (the engine's convention). Long-only, no leverage. Costs: 5 bp/side, stressed 10 bp/side (liquid ETFs). Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs QQQ, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the trial beats, on the dev window and after stressed costs, buy-and-hold QQQ (the results json's dev_benchmark) on Sharpe AND on max drawdown, AND QQQ's own trend rule (the same strategy with signal QQQ: QQQ while QQQ is above its 50-session mean, else BIL; computed by a comparator study from the same bars and costs) on Sharpe; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold QQQ's over the same days; (2) above QQQ's own trend rule's. A registry PASS that misses either is recorded in QUEUE.md as FAIL-QQQ or FAIL-trend and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the BTC-Nasdaq link is weak before 2020, so the rule may only add value after; expected FAIL against QQQ's own trend. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 50
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# The look also reports, for information only, the Sharpe of the rule's daily return minus BIL's (lab/metrics.py has no
+# risk-free rate, so a rule sitting in BIL gets a large raw Sharpe and alpha); the QUEUE row cites the report bars first.
+# This toml has no cash bar; the excess-of-BIL Sharpe stands in for one in the write-up.

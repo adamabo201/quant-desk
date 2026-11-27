@@ -1,0 +1,27 @@
+hypothesis = "24/7 weekend trading in crypto majors (BTC, ETH) and overnight tokenized equities (OKX/Kraken tokenized SPYx/QQQx) reveals early risk-on/risk-off order flow before traditional US equity market open (Barclay & Hendershott 2003 'Price Discovery and Trading After Hours', RFS; Branch & Harlan 1977): a cumulative weekend return in BTC/ETH and tokenized equities above a volatility threshold predicts the sign and magnitude of the Monday 09:30 ET opening gap on SPY and QQQ with sufficient edge to beat the 13-week T-bill by at least 2%/yr after stressed Alpaca opening auction costs."
+kind = "alpha_study"
+study = "tokenized_equity_weekend_lead"
+strategy = "tokenized_equity_weekend_lead"
+universe = ["SPY", "QQQ", "BTC/USD", "ETH/USD"]
+benchmark = "SPY"
+instrument = "spot"
+dev = ["2021-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-27"]
+live = false
+notes = """QUEUE row 62: Weekend Crypto and Tokenized Equity Lead / Gap Signal for TradFi Cash Open. Pre-registered 2026-10-27.
+Evaluates the information discovery across off-hours markets to predict Monday cash open gaps.
+Data: Weekend Binance/OKX BTC/ETH 1h klines and OKX tokenized equity marks vs Monday 09:30 Alpaca cash opening prints.
+Trading: Signal computed Monday 09:15 ET; trades executed at official NYSE cash open (09:30 ET); exited at 10:00 ET (the measured lowest spread morning anchor).
+Costs: Stressed at 10 bp/side.
+"""
+
+[fixed]
+family = "weekend_lead"
+deflation_family = ["bitcoin-leads-nasdaq", "bitcoin-leads-nasdaq-presample", "bitcoin-leads-small-caps"]
+min_excess_over_cash = 0.02
+cost_stress = 2.0
+execution_window = "09:30-10:00_ET"
+
+[grid]
+weekend_vol_threshold = [1.0, 1.5, 2.0]
+assets = [["SPY"], ["SPY", "QQQ"]]

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How we work (roles, flow, gates)
+    url: https://github.com/example-owner/polymarket-research-desk/blob/develop/docs/process/process.md
+    about: Read the flow before filing; every issue gets an owning role, a priority and a source.

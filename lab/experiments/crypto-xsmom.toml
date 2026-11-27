@@ -1,0 +1,20 @@
+hypothesis = "Cross-sectional crypto momentum (Liu, Tsyvinski & Wu 2022): holding the top-k Alpaca coins by 2-8 week return, rebalanced weekly, beats BTC after 30-40 bp/side costs; a BTC-above-100d-SMA filter avoids crypto bear markets."
+strategy = "crypto_xsmom"
+universe = ["AAVE/USD", "ADA/USD", "ARB/USD", "AVAX/USD", "BAT/USD", "BCH/USD", "BONK/USD", "BTC/USD", "CRV/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "FIL/USD", "GRT/USD", "HYPE/USD", "LDO/USD", "LINK/USD", "LTC/USD", "ONDO/USD", "PEPE/USD", "POL/USD", "RENDER/USD", "SHIB/USD", "SKY/USD", "SOL/USD", "SUSHI/USD", "TRUMP/USD", "UNI/USD", "WIF/USD", "XRP/USD", "XTZ/USD", "YFI/USD"]
+benchmark = "BTC/USD"
+dev = ["2019-10-01", "2022-12-31"]
+holdout = ["2023-01-01"]
+cost_bps = 30
+stress_cost_bps = 40
+notes = "Universe = Alpaca-tradable USD coins as of Sept 2026 (PAXG excluded: tokenized gold, not a crypto risk asset). Binance USDT daily history; dev starts once 9 coins have data. Survivorship caveat: coins delisted before 2026 (LUNA, FTT, ...) are absent, which flatters dev results."
+live = false
+[fixed]
+rebalance = 7
+market_sma = 100
+min_history = 90
+[grid]
+lookback = [14, 28, 56]
+top = [3, 5]
+market_filter = [false, true]
+[promotion]
+max_holdout_dd = -0.45

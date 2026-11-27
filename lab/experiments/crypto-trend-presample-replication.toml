@@ -1,0 +1,49 @@
+# Research queue row 39 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any trial row,
+# code or result for this file exists. No new code: the strategy is the live `crypto_trend` and the proxy splice is
+# registry.splice_proxies, both unchanged.
+#
+# Why: crypto-trend runs as a labelled INCUBATE sleeve on evidence from 2018-2026 only (dev 2018-2021, holdout 2022+).
+# Queue row 37 (#1305) found that a frozen live rule can fail on an era it never saw. This asks whether the sleeve's
+# selected configuration, unchanged, also earns Bitcoin trend on 2014-2017, as etf-sma-trend-presample-replication did
+# for the core sleeve. It changes no allocation, cap or kill.
+#
+# Data: BTC/USD is Binance BTCUSDT daily (data-api.binance.vision), which starts 2017-08-17; before that the proxy
+# BTC-USD (Yahoo's daily history, first close 2014-09-17) is spliced in, scaled to meet the first real close. ETH is
+# left out: no ETH history exists before 2015-08, and Binance ETHUSDT starts 2017-08, so the replication is BTC alone
+# (with one asset the rule's inverse-vol share is 1 and only the trend signal and the vol target act).
+#
+# Windows (decided here before any data is read). Dev 2014-09-17..2016-06-30 (the first ~142 days are warm-up for the
+# 112-day lookback and the 30-day vols), holdout 2016-07-01..2017-12-31 (549 days), one look; both end before the
+# original's dev starts (2018-01-01). No rule here has read BTC before 2017-09-01 (crypto-intraday-momentum's dev
+# start); the crypto trend sleeves start 2018-01 or later.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows BTC's path in outline: the 2014-15 bear market after
+# Mt. Gox (about -60% from 2014-09 to the 2015-01 low), the 2016 recovery and the 2017 run from about $1,000 to about
+# $19,000. That is why the configuration is frozen (1 trial, nothing selected) and why a PASS is read as corroboration
+# only, never as a new sleeve or a reason to change any sizing.
+#
+# Decision rule (pre-registered; stressed 40 bp/side throughout). Gate: registry.verdict at DEFAULT_PROMOTION (no
+# [promotion] table: the original's max_holdout_dd -0.45 is grandfathered and a new toml may only tighten the gate, #516;
+# so dev DSR >= 0.90 at 1 trial, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%,
+# >= 250 days). The single look runs only if dev clears registry.dev_bar_check;
+# otherwise the result is "develop bar", the holdout stays unrun and the windows are not widened. Report bars: (1) holdout
+# stressed Sharpe above buy-and-hold BTC's over the same days; (2) holdout stressed max drawdown shallower than buy-and-hold
+# BTC's. Reading: PASS and both bars -> "out-of-era support for the crypto trend sleeve". Develop-bar stop, FAIL or a missed
+# bar -> "the sleeve's evidence is one era only", reported to the owner beside its INCUBATE review; nothing changes by itself.
+hypothesis = "Crypto time-series momentum (Moskowitz, Ooi & Pedersen 2012; Liu & Tsyvinski 2021) is not a property of the 2018-2026 sample: crypto-trend's selected configuration (lookback 112, rebalance 14, target vol 0.4), unchanged, clears the gate on Bitcoin over 2014-2017 after stressed costs, with a higher Sharpe and a shallower max drawdown than buy-and-hold BTC on the 2016-07..2017-12 holdout."
+strategy = "crypto_trend"
+universe = ["BTC/USD"]
+proxies = {"BTC/USD" = "BTC-USD"}
+benchmark = "BTC/USD"
+dev = ["2014-09-17", "2016-06-30"]
+holdout = ["2016-07-01", "2017-12-31"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Out-of-era replication of crypto-trend: its selected configuration (lookback 112, rebalance 14, target_vol 0.4, band 0, chosen on 2018-2021 over 16 trials) is frozen; no grid, 1 trial, no trial_family (as etf-sma-trend-presample-replication). Proxy fills: Yahoo BTC-USD closes are spliced in before Binance BTCUSDT's first day, with open = close, so a next_open trade decided at close t fills at close t+1, a full day late; Binance opens are used from 2017-08-17. Yahoo's BTC-USD before 2017 is an aggregate of exchange prices, not one venue's tape, and fees then were higher than the 30 bp/side used here, so the stressed 40 bp is the reading. Long-only, no leverage (the rule caps gross at 1). A 1-trial DSR over a short dev that includes the 2014-15 bear market may stop at the develop bar; that is a legitimate pre-registered outcome. Capacity is not a constraint at paper size."
+
+[fixed]
+lookback = 112
+rebalance = 14
+target_vol = 0.4
+

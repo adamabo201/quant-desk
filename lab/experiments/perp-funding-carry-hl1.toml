@@ -1,0 +1,57 @@
+# Forward-only paper shadow (research queue item 2's next step, docs/venues/hyperliquid-carry.md section 6, #971).
+# Pre-registered 2026-10-14, before any forward day is decided. The 2023-2026 Hyperliquid history was already seen
+# by perp-funding-carry (holdout 2024-01-01..2026-09-24, PASS) and by the venue check (funding to 2026-10-14), so no
+# backtest window here is evidence: the only evidence is the forward window below, recorded as it happens.
+# No account, no key, no order: public mainnet /info data only (lab/hl_carry.py records it, lab/studies/hl_carry_shadow.py
+# scores it). live = false, and a study kind never trades (registry: only kind = "backtest" reaches lab.live.passing).
+hypothesis = "Perpetual-futures funding carry (He, Manela, Ross & von Wachter 2022 'Fundamentals of Perpetual Futures'; Schmeling, Schrimpf & Todorov 2023 'Crypto Carry'), run with both legs on one venue: holding BTC/ETH/SOL spot (the Unit tokens UBTC/UETH/USOL) long and the same coin's Hyperliquid USDC perpetual short, under the rule perp-funding-carry selected (trailing 14-day mean funding, enter above 0, long-only), earns at least 2%/yr more than the 13-week T-bill over a forward window, net of stressed Hyperliquid spot and perp taker fees, the measured half-spreads and the capital the two legs tie up."
+kind = "crypto_study"
+study = "hl_carry_shadow"
+strategy = "funding_carry"
+universe = ["BTC", "ETH", "SOL"]
+benchmark = "BTC/USD"
+instrument = "perp"
+# Mechanics replay only, labelled not evidence: it checks the code on history that perp-funding-carry already looked
+# at, writes no verdict and appends no trial (the 2 trials are appended once, at the look, on the forward window).
+dev = ["2023-05-15", "2026-09-30"]
+# The forward holdout: decision days 2026-10-15 (the first 00:00 UTC decision after registration) through 2027-06-22
+# (251 days >= the 250-day bar). Pinned in advance; the one look is on or after 2027-06-23, when the last day's
+# funding has settled. A look before then needs --force, is recorded as early_look and fails the verdict.
+holdout = ["2026-10-15", "2027-06-22"]
+live = false
+notes = "Forward-only paper shadow (python -m lab.studies.hl_carry_shadow). Recorder: lab/hl_carry.py, run hourly by terminal/scheduler.py's hl_carry job, keyless and read-only (no order, no allocation, off ops/review_gates.py MONEY_PATHS), appends Hyperliquid mainnet hourly funding prints, daily 00:00 UTC opens of each spot pair and perp, and spot/perp top-of-book snapshots for BTC/ETH/SOL to <LAB_LIVE_DIR>/hl_carry/. Its running shadow P&L is display only: no rule, cost, window or bar changes after registration, so watching it is not a look. Gate: at least 2%/yr over the mean 13-week T-bill over the window, plus the registry bar on the forward returns (DSR >= 0.90 deflated over this experiment's 2 trials, Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 days), one look. An edge changes nothing by itself: no venue adapter, key or account exists, and opening one is the owner's decision after he confirms eligibility (docs/venues/hyperliquid-carry.md section 5)."
+
+[fixed]
+venue = "hyperliquid mainnet, public POST https://api.hyperliquid.xyz/info only (fundingHistory, candleSnapshot, l2Book, spotMeta); no key, no account, no order"
+coins = ["BTC", "ETH", "SOL"]
+spot_tokens = {BTC = "UBTC", ETH = "UETH", SOL = "USOL"}   # the spot pair is TOKEN/USDC, resolved from spotMeta (largest 24h volume)
+# The rule as perp-funding-carry selected it (lab/results/funding_carry.json: hyperliquid:L14/in0.00/long-only),
+# computed by the same code (lab.studies.funding_carry.signal / decide / simulate_sleeve).
+rule = {rule = "filter", lookback_days = 14, enter_apr = 0.0, reverse = false}
+decision = "00:00 UTC daily; the signal is the trailing mean of daily funding over days D-14..D-1, annualized (x365), at least 7 of the 14 days present; enter (long spot / short perp) when it is above 0, exit when it is below 0; the position earns the hourly prints stamped in (D 00:00, D+1 00:00] and both legs' moves from the D to the D+1 00:00 opens"
+signal_warmup = "prints before 2026-10-15 feed the first days' signal (public history); they earn nothing and are not evidence"
+prices = "the 1d candleSnapshot open of day D (00:00 UTC) for the spot pair and for the perp; a day without both is a gap, and an open position is closed out on it (simulate_sleeve)"
+funding = "Hyperliquid hourly fundingRate prints (fundingHistory), the same prints a mainnet position is paid; a print stamped within a minute after the hour belongs to that hour"
+cost_stress = 2.0                   # stressed cost per fill = 2 x (taker fee + half-spread), as perp-funding-carry
+taker_fee_bp = {hyperliquid_spot = 7.0, hyperliquid_perp = 4.5}   # base tier (< $5M 14-day volume), docs/venues/hyperliquid-carry.md section 1
+half_spread = "measured: half the quoted spread of the leg's book in the recorder's last snapshot at or before the decision and at most 24 h old; where there is none (before the recorder's first run, a gap, or a look without the recorder's files), the perp-funding-carry assumption below, which is above every 2026-10-14 measurement (BTC 0.06, ETH 0.21, SOL 0.48 bp spot)"
+half_spread_fallback_bp = {BTC = 0.5, ETH = 0.5, SOL = 1.0}
+transfer_cost_bp = 0.0              # no transfer leg: both legs share one Hyperliquid account
+rebalance_move = 0.20               # re-size both legs to the sleeve's equity when price moves 20% from the last reference (fills charged)
+borrow = "none: long-only (reverse = false), no borrowed coin"
+portfolio = "equal capital per coin in the arm, re-balanced daily: the arm's daily return is the mean of its coins' sleeve returns, as perp-funding-carry computed it"
+cash = "the mean 13-week T-bill yield (Yahoo ^IRX, lab.studies.xvenue_common.cash_rate) over the holdout window"
+benchmark_series = "BTC: the Hyperliquid BTC perp's 00:00 UTC open-to-open daily returns, for alpha t (BTC/USD)"
+capacity = "reported, not gated: 1% of current perp open interest summed over the arm's coins, capped by 2% of 24h spot volume, at the look"
+trials = "2, both pre-declared, no selection: arm unified-1.5x and arm pm-btc-1.1x; each is judged on its own and the DSR deflates over both"
+selection = "none: both arms are looked at once, at the end date; the experiment reads edge when at least one arm clears every bar, and the result names the arm(s)"
+look = "one look on or after 2027-06-23 (python -m lab.studies.hl_carry_shadow --look); funding and opens come from the public endpoint (the recorder's prints and opens are a cross-check and must agree), half-spreads from the recorder's files when the look is given them (--live-dir), else the fallback above"
+pass_bar = "per arm, all of: annualized mean net return (mean daily x 365) minus the mean T-bill >= 0.02; DSR >= 0.90 on the forward daily returns with the experiment's 2 trials; Sharpe >= 0.4; HAC t >= 1; alpha t >= 1 vs BTC; max drawdown better than -35%; >= 250 days"
+after = "edge: a note to the owner that one-venue carry beat cash forward on Hyperliquid, with the arm; any account, key, deposit or order is his decision after he confirms eligibility, and goes through a venue adapter with a risk review. no edge: the Hyperliquid carry line closes; no re-run with other costs, coins or windows"
+
+[fixed.arms]
+"unified-1.5x" = {coins = ["BTC", "ETH", "SOL"], capital_per_notional = 1.5, why = "unified account: the spot coin does not margin the USDC perp, so capital = notional x 1.5 (perp posted at 2x)"}
+"pm-btc-1.1x" = {coins = ["BTC"], capital_per_notional = 1.1, why = "portfolio margin (alpha, gated): spot BTC nets against the perp short; HYPE, BTC, USDC and USDT are the eligible collateral, so BTC only; capped at 20 BTC per user"}
+
+[grid]
+arm = ["unified-1.5x", "pm-btc-1.1x"]

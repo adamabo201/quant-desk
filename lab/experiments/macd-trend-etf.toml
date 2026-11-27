@@ -1,0 +1,32 @@
+# Research queue row 64 (lab/experiments/QUEUE.md), pre-registered 2026-11-02 and committed alone, before any strategy
+# code, trial row or result for this file exists (owner request 2026-11-02: classic technical signals). MACD (12,26,9) signal-line trend, long or cash per fund.
+#
+# Windows (ADR 0019 OD2, decided here before any result). etf-sma-trend, sma-trend-broad-replication and the other trend
+# experiments have seen these six funds 2006-2026 (holdout 2018+ included), so no seen era can serve as a holdout: the
+# holdout is a pinned forward window nobody has seen, decision days 2026-11-03 (the first session after registration)
+# through 2027-11-08, 255 NYSE sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after
+# 2027-11-09, after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails
+# the verdict. Dev starts 2006-06-01 (as etf-sma-trend) and ends at the last close before registration (2026-10-30).
+# Parameters are the literature's, fixed, one trial; nothing is tuned on dev.
+hypothesis = "A fund held while its MACD line (EMA12 minus EMA26 of closes) is above its 9-session signal line (Appel 1979, the standard daily settings; trend-following in the sense of Hurst, Ooi & Pedersen 2017 'A century of evidence on trend-following investing') earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout."
+strategy = "macd_trend"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2026-10-30"]
+holdout = ["2026-11-03", "2027-11-08"]
+trial_family = ["etf-sma-trend"]
+cost_bps = 3
+# Stressed: the six funds trade billions a day at 1-2 bp spreads; 8 bp/side is the desk's stress for liquid ETFs
+# (etf-sma-trend). A switch into or out of a fund is one one-way trade. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: histogram = MACD minus its 9-session EMA (recursive EMAs on Yahoo adjusted closes, NaN until 35 closes), long per fund while > 0, cash otherwise, equal weight 1/N, decided at close t, executed at the next open. Grid: one trial (signal = 9). Deflation: trial_family = etf-sma-trend (54 trial rows). Expected weakness, stated before any result: MACD is a short-horizon momentum oscillator, so on daily bars it flips often in range-bound markets (whipsaw) and six funds at 8 bp a side turn that into a cost drag a 200-session average avoids; it follows price faster than the cross, so it is less lagging but noisier, and it is a partial duplicate of a short-term trend rule. I expect Sharpe below etf-sma-trend and several times its turnover. Decision rule, fixed here: the registry gate at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial's stressed dev CAGR minus the mean 13-week T-bill over the dev dates (cash_hurdle.cash_rate, Yahoo ^IRX) is >= +0.02 AND its stressed dev Sharpe is above the equal-weight six funds'; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above the equal-weight six funds' over the same sessions; a PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EW and does not trade. Overlap, measured before develop and reported, not a gate: lab/studies/signal_overlap.py gives the dev-window daily-return correlation with Faber's 200-session SMA rule on the same funds; a PASS with correlation above 0.90 is the etf-sma-trend sleeve again and the risk-officer is told so. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision, and live = false stays until a separate risk-reviewed PR flips it."
+
+[fixed]
+fast = 12
+slow = 26
+rebalance = 1
+
+[grid]
+signal = [9]

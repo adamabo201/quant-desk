@@ -1,0 +1,93 @@
+{
+ "experiment": "golden-cross-etf",
+ "hypothesis": "A fund held while its 50-session average is above its 200-session average and sold on the death cross (Brock, Lakonishok & LeBaron 1992 'Simple technical trading rules and the stochastic properties of stock returns', Journal of Finance; Faber 2007 'A quantitative approach to tactical asset allocation', Journal of Wealth Management) earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout.",
+ "strategy": "golden_cross",
+ "universe": [
+  "SPY",
+  "EFA",
+  "IEF",
+  "DBC",
+  "VNQ",
+  "GLD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2026-10-30"
+ ],
+ "holdout_window": [
+  "2026-11-03",
+  "2027-11-08"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-02T06:50:07+00:00",
+ "trials": 37,
+ "selected": {
+  "slow": 200,
+  "rebalance": 1,
+  "fast": 50
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.052099,
+  "vol": 0.080538,
+  "sharpe": 0.671068,
+  "sortino": 0.789241,
+  "max_dd": -0.192918,
+  "t_stat": 3.190136,
+  "psr": 0.998426,
+  "hit_rate": 0.550662,
+  "sr_per_period": 0.042273,
+  "calmar": 0.270057,
+  "turnover_per_year": 1.283629,
+  "cost_drag_per_year": 0.001027,
+  "avg_long": 0.674713,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.054933,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.674713
+ },
+ "dev_dsr": 0.9821,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.111445,
+  "vol": 0.193052,
+  "sharpe": 0.644016,
+  "sortino": 0.787412,
+  "max_dd": -0.551894,
+  "t_stat": 3.393063,
+  "psr": 0.998118,
+  "hit_rate": 0.551717,
+  "sr_per_period": 0.040569,
+  "calmar": 0.201932
+ },
+ "grid_sharpes": [
+  0.671
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.016483,
+  "rf_days": 5137,
+  "sharpe": 0.466422,
+  "t_stat": 2.21807,
+  "alpha_ann": 0.012365,
+  "beta": 0.233653,
+  "alpha_t": 0.899212
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 37,
+  "n_trials": 37,
+  "var_floor": null
+ }
+}

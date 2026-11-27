@@ -1,0 +1,17 @@
+hypothesis = "Weekend liquidity-provision reversal in crypto (Nagel 2012, 'Evaporating Liquidity'; the weekend/Monday anomaly of Caporale & Plastun 2019): BTC/ETH moves over the thin-liquidity weekend (Friday to Sunday UTC close, when CME, spot-ETF creations and most institutional desks are shut) partly reverse once weekday liquidity returns, so fading a large weekend move on perpetual futures from the Monday UTC open earns a positive return after stressed taker fees, spread and funding."
+strategy = "crypto_weekend_reversal"
+universe = ["BTC/USD", "ETH/USD"]
+instrument = "perp"
+benchmark = "BTC/USD"
+dev = ["2018-01-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 7
+stress_cost_bps = 12
+live = false
+notes = "Issue #354. Direction pre-registered: reversal only (never continuation). Vehicle would be the OKX demo perps venue (lab/perps.py); nothing trades it. Prices are Binance spot daily bars (UTC days) and funding is Binance USDT-perp history (from Sept 2019; the 0.01%/8h base rate before), as crypto-trend-ls-perp. Costs: 5 bp taker plus ~2 bp spread, stressed to 12 bp/side; a trade week is two sides. The Sunday-close signal fills at Monday's 00:00 UTC open (next_open), the same instant; live crypto acts from 00:10 UTC. Holdout runs only if dev DSR >= 0.90. The 2022+ BTC/ETH holdout was seen by the crypto trend experiments, never with this signal."
+[fixed]
+vol_window = 30
+min_history = 60
+[grid]
+z = [0.0, 1.0]
+hold = [1, 5]

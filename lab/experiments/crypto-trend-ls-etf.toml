@@ -1,0 +1,24 @@
+hypothesis = "Crypto time-series momentum both ways (Liu & Tsyvinski 2021; Moskowitz, Ooi & Pedersen 2012), traded through spot bitcoin/ether ETFs because Alpaca cannot short coins: long IBIT/ETHA while BTC/ETH trend up and short them while they trend down, vol-targeted, beats the long-or-cash sleeve after ETF costs and a stressed 5%/yr borrow."
+strategy = "crypto_trend_ls"
+universe = ["IBIT", "ETHA"]
+signal_symbols = ["BTC/USD", "ETH/USD"]
+proxies = {IBIT = "BTC/USD", ETHA = "ETH/USD"}
+benchmark = "BTC/USD"
+report_benchmarks = ["SPY"]
+dev = ["2018-01-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 5
+stress_cost_bps = 10
+borrow = {default = 0.05}
+live = false
+notes = "IBIT lists 2024-01-11 and ETHA 2024-07-23 (Yahoo). Before that each ETF is a proxy: Binance BTC/ETH UTC daily closes on US trading days, scaled to the ETF, with open = close so a trade fills a full day after its signal (slower than live). GBTC/ETHE existed earlier but traded at large premiums/discounts to NAV, so they are not used. Signals use BTC/ETH closes on exchange days; SPY is loaded as the exchange calendar. Borrow stressed at 5%/yr; live shorts only go out when Alpaca reports the ETF shortable and easy to borrow."
+[fixed]
+signals = {IBIT = "BTC/USD", ETHA = "ETH/USD"}
+target_vol = 0.4
+vol_window = 20
+periods = 252
+[grid]
+lookback = [20, 40, 80]
+rebalance = [5, 10]
+[promotion]
+max_holdout_dd = -0.45

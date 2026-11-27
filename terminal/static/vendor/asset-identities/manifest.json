@@ -1,0 +1,122 @@
+[
+  {
+    "name": "btc",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/btc.svg",
+    "sha256": "5a8131ecdf855b12cb56080aeeeefea266976529c45b2d58c284a13b7519f4ca",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "eth",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/eth.svg",
+    "sha256": "1f94df8533f61806f7b17eaf9cd28678cdba66e1d82a9ca8f9fb38d35a907e9c",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "sol",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/sol.svg",
+    "sha256": "94e47e7c108a338cc4a79b82673d66cfbadfcf4c934ccb9c2ca8f13e8ea7dbb2",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "xrp",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/xrp.svg",
+    "sha256": "31fe41b6b3a4d98c9b46d7c37d60dea97fa5d9ebbd235ac5bfe23e4fd1eb8361",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "doge",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/doge.svg",
+    "sha256": "bad8366eea35df4e3185ba24aeaedf4b5ab702d1bb959de47085fb762916d16f",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "ltc",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/ltc.svg",
+    "sha256": "21b1ffe201826ba5d027f814baab9103938898c0be374d3cc948bd119b55ce66",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "link",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/link.svg",
+    "sha256": "2457990f68e333130633497d20456de38af8421aba8fdb4149900e4e051f10fa",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "avax",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/avax.svg",
+    "sha256": "95cf2aa72897c349695944c02f285630be4f9feffae91c138c552ad9112ea5de",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "ada",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/ada.svg",
+    "sha256": "db824768c06f9d2e7cfe0c361da4e67eb6106b9d962f4190068b778e7314894e",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "aave",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/aave.svg",
+    "sha256": "0884e64b1b44256a2c1dd4e2a195e7c929bf5b516c09d3f847f334b25ef6f878",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "bat",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/bat.svg",
+    "sha256": "bd91e570f61e397ae2ca5dff52def3a24d7a46792972e1777b58f156367ca7c2",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "bch",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/bch.svg",
+    "sha256": "b4067ef1f7f07fbd0edeea44fbfce80aec7cf7ca80ea3c269ad654b601073267",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "dot",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/dot.svg",
+    "sha256": "28b435de1f05fb44e8fa6af6980777d71482c2bea13db52cffebafd98d45ccb3",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "fil",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/fil.svg",
+    "sha256": "411886e70daabfd8a0d3adf92b7e9603d92944d592ec00d9b0667555aee7c9e2",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "grt",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/grt.svg",
+    "sha256": "facbee95a50a2a175193787656201f5d745ca00ee72e8592f4b26a73a542a336",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "uni",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/uni.svg",
+    "sha256": "2a3192f07ade04f86a45b30de0b006400803b84488b2d4266a4dd33cda192773",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "xtz",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/xtz.svg",
+    "sha256": "70dae521a69f174fdb626814add9e9082a9a0354112f1f14ae785eac99df57cf",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "yfi",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/yfi.svg",
+    "sha256": "7e7b0d3a567c85d2622b7236accde43ba2bad117733c8f1f1316a7066b5260c9",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "crv",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/crv.svg",
+    "sha256": "cbdd5669bfe5b3d38e08bff83e9186d57561ff79cda39507742ca640c62f6f86",
+    "license": "CC0-1.0"
+  },
+  {
+    "name": "sushi",
+    "source": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/1a63530be6e374711a8554f31b17e4cb92c25fa5/svg/color/sushi.svg",
+    "sha256": "183df6a30d9fc9c1b0e69f70ca46da85d5803683162b5d5b1abbfead5e05a85e",
+    "license": "CC0-1.0"
+  }
+]

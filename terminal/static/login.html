@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign in · Quant Desk</title>
+  <link rel="icon" href="/intro-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/login.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body>
+  <main class="login-shell" aria-labelledby="login-title">
+    <a class="brand brand-qd" href="/" aria-label="Quant Desk">
+      <svg class="brand-logo-svg" viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#0d1117" stroke="#1f293d" stroke-width="1.5"/>
+        <path d="M7 24V18H11V24H7ZM12.5 24V13H16.5V24H12.5ZM18 24V8H22V24H18Z" fill="url(#qd-grad-login)"/>
+        <circle cx="21" cy="21" r="3.5" fill="#10b981" stroke="#0d1117" stroke-width="1"/>
+        <path d="M23 23L26 26" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="qd-grad-login" x1="7" y1="8" x2="22.5" y2="24" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#38bdf8"/>
+            <stop offset="1" stop-color="#818cf8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>Quant Desk</span>
+    </a>
+    <p class="eyebrow">{{ENVIRONMENT}} · paper &amp; demo</p>
+    <h1 id="login-title">Sign in to Quant Desk</h1>
+    <p class="intro">Quantitative research desk, market picture and execution records. Read-only access.</p>
+    <p id="login-status" class="status" role="status" aria-live="polite">Enter your credentials to continue.</p>
+    <p id="legacy-warning" class="hint" hidden>Legacy browser access is still active. Signing out ends this session, but the browser may keep sending its old Basic credential. Full sign-out requires clearing that saved browser access or the operator disabling legacy Basic after client migration.</p>
+    <form id="login-form" method="post" action="/auth/login">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32">
+      <label for="password">Password</label>
+      <div class="field">
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="1024">
+        <button id="show-password" class="reveal" type="button" aria-pressed="false" aria-controls="password">Show</button>
+      </div>
+      <button id="sign-in" type="submit">Sign in</button>
+    </form>
+    <section id="session-panel" aria-label="Current session" hidden>
+      <p id="session-description"></p>
+      <a class="continue" href="/">Open the Desk</a>
+      <button id="sign-out" type="button">Sign out</button>
+    </section>
+    <noscript><p>Enable JavaScript to sign in securely. Passwords are only sent in a request body, never in the page address.</p></noscript>
+    <footer>Quant Desk · build {{VERSION}}<br><span>Sign-in is separate for staging and production.</span><br><a href="/legal">Terms, copyright and sources</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+ "generated_at": "2026-09-25T21:24:06+00:00",
+ "rows": [
+  {
+   "study": "funding_carry",
+   "idea": "Perp funding carry: long spot, short perp (dev-selected: hyperliquid:L14/in0.00/long-only)",
+   "venues": "Hyperliquid perp + Binance spot",
+   "net": "7.5%/yr on capital (3.2% over T-bills)",
+   "sharpe": 8.456715,
+   "t": 7.287756,
+   "max_dd": -0.012289,
+   "capacity": 69909875,
+   "verdict": "PASS",
+   "reason": "dev DSR 0.94 vs 0.9 (36 trials); holdout Sharpe 8.46 vs 0.4; holdout t 7.29 vs 1.0; holdout max DD -1.2% vs -35%; holdout days 998 vs 250; holdout alpha t 7.28 vs 1.0 (beta -0.00)"
+  },
+  {
+   "study": "funding_carry",
+   "idea": "  (diagnostic) same-venue carry, always on, binance",
+   "venues": "binance spot + perp",
+   "net": "3.8%/yr (-0.5% over T-bills)",
+   "sharpe": 8.701793,
+   "t": 7.040152,
+   "max_dd": -0.007056,
+   "capacity": 151658506,
+   "verdict": "not gated",
+   "reason": "holdout diagnostic, not the selected trial"
+  },
+  {
+   "study": "funding_carry",
+   "idea": "  (diagnostic) same-venue carry, always on, okx",
+   "venues": "okx spot + perp",
+   "net": "3.9%/yr (-0.4% over T-bills)",
+   "sharpe": 6.957386,
+   "t": 6.631578,
+   "max_dd": -0.004564,
+   "capacity": 43591020,
+   "verdict": "not gated",
+   "reason": "holdout diagnostic, not the selected trial"
+  },
+  {
+   "study": "funding_carry",
+   "idea": "  (diagnostic) same-venue carry, always on, bybit",
+   "venues": "bybit spot + perp",
+   "net": "4.0%/yr (-0.3% over T-bills)",
+   "sharpe": 8.574164,
+   "t": 7.123963,
+   "max_dd": -0.003237,
+   "capacity": 77753104,
+   "verdict": "not gated",
+   "reason": "holdout diagnostic, not the selected trial"
+  },
+  {
+   "study": "funding_spread",
+   "idea": "Cross-exchange funding spread (L7/th0.15/cex3+hyperliquid)",
+   "venues": "Binance, OKX, Bybit, Hyperliquid perps",
+   "net": "1.8%/yr on capital",
+   "sharpe": 2.450507,
+   "t": 2.654941,
+   "max_dd": -0.012475,
+   "capacity": 43574140,
+   "verdict": "FAIL",
+   "reason": "dev DSR 0.00 vs 0.9 (8 trials)"
+  },
+  {
+   "study": "kalshi_crypto_vol",
+   "idea": "Kalshi hourly BTC/ETH vs production-vol fair value (\u03b8=0.1)",
+   "venues": "Kalshi (production data); Coinbase, Binance perp, Deribit DVOL inputs",
+   "net": "-3.21\u00a2/contract over 638 trades",
+   "sharpe": null,
+   "t": -1.95,
+   "max_dd": null,
+   "capacity": 4039.0,
+   "verdict": "FAIL",
+   "reason": "The discovery-selected rule loses money on the holdout after stressed fees and a 1c spread."
+  },
+  {
+   "study": "xvenue_dislocation",
+   "idea": "Cross-exchange price dislocations, 1-min latency (spot/k1.0/h5)",
+   "venues": "Binance, OKX, Bybit, Coinbase spot / Binance, OKX, Bybit perps",
+   "net": "no trade: no gap exceeded the stressed round trip in 120 days",
+   "sharpe": null,
+   "t": null,
+   "max_dd": null,
+   "capacity": null,
+   "verdict": "FAIL",
+   "reason": "The selected rule traded on only 0 holdout days (needs 50)."
+  }
+ ],
+ "carry_years": {
+  "selected hyperliquid:L14/in0.00/long-only": {
+   "2024": 0.1738,
+   "2025": 0.039,
+   "2026": 0.0085
+  },
+  "binance:always": {
+   "2024": 0.0863,
+   "2025": 0.0179,
+   "2026": 0.0044
+  },
+  "okx:always": {
+   "2024": 0.0878,
+   "2025": 0.0149,
+   "2026": 0.0096
+  },
+  "bybit:always": {
+   "2024": 0.0869,
+   "2025": 0.0209,
+   "2026": 0.0065
+  },
+  "hyperliquid:always": {
+   "2024": 0.1772,
+   "2025": 0.0513,
+   "2026": 0.0196
+  }
+ },
+ "cash": {
+  "dev": 0.0352,
+  "holdout": 0.0428
+ }
+}

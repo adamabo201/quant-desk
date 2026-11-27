@@ -1,0 +1,548 @@
+{
+ "study": "forward_scorecard",
+ "preregistration": "lab/research/studies/forward_scorecard_preregistration.md",
+ "mode": "interim",
+ "as_of": "2026-11-15",
+ "window": [
+  "2026-11-16",
+  "2027-03-31"
+ ],
+ "through": "2026-11-14",
+ "look_on": "2027-04-02",
+ "rows": [
+  {
+   "sleeve": "ai-ideas",
+   "authority": "owner, ADR 0033/0035",
+   "benchmark": "T-bills",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": null,
+    "reason": "no prediction: no holdout result"
+   },
+   "sessions_still_needed": {
+    "reading": "no prediction",
+    "basis": "no prediction: no holdout result"
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "ai-ratings",
+   "authority": "owner, ADR 0038",
+   "benchmark": "SPY",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": null,
+    "reason": "no prediction: no holdout result"
+   },
+   "sessions_still_needed": {
+    "reading": "no prediction",
+    "basis": "no prediction: no holdout result"
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "credit-spread-equity-filter",
+   "authority": "gate",
+   "benchmark": "SPY",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": "lab/results/credit-spread-equity-filter.json holdout.stress",
+    "sr_per_period": 0.042285,
+    "periods_per_year": 252,
+    "max_dd": -0.326836,
+    "vol": 0.12555,
+    "holdout_at": "2026-10-21T07:04:40+00:00",
+    "end": "2017-12-29"
+   },
+   "sessions_still_needed": {
+    "basis": "lab/results/credit-spread-equity-filter.json holdout.stress sr_per_period 0.042285, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+    "units": "NYSE sessions",
+    "at_100pct": 1516,
+    "at_50pct": 6057
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)",
+   "pin": {
+    "selected": {
+     "series": "BAA10Y",
+     "window": 252,
+     "fall": 21,
+     "publication_lag_sessions": 2,
+     "max_stale_sessions": 10,
+     "rebalance": 21,
+     "risky": "SPY",
+     "safe": "BIL"
+    },
+    "hash": "610963ab2864",
+    "tier": "promoted",
+    "verdict": "PASS",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+    "recorded_at": "2026-11-15T15:22:13+00:00"
+   }
+  },
+  {
+   "sleeve": "crypto-trend",
+   "authority": "gate",
+   "benchmark": "BTC/USD",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": "lab/results/crypto-trend.json holdout.stress",
+    "sr_per_period": 0.031149,
+    "periods_per_year": 365,
+    "max_dd": -0.349846,
+    "vol": 0.332992,
+    "holdout_at": "2026-09-25T07:18:52+00:00",
+    "end": "2026-09-25"
+   },
+   "sessions_still_needed": {
+    "basis": "lab/results/crypto-trend.json holdout.stress sr_per_period 0.031149, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+    "units": "NYSE sessions",
+    "at_100pct": 1928,
+    "at_50pct": 7704
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)",
+   "pin": {
+    "selected": {
+     "lookback": 112,
+     "rebalance": 14,
+     "target_vol": 0.4
+    },
+    "hash": "8c6ca1c0386b",
+    "tier": "incubation",
+    "verdict": "INCUBATE",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+    "recorded_at": "2026-11-15T15:22:13+00:00"
+   }
+  },
+  {
+   "sleeve": "crypto-trend-basket",
+   "authority": "gate",
+   "benchmark": "BTC/USD",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": "lab/results/crypto-trend-basket.json holdout.stress",
+    "sr_per_period": 0.050781,
+    "periods_per_year": 365,
+    "max_dd": -0.432525,
+    "vol": 0.384245,
+    "holdout_at": "2026-09-25T08:38:19+00:00",
+    "end": "2026-09-25"
+   },
+   "sessions_still_needed": {
+    "basis": "lab/results/crypto-trend-basket.json holdout.stress sr_per_period 0.050781, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+    "units": "NYSE sessions",
+    "at_100pct": 727,
+    "at_50pct": 2900
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)",
+   "pin": {
+    "selected": {
+     "vol_window": 30,
+     "min_history": 90,
+     "band": 0.0,
+     "rebalance": 7,
+     "window": 50
+    },
+    "hash": "6a2c06aeb17c",
+    "tier": "incubation",
+    "verdict": "INCUBATE",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+    "recorded_at": "2026-11-15T15:22:13+00:00"
+   }
+  },
+  {
+   "sleeve": "etf-sma-trend",
+   "authority": "gate",
+   "benchmark": "SPY",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": "lab/results/etf-sma-trend.json holdout.stress",
+    "sr_per_period": 0.061031,
+    "periods_per_year": 252,
+    "max_dd": -0.084559,
+    "vol": 0.073224,
+    "holdout_at": "2026-09-25T07:18:52+00:00",
+    "end": "2026-09-24"
+   },
+   "sessions_still_needed": {
+    "basis": "lab/results/etf-sma-trend.json holdout.stress sr_per_period 0.061031, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+    "units": "NYSE sessions",
+    "at_100pct": 729,
+    "at_50pct": 2909
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)",
+   "pin": {
+    "selected": {
+     "band": 0.02,
+     "rebalance": 21,
+     "window": 150
+    },
+    "hash": "da217780b078",
+    "tier": "incubation",
+    "verdict": "INCUBATE",
+    "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+    "recorded_at": "2026-11-15T15:22:13+00:00"
+   }
+  },
+  {
+   "sleeve": "tokenized-gap",
+   "authority": "owner, 2026-11-07",
+   "benchmark": "T-bills",
+   "window": [
+    null,
+    "2026-11-14"
+   ],
+   "ended": null,
+   "annualisation": 252,
+   "venue": null,
+   "config_hash": null,
+   "fills": null,
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "basis": null,
+   "status": "no record",
+   "reasons": [
+    "no fill-NAV valuation in the window yet"
+   ],
+   "prediction": {
+    "source": null,
+    "reason": "no prediction: no holdout result"
+   },
+   "sessions_still_needed": {
+    "reading": "no prediction",
+    "basis": "no prediction: no holdout result"
+   },
+   "context": "SPY",
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  }
+ ],
+ "pins": {
+  "credit-spread-equity-filter": {
+   "selected": {
+    "series": "BAA10Y",
+    "window": 252,
+    "fall": 21,
+    "publication_lag_sessions": 2,
+    "max_stale_sessions": 10,
+    "rebalance": 21,
+    "risky": "SPY",
+    "safe": "BIL"
+   },
+   "hash": "610963ab2864",
+   "tier": "promoted",
+   "verdict": "PASS",
+   "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+   "recorded_at": "2026-11-15T15:22:13+00:00"
+  },
+  "crypto-trend": {
+   "selected": {
+    "lookback": 112,
+    "rebalance": 14,
+    "target_vol": 0.4
+   },
+   "hash": "8c6ca1c0386b",
+   "tier": "incubation",
+   "verdict": "INCUBATE",
+   "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+   "recorded_at": "2026-11-15T15:22:13+00:00"
+  },
+  "crypto-trend-basket": {
+   "selected": {
+    "vol_window": 30,
+    "min_history": 90,
+    "band": 0.0,
+    "rebalance": 7,
+    "window": 50
+   },
+   "hash": "6a2c06aeb17c",
+   "tier": "incubation",
+   "verdict": "INCUBATE",
+   "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+   "recorded_at": "2026-11-15T15:22:13+00:00"
+  },
+  "etf-sma-trend": {
+   "selected": {
+    "band": 0.02,
+    "rebalance": 21,
+    "window": 150
+   },
+   "hash": "da217780b078",
+   "tier": "incubation",
+   "verdict": "INCUBATE",
+   "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738",
+   "recorded_at": "2026-11-15T15:22:13+00:00"
+  }
+ },
+ "sources": {
+  "valuations": "warehouse desk.records",
+  "warehouse": {
+   "backup_key": "volume/2026-11-15.tar.gz",
+   "built_at": "2026-11-15T15:57:25+00:00"
+  },
+  "reconciliation_files": [
+   {
+    "file": "2026-10-21.json",
+    "sha256": "5d133e45c5d8abc8dee4542e5bf364cffd97695a25e84de712c2ba6f0742537a"
+   },
+   {
+    "file": "2026-10-22.json",
+    "sha256": "b78532267c76c484ec5ad4787fcc1191769d4e8eda487b4abfdcc1a6f4479f8e"
+   },
+   {
+    "file": "2026-10-23.json",
+    "sha256": "1aa007c9c402b19c80b7a5176eafa00d94e69b4e2e62fe6f6e69d9f660289697"
+   },
+   {
+    "file": "2026-10-24.json",
+    "sha256": "fe1c58e01638a839ce023280ad6c3b696f6be4c18e0cbaf557446a1c163f40e2"
+   },
+   {
+    "file": "2026-10-25.json",
+    "sha256": "c425b5b6f4e554361714699480234193a35f0ef38aef9f09deaba346dd4b3f8a"
+   },
+   {
+    "file": "2026-10-26.json",
+    "sha256": "95652155aff247ce2c2c006843401260bac683473a15e6795d7046ac12ff8b05"
+   },
+   {
+    "file": "2026-10-27.json",
+    "sha256": "e2193835f0cf13078dc3b53478763699c52489af323e9c79a01da8b2b69a1371"
+   },
+   {
+    "file": "2026-10-28.json",
+    "sha256": "27045ea66982030a4c68dba1f180a8a8031a7375961d623387878d61efe12ebb"
+   },
+   {
+    "file": "2026-10-29.json",
+    "sha256": "d9f95e0c5af40d571ad50939c4bef73e59c99d877e64ded4598a0f4480d30473"
+   },
+   {
+    "file": "2026-10-30.json",
+    "sha256": "546e399b343cffd89f92196d1f74cbc78e730b9f96c156808e36267240661d60"
+   },
+   {
+    "file": "2026-10-31.json",
+    "sha256": "60deed1a8a72d6207baad56e35f98f36fa52f5240e79755d74ae344c811c1f7c"
+   },
+   {
+    "file": "2026-11-01.json",
+    "sha256": "d0f122d6acc5330390598b3266bcf76b2b52b14f33b28e59eeee16da87c211d0"
+   },
+   {
+    "file": "2026-11-02.json",
+    "sha256": "6479bf181a7fcc1638a84f1542e534dbee62d8abdbe108376cef8002aebdfc45"
+   },
+   {
+    "file": "2026-11-03.json",
+    "sha256": "478a943f5313bc3f54fa6be01f096c543e105046688be6fcba4f3238e47c9778"
+   },
+   {
+    "file": "2026-11-04.json",
+    "sha256": "bd50c648e23d1d751aca95bc8d9737a193a23e1f317e57eb005398c4dbc0c5d2"
+   },
+   {
+    "file": "2026-11-05.json",
+    "sha256": "f3a3af9dcd22443a630087e8afad236eae29d24c8208af47dae1566bbdbba9cd"
+   },
+   {
+    "file": "2026-11-06.json",
+    "sha256": "99b8febe4e0f51900902b2c499c8eea342caba12ba5bf01f3a7d3c6613366bb3"
+   },
+   {
+    "file": "2026-11-07.json",
+    "sha256": "5b247d408e9c3e242940d2ab9882b7a3736ee1122d7e5f4e288ada427082142f"
+   },
+   {
+    "file": "2026-11-08.json",
+    "sha256": "0459aee6a41986d423e40a3fa59fab1b189eb4c8f4bae0dd0fb8c233871456a2"
+   },
+   {
+    "file": "2026-11-09.json",
+    "sha256": "38fabf61879f0c1d3a3f8c36aeb7d0eebad154168fe7e36371b4537470a7c87e"
+   },
+   {
+    "file": "2026-11-10.json",
+    "sha256": "a64f7c7215d2fc6f7c961d804d39dadbbd843d3291d3fca7d623c6371f2f13cc"
+   },
+   {
+    "file": "2026-11-11.json",
+    "sha256": "ac9b88ae1c70d138d3cfb8ba71d1d24cc8628fd1c058021aed95a42c22a31ff6"
+   },
+   {
+    "file": "2026-11-12.json",
+    "sha256": "15ccf6597e740183450a33c0ebeb41c3b87837da3210622e813020ab0a0b9e0d"
+   },
+   {
+    "file": "2026-11-13.json",
+    "sha256": "aa688be095c9147d3a19b3f68563229341a04d663edce3e1956cf27f7424121a"
+   }
+  ],
+  "data_version": 2
+ }
+}

@@ -1,0 +1,54 @@
+# Research queue row 17 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. A new use of the yield-curve slope: treasury-curve-duration (row 7, #1049) times
+# duration with it; no experiment has used it for equities or sectors.
+#
+# Windows (ADR 0019 OD2, decided here before any result). The nine original SPDR sectors (listed December
+# 1998) were seen 2000+ by sector-momentum, sector-rs-ls, lowvol-sectors and ibs-sectors-replication, and no
+# pre-sample exists (no sector proxies are used). As treasury-curve-duration (#1049), gold-real-rate-timing (#1163) and
+# dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen, and dev takes every
+# session from the first full month of the funds (1999-01-04) to the last close before registration (2026-10-22).
+#
+# Signal: FRED T10Y3M, the committed snapshot lab/data_snapshots/fred/T10Y3M.csv (row 7's, 1982-01-04..2026-10-13 at
+# registration). It ends before the dev window does, so it is refreshed to 2026-10-22 in the next commit, before any
+# result: data only, the fredgraph.csv body as fetched, every earlier row unchanged (H.15 yields are not revised).
+#
+# Window frozen, 1 trial: the trailing median of 252 valid observations is the window row 7 selected on its own dev
+# (2007-06..2026-09). Because that choice was made on data that overlaps this dev, the trial is deflated together with
+# treasury-curve-duration's 3 trials (trial_family, 4 trials in all).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): no experiment has used the curve slope for sectors. Buy-and-hold sector
+# returns over dev are known (the 2000-02 tech bust, 2008 financials, the 2020 crash, 2022). Row 7's dev showed when
+# the slope sat above its 252-session median over 2007-2026 (its timing of IEF, not sector returns). The researcher
+# knows the textbook pattern: steep curves after recessions (2002-03, 2009-10, 2020-21) and inversions before them
+# (2000, 2006-07, 2019, 2022-24), and that Stangl, Jacobsen & Visaltanachoti (2009) find cycle-based sector rotation
+# adds little after costs. Dev is a check that the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "The yield-curve slope leads the business cycle (Estrella & Hardouvelis 1991 'The term structure as a predictor of real economic activity', Journal of Finance; Estrella & Mishkin 1998 'Predicting U.S. recessions: financial variables as leading indicators', Review of Economics and Statistics) and sectors load on the cycle differently (Conover, Jensen, Johnson & Mercer 2008 'Sector rotation and monetary conditions', Journal of Investing): holding the cyclical SPDR sectors (XLY, XLI, XLB, XLF, XLK) equal-weight while the FRED 10-year minus 3-month spread (T10Y3M) is above its trailing 252-session median, and the defensive sectors (XLP, XLU, XLV) equal-weight otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than the equal-weight nine sectors."
+strategy = "curve_sectors"
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+# EW: the equal-weight nine sectors (registry.EQUAL_WEIGHT, rebalanced daily, no costs). XLE is in neither leg; it is in
+# the universe only so the benchmark is the nine.
+benchmark = "EW"
+report_benchmarks = ["SPY"]
+dev = ["1999-01-04", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after refreshing the
+# T10Y3M snapshot once to cover the window (data only) and one research-review. A look before then needs --force, is
+# recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["treasury-curve-duration"]
+cost_bps = 3
+# Stressed: each sector SPDR trades hundreds of millions to billions of dollars a day at 1-cent spreads (1-2 bp);
+# 8 bp/side is the desk's stress for liquid ETFs (lowvol-sectors, sector-momentum, treasury-curve-duration).
+# Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: FRED T10Y3M (daily, percent; the Board's H.15 10-year minus 3-month constant-maturity yields; keyless fredgraph.csv, committed snapshot under lab/data_snapshots/fred/ because FRED times out from the research runner; not revised in practice). Point in time exactly as treasury-curve-duration (strategies_ls.usable_spread): an observation dated d is used only from the second NYSE session after d, so a decision at close t sees observations dated t-2 sessions or earlier; the median is of the trailing 252 valid observations including the latest (blank holiday rows dropped). Rule, frozen, 1 trial: cyclicals on when the latest usable spread is strictly above its trailing median: XLY, XLI, XLB, XLF, XLK at weight 0.2 each; otherwise (also when the median is not warm or the latest usable observation is more than 10 sessions old) XLP, XLU, XLV at weight 1/3 each; XLE always 0; a fund without a price that day gets 0 (cash). Checked every 21 sessions (monthly, as row 7), executed at the next open. DSR deflation: trial_family = treasury-curve-duration (its 3 trials plus this 1). Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs EW, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND dev already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above the equal-weight nine sectors', registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis) >= +0.02; (2) holdout stressed Sharpe above the equal-weight nine sectors' Sharpe over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EW and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: Stangl, Jacobsen & Visaltanachoti (2009) find cycle-based rotation adds little after costs, the defensives are not a safe asset (they fell about 30% in 2008), and the bar of +2%/yr over bills with a Sharpe above a fully invested equal-weight book is hard for a rule that is always fully invested in equities: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "T10Y3M"
+window = 252
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+cyclicals = ["XLY", "XLI", "XLB", "XLF", "XLK"]
+defensives = ["XLP", "XLU", "XLV"]

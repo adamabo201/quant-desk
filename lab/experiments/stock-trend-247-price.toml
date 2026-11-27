@@ -1,0 +1,174 @@
+hypothesis = "A stock's price before the open already holds the overnight news (after-hours and pre-open trades carry price discovery: Barclay & Hendershott 2003, 'Price discovery and trading after hours', RFS), so the moving-average trend rule (Brock, Lakonishok & LeBaron 1992, JF; Faber 2007, 'A quantitative approach to tactical asset allocation', JWM) decided on the pre-open 24/7 mark instead of the prior regular close earns more per session on the same names at the same fill (paired HAC t >= 3 on the daily difference, mean > 0 at every window), and that 24/7 arm beats the 13-week T-bill by at least 2%/yr after stressed Alpaca costs; against it, overnight moves partly reverse during the day (Berkman, Koch, Tuttle & Zhang 2012, JFQA; Lou, Polk & Skouras 2019, JFE)."
+kind = "alpha_study"
+study = "stock_trend_247_price"
+strategy = "stock_trend_247_price"
+# lab.scanners.tokenized.DEFAULT_SYMBOLS on 2026-11-15, frozen here (test_stock_trend_247_price checks they agree).
+universe = ["SPY", "QQQ", "NVDA", "TSLA", "AAPL", "MSFT", "META", "GOOGL", "AMZN", "AMD", "MU", "ORCL", "PLTR", "COIN", "HOOD", "MSTR", "INTC", "CRCL", "TSM", "NFLX", "LLY", "SNDK", "CRWV", "BABA"]
+benchmark = "SPY"
+instrument = "spot"
+# Development: 2017-01-03..2025-12-31. Alpaca SIP history starts in 2016, so 2016 is the warm-up of the 200-session
+# average; it ends before 2026-01-01, the first day of any holdout window this family reserved (row 62's
+# 2026-01-01..2026-10-27; rows 76-78's 2026-08-01..2026-11-12; row 83's forward 2026-11-16..2027-03-31), so no
+# family holdout day is ever a development return. 2026-01-01..2026-11-30 is never a return here (the forward
+# holdout's averages read those closes as history only).
+# Holdout: forward only, pinned 2026-12-01..2027-12-02 (253 sessions, at least registry.DEFAULT_PROMOTION
+# min_holdout_days; the start has margin for the review and merge, as row 85's), looked at once on or after
+# fixed.look_after (Monday 2027-12-06). The test test_the_holdout_starts_after_this_toml_was_committed fails if the
+# toml's first commit is not before the start.
+dev = ["2017-01-03", "2025-12-31"]
+holdout = ["2026-12-01", "2027-12-02"]
+live = false
+notes = """QUEUE row 91, issue #2926, the owner's request of 2026-11-15 ("build another strategy that is based on
+simple stocks, its simply another ticker of it that moves overnight"; "trade based on the 24/7 price ... when we
+choose before a day to make a trade"). Pre-registered 2026-11-15, before any bar for it was downloaded or any outcome
+of the rule computed. Amended the same day in this PR, still before any download, on its research-review (PR #2942
+comment 6900420205): the deflation split, the pair bar 3.0, the gate's alpha t, the pinned 2026-12-01 start, the
+data checks and the reports.
+
+How it differs from the failed gap family (rows 62, 76, 77, 78, 83; lab/experiments/tokenized-gap-live-rule.toml,
+lab/results/tokenized_gap_live_rule.md): those bet on the gap itself (trade the direction of the overnight move,
+long and short, for one session, with a gap threshold and a stop). This is a long-only trend book held for as long
+as the trend lasts; the overnight move only changes which side of its moving average a name sits on that morning.
+The book has no gap threshold, no short side, no stop, no top-k ranking and no one-session holding period; a name
+whose mark is far above its average but has gapped down is still held. Only the data path and the fill are shared.
+But the arm difference D (below) is close to row 83's bet, stated plainly: the arms differ only on a name-day where
+the overnight move carries the price across its average, and usually for one session (the close arm catches up the
+next morning), so D is mostly "follow the gap from the 10:00 VWAP to the next 10:00 VWAP" with a different trigger
+(an average crossed, not a 40 bp gap), long side or flat only. That is why the overnight family's looks are charged
+to the pair test (fixed.pair_t_develop = 3.0, below), and why 55 dev sessions (2025-10-14..2025-12-31) overlap row
+83's own development window.
+
+Data (the tokenized-gap-live-rule path, lab/research/studies/tokenized_gap_live_rule.py): Alpaca SIP bars, feed
+"sip", adjustment "all", extended hours, parsed by its parse_minutes, parse_daily and name_days, so marks, VWAPs and
+closes share one vendor and one adjustment. Daily bars from 400 calendar days before a window's start to its last
+session; 1-minute bars only 04:00-10:10 ET of each session in the window (a nine-year window would otherwise pull
+the whole extended day), all names in one request per session, throttled under Alpaca's 200 requests a minute;
+nothing after the window's last session is requested. Cached under data/cache per window, each part with the date
+it was fetched; a window whose parts were fetched on different days is refused (a split or dividend between them
+would put the mark and the average on different bases, in the pre_open arm only). A session for which Alpaca returns
+no bar for any name stops the download before its month is cached. Data checks before any statistic: SPY must have
+a 10:00-10:09 VWAP on every session, and no name-day may have |mark / prior close - 1| > fixed.max_mark_move (0.5;
+it would catch minute bars left unadjusted across a split such as NVDA 2024-06-10 or TSLA 2022-08-25); either
+refuses the run. Calendar: SPY's daily bar
+dates. Clock: America/New_York; a 1-minute bar is labelled by its start.
+
+Rule for name i on session d, per window N in fixed.windows: avg = the mean of the N regular closes through d-1
+(none until the name has N closes; a missing close carries the last one for at most fixed.max_close_gap
+sessions, and a longer gap ends the name's slot until it has N closes again, so a ticker's earlier owner in Alpaca's
+history, such as SanDisk's SNDK delisted in 2016, never leaves a stale price). The decision price is the one
+difference between the arms: arm "close" uses the regular close of d-1; arm "pre_open" uses the mark, the close of
+the latest 1-minute bar starting 04:00-09:29 ET on d (tokenized.pre_open_minute reads the 09:29 candle live); with
+no pre-market trade on d, the pre_open arm uses the prior close for that name that day (the arms then agree), as
+a live implementation must when no 24/7 mark is read. Held if the decision price > avg, else that name's slot is
+cash. Weight: 1/M per held name, M = the names with a close (or a carried one) on d-1 (the desk's sma_trend rule,
+lab/strategies/library.py: a young name's slot is cash until it has N closes). No band, rebalanced every session.
+
+Fill, the same for both arms: the 10:00-10:09 ET 1-minute VWAP of d (sum vw*v / sum v; the open session trades at
+open+30..+40 min). A name with no trade in that window keeps its weight that day. Returns: the leg of d runs from d's
+VWAP to d+1's (the last VWAP carried over a missing one), attributed to d; idle cash earns nothing, so the T-bill is
+the whole of the cash return. No entry on the window's last session: everything held closes at its VWAP, so no price
+after the window's end is used.
+
+Costs: Alpaca stocks as the gap family, 5 bp/side base, stressed 2x to 10 bp/side, on every unit of weight traded
+(sum |w_d - w_{d-1}|), entries and exits; trials and bars use the stressed series. Long only, no borrow, fractional
+weights as the gap study (whole-share rounding is live difference 3).
+
+Grid and trials: windows N = 50, 100, 200 (Brock et al. test 50 to 200 days; 200 is Faber's ten months and the
+desk's etf-sma-trend range) x the two decision prices = 6 trials, all appended to trials.jsonl at develop. Selection,
+arm-neutral so it cannot favour either arm: N* = the window with the highest mean of the two arms' stressed dev
+Sharpes (ties to the longer window). The candidate is the pre_open arm at N*; the close arm at N* is its control.
+Deflation, split by what each family tested (review finding 1). The book's DSR counts this experiment's 6 trials
+and the moving-average family, fixed.book_family: every committed trend-timing toml on the same daily unit
+(etf-sma-trend and its six variants, etf-sma-trend-forecast-volmanaged, growth-trend-equity-timing, kama-trend-etf,
+macd-trend-etf, high-52w-trend-etf), each row's per-session Sharpe (sr_per_period, else the annual Sharpe over
+root 252). Left out, by rule: tomls that do not time an asset by its own price trend (momentum ranks, carry,
+macro filters). The overnight family (rows 62, 76-78, 83 and overnight-drift, fixed.pair_family: the information
+this uses) is charged to the pair test instead, as a Bonferroni bar: one-sided alpha fixed.pair_alpha (0.05) over
+its distinct trials plus this experiment's three pair tests, 30 + 3 = 33 looks on 2026-11-15, gives t 2.96, so the
+bar is fixed.pair_t_develop = 3.0 (the code uses the higher of 3.0 and the count at develop, so it only tightens).
+The Sharpe the develop bar requires, as a number before any data (stock_trend_247_price.required_sharpe, from the
+committed trials only): the 146 book-family rows plus the 6 trials not yet run give an expected best per-session
+Sharpe of 0.0444, so a normal daily series over fixed.dev_sessions (2262) needs an annual Sharpe of
+fixed.required_dev_sharpe (1.13) for a DSR of 0.90; fat tails or negative skew raise it. Mixing weekly overnight
+Sharpes into this set had made it about 4.0, unreachable (the review's blocker).
+
+"The 24/7 price helps", stated before any result: on the same sessions at N*, D_d = r_pre_open(d) - r_close(d),
+both stressed; the 24/7 price helps only if mean(D) > 0 with Newey-West HAC t (lab.research.metrics.newey_west_t,
+default lags) >= the pair bar above (3.0) on development and >= fixed.pair_t_holdout (1.0) on the holdout, and on
+development mean(D) > 0 at all three windows (only its sign; the t at the other two is reported, never a bar).
+
+Develop bar (all, else FAIL and the holdout is refused): the candidate's dev DSR >= registry.DEFAULT_PROMOTION
+min_dsr over the book family; its stressed CAGR minus the mean 13-week T-bill over the dev dates
+(cash_hurdle.cash_rate) >= +2%/yr; the pair test at 3.0; mean(D) > 0 at every window. On this hindsight universe the
+DSR and the excess over T-bills are not evidence (a long-only book of NVDA, TSLA, PLTR, MSTR and COIN over 2017-2025
+clears them almost surely): they are kept as floors, and the pair test is the bar that binds. A close arm that beats
+T-bills while the pair test fails is not this hypothesis and does not open the holdout; a later plain-trend
+experiment on these names has seen its three close trials here, so it must list this experiment in its family and
+use a forward holdout.
+
+Holdout bar (all, for the candidate, read from registry.DEFAULT_PROMOTION at the look so they can never be lower):
+Sharpe of the daily return over the T-bill >= min_holdout_sharpe; its HAC t >= min_holdout_t; alpha t vs SPY's own
+10:00-VWAP legs >= min_holdout_alpha_t, as the gate scores it (registry.verdict, ADR 0027): the lower of the raw
+alpha t and the alpha t of the excess return on SPY's excess; max drawdown above max_holdout_dd; sessions >=
+min_holdout_days; plus CAGR minus T-bill >= +2%/yr and the pair test at 1.0. A look before fixed.look_after needs --force, is recorded as
+early_look and contaminated, and fails; HOLDOUT_REVIEW is checked first as in every study (registry.holdout_review),
+then the T-bill series must cover the window, else the look is refused before any data loads (as registry._excess).
+Not close-executed (decided by 09:29 or on the prior close, filled from 10:00), so no 15-minutes-early check.
+
+Reported at develop, never a bar: base-cost (5 bp) numbers; by year and for every window, the share of eligible
+name-days with no pre-market mark (the prior-close fallback) and the share on which the arms disagree; the number of
+sessions with D not zero per window; the mark's median age by year; the share of listed name-days with no entry
+VWAP; turnover and names held; beta and alpha t vs SPY's legs and SPY's CAGR; D at every window without the five
+hindsight gainers fixed.hindsight_names (PLTR, MSTR, COIN, HOOD, NVDA); and the book against equal-weight
+buy-and-hold of the same names over the same legs (beta, alpha t, its CAGR).
+
+Stated differences from live: (1) the mark: live reads the tokenized or equity-perp 24/7 ticker through
+lab.scanners.tokenized; those tickers are about a year old, so history uses the stock's own last pre-market trade,
+which row 78 measured within a median 5.8 bp of the perp at the same minute (lab/results/perp_premarket_lead.md);
+the pre-market is thinner than the 24/7 venue, most of all before 2020 and for the less traded names, so the dev
+pre_open arm falls back to the close more often than live would. (2) Live must compute the average on adjusted
+closes as here; the tokenized reference close is unadjusted. (3) Fills are the window VWAP with no slippage beyond
+the stressed cost; live orders are whole or fractional shares at the open session's price. (4) Weights are held at
+target every session with no cost for drift re-sizing. (5) The universe is the scanner's list of 2026-11-15: names a
+24/7 venue chose to list because they were large or popular, several after big gains (PLTR, MSTR, COIN, HOOD, NVDA),
+and young names (CRCL, CRWV, SNDK) never reach 200 closes in dev. That selection lifts a long-only book's dev return
+over T-bills. It touches the arms only roughly alike: names picked because their jumps stuck favour following an
+up-gap, and names that recovered punish selling a down-gap, net sign unknown; hence the report without the five
+gainers. The forward holdout is free of it. (6) The 2018+ era is spent for holdouts
+(lab/results/desk_reality_check.md) and etf-sma-trend's holdout held SPY on it, so the dev CAGR of a trend book on SPY and QQQ is not new evidence; the pair difference on these names is.
+
+Prior: low. The arms differ only on name-days where the mark and the prior close sit on opposite sides of the
+average, and the reversal papers predict the overnight move partly undoes itself by the close. A study kind trades
+nothing: a PASS (study verdict edge) makes the rule eligible for a separate risk-reviewed implementation PR, never an
+automatic sleeve. While the holdout runs it may be forward-traded in the explore tier only under
+lab/explore/PROTOCOL.md, as a new member by its own PR; that is never evidence here.
+
+Consequences, stated before any result: the look falls on or after 2027-12-06, after the 2027-04-01 money-goal
+decision (ADR 0025), so it cannot inform it. On 253 sessions the gate's t >= 1.0 over T-bills needs a realised
+Sharpe near 1.0, with alpha t >= 1 against SPY and the pair t >= 1.0 on top: a true but small effect will most
+likely still FAIL, and a FAIL is weak evidence against it.
+"""
+
+[fixed]
+family = "trend_decision_price"
+windows = [50, 100, 200]
+decision_prices = ["close", "pre_open"]
+candidate = "pre_open"
+signal_clock_et = ["04:00", "09:29"]
+entry_window_et = ["10:00", "10:09"]
+minute_request_et = ["04:00", "10:10"]
+close_lead_days = 400
+max_close_gap = 5
+cost_bps = 5
+cost_stress = 2.0
+min_excess_over_cash = 0.02
+max_mark_move = 0.5
+pair_t_develop = 3.0
+pair_t_holdout = 1.0
+pair_alpha = 0.05
+look_after = "2027-12-06"
+dev_sessions = 2262
+required_dev_sharpe = 1.13
+hindsight_names = ["PLTR", "MSTR", "COIN", "HOOD", "NVDA"]
+book_family = ["etf-sma-trend", "etf-sma-trend-volmanaged", "etf-sma-trend-presample-replication", "etf-sma-trend-atr-stop", "etf-sma-trend-ls", "sma-trend-broad-replication", "etf-sma-trend-volmanaged-presample-replication", "etf-sma-trend-forecast-volmanaged", "growth-trend-equity-timing", "kama-trend-etf", "macd-trend-etf", "high-52w-trend-etf"]
+pair_family = ["tokenized-equity-weekend-lead", "overnight-perp-lead", "overnight-perp-session", "perp-premarket-lead", "tokenized-gap-live-rule", "overnight-drift"]

@@ -1,0 +1,34 @@
+# Research queue row 3 (lab/experiments/QUEUE.md), pre-registered 2026-11-04 and committed before any return of this study
+# was computed. Feasibility (lab/results/earnings_drift_feasibility.json) is coverage counts only. The owner asked for
+# edges around large-company earnings on 2026-11-03.
+hypothesis = "Prices underreact to earnings news (post-earnings announcement drift: Bernard & Thomas 1989; Brandt, Kishore, Santa-Clara & Venkatachalam 2008, the announcement return as the surprise): S&P 500 members whose market-adjusted return on the session reacting to an earnings 8-K is large keep drifting the same way, measured from the close after that session, against SPY, after stressed costs."
+kind = "equity_study"
+study = "earnings_drift"
+strategy = "earnings_drift"
+universe = ["S&P 500 members on the event date, delisted names included (lab/studies/earnings_drift_data.py)"]
+benchmark = "SPY"
+dev = ["2016-02-01", "2022-12-31"]
+holdout = ["2023-01-01", "2026-10-30"]
+live = false
+notes = "No earnings estimates exist in free point-in-time data, so the surprise is the announcement-day return, not earnings against consensus. This family has not been tested here, but these prices have been seen by other experiments, which is why the bars below are stricter than the book's. Membership comes from a public reconstruction, not S&P's own file. A name that delists exits at its last close: no delisting return."
+
+[fixed]
+event = "the first 8-K with item 2.02 in 20 calendar days, at its EDGAR acceptance time; the reaction session is the same day if accepted before 16:00 New York, else the next session; the name must be an index member that day"
+reaction = "the name's close-to-close return on the reaction session minus SPY's"
+entry = "the close of the session AFTER the reaction session, never the reaction itself"
+exit = "the close hold sessions after entry, or the last close if the name stops trading first"
+position = "long minus SPY on a positive reaction at or above threshold; on a negative one, short minus SPY's opposite only in the long_short rules"
+portfolio = "equal weight across open positions each day, in the excess return; cash on a day with none"
+cost_bps_per_side = 6
+hedge_cost_bps_per_side = 1
+short_borrow_annual = 0.03
+selection = "highest dev Sharpe of daily portfolio returns among rules with at least min_events"
+min_events = 200
+develop_bar = "selected rule's dev monthly t >= 2.5 and dev Sharpe >= 0.5 (8 rules tried); below it the holdout is never looked at"
+holdout_bar = "Sharpe >= 0.6, monthly t >= 2, max drawdown better than -35%, at least 200 events"
+worth_trading = "at least 2%/yr of excess return over SPY after costs"
+
+[grid]
+threshold_pct = [3, 5]
+hold = [20, 60]
+sides = ["long", "long_short"]

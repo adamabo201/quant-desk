@@ -1,0 +1,40 @@
+# Research queue item 6 (lab/experiments/QUEUE.md), pre-registered 2026-10-14 before any run or result exists.
+# An overlay on the crypto-trend-basket sleeve, through the existing vol_managed wrapper: no new strategy code.
+# The 2023+ window below was already seen through the base (crypto-trend-basket, holdout look 2026-09-25) and its
+# ATR-stop sibling (crypto-trend-basket-atr-stop, same day). ADR 0019 OD1: a PASS here is capped at 10% of equity with
+# the latched -25% kill until its forward record matches; nothing here sets that cap or trades it (live = false).
+hypothesis = "Volatility-managed portfolios (Moreira & Muir 2017 'Volatility-Managed Portfolios'; Harvey, Hoyle, Korgaonkar, Rattray, Sargaison & Van Hemert 2018 'The Impact of Volatility Targeting'): scaling the crypto-trend-basket sleeve's weights by (target / its own trailing realized volatility)^power, never above its unmanaged exposure, gives a higher risk-adjusted return than the sleeve's ATR-stop variant after 40 bp/side stressed costs, because crypto volatility clusters and its spikes coincide with crashes."
+strategy = "vol_managed"
+universe = ["AAVE/USD", "ADA/USD", "ARB/USD", "AVAX/USD", "BAT/USD", "BCH/USD", "BONK/USD", "BTC/USD", "CRV/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "FIL/USD", "GRT/USD", "HYPE/USD", "LDO/USD", "LINK/USD", "LTC/USD", "ONDO/USD", "PEPE/USD", "POL/USD", "RENDER/USD", "SHIB/USD", "SKY/USD", "SOL/USD", "SUSHI/USD", "TRUMP/USD", "UNI/USD", "WIF/USD", "XRP/USD", "XTZ/USD", "YFI/USD"]
+benchmark = "BTC/USD"
+# The base's development window, unchanged.
+dev = ["2019-10-01", "2022-12-31"]
+# Pinned to the comparator's exact window (crypto-trend-basket-atr-stop: 2023-01-01..2026-09-25, stressed Sharpe 1.137,
+# +23.5%/yr over the T-bill), so the one look compares like with like. Already seen through the base: see the header.
+holdout = ["2023-01-01", "2026-09-25"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+# Deflate the dev DSR over the whole family that searched this base on this dev window: crypto-trend-basket's 12 trials
+# (which selected the base config frozen below) and crypto-trend-basket-atr-stop's 72 (the sibling overlay), plus the
+# 6 here: 90 trials. It can only tighten the bar (registry.dsr_kwargs); it also requires live = false (#623).
+trial_family = ["crypto-trend-basket", "crypto-trend-basket-atr-stop"]
+notes = "Base: crypto_trend_basket frozen at the config crypto-trend-basket selected in its dev window (window 50, band 0, rebalance 7, vol_window 30, min_history 90). Overlay (lab/strategies_news.py vol_managed, unchanged): realized vol = std of the unmanaged sleeve's held-weight daily returns over the last 30 rows x sqrt(252); scale = min(1, (target_vol / realized)^power), refreshed every 7 rows, applied to the base weights at next-open execution. Two quirks pinned here, not fixed: (1) vol_managed annualizes with sqrt(252) while crypto trades 365 days, so a nominal target_vol of 0.20/0.30/0.40 is about 0.24/0.36/0.48 on the 365-day basis the backtest reports; (2) vol_managed consumes the vol_window key, so the base receives crypto_trend_basket's default vol_window = 30, which is the selected value: the overlay and the base both use 30. The overlay only de-risks (no leverage); the freed share is cash, which earns nothing in the backtest. Data: Binance USDT spot daily klines (lab.data), the base's source; a run whose prices came from the Alpaca fallback (history from 2021 only) is not this experiment and appends no evidence by intent. Survivorship caveat as the base (delisted coins absent). Gate: the registry bar with [promotion] raising the holdout Sharpe bar to 1.14 (the comparator's stressed holdout Sharpe, rounded; tighten-only), dev DSR >= 0.90 over the 90 family trials, HAC t >= 1, alpha t >= 1 vs BTC (INCUBATE at >= 0.5), max DD better than the default -35% (no allowlist entry: the base needed -45%, this one does not get it), >= 250 days; and, pre-registered here, the holdout's stressed CAGR minus the mean 13-week T-bill over 2023-01-01..2026-09-25 (lab/results/cash_hurdle.json basis, 4.48%) >= +0.15. A registry PASS/INCUBATE below that cash bar is recorded as FAIL-cash in QUEUE.md and is not traded. A PASS or INCUBATE never sets live here: that is a separate, risk-reviewed PR under ADR 0019 OD1 (10% cap, -25% latched kill)."
+
+[fixed]
+base = "crypto_trend_basket"
+window = 50
+band = 0.0
+rebalance = 7
+min_history = 90
+vol_window = 30
+scale_rebalance = 7
+
+# 6 trials, all pre-declared: the target (nominal, sqrt(252) basis) and the exponent (1 = vol targeting, Harvey et
+# al. 2018; 2 = inverse variance, Moreira & Muir 2017).
+[grid]
+target_vol = [0.20, 0.30, 0.40]
+power = [1, 2]
+
+[promotion]
+min_holdout_sharpe = 1.14

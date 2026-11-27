@@ -1,0 +1,101 @@
+# Pre-registered 2026-11-22 (#3254), QUEUE row 94, before the study module exists and before any open-interest file
+# was downloaded for it. Amended 2026-11-23, still before any data was read, answering the research-review on PR #3274
+# (OI start dates, the evidence against, the OI stamp, archive duplicates). Owner's go: 2026-11-22 ("go for it", recorded in #3254), a shadow study with no orders.
+# Seen data, disclosed: crypto-funding-contrarian (FAIL) read these coins' daily Binance funding and daily bars over
+# 2020-2022 and its holdout 2023+; the crypto trend and carry experiments read the same daily bars. No desk study has
+# read Binance open interest, and none has read these coins' 1-minute perp klines at the 8-hourly funding clock.
+# Because Binance OI starts 2021-12-01 for every coin but BTC (below), most of the effective dev window (about
+# 2022-03..2025-12) is crypto-funding-contrarian's seen 2023+ holdout, read there with the funding-only daily rule.
+# How it differs from crypto-funding-contrarian: that rule faded extreme funding alone on daily bars and failed; this
+# rule needs the crowding to be confirmed by new leverage (open interest rising sharply in the direction of the 24h
+# move), the joint condition the crowded-leverage papers describe, and it is timed at the funding clock, not the
+# daily close. Same effect family, so it is deflated with that file's 8 trials. Why OI is a separate claim, not a
+# filter: funding alone rises with price (price-driven funding), while rising OI with the move means new leveraged
+# positions entered, the crowding the liquidation-spiral papers model; whether it is a fade or a continuation signal
+# is the test (evidence against, below).
+hypothesis = "Crowded leveraged positions unwind (Brunnermeier & Pedersen 2009, 'Market liquidity and funding liquidity', RFS 22(6); Schmeling, Schrimpf & Todorov 2023, 'Crypto carry', BIS WP 1087; against: Hong & Yogo 2012, 'What does futures market interest tell us about the macroeconomy and asset prices?', JFE 105(3), find open-interest growth predicts higher commodity futures returns at monthly horizons), so when a major coin's 24h perpetual funding is extreme against its own history and its open interest has risen sharply over the same 24h in the direction of the 24h price move, fading that crowded side on the USDT perp for 8 or 24 hours earns a positive return net of stressed taker costs and actual funding, and beats the 13-week T-bill by 2%/yr."
+kind = "crypto_study"
+study = "perp_crowding"
+strategy = "perp_crowding"
+universe = ["BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "LTC", "BCH", "DOT", "AVAX"]
+benchmark = "BTC"
+instrument = "perp"
+dev = ["2020-10-01", "2025-12-31"]
+holdout = ["2026-12-01", "2027-05-31"]
+live = false
+notes = """QUEUE row 94, issue #3254. Study (python -m lab.research.studies.perp_crowding, a later PR with no-lookahead
+unit tests), run with ops/pc/research_local.sh. A directional perps rule: AGENTS.md "a new directional perps strategy
+passes the gate first", and the explore tier takes no directional perps, so a PASS here trades nothing; it makes the
+idea eligible for a gate experiment and the owner's go.
+
+Universe: crypto-funding-contrarian's 11 coins, frozen there before any result (Binance USDT-M perps live by end-2020,
+on OKX and Bybit today). A coin enters on the first decision time with fixed.lookback_days of both funding and open
+interest history; before that it carries no position.
+Data (all public, keyless): data.binance.vision USDT-M futures: daily `metrics` files (5-minute sum_open_interest, in
+coins, so a price move alone does not move it), 1-minute klines, and fundingRate history. The metrics archive starts
+2020-09-01 for BTCUSDT and 2021-12-01 for the other ten coins (file listing, PR #3274 review), so with the 90-day
+lookback the first 5-coin month is expected about 2022-03; the 2020-21 boom and bust is BTC only and cannot carry
+the result. The archive repeats rows (2020-10-01 BTCUSDT: 576 rows for 288 stamps): rows are de-duplicated on
+create_time before coverage or any z-score is computed, and a unit test covers it. Feasibility before any
+return is read: the study first reports, per coin and month, the share of 5-minute OI rows present; a coin-month
+below 90% is excluded; if fewer than 24 dev months keep at least 5 coins, the row stops as inconclusive and the
+forward window is still recorded, never moved. The dev start then moves to the first month that has 5 coins
+(reported); the dev end and the forward window never move.
+Clock: UTC. Decision times t = 00:05, 08:05 and 16:05 each day (5 minutes after the 8-hourly print, so the print is
+published); Binance moved some contracts to 4-hourly or hourly funding, so funding is summed by timestamp, not by
+an assumed schedule.
+Signal at t, using only rows stamped at or before t:
+  F24 = the sum of the coin's funding prints stamped in (t - 24h, t] (positive: longs pay).
+  dOI = ln(OI at the last 5-minute row stamped at or before t - 5 min / OI at the last row stamped at or before
+        t - 24h - 5 min): a row's stamp may be the start of its 5 minutes, so one row of margin keeps it point in time.
+  r24 = ln(close of the 1-minute kline ending at or before t / the close ending at or before t - 24h).
+  zF, zOI = (x - mean) / max(sd, floor) of the same quantity over the decision times in the fixed.lookback_days
+  before t (t itself excluded; at least 80% of those times present, else no signal); floors fixed.funding_sd_floor
+  and fixed.oi_sd_floor, so a near-constant history does not turn a trivial move into an extreme.
+  Crowded longs: zF >= z_entry, F24 > 0, zOI >= z_entry, r24 > 0 -> short the perp.
+  Crowded shorts: zF <= -z_entry, F24 < 0, zOI >= z_entry, r24 < 0 -> long the perp.
+Trade: entered at the open of the 1-minute kline starting at t + 1 minute, exited at the open of the kline starting
+H hours later. One position per coin: a trigger while that coin is open is ignored (counted). Each position is
+1/11 of the sleeve, 1x, fully collateralised, so gross <= 1 and an idle book is cash earning nothing in the sleeve
+return (the T-bill comparison is made on top).
+Costs (stressed): 8 bp/side base (OKX 5 bp / Bybit 5.5 bp taker plus 2-3 bp half-spread and slippage), stressed to
+15 bp/side for every bar; funding on every print stamped in (entry, exit] at its actual rate with
+backtest.FUNDING_STRESS (paying x1.5, receiving x0.5). Binance is the data; OKX/Bybit funding differs (0.83
+correlation on BTC days), so a trade-ready check would re-price funding on the trading venue.
+Grid and trials: z_entry x H = 4 trials, all appended to trials.jsonl at develop. Selection: the highest dev Sharpe of
+the daily sleeve series (UTC days, 0 on days with no position, 365 a year) at stressed costs.
+DSR: over these 4 trials plus crypto-funding-contrarian's 8 (fixed.deflation_family), each on its daily series.
+Develop bar (all, else FAIL and the forward look is cancelled): selected DSR >= registry.DEFAULT_PROMOTION min_dsr
+(0.90); net per trade > 0 with date-clustered t >= 2.0; >= 100 dev trades; sleeve return minus the mean 13-week
+T-bill >= +2%/yr.
+Forward bar (holdout window, one look on or after fixed.look_after, after the archive publishes the window;
+HOLDOUT_REVIEW required; earlier only with --force as early_look, which fails), the dev-selected rule only: >= 50
+trades; net per trade > 0 with date-clustered t >= 2.0; sleeve return >= the mean 13-week T-bill + 2%/yr; DSR >=
+0.90 with the same 12-trial family; max drawdown better than -35%. Worth trading only above that bar.
+Expected outcome, stated before any data: likely FAIL; the funding-only fade already failed and the joint condition
+is rare, so the trade count may not reach the bar.
+Secondary, not trials: the funding-only and OI-only legs of the selected rule; entry at t + 5 and t + 15 minutes;
+long and short triggers apart; per-coin and per-year tables; the zero-cost gross."""
+
+[fixed]
+lookback_days = 90
+funding_sd_floor = 0.0003
+oi_sd_floor = 0.02
+decision_times_utc = ["00:05", "08:05", "16:05"]
+entry_latency_minutes = 1
+position_share = "1/11 of the sleeve per coin, 1x"
+cost_bps = 8
+stress_cost_bps = 15
+funding_stress = "backtest.FUNDING_STRESS"
+deflation_family = ["crypto-funding-contrarian"]
+min_excess_over_cash = 0.02
+develop_t = 2.0
+holdout_t = 2.0
+min_dev_trades = 100
+min_holdout_trades = 50
+holdout_max_dd = -0.35
+look_after = "2027-06-03"
+
+[grid]
+z_entry = [2.0, 3.0]
+hold_hours = [8, 24]

@@ -1,0 +1,76 @@
+# Pre-registered 2026-11-11, committed alone before any code, trial row or result for this file exists.
+#
+# Why: etf-sma-trend-volmanaged (Moreira & Muir 2017) scales the live Faber sleeve by its trailing realized variance.
+# Its dev pick (target 12%, 63-day window) almost never binds: the sleeve runs at about 7% vol, so its holdout average
+# exposure was 0.667 against the unmanaged rule's 0.669 and their stressed Sharpes 0.96 vs 0.97. Its dev grid's
+# binding targets (8%, 10%) lost to that near-inert one. Two readings: de-risking on volatility does not pay for this
+# sleeve, or trailing variance is too slow a forecast (it de-risks after the spike). Realized variance is persistent
+# but mean-reverting with long memory; HAR-RV (Corsi 2009, 'A Simple Approximate Long-Memory Model of Realized
+# Volatility', J. Financial Econometrics) forecasts it better than a trailing window, and Bollerslev, Hood, Huss &
+# Pedersen (2018, 'Risk Everywhere: Modeling and Managing Volatility', RFS) find HAR-based risk management beats
+# trailing-vol scaling across asset classes. Christensen, Siggaard & Veliyev (2023, 'A Machine Learning Approach to
+# Volatility Forecasting', J. Financial Econometrics) find gradient-boosted trees and nets with extra predictors beat
+# HAR. This tests the forecast reading.
+#
+# How it differs from etf-sma-trend-volmanaged (not a relabel): the incumbent's estimate is the trailing variance of
+# the sleeve's held-weight returns (a random-walk forecast). Here each asset's next-21-session variance is forecast by
+# a model refitted walk-forward (pooled across the six ETFs, expanding window, annual refit, purged by the 21-session
+# label), and the book's variance is w' D C D w with the trailing 63-session correlation. The trailing estimate is the
+# control arm inside this grid ("trailing": each asset's last-63-session mean squared return, same book variance), so
+# the forecast is the only thing that differs between arms. Targets 6% and 8% bind on a ~7% vol sleeve, unlike 12%.
+#
+# Forecasters (lab/strategies_ml.py variance_forecast): "har" = OLS of log next-21-session mean squared return on the
+# log 1-, 5- and 21-session terms (Corsi's daily/weekly/monthly); "gbrt" = histogram gradient boosting (depth 3, 200
+# trees, learning rate 0.05, min 100 rows per leaf, L2 1.0, deterministic; fixed a priori, not tuned) on those plus
+# the 63-session term, log VIX (^VIX close, same day), the 21-session return and the drawdown from the 252-session
+# high (leverage effect, Black 1976). Both forecast log variance and add the log-normal mean correction (half the
+# training residual variance). Scale = min(1, (target / forecast vol)^2), refreshed every 5 sessions and whenever the
+# base weights change; capped at 1, it only de-risks. Base rule frozen at etf-sma-trend's dev pick (150-day SMA, 2%
+# band, monthly). 6 trials, deflated with the ETF trend family (the 135 trials of the six experiments named below).
+#
+# Windows (ADR 0019 OD2): etf-sma-trend's and the incumbent overlay's 2018+ holdouts have been seen, and their
+# 1997-2006 pre-sample by the two presample replications; no unseen in-sample era is left. So dev =
+# 2006-06-01..2026-11-10 (the last close before pre-registration; model warm-up from SPY's 1993 history) and the
+# holdout is pinned forward 2026-11-12..2027-11-19 (about 255 sessions), one look on or after 2027-11-22, after one
+# research-review. The base rule's selection saw 2006-2017, so even a forward PASS is an overlay on a component whose
+# holdout was seen: under OD1 it could only ever trade inside the base sleeve's existing cap and kill.
+#
+# Costs: 3 bp/side base, 8 bp/side stressed (the sleeve's own levels). Next-open execution, daily-or-slower.
+#
+# Decision rule (pre-registered):
+# - Develop stops (FAIL at develop, the forward holdout is never looked at) unless ALL of: the registry dev bar (DSR
+#   >= 0.90 over own + family trials); the selected forecaster is "har" or "gbrt" (if "trailing" wins, the forecast
+#   hypothesis is rejected); and the selected rule's dev Sharpe beats the trailing arm's at the same target by >= 0.05.
+#   Whether "gbrt" beats "har" at the selected target is reported as the ML-specific reading.
+# - Holdout: passes only with the registry verdict PASS (ADR 0027, over T-bills) plus a stressed Sharpe >= the frozen
+#   trailing arm's at the same target + 0.10 and a max drawdown no deeper than the unmanaged etf-sma-trend rule's on
+#   the same window (both comparators computed once at the look from their frozen rules, never selected).
+# - live = false. A sizing swap of the live sleeve is a separate risk-reviewed, owner-approved PR.
+hypothesis = "Forecast-based volatility management: scaling the live Faber trend sleeve (etf-sma-trend's frozen rule) by a walk-forward forecast of its next-month variance from HAR-RV (Corsi 2009) or gradient-boosted trees on the HAR terms, VIX and the leverage effect (Christensen, Siggaard & Veliyev 2023), instead of trailing realized variance (Moreira & Muir 2017, as etf-sma-trend-volmanaged does), raises its Sharpe and cuts its drawdowns after stressed costs, because realized variance mean-reverts and a forecast de-risks before the volatility it predicts rather than after."
+strategy = "forecast_vol_managed"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+signal_symbols = ["^VIX"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2026-11-10"]
+holdout = ["2026-11-12", "2027-11-19"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+trial_family = ["etf-sma-trend", "etf-sma-trend-volmanaged", "etf-sma-trend-presample-replication", "etf-sma-trend-atr-stop", "etf-sma-trend-ls", "sma-trend-broad-replication"]
+notes = "ML overlay on the live etf-sma-trend sleeve: per-asset variance forecasts (trailing control, HAR-RV, gradient-boosted trees), refitted walk-forward, scale the frozen base rule; never above unmanaged exposure. Forward OD2 holdout; research only."
+
+[fixed]
+base = "sma_trend"
+window = 150
+band = 0.02
+rebalance = 21
+horizon = 21
+refit = 252
+min_train = 756
+corr_window = 63
+scale_rebalance = 5
+power = 2
+
+[grid]
+forecaster = ["trailing", "har", "gbrt"]
+target_vol = [0.06, 0.08]

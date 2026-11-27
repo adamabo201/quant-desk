@@ -1,0 +1,76 @@
+hypothesis = "The options market's volatility regime sizes S&P 500 exposure: an inverted VIX term structure at the short end (VIX9D above VIX) or the one-to-three-month slope (VIX above VIX3M) marks stress with poor risk-adjusted equity returns (Johnson 2017, 'Risk Premia and the VIX Term Structure', JFQA; Simon & Campasano 2014, JOD), a positive variance risk premium (VIX squared above realized variance) predicts higher index returns (Bollerslev, Tauchen & Zhou 2009, RFS), and an extreme SKEW reflects bid-up crash insurance (Bollen & Whaley 2004, JF), so a SPY weight that rises with the share of these signals in their risk-on state, decided on the close and traded at the next open, beats buy-and-hold SPY risk-adjusted, with positive alpha, after stressed costs."
+strategy = "vol_regime"
+universe = ["SPY"]
+signal_symbols = ["cboe:VIX", "cboe:VIX9D", "cboe:VIX3M", "cboe:SKEW"]
+benchmark = "SPY"
+dev = ["2011-02-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+trial_family = ["spy-putwrite-vrp", "options-strategy-indices", "options-sentiment-timing", "vix-term-regime-ls", "vol-carry", "spy-vrp-timing"]
+notes = "Issue #2454, plan .claude/plans/2026-11-13-quant-vol-desk.md step 7. Options data as a predictor for SPY; no option is traded. THE 2018+ HOLDOUT IS NOT BLIND: spy-putwrite-vrp, options-strategy-indices, options-sentiment-timing, vix-term-regime-ls and vol-carry all looked at it with options-derived signals or option-index returns (VIX/VIX3M slope, SKEW, put-writing, contango carry), spy-vrp-timing's dev covered the VRP idea, and the researcher knows the 2018+ market in broad terms. So the trial_family counts those six experiments' trials in the dev DSR deflation, and a forward holdout from the options recorder's start (plan step 3) is the second, blind look at 126 sessions. New here: VIX9D (the short end, not used before in the lab), Yang-Zhang realized variance in the VRP (spy-vrp-timing used close-to-close and a percentile rank), the sign of the premium instead of its rank, and continuous sizing from the combination rather than a single binary switch. live = false: even a PASS trades nothing until a risk-reviewed allocation decision. VIX6M and VVIX are loaded by the same cboe: path for the Vol panel but are not inputs here."
+
+[fixed]
+asset = "SPY"
+vix = "cboe:VIX"
+vix9d = "cboe:VIX9D"
+vix3m = "cboe:VIX3M"
+skew = "cboe:SKEW"
+rv_window = 21
+skew_window = 252
+skew_q = 0.9
+
+[grid]
+components = ["all", "term_vrp"]
+smooth = [1, 5]
+floor = [0.0, 0.5]
+
+# ---------------------------------------------------------------------------------------------
+# Pre-registration (committed and pushed before any backtest; issue #2454)
+#
+# Signal (lab/strategies/volregime.py, strategy vol_regime), per session t, closes up to t only. Every raw series
+#   below is first a `smooth`-session mean (1 = none, 5 = one week).
+#   term  = mean of [VIX9D/VIX < 1] and [VIX/VIX3M < 1]                        (0, 0.5 or 1; 1 = contango)
+#   vrp   = [ (VIX/100)^2 - YZ_t > 0 ], YZ_t = SPY Yang-Zhang realized variance over the last 21 sessions,
+#           annualised by 252 (lab.quant.realized, adjusted OHLC)              (1 = premium positive)
+#   skew  = [ trailing 252-session rank of SKEW < 0.9 ]                         (0 = SKEW in its top decile)
+#   score = mean(term, vrp, skew) for components = all; mean(term, vrp) for components = term_vrp
+#   w_t   = floor + (1 - floor) * score   (SPY weight in [floor, 1]; never short, never levered)
+#   0 while any input the arm reads is missing or warming up (VIX9D starts 2011-01-04).
+#   All CBOE series are the official 16:15 ET closes from cdn.cboe.com <NAME>_History.csv (lab.data 'cboe:').
+#
+# Execution: next_open. The CBOE closes come after the 16:00 SPY close, so a day-t weight trades at the open of
+#   t+1; the 15-minutes-early close check does not apply. Targets may change daily (no rebalance calendar).
+#
+# Grid: components {all, term_vrp} x smooth {1, 5} x floor {0, 0.5} = 8 configurations = 8 trials. Everything in
+#   [fixed] is fixed in advance (the papers' one-month horizon for RV, the trailing year and top decile for SKEW,
+#   as options-sentiment-timing) and is not tuned. floor 0.5 keeps half the position in every state, so a missed
+#   V-bottom costs half (the failure mode of the binary switches in QUEUE.md rows 30-59).
+#
+# Deflation: trial_family = the six earlier options experiments (30 trials: 1 + 3 + 4 + 8 + 6 + 8) plus these 8.
+#   The DSR deflates by the family's distinct trials with the variance floored at this experiment's own.
+#
+# Costs: 2 bp base, 5 bp stressed per unit of SPY turnover (SPY's half-spread is ~0.3 bp; the spy-vrp-timing and
+#   vix-term-regime-ls precedent). No shorts, so no borrow. Selection and the verdict use the stressed cost.
+#
+# Windows: dev 2011-02-01..2017-12-31 (VIX9D's CBOE history starts 2011-01-04; 21 + 5 sessions of warm-up end in
+#   mid-January 2011; SKEW and VIX3M have years of history before); holdout 2018-01-01 onward (the ETF convention).
+#
+# Data feasibility, dev window only, run before this commit (dates only, no levels or returns): of the SPY sessions
+#   2011-01-03..2017-12-29, cboe:VIX and cboe:VIX3M cover 100%, VIX9D 99.94% (2011-01-03 only, before its first
+#   print), SKEW 99.89% (2 days); longest missing run 1 session; no CBOE date off the SPY calendar. lab.data.panel
+#   carries a missing day forward (point in time).
+#
+# Decision rule (bars unchanged): develop on the dev window only; selection is mechanical (highest stressed dev
+#   Sharpe). If the selected config's family-deflated dev DSR is below 0.90: stop, leaderboard FAIL (develop bar),
+#   holdout never run. Otherwise one holdout look, only after an independent research-review of this file and on the
+#   owner's PC (ops/pc/research_local.sh holdout spy-vol-regime with HOLDOUT_REVIEW set): PASS / INCUBATE / FAIL
+#   exactly as lab.registry.verdict with DEFAULT_PROMOTION (holdout Sharpe >= 0.4, t >= 1, alpha t >= 1 vs SPY,
+#   max DD better than -35%, >= 250 days). Reported beside the verdict, not part of it: the return over T-bills
+#   and the stressed Sharpe against SPY's in each window. live = false either way.
+#
+# What the researcher has seen: each CBOE file's first and last rows and the dev-window date coverage above; the
+#   verdicts and headline numbers of the six family experiments (all FAIL). No signal or return of this rule was
+#   computed in either window before this commit.
+# ---------------------------------------------------------------------------------------------

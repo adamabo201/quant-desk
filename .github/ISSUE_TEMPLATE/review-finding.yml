@@ -1,0 +1,54 @@
+name: Review finding
+description: A next-change or risk from the deploy reviewer, QA or risk. Filed by the devops-engineer or the session that found it.
+labels: ["type:review-finding"]
+body:
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options: [deploy-review, qa, risk, skill-audit]
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Source link
+      description: docs/reviews/<file>.md, docs/product-reviews/<file>.md or the PR comment, with the item number.
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Owning role
+      options: [backend-engineer, frontend-engineer, devops-engineer, quant-researcher, risk-officer]
+    validations:
+      required: true
+  - type: dropdown
+    id: prio
+    attributes:
+      label: Priority
+      description: An item carried over from an earlier review goes up one level.
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding
+      description: The reviewer's text, quoted, then what it means for us.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: checkboxes
+    id: carried
+    attributes:
+      label: Carry-over
+      options:
+        - label: This item was raised in an earlier review too (priority goes up)

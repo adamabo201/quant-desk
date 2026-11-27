@@ -1,0 +1,50 @@
+# Research queue row 37 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any trial row,
+# code or result for this file exists. No new code and no new data: the strategy is the live `credit_filter`, and the
+# signal is the committed snapshot lab/data_snapshots/fred/BAA10Y.csv (fetched 2026-10-21, last observation 2026-10-19),
+# both unchanged.
+#
+# Why: credit-spread-equity-filter trades 10% of the strategy paper account (AGENTS.md, owner decision 2026-10-23) on a
+# holdout (2007-2017) in an era that was seen. No committed result computes the rule after 2017:
+# lab/results/credit-spread-equity-filter.json covers 1992-2017, trials.jsonl holds only its dev row, and the live PRs
+# (#1171, #1179) and the sleeve card quote only the 2007-2017 holdout. This asks whether the rule, frozen, keeps its
+# edge on 2018-2026, as etf-sma-trend-presample-replication did for the core sleeve on an earlier era.
+#
+# Windows (decided here before any result). Dev is the original's 1992-01-02..2006-12-29, rerun unchanged: the rule is
+# frozen and nothing is selected, so dev is a reference that must reproduce the original's dev DSR (1.00), not a fit.
+# A dev split out of 2018-2021 was weighed and not used: a 1-trial DSR over 4 years could stop the row before the look.
+# The holdout is 2018-01-02..2026-10-22 (the last close before registration), about 2,200 sessions, looked at once.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): SPY over 2018-2026 was seen by many rules here (the ETF trend holdouts), and
+# the researcher knows its path in outline (the 2018 Q4 drop, the 2020 crash and rebound, 2022's -18%, the 2023-25
+# rally) and that BAA10Y widened in 2020 and only mildly in 2022. The rule's path on these dates was never computed.
+#
+# Decision rule (pre-registered; stressed 8 bp/side throughout). Gate: the registry bar at its defaults (no [promotion]
+# table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%,
+# >= 250 days). Report bars, as the original's: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same
+# dates (cash_hurdle.cash_rate, Yahoo ^IRX) >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's over the same
+# sessions; (3) holdout stressed max drawdown shallower than buy-and-hold SPY's. Reading: PASS with all three bars ->
+# "the live rule holds after its holdout", the 10% stands. A FAIL or a missed bar is recorded in QUEUE.md (FAIL,
+# FAIL-cash, FAIL-Sharpe or FAIL-DD) and goes to the owner with a recommendation on the 10% allocation; this result changes
+# no allocation, cap or kill by itself.
+hypothesis = "Credit spreads carry information about future equity returns and risk (Fama & French 1989; Gilchrist & Zakrajsek 2012): credit-spread-equity-filter's frozen rule (SPY while FRED BAA10Y as published is below its trailing 252-observation median or lower than 21 observations earlier, else BIL, checked every 21 sessions) keeps its edge after its 2007-2017 holdout, clearing the default gate on 2018-01-02..2026-10-22 after stressed costs, with at least 2%/yr over the 13-week T-bill and a higher Sharpe and a shallower max drawdown than buy-and-hold SPY."
+strategy = "credit_filter"
+universe = ["SPY", "BIL"]
+proxies = {SPY = "VFINX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1992-01-02", "2006-12-29"]
+holdout = ["2018-01-02", "2026-10-22"]
+trial_family = ["credit-spread-equity-filter"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Out-of-era replication of credit-spread-equity-filter: its configuration (series BAA10Y, window 252, fall 21, publication lag 2 sessions, max stale 10 sessions, rebalance 21, SPY or BIL) is frozen; no grid, 1 trial, deflated with the original's 1 trial through trial_family. Signal, point in time as in the original: an observation dated d is used only from the second NYSE session after d; blank holiday rows dropped; risk-on if the spread is strictly below the median of the trailing 252 valid observations (itself included) or strictly below the valid observation 21 places earlier; SPY at 1.0 while risk-on, else BIL at 1.0; BIL too when the signal is not warm or the latest usable observation is more than 10 sessions old. Executed at the next open. The snapshot's last observation (2026-10-19) is usable from 2026-10-21, so the holdout's last decision is not stale. Proxies only fill dates before SPY (1993-01-29) and BIL (2007-05-30) list, so the holdout uses the funds themselves. Prior: the 2020 crash was faster than a monthly check (the rule likely left late and came back late), 2022's widening was mild, and SPY's 2018-2026 Sharpe is high, so beating it on Sharpe is a high bar: expected FAIL-Sharpe or a narrow PASS. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "BAA10Y"
+window = 252
+fall = 21
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+risky = "SPY"
+safe = "BIL"

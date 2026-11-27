@@ -1,0 +1,27 @@
+# Phase C3 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the desk's read of the market and of itself (regime, sentiment, news intel, the brief, the book, alphas, agreement,
+# attribution, evidence, risk, the journal, the P&L calendar, the session summary and the markets pages' data) moves
+# into lab/desk/.
+
+[modules]
+"lab.regime" = "lab.desk.regime"
+"lab.sentiment" = "lab.desk.sentiment"
+"lab.intel" = "lab.desk.intel"
+"lab.brief" = "lab.desk.brief"
+"lab.book" = "lab.desk.book"
+"lab.alphas" = "lab.desk.alphas"
+"lab.agreement" = "lab.desk.agreement"
+"lab.attribution" = "lab.desk.attribution"
+"lab.evidence" = "lab.desk.evidence"
+"lab.risk" = "lab.desk.risk"
+"lab.journal" = "lab.desk.journal"
+"lab.journal_positions" = "lab.desk.journal_positions"
+"lab.pnl_calendar" = "lab.desk.pnl_calendar"
+"lab.session_summary" = "lab.desk.session_summary"
+"lab.markets" = "lab.desk.markets"
+
+[packages]
+"lab.desk" = "Desk: the regime, sentiment and news intel, the brief, the book, alphas, agreement, attribution, evidence, risk, the journal, the P&L calendar, the session summary and the markets pages' data."
+
+[tests]
+stay = ["test_sentiment_contrarian.py"]  # tests strategies_ls.gloomy and a study (C12, C11), not lab.sentiment

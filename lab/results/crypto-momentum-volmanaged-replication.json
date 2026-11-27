@@ -1,0 +1,114 @@
+{
+ "experiment": "crypto-momentum-volmanaged-replication",
+ "hypothesis": "Momentum effects in cryptocurrency markets should hold after volatility management, as documented by Makarov & Schoar (2020) for equities. Cryptocurrencies may exhibit similar patterns due to their speculative nature and high liquidity.",
+ "strategy": "vol_managed",
+ "universe": [
+  "BIL",
+  "DBC"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-19T00:31:59+00:00",
+ "trials": 16,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.2
+ },
+ "dev_stats": {
+  "start": "2006-11-30",
+  "end": "2017-12-29",
+  "days": 2790,
+  "cagr": 0.016707,
+  "vol": 0.072773,
+  "sharpe": 0.264087,
+  "sortino": 0.271299,
+  "max_dd": -0.18543,
+  "t_stat": 0.904809,
+  "psr": 0.809571,
+  "hit_rate": 0.525068,
+  "sr_per_period": 0.016636,
+  "calmar": 0.090097,
+  "turnover_per_year": 1.03871,
+  "cost_drag_per_year": 0.000831,
+  "avg_long": 0.280779,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.020448,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.280779
+ },
+ "dev_dsr": 0.4536,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.53034,
+  "sortino": 0.645643,
+  "max_dd": -0.551895,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.264,
+  0.232
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 1.0,
+  "median_sharpe": 0.2319,
+  "sharpe": 0.2641
+ },
+ "dev_drawdown": {
+  "historical": -0.18543,
+  "median": -0.180707,
+  "p95": -0.329758,
+  "share_deeper": 0.4695,
+  "returns": 2790,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.007024,
+  "rf_days": 2790,
+  "sharpe": 0.167612,
+  "t_stat": 0.575476,
+  "alpha_ann": 0.006469,
+  "beta": 0.062382,
+  "alpha_t": 0.30956
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend-volmanaged",
+   "bond-momentum-volmanaged-replication"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 16,
+  "n_trials": 16,
+  "var_floor": 2.060450000000005e-06
+ }
+}

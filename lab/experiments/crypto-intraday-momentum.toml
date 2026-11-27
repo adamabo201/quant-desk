@@ -1,0 +1,50 @@
+# Research queue row 27 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists and before any 30-minute bar of this study was read. From the public-ideas scan
+# (docs/research/2026-10-23-public-ideas-scan.md): the lab has never tested an intraday rule.
+hypothesis = "Bitcoin's return early in the UTC day predicts its return in the last half-hour, because liquidity providers and late-informed traders unwind and rebalance late in the day (Shen, Urquhart & Wang 2022 'Bitcoin intraday time-series momentum', Financial Review 57(2); the equity original: Gao, Han, Li & Zhou 2018 'Market intraday momentum', Journal of Financial Economics 129(2)), so holding BTC long or short from 23:30 to 00:00 UTC in the sign of the 00:00-00:30 return (trial first) or of the 00:00-23:30 return (trial day), flat otherwise, earns at least 3%/yr over the 13-week T-bill on 1x notional after stressed costs and funding, with a Sharpe of at least 1.0."
+kind = "crypto_study"
+study = "crypto_intraday_momentum"
+strategy = "crypto_intraday_momentum"
+universe = ["BTC"]
+benchmark = "BTC/USD"
+instrument = "perp"
+# Trade days D (the trade runs 23:30 D to 00:00 D+1). Dev: the first full month of the archive's 30-minute file
+# (2017-09) to the last trade closed before registration (D = 2026-10-22, closed 2026-10-23 00:00).
+dev = ["2017-09-01", "2026-10-22"]
+# ADR 0019 OD2 forward holdout, pinned now: the 365 trade days D = 2026-10-24..2027-10-23, nobody has seen them.
+holdout = ["2026-10-24", "2027-10-23"]
+live = false
+notes = """QUEUE row 27. Study (python -m lab.studies.crypto_intraday_momentum; dev only by default, --holdout is the one look).
+
+Data: data.binance.vision spot BTCUSDT 30-minute klines (data/spot/monthly/klines/BTCUSDT/30m, and the daily files under data/spot/daily/klines for a month the monthly archive does not yet hold), open and close of each bar. Spot stands in for the BTC-USDT perpetual the rule would trade (the perp lists only from 2019-09; over 30 minutes the perp-spot basis moves by a fraction of a basis point). Funding: the Binance USDT-M BTCUSDT 00:00 UTC funding print (data/futures/um/monthly/fundingRate/BTCUSDT).
+
+Signals and trade, per trade day D (bars named by their UTC open time): r_first = close(00:00 bar) / open(00:00 bar) - 1; r_day = close(23:00 bar) / open(00:00 bar) - 1; the trade return is close(23:30 bar) / open(23:30 bar) - 1, entered at the 23:30 open, exited at the 23:30 bar's close (00:00 D+1). Position = sign(signal) x 1.0 notional; a zero signal, or any of the needed bars missing (a Binance outage day), means flat that day (0 return; counted in the report). Long and short alike; idle capital earns 0, and the T-bill comparison is on the whole book.
+
+Costs, stressed, on every trade: 5 bp taker + 2 bp slippage per side, 14 bp per round trip; plus the absolute value of the 00:00 funding print that settles as the position closes (charged whatever its sign, as a stress), or 1 bp (Binance's base rate, 0.01% per 8 hours) on days with no print, which includes every day before the perp listed.
+
+Daily return series: one row per trade day D (the trade's net return, 0 when flat), annualised on 365 days. Benchmark: BTC buy-and-hold, the 00:00-to-00:00 return from the same bars.
+
+Stops, applied in this order on the dev window. Every trial's dev statistics are appended to trials.jsonl (append-only) before any stop is read, so a stopped row still counts its trials.
+(1) Costs first: if, for every trial, the mean gross return per trade (sign x the 23:30-00:00 return, over days with a position) is below 2x the mean stressed cost per trade (14 bp plus the mean funding charge), the row stops as FAIL-costs (untradable).
+(2) Not a calendar effect: for the dev-selected trial, if the always-long version (long BTC 23:30-00:00 every day, gross) earns more than half of the rule's total gross return over dev, or the rule's gross return is not positive, the row stops as FAIL-calendar.
+(3) Develop bar: the dev-selected trial (the higher dev stressed Sharpe of the two) needs dev DSR >= 0.90, deflated over this experiment's 2 trials with crypto-trend's and crypto-xsmom's (deflation_family: the other BTC time-series and cross-sectional momentum rules), AND dev stressed return minus the mean 13-week T-bill (Yahoo ^IRX) over the dev dates >= +0.03, AND dev stressed Sharpe >= 1.0. Otherwise FAIL at develop and the holdout is never looked at.
+If no stop fires the row is DEVELOPED: the forward holdout is looked at once, on or after 2027-11-01 (an earlier look needs --force, is recorded as early_look and fails the verdict), from the same archive, after one research-review. Holdout bar: the registry backtest bar at its defaults (holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 days) plus the queue row's: holdout excess over the T-bill >= +0.03 and holdout Sharpe >= 1.0. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision.
+
+Seen-data disclosure (ADR 0019 OD1/OD2): BTC daily bars from 2018 were seen by the crypto trend and cross-sectional sleeves (crypto-trend, crypto-xsmom, the trend baskets); no 30-minute bar was read by the lab before this file. Shen, Urquhart & Wang (2022) report the effect on 2013-2020 data, which overlaps this dev. Dev is a check that the rule is not dead on arrival; the forward holdout is the only test.
+
+Expected outcome stated before the run: FAIL-costs. A trade every day at 14 bp plus funding costs about 55%/yr of notional, so the gross edge per trade must clear about 30 bp to pass stop (1); the papers' per-trade estimates are a few basis points. Capacity is not a constraint at paper size."""
+
+[fixed]
+deflation_family = ["crypto-trend", "crypto-xsmom"]
+holdout_look_from = "2027-11-01"
+taker_fee_bp = 5.0
+slippage_bp = 2.0
+no_print_funding = 0.0001                     # Binance base rate, charged when no 00:00 print exists
+cost_multiple_stop = 2.0                       # stop (1): gross per trade < 2x the stressed cost per trade
+calendar_share_stop = 0.5                      # stop (2): always-long gross > half the rule's gross
+min_excess_over_cash = 0.03
+min_sharpe = 1.0
+trials = "2 = signal first (00:00-00:30) or day (00:00-23:30)"
+
+[grid]
+signal = ["first", "day"]

@@ -1,0 +1,51 @@
+# Copy to terraform.tfvars (git-ignored) and fill in. Names only here; secret values go to Secret Manager.
+# The budget (billing_account, monthly_budget) and the alert e-mail are the global root's (global/global.tfvars).
+project_id = "my-desk-trial"
+
+# What the desk needs to show itself, read-only: market data and the UI login (names as in Railway's variables).
+# Never an Alpaca account key: with STAGING=1 the service refuses to boot with ALPACA_STRATEGY_* set (lab/trading/safety.py
+# staging_boot_check), and the explore pair trades too. Alpaca market data on staging comes only from ALPACA_DATA_KEY,
+# a dedicated empty paper account (docs/operations/ops.md Staging). Left on Railway: demo trading credentials, ALERTS_GITHUB_TOKEN, FORECAST_FEED_TOKEN,
+# DESK_ANALYST_TOKEN and BACKUP_*, which would act twice next to production. Copy the values with
+# ops/gcp_secrets_from_railway.py; with staging = true no order path runs, whatever keys are set.
+secret_env = [
+  "KALSHI_MARKET_DATA_KEY_ID",
+  "KALSHI_MARKET_DATA_PRIVATE_KEY",
+  "FMP_API_KEY",
+  "MASSIVE_API_KEY",
+  "DESK_DASHBOARD_PASSWORD",
+]
+
+# Production only (ADR 0031), bound to the VM when prod_live = true. Names as in Railway's variables; values copied
+# with ops/gcp_secrets_from_railway.py. The trading switches are here too, so production gets Railway's exact values
+# (LAB_LIVE_EXECUTE is the owner's switch). BACKUP_* point at the GCS backups bucket (docs/operations/ops.md, Backups).
+prod_secret_env = [
+  "ALPACA_STRATEGY_KEY",
+  "ALPACA_STRATEGY_SECRET",
+  "ALPACA_EXPLORE_KEY",
+  "ALPACA_EXPLORE_SECRET",
+  "KALSHI_DEMO_CREDENTIALS_JSON",
+  "OKX_DEMO_KEY",
+  "OKX_DEMO_SECRET",
+  "OKX_DEMO_PASSPHRASE",
+  "BYBIT_DEMO_KEY",
+  "BYBIT_DEMO_SECRET",
+  "BINANCE_TESTNET_KEY",
+  "BINANCE_TESTNET_PRIVATE_KEY",
+  "ALERTS_GITHUB_TOKEN",
+  "DESK_ANALYST_TOKEN",
+  "DESK_READ_TOKEN",
+  "LAB_LIVE_EXECUTE",
+  "CRYPTO_VENUE",
+  "KALSHI_HEDGE",
+  "OKX_PERPS_TRADE",
+  "BYBIT_SPOT_TRADE",
+  "PERPS_BUDGET_USD",
+  "PERPS_WHOLE_CONTRACTS",
+  "BACKUP_BUCKET",
+  "BACKUP_ENDPOINT",
+  "BACKUP_ACCESS_KEY_ID",
+  "BACKUP_SECRET_ACCESS_KEY",
+  "BACKUP_REGION",
+  "GEMINI_API_KEY", # the routine jobs' LLM (Google AI Studio, #1576); owner sets the value
+]

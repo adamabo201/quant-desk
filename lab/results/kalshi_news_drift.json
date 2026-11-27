@@ -1,0 +1,598 @@
+{
+ "experiment": "kalshi-event-news-drift",
+ "study": "kalshi_news_drift",
+ "developed_at": "2026-11-15T21:47:00+00:00",
+ "sample": {
+  "dev": {
+   "window": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "series_in_categories": 9535,
+   "series_listed_markets": 71000,
+   "markets_prefiltered": 5577,
+   "events_prefiltered": 2004,
+   "prefilter_drops": {
+    "no_entry_span": 5142,
+    "volume": 60186,
+    "result": 95
+   },
+   "historical_cutoff": 1789516800,
+   "live_endpoint_listed": false,
+   "series_read_at": "2026-11-15T21:47:07+00:00"
+  }
+ },
+ "feasibility": {
+  "rule": {
+   "J": 0.1,
+   "L": 1
+  },
+  "signals_by_category": {
+   "Politics": 131,
+   "Elections": 3,
+   "Economics": 40,
+   "World": 2,
+   "Entertainment": 435,
+   "Science and Technology": 24,
+   "Companies": 0,
+   "Health": 0,
+   "Social": 4,
+   "Transportation": 0
+  },
+  "signals_by_month": {
+   "2025-01": 76,
+   "2025-02": 85,
+   "2025-03": 68,
+   "2025-04": 66,
+   "2025-05": 31,
+   "2025-06": 46,
+   "2025-07": 44,
+   "2025-08": 38,
+   "2025-09": 37,
+   "2025-10": 54,
+   "2025-11": 41,
+   "2025-12": 53
+  },
+  "history_share": {
+   "Politics": {
+    "markets": 1227,
+    "with_candles": 1227,
+    "share": 1.0
+   },
+   "Elections": {
+    "markets": 111,
+    "with_candles": 111,
+    "share": 1.0
+   },
+   "Economics": {
+    "markets": 822,
+    "with_candles": 822,
+    "share": 1.0
+   },
+   "World": {
+    "markets": 39,
+    "with_candles": 39,
+    "share": 1.0
+   },
+   "Entertainment": {
+    "markets": 3052,
+    "with_candles": 3052,
+    "share": 1.0
+   },
+   "Science and Technology": {
+    "markets": 257,
+    "with_candles": 257,
+    "share": 1.0
+   },
+   "Companies": {
+    "markets": 21,
+    "with_candles": 21,
+    "share": 1.0
+   },
+   "Health": {
+    "markets": 23,
+    "with_candles": 23,
+    "share": 1.0
+   },
+   "Social": {
+    "markets": 21,
+    "with_candles": 21,
+    "share": 1.0
+   },
+   "Transportation": {
+    "markets": 4,
+    "with_candles": 4,
+    "share": 1.0
+   }
+  },
+  "markets_with_candles": 5577,
+  "markets": 5577,
+  "dropped": [
+   "Companies",
+   "Economics",
+   "Elections",
+   "Health",
+   "Science and Technology",
+   "Social",
+   "Transportation",
+   "World"
+  ]
+ },
+ "rules": {
+  "grid": [
+   {
+    "J": 0.1,
+    "L": 1,
+    "trades": 240,
+    "events": 163,
+    "series": 124,
+    "funnel": {
+     "signals": 566,
+     "no_entry_quote": 161,
+     "out_of_band": 151,
+     "event_cap": 14,
+     "trades": 240
+    },
+    "mean_pnl": -0.02721,
+    "t_event": -0.909,
+    "t_date": -0.884,
+    "t_series": -0.931,
+    "hit_rate": 0.5542,
+    "mean_price": 0.562,
+    "mean_fee": 0.0194,
+    "control": {
+     "matched": 53,
+     "trade_mean_pnl": 0.00132,
+     "control_mean_pnl": -0.09238,
+     "diff_mean": 0.0937,
+     "t_event": 1.209
+    },
+    "bankroll": {
+     "net_usd": -250.71,
+     "return": -0.02507,
+     "contracts": 15001,
+     "cagr": -0.02507
+    },
+    "no_haircut_mean_pnl": -0.01725,
+    "no_haircut_t_event": -0.576,
+    "exit24_mean_pnl": -0.05982,
+    "exit24_t_event": -3.069
+   },
+   {
+    "J": 0.1,
+    "L": 6,
+    "trades": 437,
+    "events": 274,
+    "series": 186,
+    "funnel": {
+     "signals": 1048,
+     "out_of_band": 286,
+     "no_entry_quote": 266,
+     "event_cap": 59,
+     "trades": 437
+    },
+    "mean_pnl": -0.06063,
+    "t_event": -2.519,
+    "t_date": -2.48,
+    "t_series": -2.732,
+    "hit_rate": 0.4897,
+    "mean_price": 0.5311,
+    "mean_fee": 0.0192,
+    "control": {
+     "matched": 68,
+     "trade_mean_pnl": -0.05206,
+     "control_mean_pnl": -0.09382,
+     "diff_mean": 0.04176,
+     "t_event": 0.648
+    },
+    "bankroll": {
+     "net_usd": -760.29,
+     "return": -0.07603,
+     "contracts": 18383,
+     "cagr": -0.07603
+    },
+    "no_haircut_mean_pnl": -0.05065,
+    "no_haircut_t_event": -2.104,
+    "exit24_mean_pnl": -0.09346,
+    "exit24_t_event": -6.716
+   },
+   {
+    "J": 0.2,
+    "L": 1,
+    "trades": 87,
+    "events": 70,
+    "series": 56,
+    "funnel": {
+     "signals": 208,
+     "out_of_band": 67,
+     "no_entry_quote": 54,
+     "event_cap": 0,
+     "trades": 87
+    },
+    "mean_pnl": 0.06805,
+    "t_event": 1.462,
+    "t_date": 1.455,
+    "t_series": 1.408,
+    "hit_rate": 0.7011,
+    "mean_price": 0.6143,
+    "mean_fee": 0.0189,
+    "control": {
+     "matched": 21,
+     "trade_mean_pnl": 0.05143,
+     "control_mean_pnl": 0.05286,
+     "diff_mean": -0.00143,
+     "t_event": -0.015
+    },
+    "bankroll": {
+     "net_usd": 403.96,
+     "return": 0.0404,
+     "contracts": 7048,
+     "cagr": 0.0404
+    },
+    "no_haircut_mean_pnl": 0.0777,
+    "no_haircut_t_event": 1.668,
+    "exit24_mean_pnl": -0.02678,
+    "exit24_t_event": -0.893
+   },
+   {
+    "J": 0.2,
+    "L": 6,
+    "trades": 227,
+    "events": 158,
+    "series": 118,
+    "funnel": {
+     "signals": 566,
+     "out_of_band": 173,
+     "no_entry_quote": 157,
+     "event_cap": 9,
+     "trades": 227
+    },
+    "mean_pnl": -0.07894,
+    "t_event": -2.503,
+    "t_date": -2.446,
+    "t_series": -2.595,
+    "hit_rate": 0.5419,
+    "mean_price": 0.6015,
+    "mean_fee": 0.0193,
+    "control": {
+     "matched": 32,
+     "trade_mean_pnl": -0.09344,
+     "control_mean_pnl": -0.02937,
+     "diff_mean": -0.06406,
+     "t_event": -0.542
+    },
+    "bankroll": {
+     "net_usd": -392.68,
+     "return": -0.03927,
+     "contracts": 13112,
+     "cagr": -0.03927
+    },
+    "no_haircut_mean_pnl": -0.06916,
+    "no_haircut_t_event": -2.192,
+    "exit24_mean_pnl": -0.10996,
+    "exit24_t_event": -5.118
+   }
+  ],
+  "selected": {
+   "J": 0.1,
+   "L": 1,
+   "trades": 240,
+   "events": 163,
+   "series": 124,
+   "funnel": {
+    "signals": 566,
+    "no_entry_quote": 161,
+    "out_of_band": 151,
+    "event_cap": 14,
+    "trades": 240
+   },
+   "mean_pnl": -0.02721,
+   "t_event": -0.909,
+   "t_date": -0.884,
+   "t_series": -0.931,
+   "hit_rate": 0.5542,
+   "mean_price": 0.562,
+   "mean_fee": 0.0194,
+   "control": {
+    "matched": 53,
+    "trade_mean_pnl": 0.00132,
+    "control_mean_pnl": -0.09238,
+    "diff_mean": 0.0937,
+    "t_event": 1.209
+   },
+   "bankroll": {
+    "net_usd": -250.71,
+    "return": -0.02507,
+    "contracts": 15001,
+    "cagr": -0.02507
+   },
+   "no_haircut_mean_pnl": -0.01725,
+   "no_haircut_t_event": -0.576,
+   "exit24_mean_pnl": -0.05982,
+   "exit24_t_event": -3.069
+  },
+  "secondary": {
+   "J=0.1,L=1": {
+    "tables": {
+     "by_category": [
+      {
+       "category": "Entertainment",
+       "trades": 182,
+       "events": 116,
+       "mean_pnl": -0.0306,
+       "t_event": -0.876,
+       "hit_rate": 0.5549,
+       "mean_price": 0.5661
+      },
+      {
+       "category": "Politics",
+       "trades": 58,
+       "events": 47,
+       "mean_pnl": -0.01655,
+       "t_event": -0.283,
+       "hit_rate": 0.5517,
+       "mean_price": 0.5491
+      }
+     ],
+     "by_price": [
+      {
+       "bucket": "[0.15, 0.3)",
+       "trades": 20,
+       "events": 20,
+       "mean_pnl": -0.0435,
+       "t_event": -0.48,
+       "hit_rate": 0.2,
+       "mean_price": 0.225
+      },
+      {
+       "bucket": "[0.3, 0.5)",
+       "trades": 68,
+       "events": 57,
+       "mean_pnl": -0.06235,
+       "t_event": -1.04,
+       "hit_rate": 0.3529,
+       "mean_price": 0.3953
+      },
+      {
+       "bucket": "[0.5, 0.7)",
+       "trades": 77,
+       "events": 67,
+       "mean_pnl": -0.03506,
+       "t_event": -0.639,
+       "hit_rate": 0.5714,
+       "mean_price": 0.5865
+      },
+      {
+       "bucket": "[0.7, 0.85)",
+       "trades": 75,
+       "events": 66,
+       "mean_pnl": 0.01707,
+       "t_event": 0.382,
+       "hit_rate": 0.8133,
+       "mean_price": 0.7779
+      }
+     ]
+    },
+    "fade": {
+     "trades": 268,
+     "events": 177,
+     "mean_pnl": -0.05345,
+     "t_event": -1.939
+    }
+   },
+   "J=0.1,L=6": {
+    "tables": {
+     "by_category": [
+      {
+       "category": "Entertainment",
+       "trades": 324,
+       "events": 191,
+       "mean_pnl": -0.09133,
+       "t_event": -3.239,
+       "hit_rate": 0.466,
+       "mean_price": 0.5381
+      },
+      {
+       "category": "Politics",
+       "trades": 113,
+       "events": 83,
+       "mean_pnl": 0.02738,
+       "t_event": 0.619,
+       "hit_rate": 0.5575,
+       "mean_price": 0.511
+      }
+     ],
+     "by_price": [
+      {
+       "bucket": "[0.15, 0.3)",
+       "trades": 68,
+       "events": 64,
+       "mean_pnl": -0.04103,
+       "t_event": -0.87,
+       "hit_rate": 0.2059,
+       "mean_price": 0.2282
+      },
+      {
+       "bucket": "[0.3, 0.5)",
+       "trades": 123,
+       "events": 104,
+       "mean_pnl": -0.03764,
+       "t_event": -0.783,
+       "hit_rate": 0.374,
+       "mean_price": 0.3916
+      },
+      {
+       "bucket": "[0.5, 0.7)",
+       "trades": 121,
+       "events": 108,
+       "mean_pnl": -0.08881,
+       "t_event": -1.885,
+       "hit_rate": 0.5207,
+       "mean_price": 0.5895
+      },
+      {
+       "bucket": "[0.7, 0.85)",
+       "trades": 125,
+       "events": 104,
+       "mean_pnl": -0.06664,
+       "t_event": -1.722,
+       "hit_rate": 0.728,
+       "mean_price": 0.7766
+      }
+     ]
+    },
+    "fade": {
+     "trades": 471,
+     "events": 292,
+     "mean_pnl": -0.01543,
+     "t_event": -0.658
+    }
+   },
+   "J=0.2,L=1": {
+    "tables": {
+     "by_category": [
+      {
+       "category": "Entertainment",
+       "trades": 66,
+       "events": 53,
+       "mean_pnl": 0.01455,
+       "t_event": 0.256,
+       "hit_rate": 0.6667,
+       "mean_price": 0.6333
+      },
+      {
+       "category": "Politics",
+       "trades": 21,
+       "events": 17,
+       "mean_pnl": 0.23619,
+       "t_event": 3.673,
+       "hit_rate": 0.8095,
+       "mean_price": 0.5543
+      }
+     ],
+     "by_price": [
+      {
+       "bucket": "[0.15, 0.3)",
+       "trades": 6,
+       "events": 6,
+       "mean_pnl": -0.24,
+       "t_event": -10.733,
+       "hit_rate": 0.0,
+       "mean_price": 0.2217
+      },
+      {
+       "bucket": "[0.3, 0.5)",
+       "trades": 17,
+       "events": 17,
+       "mean_pnl": 0.10529,
+       "t_event": 0.846,
+       "hit_rate": 0.5294,
+       "mean_price": 0.4041
+      },
+      {
+       "bucket": "[0.5, 0.7)",
+       "trades": 26,
+       "events": 24,
+       "mean_pnl": 0.11192,
+       "t_event": 1.276,
+       "hit_rate": 0.7308,
+       "mean_price": 0.5988
+      },
+      {
+       "bucket": "[0.7, 0.85)",
+       "trades": 38,
+       "events": 31,
+       "mean_pnl": 0.07,
+       "t_event": 1.235,
+       "hit_rate": 0.8684,
+       "mean_price": 0.7808
+      }
+     ]
+    },
+    "fade": {
+     "trades": 97,
+     "events": 77,
+     "mean_pnl": -0.16113,
+     "t_event": -3.859
+    }
+   },
+   "J=0.2,L=6": {
+    "tables": {
+     "by_category": [
+      {
+       "category": "Entertainment",
+       "trades": 179,
+       "events": 118,
+       "mean_pnl": -0.1014,
+       "t_event": -2.772,
+       "hit_rate": 0.5196,
+       "mean_price": 0.6016
+      },
+      {
+       "category": "Politics",
+       "trades": 48,
+       "events": 40,
+       "mean_pnl": 0.00479,
+       "t_event": 0.079,
+       "hit_rate": 0.625,
+       "mean_price": 0.6015
+      }
+     ],
+     "by_price": [
+      {
+       "bucket": "[0.15, 0.3)",
+       "trades": 12,
+       "events": 12,
+       "mean_pnl": -0.10333,
+       "t_event": -0.954,
+       "hit_rate": 0.1667,
+       "mean_price": 0.2508
+      },
+      {
+       "bucket": "[0.3, 0.5)",
+       "trades": 50,
+       "events": 48,
+       "mean_pnl": -0.0026,
+       "t_event": -0.038,
+       "hit_rate": 0.42,
+       "mean_price": 0.4026
+      },
+      {
+       "bucket": "[0.5, 0.7)",
+       "trades": 86,
+       "events": 70,
+       "mean_pnl": -0.11209,
+       "t_event": -2.104,
+       "hit_rate": 0.5116,
+       "mean_price": 0.6037
+      },
+      {
+       "bucket": "[0.7, 0.85)",
+       "trades": 79,
+       "events": 66,
+       "mean_pnl": -0.08747,
+       "t_event": -1.762,
+       "hit_rate": 0.7089,
+       "mean_price": 0.7784
+      }
+     ]
+    },
+    "fade": {
+     "trades": 258,
+     "events": 178,
+     "mean_pnl": -0.0058,
+     "t_event": -0.193
+    }
+   }
+  }
+ },
+ "dev_gate": {
+  "passed": false,
+  "why": "dev net -2.72c per contract is not > 0; event-clustered t -0.909 < 2.0"
+ },
+ "summary": {
+  "verdict_reason": "FAIL on the development window, holdout not looked at: dev net -2.72c per contract is not > 0; event-clustered t -0.909 < 2.0. Development window only; the holdout has not been looked at. Dev-selected rule: J=0.10, L=1h, 240 trades / 163 events, -2.72c per contract (event t -0.909, date t -0.884, series t -0.931); vs its no-move control 53 matched, difference +9.37c (event t 1.209)."
+ },
+ "holdout": null,
+ "verdict": "no edge"
+}

@@ -1,0 +1,31 @@
+# Research queue row 63 (lab/experiments/QUEUE.md), pre-registered 2026-11-02 and committed alone, before any strategy
+# code, trial row or result for this file exists (owner request 2026-11-02: classic technical signals). Golden/death cross of the 50- and 200-session averages, long or cash per fund.
+#
+# Windows (ADR 0019 OD2, decided here before any result). etf-sma-trend, sma-trend-broad-replication and the other trend
+# experiments have seen these six funds 2006-2026 (holdout 2018+ included), so no seen era can serve as a holdout: the
+# holdout is a pinned forward window nobody has seen, decision days 2026-11-03 (the first session after registration)
+# through 2027-11-08, 255 NYSE sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after
+# 2027-11-09, after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails
+# the verdict. Dev starts 2006-06-01 (as etf-sma-trend) and ends at the last close before registration (2026-10-30).
+# Parameters are the literature's, fixed, one trial; nothing is tuned on dev.
+hypothesis = "A fund held while its 50-session average is above its 200-session average and sold on the death cross (Brock, Lakonishok & LeBaron 1992 'Simple technical trading rules and the stochastic properties of stock returns', Journal of Finance; Faber 2007 'A quantitative approach to tactical asset allocation', Journal of Wealth Management) earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout."
+strategy = "golden_cross"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2026-10-30"]
+holdout = ["2026-11-03", "2027-11-08"]
+trial_family = ["etf-sma-trend"]
+cost_bps = 3
+# Stressed: the six funds trade billions a day at 1-2 bp spreads; 8 bp/side is the desk's stress for liquid ETFs
+# (etf-sma-trend). A switch into or out of a fund is one one-way trade. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: SMA(50) > SMA(200) of Yahoo adjusted closes, per fund, long while true and cash otherwise, equal weight 1/N over funds with a price, decided at close t and executed at the next open; cash until 200 closes exist. Grid: one trial (fast = 50). Deflation: trial_family = etf-sma-trend (54 trial rows), the same funds in the same long-or-cash trend form. Expected weakness, stated before any result: a 50/200 cross lags a 200-session SMA rule (the 50-session average must cross, typically 1-3 months after the price does), so it exits V-bottoms and crashes late (2008, 2020), and it is close to etf-sma-trend, which already trades; I expect a daily-return correlation above 0.85 with it and no new return. Brock et al. studied the DJIA 1897-1986; Sullivan, Timmermann & White 1999 find the edge gone after a data-snooping correction. Decision rule, fixed here: the registry gate at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial's stressed dev CAGR minus the mean 13-week T-bill over the dev dates (cash_hurdle.cash_rate, Yahoo ^IRX) is >= +0.02 AND its stressed dev Sharpe is above the equal-weight six funds'; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above the equal-weight six funds' over the same sessions; a PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EW and does not trade. Overlap, measured before develop and reported, not a gate: lab/studies/signal_overlap.py gives the dev-window daily-return correlation with Faber's 200-session SMA rule on the same funds; a PASS with correlation above 0.90 is the etf-sma-trend sleeve again and the risk-officer is told so. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision, and live = false stays until a separate risk-reviewed PR flips it."
+
+[fixed]
+slow = 200
+rebalance = 1
+
+[grid]
+fast = [50]

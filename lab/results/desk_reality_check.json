@@ -1,0 +1,2346 @@
+{
+ "experiment": "desk-reality-check",
+ "study": "desk_reality_check",
+ "run_at": "2026-11-14T18:59:00+00:00",
+ "kind": "gate_study",
+ "verdict": "diagnostic",
+ "data_version": 2,
+ "spec": {
+  "targets": [
+   "credit-spread-equity-filter",
+   "crypto-trend",
+   "crypto-trend-atr-stop",
+   "crypto-trend-basket",
+   "crypto-trend-basket-atr-stop",
+   "crypto-trend-presample-replication",
+   "etf-sma-trend",
+   "etf-sma-trend-presample-replication",
+   "etf-sma-trend-volmanaged"
+  ],
+  "seed": 20261114,
+  "reps": 5000,
+  "mean_block": 10.0,
+  "min_common_points": 100,
+  "merge_start_days": 7,
+  "alpha": 0.05
+ },
+ "summary": {
+  "verdict_reason": "9 PASS/INCUBATE looks checked: 3 at or below the best Sharpe expected by luck from their window's looks (crypto-trend, etf-sma-trend, etf-sma-trend-volmanaged); 7 at or below the desk-wide one (credit-spread-equity-filter, crypto-trend, crypto-trend-atr-stop, crypto-trend-basket, crypto-trend-basket-atr-stop, etf-sma-trend, etf-sma-trend-volmanaged). Report-only: no verdict, bar or cap changes.",
+  "below_window": [
+   "crypto-trend",
+   "etf-sma-trend",
+   "etf-sma-trend-volmanaged"
+  ],
+  "below_desk_wide": [
+   "credit-spread-equity-filter",
+   "crypto-trend",
+   "crypto-trend-atr-stop",
+   "crypto-trend-basket",
+   "crypto-trend-basket-atr-stop",
+   "etf-sma-trend",
+   "etf-sma-trend-volmanaged"
+  ]
+ },
+ "desk": {
+  "looks": 47,
+  "families": 32,
+  "experiments": 47,
+  "relooks_counted_once": 15,
+  "listed_not_scored": 5
+ },
+ "windows": [
+  {
+   "window": "2002-01-02..2006-05-31",
+   "looks": 2,
+   "experiments": 2,
+   "families": [
+    "sma_trend",
+    "tsmom_ls"
+   ],
+   "relooks_counted_once": 0,
+   "years": 4.408,
+   "sigma": {
+    "theory": 0.4763,
+    "empirical": 0.8603
+   },
+   "effective_n": 1.447,
+   "hurdles": {
+    "families": {
+     "n": 2,
+     "theory": 0.2476,
+     "empirical": 0.4471
+    },
+    "effective_n": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": 0.0
+    },
+    "looks": {
+     "n": 2,
+     "theory": 0.2476,
+     "empirical": 0.4471
+    }
+   },
+   "primary_hurdle": 0.2476,
+   "bootstrap": {
+    "common_points": 556,
+    "series": 2,
+    "rc_stat": 0.019201,
+    "rc_p": 0.0024,
+    "spa_stat": 3.349147,
+    "spa_p": 0.0008,
+    "spa_p_lower": 0.0008,
+    "spa_p_upper": 0.0008,
+    "best": "etf-sma-trend-presample-replication",
+    "used": 2,
+    "mean_abs_corr": 0.618
+   },
+   "rows": [
+    {
+     "experiment": "etf-sma-trend-presample-replication",
+     "family": "sma_trend",
+     "years": 4.408,
+     "points": 556,
+     "sharpe_excess": 1.4826,
+     "t": 3.1127,
+     "p_one_sided": 0.0009269557754789659,
+     "recorded_sharpe": 1.773354,
+     "recorded_excess_sharpe": 1.480171,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.001854
+    },
+    {
+     "experiment": "etf-tsmom-ls-presample-replication",
+     "family": "tsmom_ls",
+     "years": 4.408,
+     "points": 556,
+     "sharpe_excess": 0.266,
+     "t": 0.5585,
+     "p_one_sided": 0.2882467852128694,
+     "recorded_sharpe": 0.5407,
+     "recorded_excess_sharpe": 0.243023,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.288247
+    }
+   ]
+  },
+  {
+   "window": "2007-01-03..2017-12-29",
+   "looks": 1,
+   "experiments": 1,
+   "families": [
+    "credit_filter"
+   ],
+   "relooks_counted_once": 0,
+   "years": 10.987,
+   "sigma": {
+    "theory": 0.3017,
+    "empirical": null
+   },
+   "effective_n": null,
+   "hurdles": {
+    "families": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    },
+    "effective_n": {
+     "n": null,
+     "theory": null,
+     "empirical": null
+    },
+    "looks": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    }
+   },
+   "primary_hurdle": 0.0,
+   "bootstrap": {
+    "common_points": 463,
+    "series": 1,
+    "rc_stat": 0.039268,
+    "rc_p": 0.0058,
+    "spa_stat": 2.340576,
+    "spa_p": 0.0104,
+    "spa_p_lower": 0.0104,
+    "spa_p_upper": 0.0104,
+    "best": "credit-spread-equity-filter",
+    "used": 1,
+    "mean_abs_corr": null
+   },
+   "rows": [
+    {
+     "experiment": "credit-spread-equity-filter",
+     "family": "credit_filter",
+     "years": 10.987,
+     "points": 463,
+     "sharpe_excess": 0.6506,
+     "t": 2.1564,
+     "p_one_sided": 0.015524298925226443,
+     "recorded_sharpe": 0.671248,
+     "recorded_excess_sharpe": 0.617685,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.015524
+    }
+   ]
+  },
+  {
+   "window": "2013-01-01..open",
+   "looks": 2,
+   "experiments": 2,
+   "families": [
+    "overnight",
+    "turn_of_month"
+   ],
+   "relooks_counted_once": 2,
+   "years": 13.725,
+   "sigma": {
+    "theory": 0.2699,
+    "empirical": 0.1327
+   },
+   "effective_n": 1.949,
+   "hurdles": {
+    "families": {
+     "n": 2,
+     "theory": 0.1403,
+     "empirical": 0.0689
+    },
+    "effective_n": {
+     "n": 2,
+     "theory": 0.1403,
+     "empirical": 0.0689
+    },
+    "looks": {
+     "n": 2,
+     "theory": 0.1403,
+     "empirical": 0.0689
+    }
+   },
+   "primary_hurdle": 0.1403,
+   "bootstrap": {
+    "common_points": 433,
+    "series": 2,
+    "rc_stat": 0.012129,
+    "rc_p": 0.3278,
+    "spa_stat": 1.024024,
+    "spa_p": 0.2686,
+    "spa_p_lower": 0.2686,
+    "spa_p_upper": 0.2686,
+    "best": "turn-of-month",
+    "used": 2,
+    "mean_abs_corr": 0.1612
+   },
+   "rows": [
+    {
+     "experiment": "turn-of-month",
+     "family": "turn_of_month",
+     "years": 13.725,
+     "points": 433,
+     "sharpe_excess": 0.2438,
+     "t": 0.9031,
+     "p_one_sided": 0.18322998494076648,
+     "recorded_sharpe": 0.456303,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.36646
+    },
+    {
+     "experiment": "overnight-drift",
+     "family": "overnight",
+     "years": 13.725,
+     "points": 433,
+     "sharpe_excess": 0.0562,
+     "t": 0.2082,
+     "p_one_sided": 0.41753719421112634,
+     "recorded_sharpe": 0.282114,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.417537
+    }
+   ]
+  },
+  {
+   "window": "2016-01-01..open",
+   "looks": 2,
+   "experiments": 2,
+   "families": [
+    "halloween",
+    "pre_fomc"
+   ],
+   "relooks_counted_once": 2,
+   "years": 10.721,
+   "sigma": {
+    "theory": 0.3054,
+    "empirical": 0.8987
+   },
+   "effective_n": 1.977,
+   "hurdles": {
+    "families": {
+     "n": 2,
+     "theory": 0.1587,
+     "empirical": 0.4671
+    },
+    "effective_n": {
+     "n": 2,
+     "theory": 0.1587,
+     "empirical": 0.4671
+    },
+    "looks": {
+     "n": 2,
+     "theory": 0.1587,
+     "empirical": 0.4671
+    }
+   },
+   "primary_hurdle": 0.1587,
+   "bootstrap": {
+    "common_points": 451,
+    "series": 2,
+    "rc_stat": 0.022537,
+    "rc_p": 0.1022,
+    "spa_stat": 1.272345,
+    "spa_p": 0.1016,
+    "spa_p_lower": 0.1016,
+    "spa_p_upper": 0.1956,
+    "best": "halloween",
+    "used": 2,
+    "mean_abs_corr": 0.1082
+   },
+   "rows": [
+    {
+     "experiment": "halloween",
+     "family": "halloween",
+     "years": 10.721,
+     "points": 451,
+     "sharpe_excess": 0.3255,
+     "t": 1.0659,
+     "p_one_sided": 0.14323528762339932,
+     "recorded_sharpe": 0.449914,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.286471
+    },
+    {
+     "experiment": "pre-fomc",
+     "family": "pre_fomc",
+     "years": 10.721,
+     "points": 451,
+     "sharpe_excess": -0.9455,
+     "t": -3.096,
+     "p_one_sided": 0.9990191097047776,
+     "recorded_sharpe": -0.300439,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.999019
+    }
+   ]
+  },
+  {
+   "window": "2016-07-01..2017-12-31",
+   "looks": 1,
+   "experiments": 1,
+   "families": [
+    "crypto_trend"
+   ],
+   "relooks_counted_once": 0,
+   "years": 1.5,
+   "sigma": {
+    "theory": 0.8165,
+    "empirical": null
+   },
+   "effective_n": null,
+   "hurdles": {
+    "families": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    },
+    "effective_n": {
+     "n": null,
+     "theory": null,
+     "empirical": null
+    },
+    "looks": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    }
+   },
+   "primary_hurdle": 0.0,
+   "bootstrap": {
+    "common_points": 549,
+    "series": 1,
+    "rc_stat": 0.089909,
+    "rc_p": 0.0012,
+    "spa_stat": 3.473777,
+    "spa_p": 0.0002,
+    "spa_p_lower": 0.0002,
+    "spa_p_upper": 0.0002,
+    "best": "crypto-trend-presample-replication",
+    "used": 1,
+    "mean_abs_corr": null
+   },
+   "rows": [
+    {
+     "experiment": "crypto-trend-presample-replication",
+     "family": "crypto_trend",
+     "years": 1.5,
+     "points": 549,
+     "sharpe_excess": 2.8954,
+     "t": 3.5466,
+     "p_one_sided": 0.0001951535991358,
+     "recorded_sharpe": 2.929989,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.000195
+    }
+   ]
+  },
+  {
+   "window": "2018-01-01..open",
+   "looks": 26,
+   "experiments": 26,
+   "families": [
+    "dual_momentum",
+    "high52_ls",
+    "ibs_reversion",
+    "option_index_hold",
+    "options_sentiment",
+    "putwrite_index",
+    "rsi2",
+    "sector_momentum",
+    "sector_rs_ls",
+    "sma_trend",
+    "sma_trend_ls",
+    "st_reversal_ls",
+    "trend_carry_ls",
+    "trend_multi_ls",
+    "tsmom",
+    "tsmom_ls",
+    "tsmom_turning_ls",
+    "vix_regime_ls",
+    "vol_carry",
+    "xs_momentum_ls"
+   ],
+   "relooks_counted_once": 10,
+   "years": 8.726,
+   "sigma": {
+    "theory": 0.3385,
+    "empirical": 0.381
+   },
+   "effective_n": 5.219,
+   "hurdles": {
+    "families": {
+     "n": 20,
+     "theory": 0.6434,
+     "empirical": 0.7242
+    },
+    "effective_n": {
+     "n": 5,
+     "theory": 0.4037,
+     "empirical": 0.4544
+    },
+    "looks": {
+     "n": 26,
+     "theory": 0.6817,
+     "empirical": 0.7672
+    }
+   },
+   "primary_hurdle": 0.6817,
+   "bootstrap": {
+    "common_points": 439,
+    "series": 26,
+    "rc_stat": 0.037445,
+    "rc_p": 0.142,
+    "spa_stat": 2.311068,
+    "spa_p": 0.1444,
+    "spa_p_lower": 0.098,
+    "spa_p_upper": 0.1542,
+    "best": "ibs-reversion",
+    "used": 26,
+    "mean_abs_corr": 0.3204
+   },
+   "rows": [
+    {
+     "experiment": "ibs-reversion",
+     "family": "ibs_reversion",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.7073,
+     "t": 2.0894,
+     "p_one_sided": 0.01833403348979723,
+     "recorded_sharpe": 0.909656,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.476685
+    },
+    {
+     "experiment": "etf-sma-trend",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.6176,
+     "t": 1.8243,
+     "p_one_sided": 0.03405364487331475,
+     "recorded_sharpe": 0.968833,
+     "recorded_excess_sharpe": 0.611141,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.851341
+    },
+    {
+     "experiment": "vix-term-regime-ls",
+     "family": "vix_regime_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.6132,
+     "t": 1.8113,
+     "p_one_sided": 0.035043475611586716,
+     "recorded_sharpe": 0.797525,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.851341
+    },
+    {
+     "experiment": "etf-sma-trend-volmanaged",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.6107,
+     "t": 1.8038,
+     "p_one_sided": 0.035628670861438394,
+     "recorded_sharpe": 0.962041,
+     "recorded_excess_sharpe": 0.601192,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.851341
+    },
+    {
+     "experiment": "options-sentiment-timing",
+     "family": "options_sentiment",
+     "years": 8.761,
+     "points": 442,
+     "sharpe_excess": 0.5508,
+     "t": 1.6303,
+     "p_one_sided": 0.05151598262615764,
+     "recorded_sharpe": 0.673193,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "options-strategy-indices",
+     "family": "option_index_hold",
+     "years": 8.761,
+     "points": 442,
+     "sharpe_excess": 0.4857,
+     "t": 1.4377,
+     "p_one_sided": 0.07525848906899824,
+     "recorded_sharpe": 0.613925,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "sector-momentum",
+     "family": "sector_momentum",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.4358,
+     "t": 1.2872,
+     "p_one_sided": 0.09901222263032394,
+     "recorded_sharpe": 0.60889,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "sma-trend-broad-replication",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.4227,
+     "t": 1.2487,
+     "p_one_sided": 0.10588150021371145,
+     "recorded_sharpe": 0.798235,
+     "recorded_excess_sharpe": 0.42486,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "spy-putwrite-vrp",
+     "family": "putwrite_index",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": 0.407,
+     "t": 1.2025,
+     "p_one_sided": 0.1145825172249546,
+     "recorded_sharpe": 0.560398,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "dual-momentum",
+     "family": "dual_momentum",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.3344,
+     "t": 0.9878,
+     "p_one_sided": 0.16163308918482522,
+     "recorded_sharpe": 0.510589,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-sma-trend-atr-stop",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.2796,
+     "t": 0.826,
+     "p_one_sided": 0.20439479165486674,
+     "recorded_sharpe": 0.721654,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-tsmom",
+     "family": "tsmom",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.2125,
+     "t": 0.6276,
+     "p_one_sided": 0.26514571893696837,
+     "recorded_sharpe": 0.496413,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-sma-trend-ls",
+     "family": "sma_trend_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.1489,
+     "t": 0.4398,
+     "p_one_sided": 0.33004743593944585,
+     "recorded_sharpe": 0.417163,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "commodity-trend-carry-ls",
+     "family": "trend_carry_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": 0.1291,
+     "t": 0.3815,
+     "p_one_sided": 0.35141498223030854,
+     "recorded_sharpe": 0.394762,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "ibs-international-replication",
+     "family": "ibs_reversion",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.0989,
+     "t": 0.2921,
+     "p_one_sided": 0.38510441976922216,
+     "recorded_sharpe": 0.30804,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "momentum-turning-points",
+     "family": "tsmom_turning_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": 0.0856,
+     "t": 0.2528,
+     "p_one_sided": 0.4002292460208424,
+     "recorded_sharpe": 0.465257,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-tsmom-ls",
+     "family": "tsmom_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.0258,
+     "t": 0.0763,
+     "p_one_sided": 0.46959043158343217,
+     "recorded_sharpe": 0.418658,
+     "recorded_excess_sharpe": 0.036972,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "rsi2-pullback",
+     "family": "rsi2",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.1017,
+     "t": -0.3005,
+     "p_one_sided": 0.6180846337032506,
+     "recorded_sharpe": 0.11918,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "ibs-sectors-replication",
+     "family": "ibs_reversion",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.1298,
+     "t": -0.3835,
+     "p_one_sided": 0.6493195626642466,
+     "recorded_sharpe": 0.067278,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "stock-momentum-ls",
+     "family": "xs_momentum_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.1385,
+     "t": -0.4091,
+     "p_one_sided": 0.6587599747896586,
+     "recorded_sharpe": 0.330414,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "multi-asset-trend-ls",
+     "family": "trend_multi_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": -0.1446,
+     "t": -0.4273,
+     "p_one_sided": 0.6654104430965795,
+     "recorded_sharpe": 0.31965,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "sector-rs-ls",
+     "family": "sector_rs_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.3291,
+     "t": -0.9722,
+     "p_one_sided": 0.8345302290911629,
+     "recorded_sharpe": -0.044175,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "vol-carry",
+     "family": "vol_carry",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.3559,
+     "t": -1.0512,
+     "p_one_sided": 0.8534082892826067,
+     "recorded_sharpe": 0.02463,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "country-momentum-ls",
+     "family": "sector_rs_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": -0.3614,
+     "t": -1.0676,
+     "p_one_sided": 0.8571540436550623,
+     "recorded_sharpe": -0.020445,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "stock-52w-high-ls",
+     "family": "high52_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.4595,
+     "t": -1.3574,
+     "p_one_sided": 0.9126708230434726,
+     "recorded_sharpe": -0.388579,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "stock-reversal-ls",
+     "family": "st_reversal_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.6729,
+     "t": -1.9878,
+     "p_one_sided": 0.9765843294220906,
+     "recorded_sharpe": -0.588704,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    }
+   ]
+  },
+  {
+   "window": "2018-01-02..2026-10-22",
+   "looks": 1,
+   "experiments": 1,
+   "families": [
+    "credit_filter"
+   ],
+   "relooks_counted_once": 0,
+   "years": 8.802,
+   "sigma": {
+    "theory": 0.3371,
+    "empirical": null
+   },
+   "effective_n": null,
+   "hurdles": {
+    "families": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    },
+    "effective_n": {
+     "n": null,
+     "theory": null,
+     "empirical": null
+    },
+    "looks": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    }
+   },
+   "primary_hurdle": 0.0,
+   "bootstrap": {
+    "common_points": 444,
+    "series": 1,
+    "rc_stat": 0.019849,
+    "rc_p": 0.1434,
+    "spa_stat": 1.064008,
+    "spa_p": 0.1374,
+    "spa_p_lower": 0.1374,
+    "spa_p_upper": 0.1374,
+    "best": "credit-filter-post-holdout-era",
+    "used": 1,
+    "mean_abs_corr": null
+   },
+   "rows": [
+    {
+     "experiment": "credit-filter-post-holdout-era",
+     "family": "credit_filter",
+     "years": 8.802,
+     "points": 444,
+     "sharpe_excess": 0.3634,
+     "t": 1.0782,
+     "p_one_sided": 0.14046201662990732,
+     "recorded_sharpe": 0.511422,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.140462
+    }
+   ]
+  },
+  {
+   "window": "2022-01-01..open",
+   "looks": 6,
+   "experiments": 6,
+   "families": [
+    "crypto_trend",
+    "crypto_trend_ls",
+    "factor_score",
+    "news_drift"
+   ],
+   "relooks_counted_once": 1,
+   "years": 4.729,
+   "sigma": {
+    "theory": 0.4599,
+    "empirical": 0.2991
+   },
+   "effective_n": 3.772,
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.4838,
+     "empirical": 0.3147
+    },
+    "effective_n": {
+     "n": 4,
+     "theory": 0.4838,
+     "empirical": 0.3147
+    },
+    "looks": {
+     "n": 6,
+     "theory": 0.5979,
+     "empirical": 0.3889
+    }
+   },
+   "primary_hurdle": 0.5979,
+   "bootstrap": {
+    "common_points": 141,
+    "series": 6,
+    "rc_stat": 0.07455,
+    "rc_p": 0.2874,
+    "spa_stat": 2.931488,
+    "spa_p": 0.0104,
+    "spa_p_lower": 0.0104,
+    "spa_p_upper": 0.0104,
+    "best": "news-drift-big-names",
+    "used": 6,
+    "mean_abs_corr": 0.2628
+   },
+   "rows": [
+    {
+     "experiment": "news-drift-big-names",
+     "family": "news_drift",
+     "years": 4.726,
+     "points": 594,
+     "sharpe_excess": 0.8392,
+     "t": 1.8244,
+     "p_one_sided": 0.03404868907611047,
+     "recorded_sharpe": 1.039596,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.204292
+    },
+    {
+     "experiment": "crypto-trend-atr-stop",
+     "family": "crypto_trend",
+     "years": 4.731,
+     "points": 433,
+     "sharpe_excess": 0.6933,
+     "t": 1.5079,
+     "p_one_sided": 0.06579008456047553,
+     "recorded_sharpe": 0.848815,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.32895
+    },
+    {
+     "experiment": "crypto-trend",
+     "family": "crypto_trend",
+     "years": 4.731,
+     "points": 433,
+     "sharpe_excess": 0.4591,
+     "t": 0.9986,
+     "p_one_sided": 0.15900380825800653,
+     "recorded_sharpe": 0.595101,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.636015
+    },
+    {
+     "experiment": "three-pillar-score",
+     "family": "factor_score",
+     "years": 4.723,
+     "points": 594,
+     "sharpe_excess": 0.4195,
+     "t": 0.9117,
+     "p_one_sided": 0.18096067801900784,
+     "recorded_sharpe": 0.683894,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.636015
+    },
+    {
+     "experiment": "crypto-trend-ls-perp",
+     "family": "crypto_trend_ls",
+     "years": 4.731,
+     "points": 433,
+     "sharpe_excess": 0.1401,
+     "t": 0.3048,
+     "p_one_sided": 0.3802596926305759,
+     "recorded_sharpe": 0.239812,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.760519
+    },
+    {
+     "experiment": "crypto-trend-ls-etf",
+     "family": "crypto_trend_ls",
+     "years": 4.723,
+     "points": 594,
+     "sharpe_excess": 0.0752,
+     "t": 0.1634,
+     "p_one_sided": 0.43510097593697306,
+     "recorded_sharpe": 0.178481,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.760519
+    }
+   ]
+  },
+  {
+   "window": "2023-01-01..2026-09-25",
+   "looks": 1,
+   "experiments": 1,
+   "families": [
+    "crypto_trend_basket"
+   ],
+   "relooks_counted_once": 0,
+   "years": 3.732,
+   "sigma": {
+    "theory": 0.5176,
+    "empirical": null
+   },
+   "effective_n": null,
+   "hurdles": {
+    "families": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    },
+    "effective_n": {
+     "n": null,
+     "theory": null,
+     "empirical": null
+    },
+    "looks": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    }
+   },
+   "primary_hurdle": 0.0,
+   "bootstrap": {
+    "common_points": 456,
+    "series": 1,
+    "rc_stat": 0.05151,
+    "rc_p": 0.0804,
+    "spa_stat": 1.400218,
+    "spa_p": 0.0864,
+    "spa_p_lower": 0.0864,
+    "spa_p_upper": 0.0864,
+    "best": "crypto-trend-basket-voltarget",
+    "used": 1,
+    "mean_abs_corr": null
+   },
+   "rows": [
+    {
+     "experiment": "crypto-trend-basket-voltarget",
+     "family": "crypto_trend_basket",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.9629,
+     "t": 1.8601,
+     "p_one_sided": 0.031432230236451586,
+     "recorded_sharpe": 1.113278,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.031432
+    }
+   ]
+  },
+  {
+   "window": "2023-01-01..open",
+   "looks": 5,
+   "experiments": 5,
+   "families": [
+    "crypto_risk_regime",
+    "crypto_trend_basket",
+    "crypto_trend_ls",
+    "crypto_xsmom"
+   ],
+   "relooks_counted_once": 0,
+   "years": 3.732,
+   "sigma": {
+    "theory": 0.5176,
+    "empirical": 0.3527
+   },
+   "effective_n": 1.835,
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.5446,
+     "empirical": 0.371
+    },
+    "effective_n": {
+     "n": 2,
+     "theory": 0.269,
+     "empirical": 0.1833
+    },
+    "looks": {
+     "n": 5,
+     "theory": 0.6173,
+     "empirical": 0.4206
+    }
+   },
+   "primary_hurdle": 0.6173,
+   "bootstrap": {
+    "common_points": 455,
+    "series": 5,
+    "rc_stat": 0.090255,
+    "rc_p": 0.0964,
+    "spa_stat": 1.647967,
+    "spa_p": 0.129,
+    "spa_p_lower": 0.129,
+    "spa_p_upper": 0.129,
+    "best": "crypto-risk-regime",
+    "used": 5,
+    "mean_abs_corr": 0.6076
+   },
+   "rows": [
+    {
+     "experiment": "crypto-risk-regime",
+     "family": "crypto_risk_regime",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 1.0673,
+     "t": 2.0617,
+     "p_one_sided": 0.019616423969585295,
+     "recorded_sharpe": 1.159642,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.098082
+    },
+    {
+     "experiment": "crypto-trend-basket-atr-stop",
+     "family": "crypto_trend_basket",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.9327,
+     "t": 1.8018,
+     "p_one_sided": 0.03578475769625766,
+     "recorded_sharpe": 1.13724,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.143139
+    },
+    {
+     "experiment": "crypto-trend-basket",
+     "family": "crypto_trend_basket",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.8647,
+     "t": 1.6704,
+     "p_one_sided": 0.04742000550198722,
+     "recorded_sharpe": 0.970175,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.143139
+    },
+    {
+     "experiment": "crypto-xsmom",
+     "family": "crypto_xsmom",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.5224,
+     "t": 1.0092,
+     "p_one_sided": 0.15643734264528386,
+     "recorded_sharpe": 0.591661,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.312875
+    },
+    {
+     "experiment": "crypto-perp-trend-ls-funding-filter",
+     "family": "crypto_trend_ls",
+     "years": 3.767,
+     "points": 460,
+     "sharpe_excess": 0.1988,
+     "t": 0.3859,
+     "p_one_sided": 0.34979030741271755,
+     "recorded_sharpe": 0.312126,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.34979
+    }
+   ]
+  }
+ ],
+ "merged_windows": [
+  {
+   "window": "2018-01-01..open + 2018-01-02..2026-10-22",
+   "looks": 27,
+   "experiments": 27,
+   "families": [
+    "credit_filter",
+    "dual_momentum",
+    "high52_ls",
+    "ibs_reversion",
+    "option_index_hold",
+    "options_sentiment",
+    "putwrite_index",
+    "rsi2",
+    "sector_momentum",
+    "sector_rs_ls",
+    "sma_trend",
+    "sma_trend_ls",
+    "st_reversal_ls",
+    "trend_carry_ls",
+    "trend_multi_ls",
+    "tsmom",
+    "tsmom_ls",
+    "tsmom_turning_ls",
+    "vix_regime_ls",
+    "vol_carry",
+    "xs_momentum_ls"
+   ],
+   "relooks_counted_once": 10,
+   "years": 8.726,
+   "sigma": {
+    "theory": 0.3385,
+    "empirical": 0.3762
+   },
+   "effective_n": 5.138,
+   "hurdles": {
+    "families": {
+     "n": 21,
+     "theory": 0.6507,
+     "empirical": 0.7231
+    },
+    "effective_n": {
+     "n": 5,
+     "theory": 0.4037,
+     "empirical": 0.4487
+    },
+    "looks": {
+     "n": 27,
+     "theory": 0.6871,
+     "empirical": 0.7636
+    }
+   },
+   "primary_hurdle": 0.6871,
+   "bootstrap": {
+    "common_points": 439,
+    "series": 27,
+    "rc_stat": 0.037445,
+    "rc_p": 0.154,
+    "spa_stat": 2.230613,
+    "spa_p": 0.1804,
+    "spa_p_lower": 0.1274,
+    "spa_p_upper": 0.1904,
+    "best": "ibs-reversion",
+    "used": 27,
+    "mean_abs_corr": 0.3265
+   },
+   "rows": [
+    {
+     "experiment": "ibs-reversion",
+     "family": "ibs_reversion",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.7073,
+     "t": 2.0894,
+     "p_one_sided": 0.01833403348979723,
+     "recorded_sharpe": 0.909656,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.495019
+    },
+    {
+     "experiment": "etf-sma-trend",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.6176,
+     "t": 1.8243,
+     "p_one_sided": 0.03405364487331475,
+     "recorded_sharpe": 0.968833,
+     "recorded_excess_sharpe": 0.611141,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 0.885395
+    },
+    {
+     "experiment": "vix-term-regime-ls",
+     "family": "vix_regime_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.6132,
+     "t": 1.8113,
+     "p_one_sided": 0.035043475611586716,
+     "recorded_sharpe": 0.797525,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.885395
+    },
+    {
+     "experiment": "etf-sma-trend-volmanaged",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.6107,
+     "t": 1.8038,
+     "p_one_sided": 0.035628670861438394,
+     "recorded_sharpe": 0.962041,
+     "recorded_excess_sharpe": 0.601192,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.885395
+    },
+    {
+     "experiment": "options-sentiment-timing",
+     "family": "options_sentiment",
+     "years": 8.761,
+     "points": 442,
+     "sharpe_excess": 0.5508,
+     "t": 1.6303,
+     "p_one_sided": 0.05151598262615764,
+     "recorded_sharpe": 0.673193,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "options-strategy-indices",
+     "family": "option_index_hold",
+     "years": 8.761,
+     "points": 442,
+     "sharpe_excess": 0.4857,
+     "t": 1.4377,
+     "p_one_sided": 0.07525848906899824,
+     "recorded_sharpe": 0.613925,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "sector-momentum",
+     "family": "sector_momentum",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.4358,
+     "t": 1.2872,
+     "p_one_sided": 0.09901222263032394,
+     "recorded_sharpe": 0.60889,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "sma-trend-broad-replication",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.4227,
+     "t": 1.2487,
+     "p_one_sided": 0.10588150021371145,
+     "recorded_sharpe": 0.798235,
+     "recorded_excess_sharpe": 0.42486,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "spy-putwrite-vrp",
+     "family": "putwrite_index",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": 0.407,
+     "t": 1.2025,
+     "p_one_sided": 0.1145825172249546,
+     "recorded_sharpe": 0.560398,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "credit-filter-post-holdout-era",
+     "family": "credit_filter",
+     "years": 8.802,
+     "points": 444,
+     "sharpe_excess": 0.3634,
+     "t": 1.0782,
+     "p_one_sided": 0.14046201662990732,
+     "recorded_sharpe": 0.511422,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "dual-momentum",
+     "family": "dual_momentum",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.3344,
+     "t": 0.9878,
+     "p_one_sided": 0.16163308918482522,
+     "recorded_sharpe": 0.510589,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-sma-trend-atr-stop",
+     "family": "sma_trend",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.2796,
+     "t": 0.826,
+     "p_one_sided": 0.20439479165486674,
+     "recorded_sharpe": 0.721654,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-tsmom",
+     "family": "tsmom",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.2125,
+     "t": 0.6276,
+     "p_one_sided": 0.26514571893696837,
+     "recorded_sharpe": 0.496413,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-sma-trend-ls",
+     "family": "sma_trend_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.1489,
+     "t": 0.4398,
+     "p_one_sided": 0.33004743593944585,
+     "recorded_sharpe": 0.417163,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "commodity-trend-carry-ls",
+     "family": "trend_carry_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": 0.1291,
+     "t": 0.3815,
+     "p_one_sided": 0.35141498223030854,
+     "recorded_sharpe": 0.394762,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "ibs-international-replication",
+     "family": "ibs_reversion",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.0989,
+     "t": 0.2921,
+     "p_one_sided": 0.38510441976922216,
+     "recorded_sharpe": 0.30804,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "momentum-turning-points",
+     "family": "tsmom_turning_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": 0.0856,
+     "t": 0.2528,
+     "p_one_sided": 0.4002292460208424,
+     "recorded_sharpe": 0.465257,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "etf-tsmom-ls",
+     "family": "tsmom_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": 0.0258,
+     "t": 0.0763,
+     "p_one_sided": 0.46959043158343217,
+     "recorded_sharpe": 0.418658,
+     "recorded_excess_sharpe": 0.036972,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "rsi2-pullback",
+     "family": "rsi2",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.1017,
+     "t": -0.3005,
+     "p_one_sided": 0.6180846337032506,
+     "recorded_sharpe": 0.11918,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "ibs-sectors-replication",
+     "family": "ibs_reversion",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.1298,
+     "t": -0.3835,
+     "p_one_sided": 0.6493195626642466,
+     "recorded_sharpe": 0.067278,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "stock-momentum-ls",
+     "family": "xs_momentum_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.1385,
+     "t": -0.4091,
+     "p_one_sided": 0.6587599747896586,
+     "recorded_sharpe": 0.330414,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "multi-asset-trend-ls",
+     "family": "trend_multi_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": -0.1446,
+     "t": -0.4273,
+     "p_one_sided": 0.6654104430965795,
+     "recorded_sharpe": 0.31965,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "sector-rs-ls",
+     "family": "sector_rs_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.3291,
+     "t": -0.9722,
+     "p_one_sided": 0.8345302290911629,
+     "recorded_sharpe": -0.044175,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "vol-carry",
+     "family": "vol_carry",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.3559,
+     "t": -1.0512,
+     "p_one_sided": 0.8534082892826067,
+     "recorded_sharpe": 0.02463,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 1,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "country-momentum-ls",
+     "family": "sector_rs_ls",
+     "years": 8.728,
+     "points": 440,
+     "sharpe_excess": -0.3614,
+     "t": -1.0676,
+     "p_one_sided": 0.8571540436550623,
+     "recorded_sharpe": -0.020445,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "stock-52w-high-ls",
+     "family": "high52_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.4595,
+     "t": -1.3574,
+     "p_one_sided": 0.9126708230434726,
+     "recorded_sharpe": -0.388579,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    },
+    {
+     "experiment": "stock-reversal-ls",
+     "family": "st_reversal_ls",
+     "years": 8.726,
+     "points": 440,
+     "sharpe_excess": -0.6729,
+     "t": -1.9878,
+     "p_one_sided": 0.9765843294220906,
+     "recorded_sharpe": -0.588704,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 1.0
+    }
+   ],
+   "from": [
+    "2018-01-01..open",
+    "2018-01-02..2026-10-22"
+   ]
+  },
+  {
+   "window": "2023-01-01..2026-09-25 + 2023-01-01..open",
+   "looks": 6,
+   "experiments": 6,
+   "families": [
+    "crypto_risk_regime",
+    "crypto_trend_basket",
+    "crypto_trend_ls",
+    "crypto_xsmom"
+   ],
+   "relooks_counted_once": 0,
+   "years": 3.732,
+   "sigma": {
+    "theory": 0.5176,
+    "empirical": 0.331
+   },
+   "effective_n": 1.697,
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.5446,
+     "empirical": 0.3482
+    },
+    "effective_n": {
+     "n": 2,
+     "theory": 0.269,
+     "empirical": 0.172
+    },
+    "looks": {
+     "n": 6,
+     "theory": 0.673,
+     "empirical": 0.4303
+    }
+   },
+   "primary_hurdle": 0.673,
+   "bootstrap": {
+    "common_points": 455,
+    "series": 6,
+    "rc_stat": 0.090255,
+    "rc_p": 0.0976,
+    "spa_stat": 1.592047,
+    "spa_p": 0.1362,
+    "spa_p_lower": 0.1362,
+    "spa_p_upper": 0.1362,
+    "best": "crypto-risk-regime",
+    "used": 6,
+    "mean_abs_corr": 0.6656
+   },
+   "rows": [
+    {
+     "experiment": "crypto-risk-regime",
+     "family": "crypto_risk_regime",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 1.0673,
+     "t": 2.0617,
+     "p_one_sided": 0.019616423969585295,
+     "recorded_sharpe": 1.159642,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.117699
+    },
+    {
+     "experiment": "crypto-trend-basket-voltarget",
+     "family": "crypto_trend_basket",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.9629,
+     "t": 1.8601,
+     "p_one_sided": 0.031432230236451586,
+     "recorded_sharpe": 1.113278,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.157161
+    },
+    {
+     "experiment": "crypto-trend-basket-atr-stop",
+     "family": "crypto_trend_basket",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.9327,
+     "t": 1.8018,
+     "p_one_sided": 0.03578475769625766,
+     "recorded_sharpe": 1.13724,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.157161
+    },
+    {
+     "experiment": "crypto-trend-basket",
+     "family": "crypto_trend_basket",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.8647,
+     "t": 1.6704,
+     "p_one_sided": 0.04742000550198722,
+     "recorded_sharpe": 0.970175,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.157161
+    },
+    {
+     "experiment": "crypto-xsmom",
+     "family": "crypto_xsmom",
+     "years": 3.732,
+     "points": 456,
+     "sharpe_excess": 0.5224,
+     "t": 1.0092,
+     "p_one_sided": 0.15643734264528386,
+     "recorded_sharpe": 0.591661,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.312875
+    },
+    {
+     "experiment": "crypto-perp-trend-ls-funding-filter",
+     "family": "crypto_trend_ls",
+     "years": 3.767,
+     "points": 460,
+     "sharpe_excess": 0.1988,
+     "t": 0.3859,
+     "p_one_sided": 0.34979030741271755,
+     "recorded_sharpe": 0.312126,
+     "recorded_excess_sharpe": null,
+     "relooks_same_config": 0,
+     "extra_looks": 0,
+     "holm_p": 0.34979
+    }
+   ],
+   "from": [
+    "2023-01-01..2026-09-25",
+    "2023-01-01..open"
+   ]
+  }
+ ],
+ "targets": {
+  "credit-spread-equity-filter": {
+   "verdict": "PASS",
+   "window": "2007-01-03..2017-12-29",
+   "holdout_at": "2026-10-21T07:04:40+00:00",
+   "sharpe_excess": 0.6506,
+   "recorded_excess_sharpe": 0.617685,
+   "recorded_sharpe": 0.671248,
+   "t": 2.1564,
+   "holm_p": 0.015524,
+   "looks": 1,
+   "families": 1,
+   "effective_n": null,
+   "hurdle": 0.0,
+   "hurdle_range": [
+    0.0,
+    0.6796
+   ],
+   "hurdles": {
+    "families": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    },
+    "effective_n": {
+     "n": null,
+     "theory": null,
+     "empirical": null
+    },
+    "looks": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 0.6335,
+     "empirical": null
+    },
+    "looks": {
+     "n": 47,
+     "theory": 0.6796,
+     "empirical": null
+    }
+   },
+   "merged_hurdle": null,
+   "clears": true,
+   "clears_all": false,
+   "rc_p": 0.0058,
+   "spa_p": 0.0104,
+   "window_best": "credit-spread-equity-filter"
+  },
+  "crypto-trend": {
+   "verdict": "INCUBATE",
+   "window": "2022-01-01..open",
+   "holdout_at": "2026-09-25T07:18:52+00:00",
+   "sharpe_excess": 0.4591,
+   "recorded_excess_sharpe": null,
+   "recorded_sharpe": 0.595101,
+   "t": 0.9986,
+   "holm_p": 0.636015,
+   "looks": 6,
+   "families": 4,
+   "effective_n": 3.772,
+   "hurdle": 0.5979,
+   "hurdle_range": [
+    0.3147,
+    1.0359
+   ],
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.4838,
+     "empirical": 0.3147
+    },
+    "effective_n": {
+     "n": 4,
+     "theory": 0.4838,
+     "empirical": 0.3147
+    },
+    "looks": {
+     "n": 6,
+     "theory": 0.5979,
+     "empirical": 0.3889
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 0.9657,
+     "empirical": 0.6281
+    },
+    "looks": {
+     "n": 47,
+     "theory": 1.0359,
+     "empirical": 0.6737
+    }
+   },
+   "merged_hurdle": null,
+   "clears": false,
+   "clears_all": false,
+   "rc_p": 0.2874,
+   "spa_p": 0.0104,
+   "window_best": "news-drift-big-names"
+  },
+  "crypto-trend-atr-stop": {
+   "verdict": "PASS",
+   "window": "2022-01-01..open",
+   "holdout_at": "2026-09-25T11:01:49+00:00",
+   "sharpe_excess": 0.6933,
+   "recorded_excess_sharpe": null,
+   "recorded_sharpe": 0.848815,
+   "t": 1.5079,
+   "holm_p": 0.32895,
+   "looks": 6,
+   "families": 4,
+   "effective_n": 3.772,
+   "hurdle": 0.5979,
+   "hurdle_range": [
+    0.3147,
+    1.0359
+   ],
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.4838,
+     "empirical": 0.3147
+    },
+    "effective_n": {
+     "n": 4,
+     "theory": 0.4838,
+     "empirical": 0.3147
+    },
+    "looks": {
+     "n": 6,
+     "theory": 0.5979,
+     "empirical": 0.3889
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 0.9657,
+     "empirical": 0.6281
+    },
+    "looks": {
+     "n": 47,
+     "theory": 1.0359,
+     "empirical": 0.6737
+    }
+   },
+   "merged_hurdle": null,
+   "clears": true,
+   "clears_all": false,
+   "rc_p": 0.2874,
+   "spa_p": 0.0104,
+   "window_best": "news-drift-big-names"
+  },
+  "crypto-trend-basket": {
+   "verdict": "INCUBATE",
+   "window": "2023-01-01..open",
+   "holdout_at": "2026-09-25T08:38:19+00:00",
+   "sharpe_excess": 0.8647,
+   "recorded_excess_sharpe": null,
+   "recorded_sharpe": 0.970175,
+   "t": 1.6704,
+   "holm_p": 0.143139,
+   "looks": 5,
+   "families": 4,
+   "effective_n": 1.835,
+   "hurdle": 0.6173,
+   "hurdle_range": [
+    0.1833,
+    1.1659
+   ],
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.5446,
+     "empirical": 0.371
+    },
+    "effective_n": {
+     "n": 2,
+     "theory": 0.269,
+     "empirical": 0.1833
+    },
+    "looks": {
+     "n": 5,
+     "theory": 0.6173,
+     "empirical": 0.4206
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 1.0869,
+     "empirical": 0.7406
+    },
+    "looks": {
+     "n": 47,
+     "theory": 1.1659,
+     "empirical": 0.7945
+    }
+   },
+   "merged_hurdle": 0.673,
+   "clears": true,
+   "clears_all": false,
+   "rc_p": 0.0964,
+   "spa_p": 0.129,
+   "window_best": "crypto-risk-regime"
+  },
+  "crypto-trend-basket-atr-stop": {
+   "verdict": "PASS",
+   "window": "2023-01-01..open",
+   "holdout_at": "2026-09-25T11:01:50+00:00",
+   "sharpe_excess": 0.9327,
+   "recorded_excess_sharpe": null,
+   "recorded_sharpe": 1.13724,
+   "t": 1.8018,
+   "holm_p": 0.143139,
+   "looks": 5,
+   "families": 4,
+   "effective_n": 1.835,
+   "hurdle": 0.6173,
+   "hurdle_range": [
+    0.1833,
+    1.1659
+   ],
+   "hurdles": {
+    "families": {
+     "n": 4,
+     "theory": 0.5446,
+     "empirical": 0.371
+    },
+    "effective_n": {
+     "n": 2,
+     "theory": 0.269,
+     "empirical": 0.1833
+    },
+    "looks": {
+     "n": 5,
+     "theory": 0.6173,
+     "empirical": 0.4206
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 1.0869,
+     "empirical": 0.7406
+    },
+    "looks": {
+     "n": 47,
+     "theory": 1.1659,
+     "empirical": 0.7945
+    }
+   },
+   "merged_hurdle": 0.673,
+   "clears": true,
+   "clears_all": false,
+   "rc_p": 0.0964,
+   "spa_p": 0.129,
+   "window_best": "crypto-risk-regime"
+  },
+  "crypto-trend-presample-replication": {
+   "verdict": "INCUBATE",
+   "window": "2016-07-01..2017-12-31",
+   "holdout_at": "2026-10-24T01:59:47+00:00",
+   "sharpe_excess": 2.8954,
+   "recorded_excess_sharpe": null,
+   "recorded_sharpe": 2.929989,
+   "t": 3.5466,
+   "holm_p": 0.000195,
+   "looks": 1,
+   "families": 1,
+   "effective_n": null,
+   "hurdle": 0.0,
+   "hurdle_range": [
+    0.0,
+    1.8392
+   ],
+   "hurdles": {
+    "families": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    },
+    "effective_n": {
+     "n": null,
+     "theory": null,
+     "empirical": null
+    },
+    "looks": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": null
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 1.7145,
+     "empirical": null
+    },
+    "looks": {
+     "n": 47,
+     "theory": 1.8392,
+     "empirical": null
+    }
+   },
+   "merged_hurdle": null,
+   "clears": true,
+   "clears_all": true,
+   "rc_p": 0.0012,
+   "spa_p": 0.0002,
+   "window_best": "crypto-trend-presample-replication"
+  },
+  "etf-sma-trend": {
+   "verdict": "INCUBATE",
+   "window": "2018-01-01..open",
+   "holdout_at": "2026-09-25T07:18:52+00:00",
+   "sharpe_excess": 0.6176,
+   "recorded_excess_sharpe": 0.611141,
+   "recorded_sharpe": 0.968833,
+   "t": 1.8243,
+   "holm_p": 0.851341,
+   "looks": 26,
+   "families": 20,
+   "effective_n": 5.219,
+   "hurdle": 0.6817,
+   "hurdle_range": [
+    0.4037,
+    0.8582
+   ],
+   "hurdles": {
+    "families": {
+     "n": 20,
+     "theory": 0.6434,
+     "empirical": 0.7242
+    },
+    "effective_n": {
+     "n": 5,
+     "theory": 0.4037,
+     "empirical": 0.4544
+    },
+    "looks": {
+     "n": 26,
+     "theory": 0.6817,
+     "empirical": 0.7672
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 0.7108,
+     "empirical": 0.8
+    },
+    "looks": {
+     "n": 47,
+     "theory": 0.7625,
+     "empirical": 0.8582
+    }
+   },
+   "merged_hurdle": 0.6871,
+   "clears": false,
+   "clears_all": false,
+   "rc_p": 0.142,
+   "spa_p": 0.1444,
+   "window_best": "ibs-reversion"
+  },
+  "etf-sma-trend-presample-replication": {
+   "verdict": "PASS",
+   "window": "2002-01-02..2006-05-31",
+   "holdout_at": "2026-10-14T23:12:29+00:00",
+   "sharpe_excess": 1.4826,
+   "recorded_excess_sharpe": 1.480171,
+   "recorded_sharpe": 1.773354,
+   "t": 3.1127,
+   "holm_p": 0.001854,
+   "looks": 2,
+   "families": 2,
+   "effective_n": 1.447,
+   "hurdle": 0.2476,
+   "hurdle_range": [
+    0.0,
+    1.9378
+   ],
+   "hurdles": {
+    "families": {
+     "n": 2,
+     "theory": 0.2476,
+     "empirical": 0.4471
+    },
+    "effective_n": {
+     "n": 1,
+     "theory": 0.0,
+     "empirical": 0.0
+    },
+    "looks": {
+     "n": 2,
+     "theory": 0.2476,
+     "empirical": 0.4471
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 1.0002,
+     "empirical": 1.8065
+    },
+    "looks": {
+     "n": 47,
+     "theory": 1.0729,
+     "empirical": 1.9378
+    }
+   },
+   "merged_hurdle": null,
+   "clears": true,
+   "clears_all": false,
+   "rc_p": 0.0024,
+   "spa_p": 0.0008,
+   "window_best": "etf-sma-trend-presample-replication"
+  },
+  "etf-sma-trend-volmanaged": {
+   "verdict": "INCUBATE",
+   "window": "2018-01-01..open",
+   "holdout_at": "2026-09-25T14:52:18+00:00",
+   "sharpe_excess": 0.6107,
+   "recorded_excess_sharpe": 0.601192,
+   "recorded_sharpe": 0.962041,
+   "t": 1.8038,
+   "holm_p": 0.851341,
+   "looks": 26,
+   "families": 20,
+   "effective_n": 5.219,
+   "hurdle": 0.6817,
+   "hurdle_range": [
+    0.4037,
+    0.8582
+   ],
+   "hurdles": {
+    "families": {
+     "n": 20,
+     "theory": 0.6434,
+     "empirical": 0.7242
+    },
+    "effective_n": {
+     "n": 5,
+     "theory": 0.4037,
+     "empirical": 0.4544
+    },
+    "looks": {
+     "n": 26,
+     "theory": 0.6817,
+     "empirical": 0.7672
+    }
+   },
+   "desk_wide": {
+    "families": {
+     "n": 32,
+     "theory": 0.7108,
+     "empirical": 0.8
+    },
+    "looks": {
+     "n": 47,
+     "theory": 0.7625,
+     "empirical": 0.8582
+    }
+   },
+   "merged_hurdle": 0.6871,
+   "clears": false,
+   "clears_all": false,
+   "rc_p": 0.142,
+   "spa_p": 0.1444,
+   "window_best": "ibs-reversion"
+  }
+ },
+ "not_covered": [
+  {
+   "experiment": "perp-funding-carry",
+   "verdict": "PASS",
+   "reason": "no stored holdout equity series"
+  }
+ ],
+ "listed_looks": [
+  {
+   "experiment": "kalshi-long-horizon-favourite",
+   "file": "kalshi_long_horizon.json",
+   "holdout_at": "2026-11-08T23:06:58+00:00",
+   "looks": 1,
+   "reason": "no stored holdout equity series: not on a comparable Sharpe series"
+  },
+  {
+   "experiment": "kalshi-maker-longshot",
+   "file": "kalshi_maker.json",
+   "holdout_at": "2026-10-23T06:37:15+00:00",
+   "looks": 1,
+   "reason": "no stored holdout equity series: not on a comparable Sharpe series"
+  },
+  {
+   "experiment": "kalshi-polymarket-gap-fade",
+   "file": "kalshi_poly_gap.json",
+   "holdout_at": "2026-10-23T07:01:01+00:00",
+   "looks": 1,
+   "reason": "no stored holdout equity series: not on a comparable Sharpe series"
+  },
+  {
+   "experiment": "polymarket-favourite-taker",
+   "file": "polymarket_favourite.json",
+   "holdout_at": "2026-10-24T23:45:14+00:00",
+   "looks": 1,
+   "reason": "no stored holdout equity series: not on a comparable Sharpe series"
+  },
+  {
+   "experiment": "polymarket-maker-rebate",
+   "file": "polymarket_maker.json",
+   "holdout_at": "2026-10-24T23:28:42+00:00",
+   "looks": 1,
+   "reason": "no stored holdout equity series: not on a comparable Sharpe series"
+  }
+ ],
+ "tbill": {
+  "first": "1970-01-02",
+  "last": "2026-11-13"
+ },
+ "caveats": [
+  "Sharpes come from the stored equity points (about 400 per look, every 2 to 6 sessions), not the daily series; the recorded daily Sharpe over T-bills is shown beside where the results file has one.",
+  "Cash is the ^IRX yield on the interval start x calendar days / 365, an approximation good to a few basis points a year.",
+  "Effective N is the participation ratio of the aligned series' correlation matrix; it counts correlated looks as fewer, it is not a cluster count, and it is rounded when used as N.",
+  "The empirical sigma includes any true dispersion of skill across looks; the theory sigma assumes none.",
+  "A window with one look has a hurdle of 0 at N = 1; its desk-wide hurdle is the relevant one.",
+  "Development-only trials never looked at a holdout and are not counted here; the gate deflates them in each experiment's DSR.",
+  "Harvey & Liu (2015) is not implemented: only a secondary summary of it was read (see the toml notes)."
+ ]
+}

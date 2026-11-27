@@ -1,0 +1,4471 @@
+{
+ "verdict": "inconclusive",
+ "summary": {
+  "verdict_reason": "Pooled over all macro types, the pre-declared rule (\u03b8=3c, one trade per release, type and horizon, taker at the ask): 1d: inconclusive (139 releases, mean +2.8c/contract but t=0.86 < 2); 7d: inconclusive (137 releases, mean +4.2c/contract but t=1.23 < 2). The Kalshi mid has a lower Brier score than the classical model in 7 of 8 type \u00d7 horizon cells.",
+  "sample_line": "Sample: 3,547 settled markets in 359 events across 8 series; 3,587 market \u00d7 horizon quotes with a two-sided book (3,495 macro quotes in 143 releases, 92 Fed quotes). Closes 2021-07-12 to 2026-09-16. Decisions 7d, 1d before the scheduled release.",
+  "caveats": [
+   "Sample sizes are small: one release per month (per quarter for GDP). The primary rule makes one trade per release, type and horizon, so its n is the number of releases, not the number of strikes; below 30 traded releases a type is \"inconclusive\" by construction. Brier comparisons use every strike but cluster standard errors by release.",
+   "Quotes are hourly candle closes (top of book, no size). Fills at the quoted ask/bid are assumed; no slippage, no queue. Median staleness 7.4h, 90th pct 20.4h.",
+   "Nowcast vintages: every nowcast is the latest value dated strictly before the decision's ET calendar date (Cleveland Fed daily webchart vintages; GDPNow TrackingArchives; ALFRED vintages as of the day before the decision). This handicaps the models by up to a day; the 1d decision therefore uses the nowcast from two days before the release.",
+   "The Cleveland Fed webchart is the bank's own archive of its daily nowcasts; we assume, as the bank states, that it reports the real-time values (not re-estimated history). The Oct-2025 CPI (government shutdown) has no nowcast.",
+   "Payroll and unemployment models are deliberately naive (3-month mean of changes; random walk). No free archive of the Bloomberg/Reuters consensus exists, and ADP/claims-based nowcasts were not built; a better classical model for these may exist.",
+   "Fed decisions: no free historical record of CME FedWatch / fed funds futures-implied probabilities was found, so the Fed is scored for the market only.",
+   "Fees: ceil to the cent of 0.07\u00b7C\u00b7P\u00b7(1\u2212P) per order of 100 contracts (primary) and per single contract (stress). Kalshi reports fees to $0.0001 on fills (lab.kalshi.ceil_fee), so the primary costs are slightly conservative. P&L is per contract held to settlement.",
+   "Events whose Kalshi expiration value differs from our official first print by more than one rounding step are excluded (settlement anomalies, e.g. KXGDP-25OCT30 during the 2025 shutdown); see sample.skipped.",
+   "Horizons are anchored on Kalshi close_time, the scheduled release; delayed releases settle later but trading stops at the scheduled time.",
+   "The AI analyst has no settled forecasts yet (first forecasts written 2026-09-25), so its accuracy cannot be measured directly; the live snapshot is illustration only.",
+   "Run history: the first full run (same design) had a rounding bug for payroll floors such as 215999 (found by the unit test) and clustered by Kalshi event instead of release date; both were fixed and the study re-run once. No model, threshold, horizon or cost was changed after seeing results; the per-period split is a diagnostic only."
+  ],
+  "runtime_seconds": 4,
+  "kalshi_requests": 4,
+  "other_requests": 0
+ },
+ "method": {
+  "models": {
+   "CPI": "Cleveland Fed inflation nowcast (daily real-time vintages per target month; m/m and y/y, headline and core)",
+   "GDP": "Atlanta Fed GDPNow real-time archive (TrackingArchives)",
+   "Payrolls": "mean of last 3 monthly changes, ALFRED PAYEMS real-time vintage",
+   "Unemployment": "last published rate (random walk), ALFRED UNRATE real-time vintage",
+   "Fed": "none (market-only scoring)"
+  },
+  "probability": "P(actual >= yes_threshold(floor, step)), actual = point + e, e from the expanding-window empirical error distribution at the same horizon, Gaussian-kernel smoothed (Silverman), clipped to [0.01, 0.99]; COVID targets 2020-03..2021-06 excluded; >= 24 errors required",
+  "rule": "taker: YES at ask if p - ask - fee > 0.03, NO at 1-bid if (1-p) - (1-bid) - fee > 0.03; one trade per release, type and horizon (largest edge across strikes and CPI variants); held to settlement",
+  "fees": "ceil to the cent of 0.07*C*P*(1-P) per order, C=100; stress C=1",
+  "horizons_days": {
+   "7d": 7,
+   "1d": 1
+  },
+  "error_distributions": {
+   "cpi_mom|7d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.002,
+    "sd": 0.128,
+    "mae": 0.091
+   },
+   "cpi_mom|1d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.002,
+    "sd": 0.127,
+    "mae": 0.09
+   },
+   "core_mom|7d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.011,
+    "sd": 0.107,
+    "mae": 0.079
+   },
+   "core_mom|1d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.011,
+    "sd": 0.107,
+    "mae": 0.079
+   },
+   "cpi_yoy|7d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.001,
+    "sd": 0.134,
+    "mae": 0.095
+   },
+   "cpi_yoy|1d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.001,
+    "sd": 0.134,
+    "mae": 0.095
+   },
+   "core_yoy|7d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.01,
+    "sd": 0.113,
+    "mae": 0.083
+   },
+   "core_yoy|1d": {
+    "n": 140,
+    "first": "2013-08",
+    "last": "2026-08",
+    "mean": -0.011,
+    "sd": 0.111,
+    "mae": 0.082
+   },
+   "gdp|7d": {
+    "n": 43,
+    "first": "2014-06-30",
+    "last": "2026-06-30",
+    "mean": 0.007,
+    "sd": 0.952,
+    "mae": 0.719
+   },
+   "gdp|1d": {
+    "n": 43,
+    "first": "2014-06-30",
+    "last": "2026-06-30",
+    "mean": 0.082,
+    "sd": 0.9,
+    "mae": 0.701
+   },
+   "payrolls|7d": {
+    "n": 184,
+    "first": "2009-10",
+    "last": "2026-08",
+    "mean": -7565.217,
+    "sd": 122567.466,
+    "mae": 85159.42
+   },
+   "payrolls|1d": {
+    "n": 184,
+    "first": "2009-10",
+    "last": "2026-08",
+    "mean": -7565.217,
+    "sd": 122567.466,
+    "mae": 85159.42
+   },
+   "u3|7d": {
+    "n": 184,
+    "first": "2009-10",
+    "last": "2026-08",
+    "mean": -0.046,
+    "sd": 0.151,
+    "mae": 0.118
+   },
+   "u3|1d": {
+    "n": 184,
+    "first": "2009-10",
+    "last": "2026-08",
+    "mean": -0.046,
+    "sd": 0.151,
+    "mae": 0.118
+   }
+  }
+ },
+ "sample": {
+  "markets": 3547,
+  "events": 359,
+  "observations": 3587,
+  "observations_by": {
+   "CPI|1d": 940,
+   "CPI|7d": 1006,
+   "Fed|1d": 37,
+   "Fed|7d": 55,
+   "GDP|1d": 119,
+   "GDP|7d": 129,
+   "Payrolls|1d": 336,
+   "Payrolls|7d": 337,
+   "Unemployment|1d": 308,
+   "Unemployment|7d": 320
+  },
+  "by_series": {
+   "KXCPI": {
+    "events": 62,
+    "markets": 339,
+    "first_close": "2021-07-12",
+    "last_close": "2026-09-11"
+   },
+   "KXCPICORE": {
+    "events": 50,
+    "markets": 260,
+    "first_close": "2022-07-13",
+    "last_close": "2026-09-11"
+   },
+   "KXCPICOREYOY": {
+    "events": 44,
+    "markets": 209,
+    "first_close": "2023-01-12",
+    "last_close": "2026-09-11"
+   },
+   "KXCPIYOY": {
+    "events": 46,
+    "markets": 281,
+    "first_close": "2022-12-13",
+    "last_close": "2026-09-11"
+   },
+   "KXFEDDECISION": {
+    "events": 25,
+    "markets": 55,
+    "first_close": "2023-05-03",
+    "last_close": "2026-09-16"
+   },
+   "KXGDP": {
+    "events": 18,
+    "markets": 130,
+    "first_close": "2022-01-27",
+    "last_close": "2026-07-30"
+   },
+   "KXPAYROLLS": {
+    "events": 42,
+    "markets": 353,
+    "first_close": "2023-04-07",
+    "last_close": "2026-09-04"
+   },
+   "KXU3": {
+    "events": 62,
+    "markets": 336,
+    "first_close": "2021-08-05",
+    "last_close": "2026-09-04"
+   }
+  },
+  "skipped_markets": {},
+  "skipped": {
+   "KXCPI:7d:one_sided": 155,
+   "KXCPI:1d:one_sided": 185,
+   "KXCPI:7d:not_open": 3,
+   "KXCPI:7d:no_candle": 23,
+   "KXCPI:1d:no_candle": 17,
+   "KXCPI:kalshi_value_differs_from_official_by_more_than_one_step": 5,
+   "KXCPICORE:1d:one_sided": 202,
+   "KXCPICORE:7d:one_sided": 182,
+   "KXCPICORE:7d:no_candle": 33,
+   "KXCPICORE:1d:no_candle": 16,
+   "KXCPICORE:kalshi_value_differs_from_official_by_more_than_one_step": 4,
+   "KXCPIYOY:7d:not_open": 13,
+   "KXCPIYOY:7d:one_sided": 300,
+   "KXCPIYOY:1d:one_sided": 355,
+   "KXCPIYOY:7d:no_candle": 85,
+   "KXCPIYOY:1d:no_candle": 58,
+   "KXCPICOREYOY:7d:one_sided": 315,
+   "KXCPICOREYOY:1d:one_sided": 358,
+   "KXCPICOREYOY:7d:no_candle": 115,
+   "KXCPICOREYOY:1d:no_candle": 111,
+   "KXCPICOREYOY:7d:not_open": 12,
+   "KXGDP:7d:short_error_history": 2,
+   "KXGDP:1d:short_error_history": 2,
+   "KXGDP:7d:one_sided": 39,
+   "KXGDP:1d:one_sided": 50,
+   "KXGDP:7d:no_candle": 4,
+   "KXGDP:1d:no_candle": 3,
+   "KXGDP:kalshi_value_differs_from_official_by_more_than_one_step": 9,
+   "KXPAYROLLS:7d:one_sided": 32,
+   "KXPAYROLLS:1d:one_sided": 45,
+   "KXPAYROLLS:7d:no_candle": 3,
+   "KXPAYROLLS:1d:no_candle": 2,
+   "KXPAYROLLS:7d:not_open": 11,
+   "KXU3:1d:one_sided": 223,
+   "KXU3:7d:one_sided": 200,
+   "KXU3:7d:no_candle": 65,
+   "KXU3:1d:no_candle": 54,
+   "KXFEDDECISION:7d:one_sided": 78,
+   "KXFEDDECISION:1d:one_sided": 100,
+   "KXFEDDECISION:7d:no_candle": 12,
+   "KXFEDDECISION:1d:no_candle": 8
+  },
+  "kalshi_vs_official_agreement": {
+   "KXCPI": {
+    "events": 62,
+    "agree_after_rounding": 61
+   },
+   "KXCPICORE": {
+    "events": 49,
+    "agree_after_rounding": 48
+   },
+   "KXCPIYOY": {
+    "events": 44,
+    "agree_after_rounding": 44
+   },
+   "KXCPICOREYOY": {
+    "events": 42,
+    "agree_after_rounding": 42
+   },
+   "KXGDP": {
+    "events": 21,
+    "agree_after_rounding": 20
+   },
+   "KXPAYROLLS": {
+    "events": 41,
+    "agree_after_rounding": 41
+   },
+   "KXU3": {
+    "events": 61,
+    "agree_after_rounding": 61
+   }
+  },
+  "official_mismatches": [
+   {
+    "series": "KXCPI",
+    "event": "KXCPI-25NOV",
+    "period": "2025-11",
+    "kalshi_value": 0.2,
+    "official": 0.0211,
+    "agree_rounded": false
+   },
+   {
+    "series": "KXCPICORE",
+    "event": "KXCPICORE-25NOV",
+    "period": "2025-11",
+    "kalshi_value": 0.2,
+    "official": -0.0894,
+    "agree_rounded": false
+   },
+   {
+    "series": "KXGDP",
+    "event": "KXGDP-25OCT30",
+    "period": "2025-09-30",
+    "kalshi_value": 3.8,
+    "official": 4.3428,
+    "agree_rounded": false
+   }
+  ]
+ },
+ "scores": {
+  "CPI": {
+   "1d": {
+    "markets": 940,
+    "events": 202,
+    "releases": 63,
+    "brier_model": 0.1504,
+    "brier_market_mid": 0.109,
+    "brier_blend_50_50": 0.1168,
+    "model_minus_market": 0.04141,
+    "t_release": 3.06,
+    "logloss_model": 0.479,
+    "logloss_market_mid": 0.3483,
+    "median_spread": 0.03
+   },
+   "7d": {
+    "markets": 1006,
+    "events": 200,
+    "releases": 63,
+    "brier_model": 0.1359,
+    "brier_market_mid": 0.1113,
+    "brier_blend_50_50": 0.1113,
+    "model_minus_market": 0.02462,
+    "t_release": 2.03,
+    "logloss_model": 0.4341,
+    "logloss_market_mid": 0.3518,
+    "median_spread": 0.04
+   }
+  },
+  "GDP": {
+   "1d": {
+    "markets": 119,
+    "events": 18,
+    "releases": 18,
+    "brier_model": 0.1375,
+    "brier_market_mid": 0.1518,
+    "brier_blend_50_50": 0.1343,
+    "model_minus_market": -0.01437,
+    "t_release": -0.83,
+    "logloss_model": 0.4451,
+    "logloss_market_mid": 0.4689,
+    "median_spread": 0.03
+   },
+   "7d": {
+    "markets": 129,
+    "events": 18,
+    "releases": 18,
+    "brier_model": 0.1455,
+    "brier_market_mid": 0.1292,
+    "brier_blend_50_50": 0.1288,
+    "model_minus_market": 0.01634,
+    "t_release": 1.08,
+    "logloss_model": 0.4494,
+    "logloss_market_mid": 0.3991,
+    "median_spread": 0.04
+   }
+  },
+  "Payrolls": {
+   "1d": {
+    "markets": 336,
+    "events": 42,
+    "releases": 42,
+    "brier_model": 0.2299,
+    "brier_market_mid": 0.1828,
+    "brier_blend_50_50": 0.1982,
+    "model_minus_market": 0.04718,
+    "t_release": 2.77,
+    "logloss_model": 0.65,
+    "logloss_market_mid": 0.542,
+    "median_spread": 0.02
+   },
+   "7d": {
+    "markets": 337,
+    "events": 42,
+    "releases": 42,
+    "brier_model": 0.2252,
+    "brier_market_mid": 0.1875,
+    "brier_blend_50_50": 0.1982,
+    "model_minus_market": 0.03778,
+    "t_release": 2.03,
+    "logloss_model": 0.6362,
+    "logloss_market_mid": 0.5523,
+    "median_spread": 0.03
+   }
+  },
+  "Unemployment": {
+   "1d": {
+    "markets": 308,
+    "events": 62,
+    "releases": 62,
+    "brier_model": 0.1408,
+    "brier_market_mid": 0.1306,
+    "brier_blend_50_50": 0.1276,
+    "model_minus_market": 0.01019,
+    "t_release": 0.81,
+    "logloss_model": 0.4363,
+    "logloss_market_mid": 0.3988,
+    "median_spread": 0.03
+   },
+   "7d": {
+    "markets": 320,
+    "events": 62,
+    "releases": 62,
+    "brier_model": 0.1349,
+    "brier_market_mid": 0.1344,
+    "brier_blend_50_50": 0.125,
+    "model_minus_market": 0.00055,
+    "t_release": 0.04,
+    "logloss_model": 0.4192,
+    "logloss_market_mid": 0.4093,
+    "median_spread": 0.04
+   }
+  },
+  "by_series": {
+   "KXCPI": {
+    "1d": {
+     "markets": 301,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1567,
+     "brier_market_mid": 0.1085,
+     "brier_blend_50_50": 0.1194,
+     "model_minus_market": 0.04815,
+     "t_release": 3.03,
+     "logloss_model": 0.5101,
+     "logloss_market_mid": 0.3489,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 322,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1433,
+     "brier_market_mid": 0.1093,
+     "brier_blend_50_50": 0.1143,
+     "model_minus_market": 0.03399,
+     "t_release": 2.29,
+     "logloss_model": 0.4681,
+     "logloss_market_mid": 0.3461,
+     "median_spread": 0.03
+    }
+   },
+   "KXCPICORE": {
+    "1d": {
+     "markets": 230,
+     "events": 50,
+     "releases": 50,
+     "brier_model": 0.1329,
+     "brier_market_mid": 0.1176,
+     "brier_blend_50_50": 0.112,
+     "model_minus_market": 0.01534,
+     "t_release": 0.94,
+     "logloss_model": 0.4194,
+     "logloss_market_mid": 0.369,
+     "median_spread": 0.035
+    },
+    "7d": {
+     "markets": 233,
+     "events": 50,
+     "releases": 50,
+     "brier_model": 0.1325,
+     "brier_market_mid": 0.1203,
+     "brier_blend_50_50": 0.1143,
+     "model_minus_market": 0.01226,
+     "t_release": 0.75,
+     "logloss_model": 0.4199,
+     "logloss_market_mid": 0.3749,
+     "median_spread": 0.04
+    }
+   },
+   "KXCPICOREYOY": {
+    "1d": {
+     "markets": 172,
+     "events": 44,
+     "releases": 44,
+     "brier_model": 0.1606,
+     "brier_market_mid": 0.1225,
+     "brier_blend_50_50": 0.1279,
+     "model_minus_market": 0.0381,
+     "t_release": 1.79,
+     "logloss_model": 0.5072,
+     "logloss_market_mid": 0.3795,
+     "median_spread": 0.05
+    },
+    "7d": {
+     "markets": 199,
+     "events": 43,
+     "releases": 43,
+     "brier_model": 0.1404,
+     "brier_market_mid": 0.1305,
+     "brier_blend_50_50": 0.1213,
+     "model_minus_market": 0.00991,
+     "t_release": 0.53,
+     "logloss_model": 0.4468,
+     "logloss_market_mid": 0.4031,
+     "median_spread": 0.05
+    }
+   },
+   "KXCPIYOY": {
+    "1d": {
+     "markets": 237,
+     "events": 46,
+     "releases": 46,
+     "brier_model": 0.1521,
+     "brier_market_mid": 0.0916,
+     "brier_blend_50_50": 0.1099,
+     "model_minus_market": 0.06055,
+     "t_release": 3.66,
+     "logloss_model": 0.4771,
+     "logloss_market_mid": 0.3046,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 252,
+     "events": 45,
+     "releases": 45,
+     "brier_model": 0.126,
+     "brier_market_mid": 0.0903,
+     "brier_blend_50_50": 0.0969,
+     "model_minus_market": 0.0357,
+     "t_release": 2.39,
+     "logloss_model": 0.3937,
+     "logloss_market_mid": 0.2972,
+     "median_spread": 0.03
+    }
+   },
+   "KXGDP": {
+    "1d": {
+     "markets": 119,
+     "events": 18,
+     "releases": 18,
+     "brier_model": 0.1375,
+     "brier_market_mid": 0.1518,
+     "brier_blend_50_50": 0.1343,
+     "model_minus_market": -0.01437,
+     "t_release": -0.83,
+     "logloss_model": 0.4451,
+     "logloss_market_mid": 0.4689,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 129,
+     "events": 18,
+     "releases": 18,
+     "brier_model": 0.1455,
+     "brier_market_mid": 0.1292,
+     "brier_blend_50_50": 0.1288,
+     "model_minus_market": 0.01634,
+     "t_release": 1.08,
+     "logloss_model": 0.4494,
+     "logloss_market_mid": 0.3991,
+     "median_spread": 0.04
+    }
+   },
+   "KXPAYROLLS": {
+    "1d": {
+     "markets": 336,
+     "events": 42,
+     "releases": 42,
+     "brier_model": 0.2299,
+     "brier_market_mid": 0.1828,
+     "brier_blend_50_50": 0.1982,
+     "model_minus_market": 0.04718,
+     "t_release": 2.77,
+     "logloss_model": 0.65,
+     "logloss_market_mid": 0.542,
+     "median_spread": 0.02
+    },
+    "7d": {
+     "markets": 337,
+     "events": 42,
+     "releases": 42,
+     "brier_model": 0.2252,
+     "brier_market_mid": 0.1875,
+     "brier_blend_50_50": 0.1982,
+     "model_minus_market": 0.03778,
+     "t_release": 2.03,
+     "logloss_model": 0.6362,
+     "logloss_market_mid": 0.5523,
+     "median_spread": 0.03
+    }
+   },
+   "KXU3": {
+    "1d": {
+     "markets": 308,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1408,
+     "brier_market_mid": 0.1306,
+     "brier_blend_50_50": 0.1276,
+     "model_minus_market": 0.01019,
+     "t_release": 0.81,
+     "logloss_model": 0.4363,
+     "logloss_market_mid": 0.3988,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 320,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1349,
+     "brier_market_mid": 0.1344,
+     "brier_blend_50_50": 0.125,
+     "model_minus_market": 0.00055,
+     "t_release": 0.04,
+     "logloss_model": 0.4192,
+     "logloss_market_mid": 0.4093,
+     "median_spread": 0.04
+    }
+   }
+  }
+ },
+ "scores_pooled": {
+  "1d": {
+   "markets": 1703,
+   "events": 324,
+   "releases": 143,
+   "brier_model": 0.1635,
+   "brier_market_mid": 0.1305,
+   "brier_blend_50_50": 0.136,
+   "model_minus_market": 0.03301,
+   "t_release": 3.84,
+   "logloss_model": 0.5027,
+   "logloss_market_mid": 0.404,
+   "median_spread": 0.03
+  },
+  "7d": {
+   "markets": 1792,
+   "events": 322,
+   "releases": 143,
+   "brier_model": 0.1532,
+   "brier_market_mid": 0.131,
+   "brier_blend_50_50": 0.1314,
+   "model_minus_market": 0.0222,
+   "t_release": 2.77,
+   "logloss_model": 0.4705,
+   "logloss_market_mid": 0.4032,
+   "median_spread": 0.04
+  }
+ },
+ "scores_contested_5_95": {
+  "CPI": {
+   "1d": {
+    "markets": 697,
+    "events": 202,
+    "releases": 63,
+    "brier_model": 0.1903,
+    "brier_market_mid": 0.14,
+    "brier_blend_50_50": 0.1491,
+    "model_minus_market": 0.05029,
+    "t_release": 2.91,
+    "logloss_model": 0.594,
+    "logloss_market_mid": 0.4359,
+    "median_spread": 0.04
+   },
+   "7d": {
+    "markets": 741,
+    "events": 200,
+    "releases": 63,
+    "brier_model": 0.1771,
+    "brier_market_mid": 0.1482,
+    "brier_blend_50_50": 0.147,
+    "model_minus_market": 0.02893,
+    "t_release": 1.82,
+    "logloss_model": 0.554,
+    "logloss_market_mid": 0.4577,
+    "median_spread": 0.04
+   }
+  },
+  "GDP": {
+   "1d": {
+    "markets": 90,
+    "events": 18,
+    "releases": 18,
+    "brier_model": 0.1719,
+    "brier_market_mid": 0.1902,
+    "brier_blend_50_50": 0.1677,
+    "model_minus_market": -0.01831,
+    "t_release": -0.81,
+    "logloss_model": 0.5526,
+    "logloss_market_mid": 0.575,
+    "median_spread": 0.03
+   },
+   "7d": {
+    "markets": 101,
+    "events": 18,
+    "releases": 18,
+    "brier_model": 0.1772,
+    "brier_market_mid": 0.1557,
+    "brier_blend_50_50": 0.1557,
+    "model_minus_market": 0.02151,
+    "t_release": 1.12,
+    "logloss_model": 0.5414,
+    "logloss_market_mid": 0.4708,
+    "median_spread": 0.04
+   }
+  },
+  "Payrolls": {
+   "1d": {
+    "markets": 284,
+    "events": 42,
+    "releases": 42,
+    "brier_model": 0.264,
+    "brier_market_mid": 0.2096,
+    "brier_blend_50_50": 0.2276,
+    "model_minus_market": 0.05438,
+    "t_release": 2.76,
+    "logloss_model": 0.7349,
+    "logloss_market_mid": 0.6136,
+    "median_spread": 0.02
+   },
+   "7d": {
+    "markets": 295,
+    "events": 42,
+    "releases": 42,
+    "brier_model": 0.2525,
+    "brier_market_mid": 0.2109,
+    "brier_blend_50_50": 0.2229,
+    "model_minus_market": 0.04159,
+    "t_release": 2.04,
+    "logloss_model": 0.7062,
+    "logloss_market_mid": 0.6157,
+    "median_spread": 0.03
+   }
+  },
+  "Unemployment": {
+   "1d": {
+    "markets": 235,
+    "events": 62,
+    "releases": 62,
+    "brier_model": 0.18,
+    "brier_market_mid": 0.1709,
+    "brier_blend_50_50": 0.1657,
+    "model_minus_market": 0.00906,
+    "t_release": 0.55,
+    "logloss_model": 0.5437,
+    "logloss_market_mid": 0.5138,
+    "median_spread": 0.03
+   },
+   "7d": {
+    "markets": 248,
+    "events": 62,
+    "releases": 62,
+    "brier_model": 0.1699,
+    "brier_market_mid": 0.1731,
+    "brier_blend_50_50": 0.1598,
+    "model_minus_market": -0.00316,
+    "t_release": -0.18,
+    "logloss_model": 0.5149,
+    "logloss_market_mid": 0.5187,
+    "median_spread": 0.04
+   }
+  },
+  "by_series": {
+   "KXCPI": {
+    "1d": {
+     "markets": 221,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1964,
+     "brier_market_mid": 0.135,
+     "brier_blend_50_50": 0.1491,
+     "model_minus_market": 0.06145,
+     "t_release": 3.01,
+     "logloss_model": 0.6248,
+     "logloss_market_mid": 0.4215,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 234,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1927,
+     "brier_market_mid": 0.15,
+     "brier_blend_50_50": 0.1557,
+     "model_minus_market": 0.04263,
+     "t_release": 2.13,
+     "logloss_model": 0.6167,
+     "logloss_market_mid": 0.4647,
+     "median_spread": 0.03
+    }
+   },
+   "KXCPICORE": {
+    "1d": {
+     "markets": 181,
+     "events": 50,
+     "releases": 50,
+     "brier_model": 0.1638,
+     "brier_market_mid": 0.1491,
+     "brier_blend_50_50": 0.1407,
+     "model_minus_market": 0.01465,
+     "t_release": 0.74,
+     "logloss_model": 0.5101,
+     "logloss_market_mid": 0.4609,
+     "median_spread": 0.04
+    },
+    "7d": {
+     "markets": 172,
+     "events": 50,
+     "releases": 50,
+     "brier_model": 0.1715,
+     "brier_market_mid": 0.1572,
+     "brier_blend_50_50": 0.1486,
+     "model_minus_market": 0.01431,
+     "t_release": 0.66,
+     "logloss_model": 0.5336,
+     "logloss_market_mid": 0.4781,
+     "median_spread": 0.05
+    }
+   },
+   "KXCPICOREYOY": {
+    "1d": {
+     "markets": 133,
+     "events": 44,
+     "releases": 44,
+     "brier_model": 0.1968,
+     "brier_market_mid": 0.158,
+     "brier_blend_50_50": 0.1621,
+     "model_minus_market": 0.03876,
+     "t_release": 1.48,
+     "logloss_model": 0.6157,
+     "logloss_market_mid": 0.4814,
+     "median_spread": 0.05
+    },
+    "7d": {
+     "markets": 159,
+     "events": 43,
+     "releases": 43,
+     "brier_model": 0.1669,
+     "brier_market_mid": 0.163,
+     "brier_blend_50_50": 0.1491,
+     "model_minus_market": 0.0039,
+     "t_release": 0.17,
+     "logloss_model": 0.5248,
+     "logloss_market_mid": 0.4955,
+     "median_spread": 0.07
+    }
+   },
+   "KXCPIYOY": {
+    "1d": {
+     "markets": 162,
+     "events": 46,
+     "releases": 46,
+     "brier_model": 0.2064,
+     "brier_market_mid": 0.122,
+     "brier_blend_50_50": 0.1477,
+     "model_minus_market": 0.08435,
+     "t_release": 3.48,
+     "logloss_model": 0.6278,
+     "logloss_market_mid": 0.3905,
+     "median_spread": 0.04
+    },
+    "7d": {
+     "markets": 176,
+     "events": 45,
+     "releases": 45,
+     "brier_model": 0.1712,
+     "brier_market_mid": 0.1236,
+     "brier_blend_50_50": 0.1319,
+     "model_minus_market": 0.04763,
+     "t_release": 2.26,
+     "logloss_model": 0.5167,
+     "logloss_market_mid": 0.3945,
+     "median_spread": 0.05
+    }
+   },
+   "KXGDP": {
+    "1d": {
+     "markets": 90,
+     "events": 18,
+     "releases": 18,
+     "brier_model": 0.1719,
+     "brier_market_mid": 0.1902,
+     "brier_blend_50_50": 0.1677,
+     "model_minus_market": -0.01831,
+     "t_release": -0.81,
+     "logloss_model": 0.5526,
+     "logloss_market_mid": 0.575,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 101,
+     "events": 18,
+     "releases": 18,
+     "brier_model": 0.1772,
+     "brier_market_mid": 0.1557,
+     "brier_blend_50_50": 0.1557,
+     "model_minus_market": 0.02151,
+     "t_release": 1.12,
+     "logloss_model": 0.5414,
+     "logloss_market_mid": 0.4708,
+     "median_spread": 0.04
+    }
+   },
+   "KXPAYROLLS": {
+    "1d": {
+     "markets": 284,
+     "events": 42,
+     "releases": 42,
+     "brier_model": 0.264,
+     "brier_market_mid": 0.2096,
+     "brier_blend_50_50": 0.2276,
+     "model_minus_market": 0.05438,
+     "t_release": 2.76,
+     "logloss_model": 0.7349,
+     "logloss_market_mid": 0.6136,
+     "median_spread": 0.02
+    },
+    "7d": {
+     "markets": 295,
+     "events": 42,
+     "releases": 42,
+     "brier_model": 0.2525,
+     "brier_market_mid": 0.2109,
+     "brier_blend_50_50": 0.2229,
+     "model_minus_market": 0.04159,
+     "t_release": 2.04,
+     "logloss_model": 0.7062,
+     "logloss_market_mid": 0.6157,
+     "median_spread": 0.03
+    }
+   },
+   "KXU3": {
+    "1d": {
+     "markets": 235,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.18,
+     "brier_market_mid": 0.1709,
+     "brier_blend_50_50": 0.1657,
+     "model_minus_market": 0.00906,
+     "t_release": 0.55,
+     "logloss_model": 0.5437,
+     "logloss_market_mid": 0.5138,
+     "median_spread": 0.03
+    },
+    "7d": {
+     "markets": 248,
+     "events": 62,
+     "releases": 62,
+     "brier_model": 0.1699,
+     "brier_market_mid": 0.1731,
+     "brier_blend_50_50": 0.1598,
+     "model_minus_market": -0.00316,
+     "t_release": -0.18,
+     "logloss_model": 0.5149,
+     "logloss_market_mid": 0.5187,
+     "median_spread": 0.04
+    }
+   }
+  }
+ },
+ "calibration": {
+  "CPI|1d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 148,
+     "mean_prob": 0.0191,
+     "win_rate": 0.0405
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 114,
+     "mean_prob": 0.0952,
+     "win_rate": 0.1053
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 89,
+     "mean_prob": 0.211,
+     "win_rate": 0.2022
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 105,
+     "mean_prob": 0.3968,
+     "win_rate": 0.3619
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 89,
+     "mean_prob": 0.5944,
+     "win_rate": 0.4944
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 117,
+     "mean_prob": 0.782,
+     "win_rate": 0.7179
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 151,
+     "mean_prob": 0.9056,
+     "win_rate": 0.7748
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 127,
+     "mean_prob": 0.9788,
+     "win_rate": 0.9213
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 132,
+     "mean_prob": 0.0277,
+     "win_rate": 0.0076
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 147,
+     "mean_prob": 0.0866,
+     "win_rate": 0.0544
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 98,
+     "mean_prob": 0.2184,
+     "win_rate": 0.1633
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 114,
+     "mean_prob": 0.4079,
+     "win_rate": 0.3596
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 109,
+     "mean_prob": 0.6002,
+     "win_rate": 0.5872
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 80,
+     "mean_prob": 0.7799,
+     "win_rate": 0.75
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 141,
+     "mean_prob": 0.9046,
+     "win_rate": 0.9291
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 119,
+     "mean_prob": 0.9689,
+     "win_rate": 0.9664
+    }
+   ]
+  },
+  "CPI|7d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 210,
+     "mean_prob": 0.0199,
+     "win_rate": 0.0381
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 102,
+     "mean_prob": 0.0953,
+     "win_rate": 0.0686
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 93,
+     "mean_prob": 0.2116,
+     "win_rate": 0.2258
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 100,
+     "mean_prob": 0.3989,
+     "win_rate": 0.34
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 89,
+     "mean_prob": 0.5945,
+     "win_rate": 0.5393
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 123,
+     "mean_prob": 0.7833,
+     "win_rate": 0.7236
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 150,
+     "mean_prob": 0.9071,
+     "win_rate": 0.78
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 139,
+     "mean_prob": 0.9783,
+     "win_rate": 0.9424
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 162,
+     "mean_prob": 0.0297,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 148,
+     "mean_prob": 0.0901,
+     "win_rate": 0.0743
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 111,
+     "mean_prob": 0.2241,
+     "win_rate": 0.1441
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 104,
+     "mean_prob": 0.3934,
+     "win_rate": 0.4038
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 130,
+     "mean_prob": 0.5874,
+     "win_rate": 0.5846
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 100,
+     "mean_prob": 0.7775,
+     "win_rate": 0.74
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 140,
+     "mean_prob": 0.9059,
+     "win_rate": 0.9071
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 111,
+     "mean_prob": 0.967,
+     "win_rate": 0.982
+    }
+   ]
+  },
+  "GDP|1d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 20,
+     "mean_prob": 0.0142,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 12,
+     "mean_prob": 0.0974,
+     "win_rate": 0.1667
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 9,
+     "mean_prob": 0.2254,
+     "win_rate": 0.1111
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 11,
+     "mean_prob": 0.3786,
+     "win_rate": 0.1818
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 15,
+     "mean_prob": 0.6019,
+     "win_rate": 0.4
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 13,
+     "mean_prob": 0.7627,
+     "win_rate": 0.6154
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 14,
+     "mean_prob": 0.8927,
+     "win_rate": 0.8571
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 25,
+     "mean_prob": 0.9809,
+     "win_rate": 0.88
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 11,
+     "mean_prob": 0.0265,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 14,
+     "mean_prob": 0.0788,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 15,
+     "mean_prob": 0.2066,
+     "win_rate": 0.1333
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 13,
+     "mean_prob": 0.3984,
+     "win_rate": 0.3077
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 10,
+     "mean_prob": 0.635,
+     "win_rate": 0.5
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 13,
+     "mean_prob": 0.7731,
+     "win_rate": 0.5385
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 24,
+     "mean_prob": 0.9106,
+     "win_rate": 0.7083
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 19,
+     "mean_prob": 0.9676,
+     "win_rate": 0.9474
+    }
+   ]
+  },
+  "GDP|7d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 20,
+     "mean_prob": 0.0158,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 11,
+     "mean_prob": 0.1003,
+     "win_rate": 0.0909
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 12,
+     "mean_prob": 0.2303,
+     "win_rate": 0.1667
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 9,
+     "mean_prob": 0.3986,
+     "win_rate": 0.2222
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 14,
+     "mean_prob": 0.5837,
+     "win_rate": 0.4286
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 15,
+     "mean_prob": 0.7645,
+     "win_rate": 0.4667
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 20,
+     "mean_prob": 0.8943,
+     "win_rate": 0.8
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 28,
+     "mean_prob": 0.9746,
+     "win_rate": 0.8929
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 12,
+     "mean_prob": 0.0296,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 18,
+     "mean_prob": 0.0922,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 14,
+     "mean_prob": 0.2041,
+     "win_rate": 0.0714
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 12,
+     "mean_prob": 0.3917,
+     "win_rate": 0.4167
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 15,
+     "mean_prob": 0.616,
+     "win_rate": 0.4667
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 15,
+     "mean_prob": 0.771,
+     "win_rate": 0.6
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 25,
+     "mean_prob": 0.9021,
+     "win_rate": 0.8
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 18,
+     "mean_prob": 0.9658,
+     "win_rate": 0.9444
+    }
+   ]
+  },
+  "Payrolls|1d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 6,
+     "mean_prob": 0.0352,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 30,
+     "mean_prob": 0.1012,
+     "win_rate": 0.3667
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 64,
+     "mean_prob": 0.2265,
+     "win_rate": 0.4531
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 68,
+     "mean_prob": 0.4026,
+     "win_rate": 0.5441
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 61,
+     "mean_prob": 0.6089,
+     "win_rate": 0.5738
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 48,
+     "mean_prob": 0.7766,
+     "win_rate": 0.6458
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 40,
+     "mean_prob": 0.9068,
+     "win_rate": 0.9
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 19,
+     "mean_prob": 0.9678,
+     "win_rate": 1.0
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 20,
+     "mean_prob": 0.031,
+     "win_rate": 0.05
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 41,
+     "mean_prob": 0.0922,
+     "win_rate": 0.2439
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 40,
+     "mean_prob": 0.217,
+     "win_rate": 0.425
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 49,
+     "mean_prob": 0.3985,
+     "win_rate": 0.4694
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 51,
+     "mean_prob": 0.6037,
+     "win_rate": 0.6863
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 58,
+     "mean_prob": 0.7803,
+     "win_rate": 0.7414
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 44,
+     "mean_prob": 0.9,
+     "win_rate": 0.8409
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 33,
+     "mean_prob": 0.9698,
+     "win_rate": 0.9697
+    }
+   ]
+  },
+  "Payrolls|7d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 9,
+     "mean_prob": 0.0288,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 27,
+     "mean_prob": 0.1028,
+     "win_rate": 0.3704
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 65,
+     "mean_prob": 0.2267,
+     "win_rate": 0.4462
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 68,
+     "mean_prob": 0.4026,
+     "win_rate": 0.5441
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 60,
+     "mean_prob": 0.6093,
+     "win_rate": 0.5833
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 43,
+     "mean_prob": 0.7765,
+     "win_rate": 0.6047
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 41,
+     "mean_prob": 0.9076,
+     "win_rate": 0.9024
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 24,
+     "mean_prob": 0.9668,
+     "win_rate": 1.0
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 14,
+     "mean_prob": 0.0332,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 43,
+     "mean_prob": 0.0905,
+     "win_rate": 0.2093
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 45,
+     "mean_prob": 0.2167,
+     "win_rate": 0.4222
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 49,
+     "mean_prob": 0.3983,
+     "win_rate": 0.5102
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 58,
+     "mean_prob": 0.6067,
+     "win_rate": 0.6379
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 51,
+     "mean_prob": 0.7844,
+     "win_rate": 0.8039
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 47,
+     "mean_prob": 0.8995,
+     "win_rate": 0.8085
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 30,
+     "mean_prob": 0.9657,
+     "win_rate": 0.9667
+    }
+   ]
+  },
+  "Unemployment|1d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 65,
+     "mean_prob": 0.0182,
+     "win_rate": 0.0308
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 53,
+     "mean_prob": 0.0933,
+     "win_rate": 0.1509
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 54,
+     "mean_prob": 0.2655,
+     "win_rate": 0.3519
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 11,
+     "mean_prob": 0.4972,
+     "win_rate": 0.8182
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 44,
+     "mean_prob": 0.5161,
+     "win_rate": 0.5455
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 46,
+     "mean_prob": 0.7308,
+     "win_rate": 0.8261
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 25,
+     "mean_prob": 0.8908,
+     "win_rate": 0.96
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 10,
+     "mean_prob": 0.9652,
+     "win_rate": 1.0
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 35,
+     "mean_prob": 0.029,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 45,
+     "mean_prob": 0.0912,
+     "win_rate": 0.0889
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 38,
+     "mean_prob": 0.2193,
+     "win_rate": 0.1579
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 38,
+     "mean_prob": 0.4007,
+     "win_rate": 0.2895
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 42,
+     "mean_prob": 0.6096,
+     "win_rate": 0.4762
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 33,
+     "mean_prob": 0.7702,
+     "win_rate": 0.6364
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 39,
+     "mean_prob": 0.9019,
+     "win_rate": 0.8718
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 38,
+     "mean_prob": 0.9722,
+     "win_rate": 1.0
+    }
+   ]
+  },
+  "Unemployment|7d": {
+   "model": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 76,
+     "mean_prob": 0.0176,
+     "win_rate": 0.0263
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 53,
+     "mean_prob": 0.0933,
+     "win_rate": 0.1509
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 54,
+     "mean_prob": 0.2655,
+     "win_rate": 0.3519
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 11,
+     "mean_prob": 0.4972,
+     "win_rate": 0.8182
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 43,
+     "mean_prob": 0.5161,
+     "win_rate": 0.5581
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 47,
+     "mean_prob": 0.731,
+     "win_rate": 0.8298
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 25,
+     "mean_prob": 0.8897,
+     "win_rate": 0.96
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 11,
+     "mean_prob": 0.9684,
+     "win_rate": 1.0
+    }
+   ],
+   "market_mid": [
+    {
+     "bucket": "0.00-0.05",
+     "n": 34,
+     "mean_prob": 0.0321,
+     "win_rate": 0.0
+    },
+    {
+     "bucket": "0.05-0.15",
+     "n": 44,
+     "mean_prob": 0.0841,
+     "win_rate": 0.0682
+    },
+    {
+     "bucket": "0.15-0.30",
+     "n": 37,
+     "mean_prob": 0.2261,
+     "win_rate": 0.0811
+    },
+    {
+     "bucket": "0.30-0.50",
+     "n": 45,
+     "mean_prob": 0.4049,
+     "win_rate": 0.3556
+    },
+    {
+     "bucket": "0.50-0.70",
+     "n": 52,
+     "mean_prob": 0.6024,
+     "win_rate": 0.4423
+    },
+    {
+     "bucket": "0.70-0.85",
+     "n": 30,
+     "mean_prob": 0.7828,
+     "win_rate": 0.7
+    },
+    {
+     "bucket": "0.85-0.95",
+     "n": 37,
+     "mean_prob": 0.9026,
+     "win_rate": 0.7838
+    },
+    {
+     "bucket": "0.95-1.00",
+     "n": 41,
+     "mean_prob": 0.9668,
+     "win_rate": 1.0
+    }
+   ]
+  }
+ },
+ "trading": {
+  "primary": {
+   "CPI": {
+    "1d": {
+     "trades": 63,
+     "releases": 63,
+     "mean_pnl": 0.0247,
+     "total_pnl": 1.557,
+     "hit_rate": 0.333,
+     "return_on_cost": 0.0801,
+     "mean_edge_claimed": 0.3519,
+     "mean_cost": 0.2963,
+     "yes": 29,
+     "no": 34,
+     "t_release": 0.46,
+     "release_cluster95": [
+      -0.075,
+      0.1321
+     ]
+    },
+    "7d": {
+     "trades": 62,
+     "releases": 62,
+     "mean_pnl": 0.0671,
+     "total_pnl": 4.161,
+     "hit_rate": 0.419,
+     "return_on_cost": 0.1905,
+     "mean_edge_claimed": 0.3482,
+     "mean_cost": 0.3389,
+     "yes": 30,
+     "no": 32,
+     "t_release": 1.21,
+     "release_cluster95": [
+      -0.0385,
+      0.1782
+     ]
+    }
+   },
+   "GDP": {
+    "1d": {
+     "trades": 18,
+     "releases": 18,
+     "mean_pnl": 0.1809,
+     "total_pnl": 3.256,
+     "hit_rate": 0.5,
+     "return_on_cost": 0.5669,
+     "mean_edge_claimed": 0.2758,
+     "mean_cost": 0.3066,
+     "yes": 8,
+     "no": 10,
+     "t_release": 1.46,
+     "release_cluster95": [
+      -0.0474,
+      0.4129
+     ]
+    },
+    "7d": {
+     "trades": 18,
+     "releases": 18,
+     "mean_pnl": -0.0081,
+     "total_pnl": -0.146,
+     "hit_rate": 0.333,
+     "return_on_cost": -0.0238,
+     "mean_edge_claimed": 0.2471,
+     "mean_cost": 0.3289,
+     "yes": 12,
+     "no": 6,
+     "t_release": -0.07,
+     "release_cluster95": [
+      -0.2283,
+      0.2259
+     ]
+    }
+   },
+   "Payrolls": {
+    "1d": {
+     "trades": 40,
+     "releases": 40,
+     "mean_pnl": -0.0612,
+     "total_pnl": -2.446,
+     "hit_rate": 0.2,
+     "return_on_cost": -0.2342,
+     "mean_edge_claimed": 0.2269,
+     "mean_cost": 0.2495,
+     "yes": 23,
+     "no": 17,
+     "t_release": -1.05,
+     "release_cluster95": [
+      -0.1695,
+      0.0522
+     ]
+    },
+    "7d": {
+     "trades": 41,
+     "releases": 41,
+     "mean_pnl": -0.0566,
+     "total_pnl": -2.322,
+     "hit_rate": 0.22,
+     "return_on_cost": -0.2051,
+     "mean_edge_claimed": 0.2067,
+     "mean_cost": 0.2644,
+     "yes": 25,
+     "no": 16,
+     "t_release": -0.92,
+     "release_cluster95": [
+      -0.1642,
+      0.0642
+     ]
+    }
+   },
+   "Unemployment": {
+    "1d": {
+     "trades": 55,
+     "releases": 55,
+     "mean_pnl": 0.0468,
+     "total_pnl": 2.573,
+     "hit_rate": 0.327,
+     "return_on_cost": 0.1668,
+     "mean_edge_claimed": 0.2332,
+     "mean_cost": 0.2684,
+     "yes": 6,
+     "no": 49,
+     "t_release": 0.73,
+     "release_cluster95": [
+      -0.0741,
+      0.1769
+     ]
+    },
+    "7d": {
+     "trades": 54,
+     "releases": 54,
+     "mean_pnl": 0.1031,
+     "total_pnl": 5.567,
+     "hit_rate": 0.37,
+     "return_on_cost": 0.3857,
+     "mean_edge_claimed": 0.243,
+     "mean_cost": 0.2561,
+     "yes": 4,
+     "no": 50,
+     "t_release": 1.56,
+     "release_cluster95": [
+      -0.026,
+      0.2297
+     ]
+    }
+   },
+   "by_series": {
+    "KXCPI": {
+     "1d": {
+      "trades": 61,
+      "releases": 61,
+      "mean_pnl": -0.0388,
+      "total_pnl": -2.37,
+      "hit_rate": 0.279,
+      "return_on_cost": -0.1223,
+      "mean_edge_claimed": 0.2809,
+      "mean_cost": 0.3056,
+      "yes": 26,
+      "no": 35,
+      "t_release": -0.79,
+      "release_cluster95": [
+       -0.1336,
+       0.0532
+      ]
+     },
+     "7d": {
+      "trades": 58,
+      "releases": 58,
+      "mean_pnl": 0.0175,
+      "total_pnl": 1.013,
+      "hit_rate": 0.345,
+      "return_on_cost": 0.0533,
+      "mean_edge_claimed": 0.2866,
+      "mean_cost": 0.3148,
+      "yes": 28,
+      "no": 30,
+      "t_release": 0.32,
+      "release_cluster95": [
+       -0.084,
+       0.127
+      ]
+     }
+    },
+    "KXCPICORE": {
+     "1d": {
+      "trades": 47,
+      "releases": 47,
+      "mean_pnl": 0.0052,
+      "total_pnl": 0.243,
+      "hit_rate": 0.255,
+      "return_on_cost": 0.0207,
+      "mean_edge_claimed": 0.2631,
+      "mean_cost": 0.2389,
+      "yes": 29,
+      "no": 18,
+      "t_release": 0.08,
+      "release_cluster95": [
+       -0.1067,
+       0.1336
+      ]
+     },
+     "7d": {
+      "trades": 43,
+      "releases": 43,
+      "mean_pnl": 0.1349,
+      "total_pnl": 5.8,
+      "hit_rate": 0.442,
+      "return_on_cost": 0.4394,
+      "mean_edge_claimed": 0.2873,
+      "mean_cost": 0.2944,
+      "yes": 25,
+      "no": 18,
+      "t_release": 2.11,
+      "release_cluster95": [
+       0.0139,
+       0.2558
+      ]
+     }
+    },
+    "KXCPICOREYOY": {
+     "1d": {
+      "trades": 39,
+      "releases": 39,
+      "mean_pnl": 0.0913,
+      "total_pnl": 3.559,
+      "hit_rate": 0.41,
+      "return_on_cost": 0.2861,
+      "mean_edge_claimed": 0.2377,
+      "mean_cost": 0.3069,
+      "yes": 19,
+      "no": 20,
+      "t_release": 1.43,
+      "release_cluster95": [
+       -0.0258,
+       0.2149
+      ]
+     },
+     "7d": {
+      "trades": 34,
+      "releases": 34,
+      "mean_pnl": 0.1088,
+      "total_pnl": 3.699,
+      "hit_rate": 0.559,
+      "return_on_cost": 0.2417,
+      "mean_edge_claimed": 0.2634,
+      "mean_cost": 0.4359,
+      "yes": 16,
+      "no": 18,
+      "t_release": 1.57,
+      "release_cluster95": [
+       -0.0227,
+       0.2362
+      ]
+     }
+    },
+    "KXCPIYOY": {
+     "1d": {
+      "trades": 45,
+      "releases": 45,
+      "mean_pnl": -0.0189,
+      "total_pnl": -0.852,
+      "hit_rate": 0.267,
+      "return_on_cost": -0.0663,
+      "mean_edge_claimed": 0.2619,
+      "mean_cost": 0.2733,
+      "yes": 21,
+      "no": 24,
+      "t_release": -0.3,
+      "release_cluster95": [
+       -0.1358,
+       0.1077
+      ]
+     },
+     "7d": {
+      "trades": 41,
+      "releases": 41,
+      "mean_pnl": -0.0022,
+      "total_pnl": -0.09,
+      "hit_rate": 0.366,
+      "return_on_cost": -0.006,
+      "mean_edge_claimed": 0.2517,
+      "mean_cost": 0.3539,
+      "yes": 18,
+      "no": 23,
+      "t_release": -0.03,
+      "release_cluster95": [
+       -0.139,
+       0.1354
+      ]
+     }
+    },
+    "KXGDP": {
+     "1d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": 0.1809,
+      "total_pnl": 3.256,
+      "hit_rate": 0.5,
+      "return_on_cost": 0.5669,
+      "mean_edge_claimed": 0.2758,
+      "mean_cost": 0.3066,
+      "yes": 8,
+      "no": 10,
+      "t_release": 1.46,
+      "release_cluster95": [
+       -0.0474,
+       0.4129
+      ]
+     },
+     "7d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": -0.0081,
+      "total_pnl": -0.146,
+      "hit_rate": 0.333,
+      "return_on_cost": -0.0238,
+      "mean_edge_claimed": 0.2471,
+      "mean_cost": 0.3289,
+      "yes": 12,
+      "no": 6,
+      "t_release": -0.07,
+      "release_cluster95": [
+       -0.2283,
+       0.2259
+      ]
+     }
+    },
+    "KXPAYROLLS": {
+     "1d": {
+      "trades": 40,
+      "releases": 40,
+      "mean_pnl": -0.0612,
+      "total_pnl": -2.446,
+      "hit_rate": 0.2,
+      "return_on_cost": -0.2342,
+      "mean_edge_claimed": 0.2269,
+      "mean_cost": 0.2495,
+      "yes": 23,
+      "no": 17,
+      "t_release": -1.05,
+      "release_cluster95": [
+       -0.1695,
+       0.0522
+      ]
+     },
+     "7d": {
+      "trades": 41,
+      "releases": 41,
+      "mean_pnl": -0.0566,
+      "total_pnl": -2.322,
+      "hit_rate": 0.22,
+      "return_on_cost": -0.2051,
+      "mean_edge_claimed": 0.2067,
+      "mean_cost": 0.2644,
+      "yes": 25,
+      "no": 16,
+      "t_release": -0.92,
+      "release_cluster95": [
+       -0.1642,
+       0.0642
+      ]
+     }
+    },
+    "KXU3": {
+     "1d": {
+      "trades": 55,
+      "releases": 55,
+      "mean_pnl": 0.0468,
+      "total_pnl": 2.573,
+      "hit_rate": 0.327,
+      "return_on_cost": 0.1668,
+      "mean_edge_claimed": 0.2332,
+      "mean_cost": 0.2684,
+      "yes": 6,
+      "no": 49,
+      "t_release": 0.73,
+      "release_cluster95": [
+       -0.0741,
+       0.1769
+      ]
+     },
+     "7d": {
+      "trades": 54,
+      "releases": 54,
+      "mean_pnl": 0.1031,
+      "total_pnl": 5.567,
+      "hit_rate": 0.37,
+      "return_on_cost": 0.3857,
+      "mean_edge_claimed": 0.243,
+      "mean_cost": 0.2561,
+      "yes": 4,
+      "no": 50,
+      "t_release": 1.56,
+      "release_cluster95": [
+       -0.026,
+       0.2297
+      ]
+     }
+    }
+   }
+  },
+  "pooled_primary": {
+   "1d": {
+    "trades": 176,
+    "releases": 139,
+    "mean_pnl": 0.0281,
+    "total_pnl": 4.939,
+    "hit_rate": 0.318,
+    "return_on_cost": 0.0967,
+    "mean_edge_claimed": 0.2786,
+    "mean_cost": 0.278,
+    "yes": 66,
+    "no": 110,
+    "t_release": 0.86,
+    "release_cluster95": [
+     -0.0346,
+     0.094
+    ]
+   },
+   "7d": {
+    "trades": 175,
+    "releases": 137,
+    "mean_pnl": 0.0415,
+    "total_pnl": 7.26,
+    "hit_rate": 0.349,
+    "return_on_cost": 0.1351,
+    "mean_edge_claimed": 0.2722,
+    "mean_cost": 0.2949,
+    "yes": 71,
+    "no": 104,
+    "t_release": 1.23,
+    "release_cluster95": [
+     -0.0222,
+     0.1088
+    ]
+   }
+  },
+  "pooled_by_period_diagnostic": {
+   "2024-07..2026-09|1d": {
+    "trades": 88,
+    "releases": 62,
+    "mean_pnl": 0.0216,
+    "total_pnl": 1.903,
+    "hit_rate": 0.25,
+    "return_on_cost": 0.0947,
+    "mean_edge_claimed": 0.2611,
+    "mean_cost": 0.2173,
+    "yes": 23,
+    "no": 65,
+    "t_release": 0.51,
+    "release_cluster95": [
+     -0.0533,
+     0.1142
+    ],
+    "brier_model": 0.1581,
+    "brier_market_mid": 0.1313
+   },
+   "2024-07..2026-09|7d": {
+    "trades": 87,
+    "releases": 62,
+    "mean_pnl": 0.0472,
+    "total_pnl": 4.11,
+    "hit_rate": 0.299,
+    "return_on_cost": 0.1878,
+    "mean_edge_claimed": 0.2526,
+    "mean_cost": 0.2401,
+    "yes": 23,
+    "no": 64,
+    "t_release": 1.03,
+    "release_cluster95": [
+     -0.0363,
+     0.1415
+    ],
+    "brier_model": 0.1477,
+    "brier_market_mid": 0.1293
+   },
+   "2021-07..2024-06|1d": {
+    "trades": 88,
+    "releases": 77,
+    "mean_pnl": 0.0345,
+    "total_pnl": 3.036,
+    "hit_rate": 0.386,
+    "return_on_cost": 0.0981,
+    "mean_edge_claimed": 0.2962,
+    "mean_cost": 0.3387,
+    "yes": 43,
+    "no": 45,
+    "t_release": 0.69,
+    "release_cluster95": [
+     -0.0629,
+     0.1329
+    ],
+    "brier_model": 0.1703,
+    "brier_market_mid": 0.1294
+   },
+   "2021-07..2024-06|7d": {
+    "trades": 88,
+    "releases": 75,
+    "mean_pnl": 0.0358,
+    "total_pnl": 3.15,
+    "hit_rate": 0.398,
+    "return_on_cost": 0.0989,
+    "mean_edge_claimed": 0.2915,
+    "mean_cost": 0.349,
+    "yes": 48,
+    "no": 40,
+    "t_release": 0.72,
+    "release_cluster95": [
+     -0.0593,
+     0.1264
+    ],
+    "brier_model": 0.1606,
+    "brier_market_mid": 0.1333
+   }
+  },
+  "all_strikes_event_clustered": {
+   "CPI": {
+    "1d": {
+     "trades": 569,
+     "releases": 63,
+     "mean_pnl": 0.0016,
+     "total_pnl": 0.903,
+     "hit_rate": 0.417,
+     "return_on_cost": 0.0038,
+     "mean_edge_claimed": 0.1945,
+     "mean_cost": 0.4048,
+     "yes": 293,
+     "no": 276,
+     "t_release": 0.06,
+     "release_cluster95": [
+      -0.0531,
+      0.0557
+     ]
+    },
+    "7d": {
+     "trades": 554,
+     "releases": 62,
+     "mean_pnl": 0.0212,
+     "total_pnl": 11.744,
+     "hit_rate": 0.462,
+     "return_on_cost": 0.0481,
+     "mean_edge_claimed": 0.1938,
+     "mean_cost": 0.4303,
+     "yes": 277,
+     "no": 277,
+     "t_release": 0.76,
+     "release_cluster95": [
+      -0.033,
+      0.0764
+     ]
+    }
+   },
+   "GDP": {
+    "1d": {
+     "trades": 73,
+     "releases": 18,
+     "mean_pnl": 0.0822,
+     "total_pnl": 6.001,
+     "hit_rate": 0.534,
+     "return_on_cost": 0.1819,
+     "mean_edge_claimed": 0.1813,
+     "mean_cost": 0.442,
+     "yes": 36,
+     "no": 37,
+     "t_release": 0.88,
+     "release_cluster95": [
+      -0.1018,
+      0.2356
+     ]
+    },
+    "7d": {
+     "trades": 72,
+     "releases": 18,
+     "mean_pnl": -0.0101,
+     "total_pnl": -0.726,
+     "hit_rate": 0.472,
+     "return_on_cost": -0.0209,
+     "mean_edge_claimed": 0.1686,
+     "mean_cost": 0.4717,
+     "yes": 44,
+     "no": 28,
+     "t_release": -0.13,
+     "release_cluster95": [
+      -0.1717,
+      0.1242
+     ]
+    }
+   },
+   "Payrolls": {
+    "1d": {
+     "trades": 243,
+     "releases": 40,
+     "mean_pnl": -0.0699,
+     "total_pnl": -16.985,
+     "hit_rate": 0.276,
+     "return_on_cost": -0.2022,
+     "mean_edge_claimed": 0.1563,
+     "mean_cost": 0.3343,
+     "yes": 116,
+     "no": 127,
+     "t_release": -1.48,
+     "release_cluster95": [
+      -0.1541,
+      0.0297
+     ]
+    },
+    "7d": {
+     "trades": 210,
+     "releases": 41,
+     "mean_pnl": -0.0496,
+     "total_pnl": -10.408,
+     "hit_rate": 0.295,
+     "return_on_cost": -0.1437,
+     "mean_edge_claimed": 0.1582,
+     "mean_cost": 0.3328,
+     "yes": 99,
+     "no": 111,
+     "t_release": -0.85,
+     "release_cluster95": [
+      -0.1534,
+      0.0654
+     ]
+    }
+   },
+   "Unemployment": {
+    "1d": {
+     "trades": 200,
+     "releases": 55,
+     "mean_pnl": 0.0068,
+     "total_pnl": 1.365,
+     "hit_rate": 0.43,
+     "return_on_cost": 0.0161,
+     "mean_edge_claimed": 0.1553,
+     "mean_cost": 0.4126,
+     "yes": 10,
+     "no": 190,
+     "t_release": 0.18,
+     "release_cluster95": [
+      -0.066,
+      0.079
+     ]
+    },
+    "7d": {
+     "trades": 211,
+     "releases": 54,
+     "mean_pnl": 0.0243,
+     "total_pnl": 5.117,
+     "hit_rate": 0.46,
+     "return_on_cost": 0.0557,
+     "mean_edge_claimed": 0.1596,
+     "mean_cost": 0.4248,
+     "yes": 7,
+     "no": 204,
+     "t_release": 0.63,
+     "release_cluster95": [
+      -0.0508,
+      0.097
+     ]
+    }
+   },
+   "by_series": {
+    "KXCPI": {
+     "1d": {
+      "trades": 197,
+      "releases": 61,
+      "mean_pnl": -0.0116,
+      "total_pnl": -2.284,
+      "hit_rate": 0.431,
+      "return_on_cost": -0.0262,
+      "mean_edge_claimed": 0.1958,
+      "mean_cost": 0.4329,
+      "yes": 106,
+      "no": 91,
+      "t_release": -0.36,
+      "release_cluster95": [
+       -0.0716,
+       0.0486
+      ]
+     },
+     "7d": {
+      "trades": 193,
+      "releases": 58,
+      "mean_pnl": 0.0103,
+      "total_pnl": 1.993,
+      "hit_rate": 0.472,
+      "return_on_cost": 0.0224,
+      "mean_edge_claimed": 0.1975,
+      "mean_cost": 0.4509,
+      "yes": 101,
+      "no": 92,
+      "t_release": 0.29,
+      "release_cluster95": [
+       -0.0584,
+       0.0793
+      ]
+     }
+    },
+    "KXCPICORE": {
+     "1d": {
+      "trades": 132,
+      "releases": 47,
+      "mean_pnl": 0.0494,
+      "total_pnl": 6.523,
+      "hit_rate": 0.492,
+      "return_on_cost": 0.1115,
+      "mean_edge_claimed": 0.1952,
+      "mean_cost": 0.4327,
+      "yes": 77,
+      "no": 55,
+      "t_release": 1.16,
+      "release_cluster95": [
+       -0.0361,
+       0.1302
+      ]
+     },
+     "7d": {
+      "trades": 134,
+      "releases": 43,
+      "mean_pnl": 0.1009,
+      "total_pnl": 13.526,
+      "hit_rate": 0.56,
+      "return_on_cost": 0.22,
+      "mean_edge_claimed": 0.2016,
+      "mean_cost": 0.448,
+      "yes": 81,
+      "no": 53,
+      "t_release": 2.38,
+      "release_cluster95": [
+       0.0213,
+       0.1829
+      ]
+     }
+    },
+    "KXCPICOREYOY": {
+     "1d": {
+      "trades": 93,
+      "releases": 39,
+      "mean_pnl": 0.0087,
+      "total_pnl": 0.805,
+      "hit_rate": 0.398,
+      "return_on_cost": 0.0222,
+      "mean_edge_claimed": 0.2043,
+      "mean_cost": 0.3788,
+      "yes": 40,
+      "no": 53,
+      "t_release": 0.19,
+      "release_cluster95": [
+       -0.0783,
+       0.102
+      ]
+     },
+     "7d": {
+      "trades": 84,
+      "releases": 34,
+      "mean_pnl": -0.0048,
+      "total_pnl": -0.406,
+      "hit_rate": 0.464,
+      "return_on_cost": -0.0103,
+      "mean_edge_claimed": 0.2129,
+      "mean_cost": 0.4574,
+      "yes": 35,
+      "no": 49,
+      "t_release": -0.09,
+      "release_cluster95": [
+       -0.1054,
+       0.0979
+      ]
+     }
+    },
+    "KXCPIYOY": {
+     "1d": {
+      "trades": 147,
+      "releases": 45,
+      "mean_pnl": -0.0282,
+      "total_pnl": -4.14,
+      "hit_rate": 0.34,
+      "return_on_cost": -0.0765,
+      "mean_edge_claimed": 0.1859,
+      "mean_cost": 0.3585,
+      "yes": 70,
+      "no": 77,
+      "t_release": -0.84,
+      "release_cluster95": [
+       -0.0919,
+       0.0392
+      ]
+     },
+     "7d": {
+      "trades": 143,
+      "releases": 41,
+      "mean_pnl": -0.0236,
+      "total_pnl": -3.368,
+      "hit_rate": 0.357,
+      "return_on_cost": -0.062,
+      "mean_edge_claimed": 0.1701,
+      "mean_cost": 0.3701,
+      "yes": 60,
+      "no": 83,
+      "t_release": -0.7,
+      "release_cluster95": [
+       -0.0883,
+       0.0465
+      ]
+     }
+    },
+    "KXGDP": {
+     "1d": {
+      "trades": 73,
+      "releases": 18,
+      "mean_pnl": 0.0822,
+      "total_pnl": 6.001,
+      "hit_rate": 0.534,
+      "return_on_cost": 0.1819,
+      "mean_edge_claimed": 0.1813,
+      "mean_cost": 0.442,
+      "yes": 36,
+      "no": 37,
+      "t_release": 0.88,
+      "release_cluster95": [
+       -0.1018,
+       0.2356
+      ]
+     },
+     "7d": {
+      "trades": 72,
+      "releases": 18,
+      "mean_pnl": -0.0101,
+      "total_pnl": -0.726,
+      "hit_rate": 0.472,
+      "return_on_cost": -0.0209,
+      "mean_edge_claimed": 0.1686,
+      "mean_cost": 0.4717,
+      "yes": 44,
+      "no": 28,
+      "t_release": -0.13,
+      "release_cluster95": [
+       -0.1717,
+       0.1242
+      ]
+     }
+    },
+    "KXPAYROLLS": {
+     "1d": {
+      "trades": 243,
+      "releases": 40,
+      "mean_pnl": -0.0699,
+      "total_pnl": -16.985,
+      "hit_rate": 0.276,
+      "return_on_cost": -0.2022,
+      "mean_edge_claimed": 0.1563,
+      "mean_cost": 0.3343,
+      "yes": 116,
+      "no": 127,
+      "t_release": -1.48,
+      "release_cluster95": [
+       -0.1541,
+       0.0297
+      ]
+     },
+     "7d": {
+      "trades": 210,
+      "releases": 41,
+      "mean_pnl": -0.0496,
+      "total_pnl": -10.408,
+      "hit_rate": 0.295,
+      "return_on_cost": -0.1437,
+      "mean_edge_claimed": 0.1582,
+      "mean_cost": 0.3328,
+      "yes": 99,
+      "no": 111,
+      "t_release": -0.85,
+      "release_cluster95": [
+       -0.1534,
+       0.0654
+      ]
+     }
+    },
+    "KXU3": {
+     "1d": {
+      "trades": 200,
+      "releases": 55,
+      "mean_pnl": 0.0068,
+      "total_pnl": 1.365,
+      "hit_rate": 0.43,
+      "return_on_cost": 0.0161,
+      "mean_edge_claimed": 0.1553,
+      "mean_cost": 0.4126,
+      "yes": 10,
+      "no": 190,
+      "t_release": 0.18,
+      "release_cluster95": [
+       -0.066,
+       0.079
+      ]
+     },
+     "7d": {
+      "trades": 211,
+      "releases": 54,
+      "mean_pnl": 0.0243,
+      "total_pnl": 5.117,
+      "hit_rate": 0.46,
+      "return_on_cost": 0.0557,
+      "mean_edge_claimed": 0.1596,
+      "mean_cost": 0.4248,
+      "yes": 7,
+      "no": 204,
+      "t_release": 0.63,
+      "release_cluster95": [
+       -0.0508,
+       0.097
+      ]
+     }
+    }
+   }
+  },
+  "stress_fee_per_contract": {
+   "CPI": {
+    "1d": {
+     "trades": 63,
+     "releases": 63,
+     "mean_pnl": 0.0195,
+     "total_pnl": 1.23,
+     "hit_rate": 0.333,
+     "return_on_cost": 0.0622,
+     "mean_edge_claimed": 0.3471,
+     "mean_cost": 0.2968,
+     "yes": 30,
+     "no": 33,
+     "t_release": 0.37,
+     "release_cluster95": [
+      -0.0802,
+      0.127
+     ]
+    },
+    "7d": {
+     "trades": 62,
+     "releases": 62,
+     "mean_pnl": 0.0652,
+     "total_pnl": 4.04,
+     "hit_rate": 0.419,
+     "return_on_cost": 0.184,
+     "mean_edge_claimed": 0.3434,
+     "mean_cost": 0.336,
+     "yes": 30,
+     "no": 32,
+     "t_release": 1.17,
+     "release_cluster95": [
+      -0.0426,
+      0.1773
+     ]
+    }
+   },
+   "GDP": {
+    "1d": {
+     "trades": 18,
+     "releases": 18,
+     "mean_pnl": 0.1751,
+     "total_pnl": 3.151,
+     "hit_rate": 0.5,
+     "return_on_cost": 0.5387,
+     "mean_edge_claimed": 0.27,
+     "mean_cost": 0.3066,
+     "yes": 8,
+     "no": 10,
+     "t_release": 1.42,
+     "release_cluster95": [
+      -0.0533,
+      0.4068
+     ]
+    },
+    "7d": {
+     "trades": 18,
+     "releases": 18,
+     "mean_pnl": 0.0039,
+     "total_pnl": 0.07,
+     "hit_rate": 0.333,
+     "return_on_cost": 0.0118,
+     "mean_edge_claimed": 0.2424,
+     "mean_cost": 0.3122,
+     "yes": 12,
+     "no": 6,
+     "t_release": 0.03,
+     "release_cluster95": [
+      -0.2006,
+      0.2322
+     ]
+    }
+   },
+   "Payrolls": {
+    "1d": {
+     "trades": 40,
+     "releases": 40,
+     "mean_pnl": -0.0665,
+     "total_pnl": -2.66,
+     "hit_rate": 0.2,
+     "return_on_cost": -0.2495,
+     "mean_edge_claimed": 0.2227,
+     "mean_cost": 0.2508,
+     "yes": 23,
+     "no": 17,
+     "t_release": -1.14,
+     "release_cluster95": [
+      -0.1768,
+      0.0465
+     ]
+    },
+    "7d": {
+     "trades": 41,
+     "releases": 41,
+     "mean_pnl": -0.0354,
+     "total_pnl": -1.45,
+     "hit_rate": 0.244,
+     "return_on_cost": -0.1266,
+     "mean_edge_claimed": 0.202,
+     "mean_cost": 0.2629,
+     "yes": 24,
+     "no": 17,
+     "t_release": -0.55,
+     "release_cluster95": [
+      -0.1517,
+      0.091
+     ]
+    }
+   },
+   "Unemployment": {
+    "1d": {
+     "trades": 55,
+     "releases": 55,
+     "mean_pnl": 0.0558,
+     "total_pnl": 3.07,
+     "hit_rate": 0.345,
+     "return_on_cost": 0.1927,
+     "mean_edge_claimed": 0.2285,
+     "mean_cost": 0.2727,
+     "yes": 6,
+     "no": 49,
+     "t_release": 0.87,
+     "release_cluster95": [
+      -0.0627,
+      0.1818
+     ]
+    },
+    "7d": {
+     "trades": 54,
+     "releases": 54,
+     "mean_pnl": 0.0983,
+     "total_pnl": 5.31,
+     "hit_rate": 0.37,
+     "return_on_cost": 0.3615,
+     "mean_edge_claimed": 0.2383,
+     "mean_cost": 0.2561,
+     "yes": 4,
+     "no": 50,
+     "t_release": 1.48,
+     "release_cluster95": [
+      -0.0309,
+      0.2254
+     ]
+    }
+   },
+   "by_series": {
+    "KXCPI": {
+     "1d": {
+      "trades": 60,
+      "releases": 60,
+      "mean_pnl": -0.0428,
+      "total_pnl": -2.57,
+      "hit_rate": 0.283,
+      "return_on_cost": -0.1313,
+      "mean_edge_claimed": 0.2808,
+      "mean_cost": 0.31,
+      "yes": 27,
+      "no": 33,
+      "t_release": -0.85,
+      "release_cluster95": [
+       -0.14,
+       0.048
+      ]
+     },
+     "7d": {
+      "trades": 58,
+      "releases": 58,
+      "mean_pnl": 0.016,
+      "total_pnl": 0.93,
+      "hit_rate": 0.345,
+      "return_on_cost": 0.0488,
+      "mean_edge_claimed": 0.2821,
+      "mean_cost": 0.3117,
+      "yes": 28,
+      "no": 30,
+      "t_release": 0.29,
+      "release_cluster95": [
+       -0.0874,
+       0.1257
+      ]
+     }
+    },
+    "KXCPICORE": {
+     "1d": {
+      "trades": 47,
+      "releases": 47,
+      "mean_pnl": 0.0004,
+      "total_pnl": 0.02,
+      "hit_rate": 0.255,
+      "return_on_cost": 0.0017,
+      "mean_edge_claimed": 0.2584,
+      "mean_cost": 0.2389,
+      "yes": 29,
+      "no": 18,
+      "t_release": 0.01,
+      "release_cluster95": [
+       -0.1115,
+       0.1279
+      ]
+     },
+     "7d": {
+      "trades": 43,
+      "releases": 43,
+      "mean_pnl": 0.13,
+      "total_pnl": 5.59,
+      "hit_rate": 0.442,
+      "return_on_cost": 0.4169,
+      "mean_edge_claimed": 0.2824,
+      "mean_cost": 0.2944,
+      "yes": 25,
+      "no": 18,
+      "t_release": 2.03,
+      "release_cluster95": [
+       0.0093,
+       0.2509
+      ]
+     }
+    },
+    "KXCPICOREYOY": {
+     "1d": {
+      "trades": 38,
+      "releases": 38,
+      "mean_pnl": 0.0663,
+      "total_pnl": 2.52,
+      "hit_rate": 0.395,
+      "return_on_cost": 0.2019,
+      "mean_edge_claimed": 0.2384,
+      "mean_cost": 0.3116,
+      "yes": 19,
+      "no": 19,
+      "t_release": 1.06,
+      "release_cluster95": [
+       -0.0497,
+       0.1911
+      ]
+     },
+     "7d": {
+      "trades": 33,
+      "releases": 33,
+      "mean_pnl": 0.1018,
+      "total_pnl": 3.36,
+      "hit_rate": 0.545,
+      "return_on_cost": 0.2295,
+      "mean_edge_claimed": 0.2657,
+      "mean_cost": 0.4248,
+      "yes": 16,
+      "no": 17,
+      "t_release": 1.43,
+      "release_cluster95": [
+       -0.0358,
+       0.2379
+      ]
+     }
+    },
+    "KXCPIYOY": {
+     "1d": {
+      "trades": 45,
+      "releases": 45,
+      "mean_pnl": -0.0236,
+      "total_pnl": -1.06,
+      "hit_rate": 0.267,
+      "return_on_cost": -0.0812,
+      "mean_edge_claimed": 0.2573,
+      "mean_cost": 0.2733,
+      "yes": 21,
+      "no": 24,
+      "t_release": -0.37,
+      "release_cluster95": [
+       -0.1405,
+       0.1033
+      ]
+     },
+     "7d": {
+      "trades": 41,
+      "releases": 41,
+      "mean_pnl": -0.0066,
+      "total_pnl": -0.27,
+      "hit_rate": 0.366,
+      "return_on_cost": -0.0177,
+      "mean_edge_claimed": 0.2473,
+      "mean_cost": 0.3539,
+      "yes": 18,
+      "no": 23,
+      "t_release": -0.1,
+      "release_cluster95": [
+       -0.1437,
+       0.131
+      ]
+     }
+    },
+    "KXGDP": {
+     "1d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": 0.1751,
+      "total_pnl": 3.151,
+      "hit_rate": 0.5,
+      "return_on_cost": 0.5387,
+      "mean_edge_claimed": 0.27,
+      "mean_cost": 0.3066,
+      "yes": 8,
+      "no": 10,
+      "t_release": 1.42,
+      "release_cluster95": [
+       -0.0533,
+       0.4068
+      ]
+     },
+     "7d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": 0.0039,
+      "total_pnl": 0.07,
+      "hit_rate": 0.333,
+      "return_on_cost": 0.0118,
+      "mean_edge_claimed": 0.2424,
+      "mean_cost": 0.3122,
+      "yes": 12,
+      "no": 6,
+      "t_release": 0.03,
+      "release_cluster95": [
+       -0.2006,
+       0.2322
+      ]
+     }
+    },
+    "KXPAYROLLS": {
+     "1d": {
+      "trades": 40,
+      "releases": 40,
+      "mean_pnl": -0.0665,
+      "total_pnl": -2.66,
+      "hit_rate": 0.2,
+      "return_on_cost": -0.2495,
+      "mean_edge_claimed": 0.2227,
+      "mean_cost": 0.2508,
+      "yes": 23,
+      "no": 17,
+      "t_release": -1.14,
+      "release_cluster95": [
+       -0.1768,
+       0.0465
+      ]
+     },
+     "7d": {
+      "trades": 41,
+      "releases": 41,
+      "mean_pnl": -0.0354,
+      "total_pnl": -1.45,
+      "hit_rate": 0.244,
+      "return_on_cost": -0.1266,
+      "mean_edge_claimed": 0.202,
+      "mean_cost": 0.2629,
+      "yes": 24,
+      "no": 17,
+      "t_release": -0.55,
+      "release_cluster95": [
+       -0.1517,
+       0.091
+      ]
+     }
+    },
+    "KXU3": {
+     "1d": {
+      "trades": 55,
+      "releases": 55,
+      "mean_pnl": 0.0558,
+      "total_pnl": 3.07,
+      "hit_rate": 0.345,
+      "return_on_cost": 0.1927,
+      "mean_edge_claimed": 0.2285,
+      "mean_cost": 0.2727,
+      "yes": 6,
+      "no": 49,
+      "t_release": 0.87,
+      "release_cluster95": [
+       -0.0627,
+       0.1818
+      ]
+     },
+     "7d": {
+      "trades": 54,
+      "releases": 54,
+      "mean_pnl": 0.0983,
+      "total_pnl": 5.31,
+      "hit_rate": 0.37,
+      "return_on_cost": 0.3615,
+      "mean_edge_claimed": 0.2383,
+      "mean_cost": 0.2561,
+      "yes": 4,
+      "no": 50,
+      "t_release": 1.48,
+      "release_cluster95": [
+       -0.0309,
+       0.2254
+      ]
+     }
+    }
+   }
+  },
+  "theta_diagnostic_not_selected": {
+   "0.0": {
+    "CPI": {
+     "1d": {
+      "trades": 63,
+      "releases": 63,
+      "mean_pnl": 0.0247,
+      "total_pnl": 1.557,
+      "hit_rate": 0.333,
+      "return_on_cost": 0.0801,
+      "mean_edge_claimed": 0.3519,
+      "mean_cost": 0.2963,
+      "yes": 29,
+      "no": 34,
+      "t_release": 0.46,
+      "release_cluster95": [
+       -0.075,
+       0.1321
+      ]
+     },
+     "7d": {
+      "trades": 63,
+      "releases": 63,
+      "mean_pnl": 0.0635,
+      "total_pnl": 4.002,
+      "hit_rate": 0.413,
+      "return_on_cost": 0.1819,
+      "mean_edge_claimed": 0.3429,
+      "mean_cost": 0.3359,
+      "yes": 30,
+      "no": 33,
+      "t_release": 1.16,
+      "release_cluster95": [
+       -0.0444,
+       0.1739
+      ]
+     }
+    },
+    "GDP": {
+     "1d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": 0.1809,
+      "total_pnl": 3.256,
+      "hit_rate": 0.5,
+      "return_on_cost": 0.5669,
+      "mean_edge_claimed": 0.2758,
+      "mean_cost": 0.3066,
+      "yes": 8,
+      "no": 10,
+      "t_release": 1.46,
+      "release_cluster95": [
+       -0.0474,
+       0.4129
+      ]
+     },
+     "7d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": -0.0081,
+      "total_pnl": -0.146,
+      "hit_rate": 0.333,
+      "return_on_cost": -0.0238,
+      "mean_edge_claimed": 0.2471,
+      "mean_cost": 0.3289,
+      "yes": 12,
+      "no": 6,
+      "t_release": -0.07,
+      "release_cluster95": [
+       -0.2283,
+       0.2259
+      ]
+     }
+    },
+    "Payrolls": {
+     "1d": {
+      "trades": 42,
+      "releases": 42,
+      "mean_pnl": -0.0579,
+      "total_pnl": -2.43,
+      "hit_rate": 0.214,
+      "return_on_cost": -0.2126,
+      "mean_edge_claimed": 0.2166,
+      "mean_cost": 0.261,
+      "yes": 23,
+      "no": 19,
+      "t_release": -1.04,
+      "release_cluster95": [
+       -0.1625,
+       0.0532
+      ]
+     },
+     "7d": {
+      "trades": 41,
+      "releases": 41,
+      "mean_pnl": -0.0566,
+      "total_pnl": -2.322,
+      "hit_rate": 0.22,
+      "return_on_cost": -0.2051,
+      "mean_edge_claimed": 0.2067,
+      "mean_cost": 0.2644,
+      "yes": 25,
+      "no": 16,
+      "t_release": -0.92,
+      "release_cluster95": [
+       -0.1642,
+       0.0642
+      ]
+     }
+    },
+    "Unemployment": {
+     "1d": {
+      "trades": 60,
+      "releases": 60,
+      "mean_pnl": 0.028,
+      "total_pnl": 1.679,
+      "hit_rate": 0.333,
+      "return_on_cost": 0.0916,
+      "mean_edge_claimed": 0.215,
+      "mean_cost": 0.293,
+      "yes": 9,
+      "no": 51,
+      "t_release": 0.46,
+      "release_cluster95": [
+       -0.0851,
+       0.1485
+      ]
+     },
+     "7d": {
+      "trades": 59,
+      "releases": 59,
+      "mean_pnl": 0.1052,
+      "total_pnl": 6.209,
+      "hit_rate": 0.407,
+      "return_on_cost": 0.349,
+      "mean_edge_claimed": 0.224,
+      "mean_cost": 0.2902,
+      "yes": 6,
+      "no": 53,
+      "t_release": 1.7,
+      "release_cluster95": [
+       -0.0123,
+       0.2251
+      ]
+     }
+    },
+    "by_series": {
+     "KXCPI": {
+      "1d": {
+       "trades": 62,
+       "releases": 62,
+       "mean_pnl": -0.0389,
+       "total_pnl": -2.412,
+       "hit_rate": 0.274,
+       "return_on_cost": -0.1243,
+       "mean_edge_claimed": 0.2768,
+       "mean_cost": 0.3013,
+       "yes": 26,
+       "no": 36,
+       "t_release": -0.8,
+       "release_cluster95": [
+        -0.1304,
+        0.0579
+       ]
+      },
+      "7d": {
+       "trades": 61,
+       "releases": 61,
+       "mean_pnl": 0.0114,
+       "total_pnl": 0.695,
+       "hit_rate": 0.328,
+       "return_on_cost": 0.036,
+       "mean_edge_claimed": 0.2736,
+       "mean_cost": 0.3043,
+       "yes": 29,
+       "no": 32,
+       "t_release": 0.22,
+       "release_cluster95": [
+        -0.0908,
+        0.108
+       ]
+      }
+     },
+     "KXCPICORE": {
+      "1d": {
+       "trades": 49,
+       "releases": 49,
+       "mean_pnl": 0.001,
+       "total_pnl": 0.049,
+       "hit_rate": 0.265,
+       "return_on_cost": 0.0038,
+       "mean_edge_claimed": 0.2531,
+       "mean_cost": 0.2533,
+       "yes": 29,
+       "no": 20,
+       "t_release": 0.02,
+       "release_cluster95": [
+        -0.1055,
+        0.1204
+       ]
+      },
+      "7d": {
+       "trades": 48,
+       "releases": 48,
+       "mean_pnl": 0.0907,
+       "total_pnl": 4.351,
+       "hit_rate": 0.417,
+       "return_on_cost": 0.2781,
+       "mean_edge_claimed": 0.2595,
+       "mean_cost": 0.3133,
+       "yes": 28,
+       "no": 20,
+       "t_release": 1.46,
+       "release_cluster95": [
+        -0.0274,
+        0.218
+       ]
+      }
+     },
+     "KXCPICOREYOY": {
+      "1d": {
+       "trades": 40,
+       "releases": 40,
+       "mean_pnl": 0.085,
+       "total_pnl": 3.4,
+       "hit_rate": 0.4,
+       "return_on_cost": 0.2699,
+       "mean_edge_claimed": 0.2319,
+       "mean_cost": 0.303,
+       "yes": 19,
+       "no": 21,
+       "t_release": 1.36,
+       "release_cluster95": [
+        -0.0373,
+        0.2094
+       ]
+      },
+      "7d": {
+       "trades": 39,
+       "releases": 39,
+       "mean_pnl": 0.0818,
+       "total_pnl": 3.19,
+       "hit_rate": 0.538,
+       "return_on_cost": 0.1791,
+       "mean_edge_claimed": 0.232,
+       "mean_cost": 0.4428,
+       "yes": 18,
+       "no": 21,
+       "t_release": 1.3,
+       "release_cluster95": [
+        -0.0412,
+        0.2003
+       ]
+      }
+     },
+     "KXCPIYOY": {
+      "1d": {
+       "trades": 46,
+       "releases": 46,
+       "mean_pnl": -0.01,
+       "total_pnl": -0.459,
+       "hit_rate": 0.283,
+       "return_on_cost": -0.0341,
+       "mean_edge_claimed": 0.2566,
+       "mean_cost": 0.2802,
+       "yes": 22,
+       "no": 24,
+       "t_release": -0.16,
+       "release_cluster95": [
+        -0.1262,
+        0.1167
+       ]
+      },
+      "7d": {
+       "trades": 42,
+       "releases": 42,
+       "mean_pnl": -0.0059,
+       "total_pnl": -0.249,
+       "hit_rate": 0.357,
+       "return_on_cost": -0.0163,
+       "mean_edge_claimed": 0.246,
+       "mean_cost": 0.349,
+       "yes": 18,
+       "no": 24,
+       "t_release": -0.09,
+       "release_cluster95": [
+        -0.1391,
+        0.1305
+       ]
+      }
+     },
+     "KXGDP": {
+      "1d": {
+       "trades": 18,
+       "releases": 18,
+       "mean_pnl": 0.1809,
+       "total_pnl": 3.256,
+       "hit_rate": 0.5,
+       "return_on_cost": 0.5669,
+       "mean_edge_claimed": 0.2758,
+       "mean_cost": 0.3066,
+       "yes": 8,
+       "no": 10,
+       "t_release": 1.46,
+       "release_cluster95": [
+        -0.0474,
+        0.4129
+       ]
+      },
+      "7d": {
+       "trades": 18,
+       "releases": 18,
+       "mean_pnl": -0.0081,
+       "total_pnl": -0.146,
+       "hit_rate": 0.333,
+       "return_on_cost": -0.0238,
+       "mean_edge_claimed": 0.2471,
+       "mean_cost": 0.3289,
+       "yes": 12,
+       "no": 6,
+       "t_release": -0.07,
+       "release_cluster95": [
+        -0.2283,
+        0.2259
+       ]
+      }
+     },
+     "KXPAYROLLS": {
+      "1d": {
+       "trades": 42,
+       "releases": 42,
+       "mean_pnl": -0.0579,
+       "total_pnl": -2.43,
+       "hit_rate": 0.214,
+       "return_on_cost": -0.2126,
+       "mean_edge_claimed": 0.2166,
+       "mean_cost": 0.261,
+       "yes": 23,
+       "no": 19,
+       "t_release": -1.04,
+       "release_cluster95": [
+        -0.1625,
+        0.0532
+       ]
+      },
+      "7d": {
+       "trades": 41,
+       "releases": 41,
+       "mean_pnl": -0.0566,
+       "total_pnl": -2.322,
+       "hit_rate": 0.22,
+       "return_on_cost": -0.2051,
+       "mean_edge_claimed": 0.2067,
+       "mean_cost": 0.2644,
+       "yes": 25,
+       "no": 16,
+       "t_release": -0.92,
+       "release_cluster95": [
+        -0.1642,
+        0.0642
+       ]
+      }
+     },
+     "KXU3": {
+      "1d": {
+       "trades": 60,
+       "releases": 60,
+       "mean_pnl": 0.028,
+       "total_pnl": 1.679,
+       "hit_rate": 0.333,
+       "return_on_cost": 0.0916,
+       "mean_edge_claimed": 0.215,
+       "mean_cost": 0.293,
+       "yes": 9,
+       "no": 51,
+       "t_release": 0.46,
+       "release_cluster95": [
+        -0.0851,
+        0.1485
+       ]
+      },
+      "7d": {
+       "trades": 59,
+       "releases": 59,
+       "mean_pnl": 0.1052,
+       "total_pnl": 6.209,
+       "hit_rate": 0.407,
+       "return_on_cost": 0.349,
+       "mean_edge_claimed": 0.224,
+       "mean_cost": 0.2902,
+       "yes": 6,
+       "no": 53,
+       "t_release": 1.7,
+       "release_cluster95": [
+        -0.0123,
+        0.2251
+       ]
+      }
+     }
+    }
+   },
+   "0.05": {
+    "CPI": {
+     "1d": {
+      "trades": 63,
+      "releases": 63,
+      "mean_pnl": 0.0247,
+      "total_pnl": 1.557,
+      "hit_rate": 0.333,
+      "return_on_cost": 0.0801,
+      "mean_edge_claimed": 0.3519,
+      "mean_cost": 0.2963,
+      "yes": 29,
+      "no": 34,
+      "t_release": 0.46,
+      "release_cluster95": [
+       -0.075,
+       0.1321
+      ]
+     },
+     "7d": {
+      "trades": 62,
+      "releases": 62,
+      "mean_pnl": 0.0671,
+      "total_pnl": 4.161,
+      "hit_rate": 0.419,
+      "return_on_cost": 0.1905,
+      "mean_edge_claimed": 0.3482,
+      "mean_cost": 0.3389,
+      "yes": 30,
+      "no": 32,
+      "t_release": 1.21,
+      "release_cluster95": [
+       -0.0385,
+       0.1782
+      ]
+     }
+    },
+    "GDP": {
+     "1d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": 0.1809,
+      "total_pnl": 3.256,
+      "hit_rate": 0.5,
+      "return_on_cost": 0.5669,
+      "mean_edge_claimed": 0.2758,
+      "mean_cost": 0.3066,
+      "yes": 8,
+      "no": 10,
+      "t_release": 1.46,
+      "release_cluster95": [
+       -0.0474,
+       0.4129
+      ]
+     },
+     "7d": {
+      "trades": 18,
+      "releases": 18,
+      "mean_pnl": -0.0081,
+      "total_pnl": -0.146,
+      "hit_rate": 0.333,
+      "return_on_cost": -0.0238,
+      "mean_edge_claimed": 0.2471,
+      "mean_cost": 0.3289,
+      "yes": 12,
+      "no": 6,
+      "t_release": -0.07,
+      "release_cluster95": [
+       -0.2283,
+       0.2259
+      ]
+     }
+    },
+    "Payrolls": {
+     "1d": {
+      "trades": 40,
+      "releases": 40,
+      "mean_pnl": -0.0612,
+      "total_pnl": -2.446,
+      "hit_rate": 0.2,
+      "return_on_cost": -0.2342,
+      "mean_edge_claimed": 0.2269,
+      "mean_cost": 0.2495,
+      "yes": 23,
+      "no": 17,
+      "t_release": -1.05,
+      "release_cluster95": [
+       -0.1695,
+       0.0522
+      ]
+     },
+     "7d": {
+      "trades": 40,
+      "releases": 40,
+      "mean_pnl": -0.0546,
+      "total_pnl": -2.184,
+      "hit_rate": 0.225,
+      "return_on_cost": -0.1953,
+      "mean_edge_claimed": 0.211,
+      "mean_cost": 0.2678,
+      "yes": 24,
+      "no": 16,
+      "t_release": -0.87,
+      "release_cluster95": [
+       -0.1706,
+       0.0673
+      ]
+     }
+    },
+    "Unemployment": {
+     "1d": {
+      "trades": 55,
+      "releases": 55,
+      "mean_pnl": 0.0468,
+      "total_pnl": 2.573,
+      "hit_rate": 0.327,
+      "return_on_cost": 0.1668,
+      "mean_edge_claimed": 0.2332,
+      "mean_cost": 0.2684,
+      "yes": 6,
+      "no": 49,
+      "t_release": 0.73,
+      "release_cluster95": [
+       -0.0741,
+       0.1769
+      ]
+     },
+     "7d": {
+      "trades": 54,
+      "releases": 54,
+      "mean_pnl": 0.1031,
+      "total_pnl": 5.567,
+      "hit_rate": 0.37,
+      "return_on_cost": 0.3857,
+      "mean_edge_claimed": 0.243,
+      "mean_cost": 0.2561,
+      "yes": 4,
+      "no": 50,
+      "t_release": 1.56,
+      "release_cluster95": [
+       -0.026,
+       0.2297
+      ]
+     }
+    },
+    "by_series": {
+     "KXCPI": {
+      "1d": {
+       "trades": 58,
+       "releases": 58,
+       "mean_pnl": -0.0361,
+       "total_pnl": -2.093,
+       "hit_rate": 0.293,
+       "return_on_cost": -0.1096,
+       "mean_edge_claimed": 0.2933,
+       "mean_cost": 0.3169,
+       "yes": 26,
+       "no": 32,
+       "t_release": -0.7,
+       "release_cluster95": [
+        -0.1327,
+        0.065
+       ]
+      },
+      "7d": {
+       "trades": 57,
+       "releases": 57,
+       "mean_pnl": 0.0194,
+       "total_pnl": 1.109,
+       "hit_rate": 0.351,
+       "return_on_cost": 0.0587,
+       "mean_edge_claimed": 0.2908,
+       "mean_cost": 0.3188,
+       "yes": 28,
+       "no": 29,
+       "t_release": 0.35,
+       "release_cluster95": [
+        -0.0926,
+        0.1282
+       ]
+      }
+     },
+     "KXCPICORE": {
+      "1d": {
+       "trades": 44,
+       "releases": 44,
+       "mean_pnl": 0.026,
+       "total_pnl": 1.143,
+       "hit_rate": 0.273,
+       "return_on_cost": 0.1053,
+       "mean_edge_claimed": 0.2781,
+       "mean_cost": 0.2357,
+       "yes": 26,
+       "no": 18,
+       "t_release": 0.4,
+       "release_cluster95": [
+        -0.0983,
+        0.1543
+       ]
+      },
+      "7d": {
+       "trades": 40,
+       "releases": 40,
+       "mean_pnl": 0.1419,
+       "total_pnl": 5.676,
+       "hit_rate": 0.45,
+       "return_on_cost": 0.4606,
+       "mean_edge_claimed": 0.306,
+       "mean_cost": 0.2955,
+       "yes": 25,
+       "no": 15,
+       "t_release": 2.13,
+       "release_cluster95": [
+        0.0143,
+        0.2666
+       ]
+      }
+     },
+     "KXCPICOREYOY": {
+      "1d": {
+       "trades": 35,
+       "releases": 35,
+       "mean_pnl": 0.0799,
+       "total_pnl": 2.795,
+       "hit_rate": 0.4,
+       "return_on_cost": 0.2495,
+       "mean_edge_claimed": 0.2605,
+       "mean_cost": 0.3074,
+       "yes": 17,
+       "no": 18,
+       "t_release": 1.19,
+       "release_cluster95": [
+        -0.0437,
+        0.2162
+       ]
+      },
+      "7d": {
+       "trades": 31,
+       "releases": 31,
+       "mean_pnl": 0.1237,
+       "total_pnl": 3.834,
+       "hit_rate": 0.548,
+       "return_on_cost": 0.2912,
+       "mean_edge_claimed": 0.2851,
+       "mean_cost": 0.4103,
+       "yes": 15,
+       "no": 16,
+       "t_release": 1.67,
+       "release_cluster95": [
+        -0.0179,
+        0.2631
+       ]
+      }
+     },
+     "KXCPIYOY": {
+      "1d": {
+       "trades": 45,
+       "releases": 45,
+       "mean_pnl": -0.0189,
+       "total_pnl": -0.852,
+       "hit_rate": 0.267,
+       "return_on_cost": -0.0663,
+       "mean_edge_claimed": 0.2619,
+       "mean_cost": 0.2733,
+       "yes": 21,
+       "no": 24,
+       "t_release": -0.3,
+       "release_cluster95": [
+        -0.1358,
+        0.1077
+       ]
+      },
+      "7d": {
+       "trades": 38,
+       "releases": 38,
+       "mean_pnl": -0.0372,
+       "total_pnl": -1.414,
+       "hit_rate": 0.316,
+       "return_on_cost": -0.1054,
+       "mean_edge_claimed": 0.2681,
+       "mean_cost": 0.3389,
+       "yes": 16,
+       "no": 22,
+       "t_release": -0.52,
+       "release_cluster95": [
+        -0.1728,
+        0.1109
+       ]
+      }
+     },
+     "KXGDP": {
+      "1d": {
+       "trades": 18,
+       "releases": 18,
+       "mean_pnl": 0.1809,
+       "total_pnl": 3.256,
+       "hit_rate": 0.5,
+       "return_on_cost": 0.5669,
+       "mean_edge_claimed": 0.2758,
+       "mean_cost": 0.3066,
+       "yes": 8,
+       "no": 10,
+       "t_release": 1.46,
+       "release_cluster95": [
+        -0.0474,
+        0.4129
+       ]
+      },
+      "7d": {
+       "trades": 18,
+       "releases": 18,
+       "mean_pnl": -0.0081,
+       "total_pnl": -0.146,
+       "hit_rate": 0.333,
+       "return_on_cost": -0.0238,
+       "mean_edge_claimed": 0.2471,
+       "mean_cost": 0.3289,
+       "yes": 12,
+       "no": 6,
+       "t_release": -0.07,
+       "release_cluster95": [
+        -0.2283,
+        0.2259
+       ]
+      }
+     },
+     "KXPAYROLLS": {
+      "1d": {
+       "trades": 40,
+       "releases": 40,
+       "mean_pnl": -0.0612,
+       "total_pnl": -2.446,
+       "hit_rate": 0.2,
+       "return_on_cost": -0.2342,
+       "mean_edge_claimed": 0.2269,
+       "mean_cost": 0.2495,
+       "yes": 23,
+       "no": 17,
+       "t_release": -1.05,
+       "release_cluster95": [
+        -0.1695,
+        0.0522
+       ]
+      },
+      "7d": {
+       "trades": 40,
+       "releases": 40,
+       "mean_pnl": -0.0546,
+       "total_pnl": -2.184,
+       "hit_rate": 0.225,
+       "return_on_cost": -0.1953,
+       "mean_edge_claimed": 0.211,
+       "mean_cost": 0.2678,
+       "yes": 24,
+       "no": 16,
+       "t_release": -0.87,
+       "release_cluster95": [
+        -0.1706,
+        0.0673
+       ]
+      }
+     },
+     "KXU3": {
+      "1d": {
+       "trades": 55,
+       "releases": 55,
+       "mean_pnl": 0.0468,
+       "total_pnl": 2.573,
+       "hit_rate": 0.327,
+       "return_on_cost": 0.1668,
+       "mean_edge_claimed": 0.2332,
+       "mean_cost": 0.2684,
+       "yes": 6,
+       "no": 49,
+       "t_release": 0.73,
+       "release_cluster95": [
+        -0.0741,
+        0.1769
+       ]
+      },
+      "7d": {
+       "trades": 54,
+       "releases": 54,
+       "mean_pnl": 0.1031,
+       "total_pnl": 5.567,
+       "hit_rate": 0.37,
+       "return_on_cost": 0.3857,
+       "mean_edge_claimed": 0.243,
+       "mean_cost": 0.2561,
+       "yes": 4,
+       "no": 50,
+       "t_release": 1.56,
+       "release_cluster95": [
+        -0.026,
+        0.2297
+       ]
+      }
+     }
+    }
+   },
+   "0.1": {
+    "CPI": {
+     "1d": {
+      "trades": 60,
+      "releases": 60,
+      "mean_pnl": 0.0103,
+      "total_pnl": 0.62,
+      "hit_rate": 0.317,
+      "return_on_cost": 0.0337,
+      "mean_edge_claimed": 0.3652,
+      "mean_cost": 0.2938,
+      "yes": 28,
+      "no": 32,
+      "t_release": 0.19,
+      "release_cluster95": [
+       -0.0875,
+       0.1152
+      ]
+     },
+     "7d": {
+      "trades": 58,
+      "releases": 58,
+      "mean_pnl": 0.0598,
+      "total_pnl": 3.468,
+      "hit_rate": 0.414,
+      "return_on_cost": 0.1689,
+      "mean_edge_claimed": 0.3664,
+      "mean_cost": 0.3403,
+      "yes": 29,
+      "no": 29,
+      "t_release": 1.05,
+      "release_cluster95": [
+       -0.0509,
+       0.162
+      ]
+     }
+    },
+    "GDP": {
+     "1d": {
+      "trades": 17,
+      "releases": 17,
+      "mean_pnl": 0.1445,
+      "total_pnl": 2.457,
+      "hit_rate": 0.471,
+      "return_on_cost": 0.4432,
+      "mean_edge_claimed": 0.2878,
+      "mean_cost": 0.3135,
+      "yes": 7,
+      "no": 10,
+      "t_release": 1.15,
+      "release_cluster95": [
+       -0.0925,
+       0.3865
+      ]
+     },
+     "7d": {
+      "trades": 15,
+      "releases": 15,
+      "mean_pnl": -0.0088,
+      "total_pnl": -0.133,
+      "hit_rate": 0.333,
+      "return_on_cost": -0.0258,
+      "mean_edge_claimed": 0.284,
+      "mean_cost": 0.3293,
+      "yes": 10,
+      "no": 5,
+      "t_release": -0.07,
+      "release_cluster95": [
+       -0.2406,
+       0.2426
+      ]
+     }
+    },
+    "Payrolls": {
+     "1d": {
+      "trades": 34,
+      "releases": 34,
+      "mean_pnl": -0.0618,
+      "total_pnl": -2.102,
+      "hit_rate": 0.206,
+      "return_on_cost": -0.231,
+      "mean_edge_claimed": 0.2532,
+      "mean_cost": 0.2556,
+      "yes": 21,
+      "no": 13,
+      "t_release": -0.92,
+      "release_cluster95": [
+       -0.1809,
+       0.0721
+      ]
+     },
+     "7d": {
+      "trades": 32,
+      "releases": 32,
+      "mean_pnl": -0.1006,
+      "total_pnl": -3.221,
+      "hit_rate": 0.188,
+      "return_on_cost": -0.3493,
+      "mean_edge_claimed": 0.2441,
+      "mean_cost": 0.2756,
+      "yes": 20,
+      "no": 12,
+      "t_release": -1.48,
+      "release_cluster95": [
+       -0.2239,
+       0.038
+      ]
+     }
+    },
+    "Unemployment": {
+     "1d": {
+      "trades": 50,
+      "releases": 50,
+      "mean_pnl": 0.0854,
+      "total_pnl": 4.27,
+      "hit_rate": 0.36,
+      "return_on_cost": 0.311,
+      "mean_edge_claimed": 0.2489,
+      "mean_cost": 0.2626,
+      "yes": 4,
+      "no": 46,
+      "t_release": 1.26,
+      "release_cluster95": [
+       -0.0448,
+       0.2206
+      ]
+     },
+     "7d": {
+      "trades": 50,
+      "releases": 50,
+      "mean_pnl": 0.1244,
+      "total_pnl": 6.219,
+      "hit_rate": 0.38,
+      "return_on_cost": 0.4865,
+      "mean_edge_claimed": 0.2555,
+      "mean_cost": 0.2446,
+      "yes": 3,
+      "no": 47,
+      "t_release": 1.88,
+      "release_cluster95": [
+       -0.0031,
+       0.2556
+      ]
+     }
+    },
+    "by_series": {
+     "KXCPI": {
+      "1d": {
+       "trades": 50,
+       "releases": 50,
+       "mean_pnl": -0.0383,
+       "total_pnl": -1.915,
+       "hit_rate": 0.3,
+       "return_on_cost": -0.1132,
+       "mean_edge_claimed": 0.3274,
+       "mean_cost": 0.3256,
+       "yes": 24,
+       "no": 26,
+       "t_release": -0.66,
+       "release_cluster95": [
+        -0.1482,
+        0.0793
+       ]
+      },
+      "7d": {
+       "trades": 50,
+       "releases": 50,
+       "mean_pnl": 0.031,
+       "total_pnl": 1.549,
+       "hit_rate": 0.38,
+       "return_on_cost": 0.0887,
+       "mean_edge_claimed": 0.32,
+       "mean_cost": 0.336,
+       "yes": 26,
+       "no": 24,
+       "t_release": 0.5,
+       "release_cluster95": [
+        -0.0893,
+        0.1543
+       ]
+      }
+     },
+     "KXCPICORE": {
+      "1d": {
+       "trades": 38,
+       "releases": 38,
+       "mean_pnl": 0.0364,
+       "total_pnl": 1.382,
+       "hit_rate": 0.289,
+       "return_on_cost": 0.1437,
+       "mean_edge_claimed": 0.3104,
+       "mean_cost": 0.2418,
+       "yes": 23,
+       "no": 15,
+       "t_release": 0.53,
+       "release_cluster95": [
+        -0.0898,
+        0.1774
+       ]
+      },
+      "7d": {
+       "trades": 38,
+       "releases": 38,
+       "mean_pnl": 0.136,
+       "total_pnl": 5.169,
+       "hit_rate": 0.447,
+       "return_on_cost": 0.4369,
+       "mean_edge_claimed": 0.3173,
+       "mean_cost": 0.2987,
+       "yes": 24,
+       "no": 14,
+       "t_release": 1.98,
+       "release_cluster95": [
+        0.0059,
+        0.2677
+       ]
+      }
+     },
+     "KXCPICOREYOY": {
+      "1d": {
+       "trades": 29,
+       "releases": 29,
+       "mean_pnl": 0.0795,
+       "total_pnl": 2.306,
+       "hit_rate": 0.414,
+       "return_on_cost": 0.2378,
+       "mean_edge_claimed": 0.3008,
+       "mean_cost": 0.321,
+       "yes": 14,
+       "no": 15,
+       "t_release": 1.03,
+       "release_cluster95": [
+        -0.0545,
+        0.2305
+       ]
+      },
+      "7d": {
+       "trades": 28,
+       "releases": 28,
+       "mean_pnl": 0.1415,
+       "total_pnl": 3.962,
+       "hit_rate": 0.571,
+       "return_on_cost": 0.3291,
+       "mean_edge_claimed": 0.308,
+       "mean_cost": 0.4154,
+       "yes": 15,
+       "no": 13,
+       "t_release": 1.8,
+       "release_cluster95": [
+        -0.0091,
+        0.2827
+       ]
+      }
+     },
+     "KXCPIYOY": {
+      "1d": {
+       "trades": 35,
+       "releases": 35,
+       "mean_pnl": -0.0946,
+       "total_pnl": -3.309,
+       "hit_rate": 0.2,
+       "return_on_cost": -0.321,
+       "mean_edge_claimed": 0.3156,
+       "mean_cost": 0.2817,
+       "yes": 17,
+       "no": 18,
+       "t_release": -1.38,
+       "release_cluster95": [
+        -0.2175,
+        0.0488
+       ]
+      },
+      "7d": {
+       "trades": 32,
+       "releases": 32,
+       "mean_pnl": -0.1011,
+       "total_pnl": -3.234,
+       "hit_rate": 0.25,
+       "return_on_cost": -0.2879,
+       "mean_edge_claimed": 0.3029,
+       "mean_cost": 0.3366,
+       "yes": 15,
+       "no": 17,
+       "t_release": -1.39,
+       "release_cluster95": [
+        -0.2362,
+        0.0447
+       ]
+      }
+     },
+     "KXGDP": {
+      "1d": {
+       "trades": 17,
+       "releases": 17,
+       "mean_pnl": 0.1445,
+       "total_pnl": 2.457,
+       "hit_rate": 0.471,
+       "return_on_cost": 0.4432,
+       "mean_edge_claimed": 0.2878,
+       "mean_cost": 0.3135,
+       "yes": 7,
+       "no": 10,
+       "t_release": 1.15,
+       "release_cluster95": [
+        -0.0925,
+        0.3865
+       ]
+      },
+      "7d": {
+       "trades": 15,
+       "releases": 15,
+       "mean_pnl": -0.0088,
+       "total_pnl": -0.133,
+       "hit_rate": 0.333,
+       "return_on_cost": -0.0258,
+       "mean_edge_claimed": 0.284,
+       "mean_cost": 0.3293,
+       "yes": 10,
+       "no": 5,
+       "t_release": -0.07,
+       "release_cluster95": [
+        -0.2406,
+        0.2426
+       ]
+      }
+     },
+     "KXPAYROLLS": {
+      "1d": {
+       "trades": 34,
+       "releases": 34,
+       "mean_pnl": -0.0618,
+       "total_pnl": -2.102,
+       "hit_rate": 0.206,
+       "return_on_cost": -0.231,
+       "mean_edge_claimed": 0.2532,
+       "mean_cost": 0.2556,
+       "yes": 21,
+       "no": 13,
+       "t_release": -0.92,
+       "release_cluster95": [
+        -0.1809,
+        0.0721
+       ]
+      },
+      "7d": {
+       "trades": 32,
+       "releases": 32,
+       "mean_pnl": -0.1006,
+       "total_pnl": -3.221,
+       "hit_rate": 0.188,
+       "return_on_cost": -0.3493,
+       "mean_edge_claimed": 0.2441,
+       "mean_cost": 0.2756,
+       "yes": 20,
+       "no": 12,
+       "t_release": -1.48,
+       "release_cluster95": [
+        -0.2239,
+        0.038
+       ]
+      }
+     },
+     "KXU3": {
+      "1d": {
+       "trades": 50,
+       "releases": 50,
+       "mean_pnl": 0.0854,
+       "total_pnl": 4.27,
+       "hit_rate": 0.36,
+       "return_on_cost": 0.311,
+       "mean_edge_claimed": 0.2489,
+       "mean_cost": 0.2626,
+       "yes": 4,
+       "no": 46,
+       "t_release": 1.26,
+       "release_cluster95": [
+        -0.0448,
+        0.2206
+       ]
+      },
+      "7d": {
+       "trades": 50,
+       "releases": 50,
+       "mean_pnl": 0.1244,
+       "total_pnl": 6.219,
+       "hit_rate": 0.38,
+       "return_on_cost": 0.4865,
+       "mean_edge_claimed": 0.2555,
+       "mean_cost": 0.2446,
+       "yes": 3,
+       "no": 47,
+       "t_release": 1.88,
+       "release_cluster95": [
+        -0.0031,
+        0.2556
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "verdict_by_type": {
+  "CPI": {
+   "verdict": "inconclusive",
+   "reason": "7d: inconclusive, 62 releases, mean +6.7c/contract but t=1.21 < 2; 1d: inconclusive, 63 releases, mean +2.5c/contract but t=0.46 < 2; Kalshi mid beats the model on Brier at 2 of 2 horizons"
+  },
+  "GDP": {
+   "verdict": "inconclusive",
+   "reason": "7d: inconclusive, only 18 independent traded releases (< 30), mean -0.8c/contract; 1d: inconclusive, only 18 independent traded releases (< 30), mean +18.1c/contract; Kalshi mid beats the model on Brier at 1 of 2 horizons"
+  },
+  "Payrolls": {
+   "verdict": "no edge",
+   "reason": "7d: no edge, 41 releases, mean -5.7c/contract, t=-0.92; 1d: no edge, 40 releases, mean -6.1c/contract, t=-1.05; Kalshi mid beats the model on Brier at 2 of 2 horizons"
+  },
+  "Unemployment": {
+   "verdict": "inconclusive",
+   "reason": "7d: inconclusive, 54 releases, mean +10.3c/contract but t=1.56 < 2; 1d: inconclusive, 55 releases, mean +4.7c/contract but t=0.73 < 2; Kalshi mid beats the model on Brier at 2 of 2 horizons"
+  }
+ },
+ "fed_market_only": {
+  "1d": {
+   "markets": 37,
+   "events": 18,
+   "releases": 18,
+   "brier_model": 0.0159,
+   "brier_market_mid": 0.0159,
+   "brier_blend_50_50": 0.0159,
+   "model_minus_market": 0.0,
+   "t_release": null,
+   "logloss_model": 0.08,
+   "logloss_market_mid": 0.08,
+   "median_spread": 0.01
+  },
+  "7d": {
+   "markets": 55,
+   "events": 25,
+   "releases": 25,
+   "brier_model": 0.0459,
+   "brier_market_mid": 0.0459,
+   "brier_blend_50_50": 0.0459,
+   "model_minus_market": 0.0,
+   "t_release": null,
+   "logloss_model": 0.1827,
+   "logloss_market_mid": 0.1827,
+   "median_spread": 0.01
+  }
+ },
+ "live_snapshot_ai_vs_classical": [
+  {
+   "forecast_id": "cpi-sep-2026-above-0.5",
+   "market": "KXCPI-26SEP-T0.5",
+   "ai_p": 0.52,
+   "ai_band": [
+    0.38,
+    0.66
+   ],
+   "market_mid_at_forecast": 0.64,
+   "live_bid": 0.63,
+   "live_ask": 0.65,
+   "classical_p": 0.298,
+   "point": 0.5,
+   "days_to_release": 19,
+   "n_errors": 140,
+   "target": "2026-09"
+  },
+  {
+   "forecast_id": "gdp-q3-2026-above-3",
+   "market": "KXGDP-26OCT30-T3.0",
+   "ai_p": 0.66,
+   "ai_band": [
+    0.52,
+    0.78
+   ],
+   "market_mid_at_forecast": 0.655,
+   "live_bid": 0.66,
+   "live_ask": 0.7,
+   "point_source": "FRED GDPNOW (latest value)",
+   "classical_p": 0.931,
+   "point": 5.08,
+   "days_to_release": 35,
+   "n_errors": 43,
+   "target": "2026-09-30"
+  },
+  {
+   "forecast_id": "payrolls-sep-2026-above-100k",
+   "market": "KXPAYROLLS-26SEP-T100000",
+   "ai_p": 0.4,
+   "ai_band": [
+    0.28,
+    0.52
+   ],
+   "market_mid_at_forecast": 0.385,
+   "live_bid": 0.36,
+   "live_ask": 0.38,
+   "classical_p": 0.362,
+   "point": 71333.333,
+   "days_to_release": 7,
+   "n_errors": 184,
+   "target": "2026-09"
+  },
+  {
+   "forecast_id": "u3-sep-2026-above-4.0",
+   "market": "KXU3-26SEP-T4.0",
+   "ai_p": 0.72,
+   "ai_band": [
+    0.6,
+    0.82
+   ],
+   "market_mid_at_forecast": 0.7,
+   "live_bid": 0.68,
+   "live_ask": 0.72,
+   "classical_p": 0.528,
+   "point": 4.1,
+   "days_to_release": 7,
+   "n_errors": 184,
+   "target": "2026-09"
+  }
+ ],
+ "recommendation": {
+  "ai_forecaster": "Modify: keep it as a researcher, not a trader. The public nowcasts it reads lose to the Kalshi mid on Brier (7 of 8 type x horizon cells, pooled t 2.8-3.8), it has zero settled forecasts, and the literature finds LLMs at best tie liquid markets and lose after fees. Stop filling ai_forecast signals in the Kalshi book until its own scorecard is promising (>=50 settled releases, net > 0, t >= 2); keep the shadow signals. In the playbook, default to the market price and only depart from it for dated information published after the market last moved.",
+  "classical_scanner": "Add it as a shadow-only benchmark, not an automatic trader: every cell is inconclusive or negative. Inputs: Cleveland Fed CPI nowcast (m/m, y/y, core), GDPNow and FRED GDPNOW, ALFRED real-time UNRATE. Probability: nowcast + expanding-window empirical error distribution at the same days-to-release, kernel-smoothed, rounded to the publication step (this module). Entry: once per release at 7 days before, taker at the ask when edge after the per-order fee > 3c, at most one strike per release (largest edge), spread <= 4c. Exit: hold to settlement. Skip payrolls (the naive model loses). Score it next to ai_forecast so the AI must beat both the market and this baseline."
+ },
+ "literature": [
+  {
+   "cite": "Halawi, Zhang, Yueh-Han & Steinhardt (2024), Approaching Human-Level Forecasting with Language Models",
+   "finding": "Retrieval + fine-tuned LLM system: Brier 0.179 vs crowd 0.149 on 914 questions; only matches the crowd on selected subsets.",
+   "url": "https://arxiv.org/abs/2402.18563"
+  },
+  {
+   "cite": "Schoenegger et al. (2024), Wisdom of the Silicon Crowd, Science Advances",
+   "finding": "A 12-LLM ensemble matched a 925-person crowd on 31 questions but showed acquiescence bias; seeing the human median improved models 17-28%, yet a plain human/model average did better still.",
+   "url": "https://www.science.org/doi/10.1126/sciadv.adp1528"
+  },
+  {
+   "cite": "Karger et al., ForecastBench (ICLR 2025) and FRI updates (Jan/Jul 2026)",
+   "finding": "Superforecasters 0.096 vs best LLM 0.122 Brier in the paper; on market questions the LLM scored 0.078 with the market price shown and 0.136 without (it relays the market). FRI (Jul 2026) reports rough parity with superforecasters on general questions.",
+   "url": "https://arxiv.org/abs/2409.19839"
+  },
+  {
+   "cite": "Metaculus AI Benchmarking / FutureEval (2024-2026)",
+   "finding": "Pro forecasters beat the best bots every quarter through Q2 2025 (head-to-head -20, p<0.001); in Spring 2026 the gap (-1.25) was no longer significant.",
+   "url": "https://www.metaculus.com/notebooks/40456/q2-ai-benchmark-results/"
+  },
+  {
+   "cite": "Prophet Arena, LLM-as-a-Prophet (2025) and Prediction Arena (2026)",
+   "finding": "Against live Kalshi prices the best LLM tied the market on Brier (0.184 vs 0.187) and no model broke even in simulated betting (fees ignored); six LLMs trading Kalshi live lost 16-31% in 57 days.",
+   "url": "https://arxiv.org/abs/2510.17638"
+  },
+  {
+   "cite": "Diercks, Katz & Wright (2026), Fed FEDS 2026-010",
+   "finding": "Kalshi macro markets match the Bloomberg consensus on core CPI and unemployment and are significantly better on headline CPI; perfect record on FOMC decisions the day before.",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf"
+  },
+  {
+   "cite": "Zhao et al. (2026), LiveMacroEval",
+   "finding": "Live, leak-free: GPT-5 roughly tied the Bloomberg consensus overall but LLMs trailed on CPI (top economist nowcasts beat all LLMs); somewhat better on GDP.",
+   "url": "https://arxiv.org/abs/2608.30110"
+  },
+  {
+   "cite": "Paleka, Goel, Geiping & Tramer (2025), Pitfalls in Evaluating Language Model Forecasters",
+   "finding": "Backtests of LLM forecasters leak the future (date-filtered search, question selection, training cutoffs); only live, profit-based evaluation is trustworthy.",
+   "url": "https://arxiv.org/abs/2506.00723"
+  }
+ ]
+}

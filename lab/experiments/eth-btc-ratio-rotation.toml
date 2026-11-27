@@ -1,0 +1,35 @@
+# Research queue row 53 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code,
+# trial row or result for this file exists.
+#
+# Why: 'altseason' charts of the ETH/BTC ratio are a staple of crypto X; the claim is that the ratio trends, so holding
+# whichever of the two largest coins is gaining on the other beats holding either. It is a relative rule: crypto-trend
+# decides whether to hold crypto; this decides which coin. No peer-reviewed test of this rule exists; Liu, Tsyvinski
+# & Wu 2022 find cross-sectional momentum across many coins, which this narrows to two.
+#
+# Data: BTC/USD and ETH/USD are Binance BTCUSDT and ETHUSDT daily (data-api.binance.vision), both from 2017-08-17; no
+# proxy is spliced. Windows (ADR 0019 OD2, decided here before any data is read): dev from 2017-10-06, the first day
+# with a 50-day average, to 2026-10-23; both coins' paths were seen by the crypto trend rules, so the holdout is the
+# same pinned forward window as rows 46-51.
+#
+# One trial (window 50 days, frozen). Deflated with the crypto timing rules through trial_family (conservative: it is
+# a different question, but the same researcher read the same coins).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows ETH outran BTC in 2017-early 2018 and 2020-2021 and
+# lagged it in 2018-2019 and 2022-2025. That is why the rule is frozen to one window and the only test is the forward
+# holdout.
+hypothesis = "The ETH/BTC price ratio trends ('altseason' charts on X): holding ETH while ETH/BTC is above its 50-day average, else BTC, always fully in one coin, beats a fixed 50/50 BTC/ETH hold and buy-and-hold BTC on stressed Sharpe."
+strategy = "eth_btc_rotation"
+universe = ["BTC/USD", "ETH/USD"]
+benchmark = "BTC/USD"
+dev = ["2017-10-06", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days. The one look is on or after 2027-11-01,
+# after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+trial_family = ["crypto-trend", "crypto-risk-regime", "bitcoin-hash-ribbons", "bitcoin-mvrv-valuation", "stablecoin-supply-bitcoin", "bitcoin-network-growth", "us-m2-bitcoin", "coinbase-premium-bitcoin"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Rule: ratio on day d = ETH/USD close / BTC/USD close (a day missing either has none). ETH at weight 1.0 while the ratio is strictly above the mean of the last `window` ratios including today (all must exist), else BTC at weight 1.0; before the first full window: BTC. A coin without a price that day gets 0 (cash). Checked every day; executed at the next open (the engine's convention). A switch sells one coin and buys the other (two one-way trades). Long-only, no leverage. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the trial beats, on the dev window and after stressed costs, buy-and-hold BTC (the results json's dev_benchmark) on Sharpe AND a fixed 50/50 BTC/ETH hold rebalanced every 30 days on Sharpe (computed by the research-review from the same closes and costs); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold BTC's over the same days; (2) above the 50/50 hold's. A registry PASS that misses either is recorded in QUEUE.md as FAIL-BTC or FAIL-5050 and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: ETH's larger drawdowns may cancel the gain from the trend; expected FAIL at the Sharpe bar. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 50

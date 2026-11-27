@@ -1,0 +1,2021 @@
+{
+ "experiment": "consensus-etf-vote",
+ "generated_at": "2026-10-08T06:49:05+00:00",
+ "dev": [
+  "2008-06-01",
+  "2017-12-31"
+ ],
+ "issue": 613,
+ "frozen_inputs": {
+  "manifest": "consensus-etf-vote.dev-manifest.json",
+  "identity_sha256": "299227f0d94c3571d4ac69d8ad048de2f6545e3ccfc24094352016020668c0cd",
+  "panel_sha256": "d024df250b7f40b71190883e1028919676b3f869ef2fb9b1e99ceada2867e2c9",
+  "code": {
+   "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lab/studies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lab/studies/consensus.py": "687e65eac88aa6bf325b1c789b880f7b0bd45a1235108d79a2a0ce087fa87e49",
+   "lab/studies/family.py": "a7a735475264a8bc976b70ffdf26af028afbd28a47c8b2a89dc19401b0f4ab58",
+   "lab/studies/cpcv_gate.py": "93bd2096b67e05e444ef9eeb1f27f9345e96e9fdad161f31f8abef84d171f459",
+   "lab/registry.py": "8a136e48ca0274c7ba59b332ced3d9c6f4dcebfeca96c0eea4038015b46e50a7",
+   "lab/strategies.py": "46e3112501e207524eb98f287259b29093189ee71bb3ab05d79bb391b0ec25ce",
+   "lab/strategies_consensus.py": "c150b5180d716bc30a8ac6bd3859c0e3a206a1238fdf97fc5299499b00a03717",
+   "lab/backtest.py": "0bef1e29f8d6f7b2b7d38a3e3ce77ec77e9fda61fcfb6dca280954e30727ee1d",
+   "lab/exits.py": "aeaf60cb2d51ecc7925557beb926f83849a4f933d6de2e4587614f34be3b97c4",
+   "lab/metrics.py": "6507bc76697f6e10b02a889223d5f2e14ebe0fddae4e7790cb8c9992059e0e5d",
+   "lab/baselines.py": "6446f33fc26d814345f6420f0a396a3d971a3278c2491910441497a295bbb518",
+   "lab/data.py": "3cae8ec253d326246e4b64d417699bd3a10990a2ccdb9ad7dc79a154a9bcfef6",
+   "lab/data_receipts.py": "f34148946495f067fd22eb7d3d3817589b1357a3c906feef905d592ffea622a5",
+   "lab/strategies_breakout.py": "65bb3c3737e95e3d36c74f8c54504e3d8b5cca98631bfe8c9f0e3a6cf3127646",
+   "lab/strategies_crypto.py": "a8491f206b00d7594fbd998327e0beda4bed974b57737605e05536d324723df7",
+   "lab/strategies_divergence.py": "4e629653efa4d0f09b216ec99901f82a30d4bb157efa3940335c219449a8d4fa",
+   "lab/strategies_factor.py": "7c956d11626c6bb751f9c18d8915b5e70b44a9c0134c686034a36c33dff0e7d8",
+   "lab/strategies_funding.py": "c36b6f67a111a803940e95ee8edb0c07813bc45678293e9f801c3ba984bab779",
+   "lab/strategies_lowvol.py": "4f98602643f128343354e464da9d816869904872d8e2e1b9b15841b773238e70",
+   "lab/strategies_ls.py": "628ca666c632f1d87900d659a659ed5b7a6faa8ce4a5d0d10572d7d224c0eaf9",
+   "lab/strategies_news.py": "479a9e59657bdb7e46174a8bcd2ae62576c8645a30b21679bb606e545a1d51fb",
+   "lab/strategies_optidx.py": "c6238d4f5ec2fc8fa3adf8f99914371c9a4086362ba359716d83aa224a5d04e1",
+   "lab/strategies_optsent.py": "fca2ce553252bfae065d75e49f6c8fcc1f8c30fc485160d66816429bc6373de0",
+   "lab/strategies_pairs.py": "bbf6e2cdfb17a7ab1cebd79b1e28c62e1f60801a14be7e4de3631e9f6aa5e6d1",
+   "lab/strategies_vrp.py": "072884c661c66b45a1f1b8746aad2acff8341f2d81337b10b1cd4a7ca59c3b1d",
+   "lab/data_putcall.py": "18fb1f43f0ae0f745bdfa59477003cc68b4c89504d9b3c5a7f00a94675d6c815",
+   "lab/nyse_calendar.py": "6249875f9c09475fe2a0889affab623b357a06f1f25bb12b71ab0f0312e94b8a",
+   "lab/safety.py": "04b2c29c0379d66cf5fed9063cd496f3a27ba492e6151326344d0d37bce42dd8",
+   "lab/experiments/consensus-etf-vote.toml": "d6e6782e3bd1b3e4960b0f5178fd284f33a2e3cf33d0ed0a5da30ed2b7829fe2",
+   "lab/experiments/consensus-etf-vote-ls.toml": "15130e2be55a0ca0a4fc22524f97fa772ece3d4c58bb2e1d8d931b354becee28"
+  },
+  "runtime": {
+   "python": "CPython 3.12.14",
+   "platform": "macOS-27.0-arm64-arm-64bit",
+   "modules": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "dateutil": "2.9.0.post0",
+    "six": "1.17.0",
+    "pyarrow": "25.0.1",
+    "bottleneck": null,
+    "numexpr": null
+   },
+   "numpy_build": {
+    "blas": "accelerate",
+    "blas_version": "unknown",
+    "lapack": "accelerate",
+    "lapack_version": "unknown",
+    "simd": {
+     "baseline": [
+      "NEON",
+      "NEON_FP16",
+      "NEON_VFPV4",
+      "ASIMD"
+     ],
+     "found": [
+      "ASIMDHP",
+      "ASIMDDP"
+     ],
+     "not found": [
+      "ASIMDFHM"
+     ]
+    }
+   },
+   "pandas_options": {
+    "compute.use_bottleneck": true,
+    "compute.use_numexpr": true
+   }
+  },
+  "reference_rows_verified": 5,
+  "develop_rows_verified": 3
+ },
+ "report_identity": {
+  "sha256": "c3af74a1294913a81fb3a1ff7277e7eb103dbd2ab5b2ce467887de02e7909427",
+  "manifest_identity_sha256": "299227f0d94c3571d4ac69d8ad048de2f6545e3ccfc24094352016020668c0cd",
+  "panel_sha256": "d024df250b7f40b71190883e1028919676b3f869ef2fb9b1e99ceada2867e2c9",
+  "code": {
+   "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lab/studies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lab/studies/consensus.py": "687e65eac88aa6bf325b1c789b880f7b0bd45a1235108d79a2a0ce087fa87e49",
+   "lab/studies/family.py": "a7a735475264a8bc976b70ffdf26af028afbd28a47c8b2a89dc19401b0f4ab58",
+   "lab/studies/cpcv_gate.py": "93bd2096b67e05e444ef9eeb1f27f9345e96e9fdad161f31f8abef84d171f459",
+   "lab/registry.py": "8a136e48ca0274c7ba59b332ced3d9c6f4dcebfeca96c0eea4038015b46e50a7",
+   "lab/strategies.py": "46e3112501e207524eb98f287259b29093189ee71bb3ab05d79bb391b0ec25ce",
+   "lab/strategies_consensus.py": "c150b5180d716bc30a8ac6bd3859c0e3a206a1238fdf97fc5299499b00a03717",
+   "lab/backtest.py": "0bef1e29f8d6f7b2b7d38a3e3ce77ec77e9fda61fcfb6dca280954e30727ee1d",
+   "lab/exits.py": "aeaf60cb2d51ecc7925557beb926f83849a4f933d6de2e4587614f34be3b97c4",
+   "lab/metrics.py": "6507bc76697f6e10b02a889223d5f2e14ebe0fddae4e7790cb8c9992059e0e5d",
+   "lab/baselines.py": "6446f33fc26d814345f6420f0a396a3d971a3278c2491910441497a295bbb518",
+   "lab/data.py": "3cae8ec253d326246e4b64d417699bd3a10990a2ccdb9ad7dc79a154a9bcfef6",
+   "lab/data_receipts.py": "f34148946495f067fd22eb7d3d3817589b1357a3c906feef905d592ffea622a5",
+   "lab/strategies_breakout.py": "65bb3c3737e95e3d36c74f8c54504e3d8b5cca98631bfe8c9f0e3a6cf3127646",
+   "lab/strategies_crypto.py": "a8491f206b00d7594fbd998327e0beda4bed974b57737605e05536d324723df7",
+   "lab/strategies_divergence.py": "4e629653efa4d0f09b216ec99901f82a30d4bb157efa3940335c219449a8d4fa",
+   "lab/strategies_factor.py": "7c956d11626c6bb751f9c18d8915b5e70b44a9c0134c686034a36c33dff0e7d8",
+   "lab/strategies_funding.py": "c36b6f67a111a803940e95ee8edb0c07813bc45678293e9f801c3ba984bab779",
+   "lab/strategies_lowvol.py": "4f98602643f128343354e464da9d816869904872d8e2e1b9b15841b773238e70",
+   "lab/strategies_ls.py": "628ca666c632f1d87900d659a659ed5b7a6faa8ce4a5d0d10572d7d224c0eaf9",
+   "lab/strategies_news.py": "479a9e59657bdb7e46174a8bcd2ae62576c8645a30b21679bb606e545a1d51fb",
+   "lab/strategies_optidx.py": "c6238d4f5ec2fc8fa3adf8f99914371c9a4086362ba359716d83aa224a5d04e1",
+   "lab/strategies_optsent.py": "fca2ce553252bfae065d75e49f6c8fcc1f8c30fc485160d66816429bc6373de0",
+   "lab/strategies_pairs.py": "bbf6e2cdfb17a7ab1cebd79b1e28c62e1f60801a14be7e4de3631e9f6aa5e6d1",
+   "lab/strategies_vrp.py": "072884c661c66b45a1f1b8746aad2acff8341f2d81337b10b1cd4a7ca59c3b1d",
+   "lab/data_putcall.py": "18fb1f43f0ae0f745bdfa59477003cc68b4c89504d9b3c5a7f00a94675d6c815",
+   "lab/nyse_calendar.py": "6249875f9c09475fe2a0889affab623b357a06f1f25bb12b71ab0f0312e94b8a",
+   "lab/safety.py": "04b2c29c0379d66cf5fed9063cd496f3a27ba492e6151326344d0d37bce42dd8",
+   "lab/experiments/consensus-etf-vote.toml": "d6e6782e3bd1b3e4960b0f5178fd284f33a2e3cf33d0ed0a5da30ed2b7829fe2",
+   "lab/experiments/consensus-etf-vote-ls.toml": "15130e2be55a0ca0a4fc22524f97fa772ece3d4c58bb2e1d8d931b354becee28"
+  },
+  "runtime": {
+   "python": "CPython 3.12.14",
+   "platform": "macOS-27.0-arm64-arm-64bit",
+   "modules": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "dateutil": "2.9.0.post0",
+    "six": "1.17.0",
+    "pyarrow": "25.0.1",
+    "bottleneck": null,
+    "numexpr": null
+   },
+   "numpy_build": {
+    "blas": "accelerate",
+    "blas_version": "unknown",
+    "lapack": "accelerate",
+    "lapack_version": "unknown",
+    "simd": {
+     "baseline": [
+      "NEON",
+      "NEON_FP16",
+      "NEON_VFPV4",
+      "ASIMD"
+     ],
+     "found": [
+      "ASIMDHP",
+      "ASIMDDP"
+     ],
+     "not found": [
+      "ASIMDFHM"
+     ]
+    }
+   },
+   "pandas_options": {
+    "compute.use_bottleneck": true,
+    "compute.use_numexpr": true
+   }
+  },
+  "reference_rows_sha256": "006a1097e46f302289b486513c1f652cf64d0d7062aeeee7045bc4c0efe4ac20",
+  "develop_rows_sha256": "778b703f6037a9ad069d41918930ef2fe5ee112565980ee315e89c0b449a2e35",
+  "returns_sha256": {
+   "3of4": "78843885523321b6cc707acab61d1a44f00605db68f59fa2ed94e7ad9c6f979f",
+   "3of4-scaled": "bdf6659960778921fa78a24b9f8bf5c898156984710afb8e554951c86dd7c18a",
+   "4of4": "c184f442acfecc8049e3e3adcce3c417fc58f2931196204b552474863db8f80b",
+   "ref:V1": "1fadc088669e35ded15b7a54dd04c4833169954aa9dd95c8a871ebe810fa0936",
+   "ref:V2": "f030e066ff4772455afeaf3f4e32609e3f4b3b462585713efb2c86eafb2db371",
+   "ref:V3": "a6c3f4718855ce75c55d1d3352c82078ff2342c1fc4aab3d4bb7cfa5518252f3",
+   "ref:V4": "b3f320e8c4c3a13a6dc03c1afb348f3a06bba909395d607d067b824f9f0cb80a",
+   "ref:mean": "e06aa5cec2ea0151c10914119743b558b62dc72eaa5c8c0d37288d2a4f823dd2",
+   "cmp:mean vote": "e06aa5cec2ea0151c10914119743b558b62dc72eaa5c8c0d37288d2a4f823dd2"
+  },
+  "family_ledger": {
+   "experiments": [
+    "etf-sma-trend",
+    "etf-sma-trend-atr-stop",
+    "etf-sma-trend-ls",
+    "etf-sma-trend-volmanaged",
+    "etf-tsmom",
+    "etf-tsmom-ls",
+    "multi-asset-trend-ls",
+    "dual-momentum",
+    "sector-momentum",
+    "vix-term-regime-ls",
+    "sma-trend-broad-replication",
+    "momentum-turning-points",
+    "commodity-trend-carry-ls",
+    "country-momentum-ls",
+    "sector-rs-ls",
+    "consensus-etf-vote",
+    "consensus-etf-vote-ls"
+   ],
+   "distinct_rows": 235,
+   "n": 235,
+   "sha256": "0c246b5b436f81d7b59794f3fd716b63066e8d00efe081a8e49c7b400ce31596",
+   "rows": [
+    [
+     22,
+     "etf-sma-trend",
+     0.024913,
+     "d99f8d5c9ea7608ce0d1903c28327da6354353fd4fe57381e14cb0c5a0cf8cda"
+    ],
+    [
+     23,
+     "etf-sma-trend",
+     0.034663,
+     "07b34abe5366f60014495c93590d2e0bfa633652c26341a89f5b230a979248ba"
+    ],
+    [
+     24,
+     "etf-sma-trend",
+     0.036782,
+     "5d55e5c0273dc213270301618f3fd486b83989a6bce669c8738dee6d05c9d4f9"
+    ],
+    [
+     25,
+     "etf-sma-trend",
+     0.036515,
+     "8414768152516612337933111182e951a26146ab290eafc5c230d52b595298e3"
+    ],
+    [
+     26,
+     "etf-sma-trend",
+     0.042632,
+     "5b478902f033ea284c594d00f84d47139bca05fed3442d5f173f5c6868d33eee"
+    ],
+    [
+     27,
+     "etf-sma-trend",
+     0.039434,
+     "930d25fc6ee34eb05ac76af6f02a3ab556543b0e1ff1147dc5097c7f7a0acfb9"
+    ],
+    [
+     28,
+     "etf-sma-trend",
+     0.045031,
+     "6ee680cb0a2f015ef1339adc710317086f208bb320659844ff8aff4cf30ee2fb"
+    ],
+    [
+     29,
+     "etf-sma-trend",
+     0.043,
+     "5311309251f0986774a4a50a7f4f49bf7c6baf77f5b197531af944a3c6d183f7"
+    ],
+    [
+     30,
+     "etf-sma-trend",
+     0.042226,
+     "fb5acdce968883924ce3d91723097679c42d0f8148f1f9a0e450037bf03ccdd6"
+    ],
+    [
+     31,
+     "etf-sma-trend",
+     0.027539,
+     "c13d19d6a1d0b4c64a1d0f1116e9ad14b067637535166faa10e5f02d79760ee0"
+    ],
+    [
+     32,
+     "etf-sma-trend",
+     0.036027,
+     "9863e8331c96c21e0a79884bd80951c6ed059f17a5a958d8e28f3c641107787e"
+    ],
+    [
+     33,
+     "etf-sma-trend",
+     0.040887,
+     "204c22e30f8a4851da0142037a9f0d0b30b22d186982985cfbb7d2b4ec9c686b"
+    ],
+    [
+     34,
+     "etf-sma-trend",
+     0.033478,
+     "0d803d769773adcb12c813dc7d0b823aa0db0615b0eaed11b2e795ec80235222"
+    ],
+    [
+     35,
+     "etf-sma-trend",
+     0.044488,
+     "8860188a44debef9b31671a52bbbc876b59f8bd72ac5a2ed6d20102b816655dd"
+    ],
+    [
+     36,
+     "etf-sma-trend",
+     0.041088,
+     "392d33b9956433add3e639af5673ff1ff3cb2da6e6b4b9133d6a2567f57f7cbb"
+    ],
+    [
+     37,
+     "etf-sma-trend",
+     0.034886,
+     "c54f531038629d7876ffda4983e99bc36239045d27f99557d4cda386f9fbb634"
+    ],
+    [
+     38,
+     "etf-sma-trend",
+     0.045264,
+     "29911d171c41bba6b0a3bbef7527efe685adf1861eaa93cfe502884fe8229d18"
+    ],
+    [
+     39,
+     "etf-sma-trend",
+     0.041869,
+     "f219474ba63533762913fc593639d68cee7ac3237bb0b3b161aa5d88d6a66c4c"
+    ],
+    [
+     612,
+     "etf-sma-trend",
+     0.024913,
+     "b5715a6b88b3acb6f4dd1264ab8ff162b1a7e9fdacc56b3a033357924d895c7f"
+    ],
+    [
+     613,
+     "etf-sma-trend",
+     0.034663,
+     "c937230c624dac06881fbc8f8424735210c91f0b39e1617d38c7c43d7468e92b"
+    ],
+    [
+     614,
+     "etf-sma-trend",
+     0.036782,
+     "70011b63c45280e21a592a1e736e740e564e89a347c16021b9d2166df9d1f4c3"
+    ],
+    [
+     615,
+     "etf-sma-trend",
+     0.036515,
+     "c82eed55fdc7d3da31f836e8d137d394ef821edac9810c4c3b51f735da6e2704"
+    ],
+    [
+     616,
+     "etf-sma-trend",
+     0.042632,
+     "e241da65440b5b9ce96d5a2051377ac4248b87ddcccbf6728e2f3f7983844d87"
+    ],
+    [
+     617,
+     "etf-sma-trend",
+     0.039434,
+     "f662912299f0a644ed74959653c96ac18c6203d931beed8af08c7c1583c536ed"
+    ],
+    [
+     618,
+     "etf-sma-trend",
+     0.045031,
+     "a0085f8f5bcec3202514546bcc5285ca30861fb20222b32b68147ca41804ca07"
+    ],
+    [
+     619,
+     "etf-sma-trend",
+     0.043,
+     "49b8ad6ccda90c59a35472eda6bdd82123bc30e0b921a09974a031fa2ca803b0"
+    ],
+    [
+     620,
+     "etf-sma-trend",
+     0.042226,
+     "7f6158ade2c25028a3e4978d4f3986e36006111c133d05507ac02b6a42585799"
+    ],
+    [
+     621,
+     "etf-sma-trend",
+     0.027539,
+     "7d9c5bcafdb6694d24eef76e3c08d4ad708a3c6b2c1e5282d295eb38793cca92"
+    ],
+    [
+     622,
+     "etf-sma-trend",
+     0.036027,
+     "af9666a7e457ed240a29795242455a3c2ac6962282343cd50e024479037dfd65"
+    ],
+    [
+     623,
+     "etf-sma-trend",
+     0.040887,
+     "e1efbc21669ab8391693167c04f2c4dc3f2d33a05eaf144cf1c3eeb81dfb37ab"
+    ],
+    [
+     624,
+     "etf-sma-trend",
+     0.033478,
+     "d055c7cb30ff637a2fa3474457407199e1809f1b2fdf5715a10cf0ffa6badd6e"
+    ],
+    [
+     625,
+     "etf-sma-trend",
+     0.044488,
+     "ef3f3f2852bf9b07b69b06009f570e761b450f8fc76c848acc85d6107d2fec41"
+    ],
+    [
+     626,
+     "etf-sma-trend",
+     0.041088,
+     "b8e1a5129c7b010a187df9687d5805622a9ebd2d86bcaff4c7fea707f65e6018"
+    ],
+    [
+     627,
+     "etf-sma-trend",
+     0.034886,
+     "e2416de1488f9ec9e0bb7f68d0200a9934363545ef5aab30989aa3e338ccdf64"
+    ],
+    [
+     628,
+     "etf-sma-trend",
+     0.045264,
+     "d675f34011d41adae58c0763b565b1b73d5d5d0d5c8b255ef08fb7e77440d3f7"
+    ],
+    [
+     629,
+     "etf-sma-trend",
+     0.041869,
+     "254e6bec0884bd66d85e6ae302c2ccacc8cd8e467f1b10c63e4799c600d63a0c"
+    ],
+    [
+     172,
+     "etf-sma-trend-atr-stop",
+     0.043001,
+     "9d4ed97b3d54e4feaa263be70abab8de1c9dc4e2dd5ba1eadc156d6fe90cf4f3"
+    ],
+    [
+     173,
+     "etf-sma-trend-atr-stop",
+     0.027706,
+     "004404cf7d540f262d8888014ad8022d765e60bd121490ecae16d825e333114e"
+    ],
+    [
+     174,
+     "etf-sma-trend-atr-stop",
+     -0.006576,
+     "98cfcf1fe0cfc0d1b14974eea9126670eda1bbf0bdc2d6cb25ce30f746bb979b"
+    ],
+    [
+     175,
+     "etf-sma-trend-atr-stop",
+     -0.010932,
+     "3d94d8a7db9e71032c7708a989b667f77d6796667e45239ec31f727ce7982c9b"
+    ],
+    [
+     176,
+     "etf-sma-trend-atr-stop",
+     0.012503,
+     "eaa8a4419364c3e962c736577691dc5ea4e65823835437a5a1dde0a2d1483b17"
+    ],
+    [
+     177,
+     "etf-sma-trend-atr-stop",
+     -0.00088,
+     "bdd8dc6a69d32df9d078c5103e192c77ea629a46a25a491cc08f905f7aa1cdf9"
+    ],
+    [
+     178,
+     "etf-sma-trend-atr-stop",
+     -0.000771,
+     "c09f0a0b9f09ff706c7760f610934c654d4c37081aa6eddd7809ec575a6c4189"
+    ],
+    [
+     179,
+     "etf-sma-trend-atr-stop",
+     -0.007246,
+     "8607404514dd212a613db82b4c36b0c78344285e066b0023c4a1e7925bf3e86a"
+    ],
+    [
+     180,
+     "etf-sma-trend-atr-stop",
+     0.022186,
+     "84f366bb00c551a40a65f3d7beaccf2cac55ae202e54864fc907bede0352662c"
+    ],
+    [
+     181,
+     "etf-sma-trend-atr-stop",
+     0.002483,
+     "cfbc5c74a455e0aa34ab9da4e31ebdccb260cfc459a88d6735d2481eb2a6cab3"
+    ],
+    [
+     182,
+     "etf-sma-trend-atr-stop",
+     -0.001823,
+     "db489a733cad5a00d4f49816e496a1940539ccc49a12f6615f264ad2bac81395"
+    ],
+    [
+     183,
+     "etf-sma-trend-atr-stop",
+     -0.006582,
+     "e2501d978f95cb4eead4e3f9c44b40f34c631fb02e0871dcdc32518e3aad5738"
+    ],
+    [
+     184,
+     "etf-sma-trend-atr-stop",
+     0.049444,
+     "d01e8d7cf19123fe98fee6bb913a7bc04e2f450070b1ec3c1f4bd6add2168ec2"
+    ],
+    [
+     185,
+     "etf-sma-trend-atr-stop",
+     0.046124,
+     "18adecaf4fe8fbcc247ac67cccc8777330c9f187ee17561c4f272a08e26f6c8b"
+    ],
+    [
+     186,
+     "etf-sma-trend-atr-stop",
+     -0.007089,
+     "ead0bef8a2b4a8531325e4d1e5644b44ffac4305ca1dd55dbff4c10b36214ff5"
+    ],
+    [
+     187,
+     "etf-sma-trend-atr-stop",
+     -0.004607,
+     "b4cc3f0879d79fcb3c3ee8987cbc5ef3adabbf0c82143f71776826a44389b3b1"
+    ],
+    [
+     188,
+     "etf-sma-trend-atr-stop",
+     0.017569,
+     "8f5d2013394d27c956c5253a2a60ae1588358fe50156b06b659723fa9ba2eb48"
+    ],
+    [
+     189,
+     "etf-sma-trend-atr-stop",
+     0.016206,
+     "1d03e2658c8dbc329d1d0a7547cd4c96e4abb7f1b4048f33b1d68cd5e5b9cfbe"
+    ],
+    [
+     190,
+     "etf-sma-trend-atr-stop",
+     -0.003086,
+     "b1e001dc14cd3036ec110652fd98c71a47a207b4348d2ffff1697201b5db40a3"
+    ],
+    [
+     191,
+     "etf-sma-trend-atr-stop",
+     0.001503,
+     "71c760ddf66b982ce6866b33fefc7fb471296f37859bff69184b490ab284e646"
+    ],
+    [
+     192,
+     "etf-sma-trend-atr-stop",
+     0.026884,
+     "fe829ab272c5c788d2a4bac4cbbcd3ff48eed6c1433b9de1432a7c78a219b6de"
+    ],
+    [
+     193,
+     "etf-sma-trend-atr-stop",
+     0.025514,
+     "1718e799e2f3dc461813e8161a0144eab6147d4056a8466ccf67d4998f086e51"
+    ],
+    [
+     194,
+     "etf-sma-trend-atr-stop",
+     -0.005817,
+     "3d15ac032988d68e338fdb004ec1f333d608079d6a23595eff95157e57e19bfa"
+    ],
+    [
+     195,
+     "etf-sma-trend-atr-stop",
+     6.9e-05,
+     "264e68bdbfcf3f27f5455b54518604711ba6be97afd78130e60ce66607b35efa"
+    ],
+    [
+     196,
+     "etf-sma-trend-atr-stop",
+     0.046507,
+     "727c44f9176e4ce8626e968e9223cf3c0d0550526603db328a426c27d613d37c"
+    ],
+    [
+     197,
+     "etf-sma-trend-atr-stop",
+     0.049149,
+     "22c1e57fa93e204b30c56b33e68db6a54760ee56929445a9fadc1672b0f4c440"
+    ],
+    [
+     198,
+     "etf-sma-trend-atr-stop",
+     0.011455,
+     "9497100cb7121c9dd7ef480627abcaebdaeaccd5c741e0b9abb2c405a1981302"
+    ],
+    [
+     199,
+     "etf-sma-trend-atr-stop",
+     -0.008633,
+     "50356569f2fc83615ac8b1cb46e4220f8e9fdfbb622aa59c63eeeaca02d80d3b"
+    ],
+    [
+     200,
+     "etf-sma-trend-atr-stop",
+     0.009774,
+     "837d1f01cf75713aa1f49fb4cbf8494c96e9c9fe2888005168119fcba71b7d6a"
+    ],
+    [
+     201,
+     "etf-sma-trend-atr-stop",
+     0.013759,
+     "08dd3d35c77058fb8aa31e2713d00e3748fc45fa3e010b2a795f5dc78def53a9"
+    ],
+    [
+     202,
+     "etf-sma-trend-atr-stop",
+     -0.003365,
+     "1dc8bee133506f9ae8723f1714bbbb8cb292c25ab10bf497c8cd801c327bdfe1"
+    ],
+    [
+     203,
+     "etf-sma-trend-atr-stop",
+     -0.001335,
+     "300d6414891caf04a634283e2b80d65c1d510799a4a5fd84437993000b6c5552"
+    ],
+    [
+     204,
+     "etf-sma-trend-atr-stop",
+     0.020688,
+     "ea2e05cec3c2be338a477bff2606be0adfa4bd7b692e2db728c2894d848198bf"
+    ],
+    [
+     205,
+     "etf-sma-trend-atr-stop",
+     0.023057,
+     "be5faa375dc68f34674551dfb495de2e46a3b4ae4a09a46c81b7fdd9adb6c48f"
+    ],
+    [
+     206,
+     "etf-sma-trend-atr-stop",
+     -0.002316,
+     "a3b19b026d2a3ce0061fc9395745907a1095f13a6e6507b03cb12a7436f6d36b"
+    ],
+    [
+     207,
+     "etf-sma-trend-atr-stop",
+     -0.005874,
+     "262cbced0aa223e0d6ff6bd79e562e9ebfb6520c5af77a1e61dde3583a9ffdda"
+    ],
+    [
+     208,
+     "etf-sma-trend-atr-stop",
+     0.043982,
+     "a0315c7ccf5ea9993740520efe5cb773080abd9e67c60f616911562d765de320"
+    ],
+    [
+     209,
+     "etf-sma-trend-atr-stop",
+     0.041785,
+     "2eb8730e5cf0d7b84c5fd28845dfef47dc2ac8e6ec1402ce464bee59f0151377"
+    ],
+    [
+     210,
+     "etf-sma-trend-atr-stop",
+     0.022942,
+     "1f26b3bb458269236d569aea0ea4f5ada2cb26408794a1253174ef11c1ae7f43"
+    ],
+    [
+     211,
+     "etf-sma-trend-atr-stop",
+     0.026049,
+     "1563e74b37fd4fffa85d7900677298b8a256a446095ba2e1b42c48678c7e3324"
+    ],
+    [
+     212,
+     "etf-sma-trend-atr-stop",
+     0.027164,
+     "2e3166f28ab4e80789d173496cd049e7019df46cba10d59ec305bb0ee4c01690"
+    ],
+    [
+     213,
+     "etf-sma-trend-atr-stop",
+     0.034134,
+     "571a8e9f21b88eeb94de4b9d33bf1eaacdce3968823d5ff90d03cfb16269cd98"
+    ],
+    [
+     214,
+     "etf-sma-trend-atr-stop",
+     0.025951,
+     "022d60a89c79ebb341fbedbae2168739f15d18101f66a769819f6593b98d4d50"
+    ],
+    [
+     215,
+     "etf-sma-trend-atr-stop",
+     0.029803,
+     "a0a81d81eb5a382769ed3cdb39dd8dd2f9bdd1ae21b237191d06ad2b68df872c"
+    ],
+    [
+     216,
+     "etf-sma-trend-atr-stop",
+     0.04097,
+     "95b355f2faaa6ff94f677c84a2675ff68cc369f55108c609caa040a5b231cb0c"
+    ],
+    [
+     217,
+     "etf-sma-trend-atr-stop",
+     0.034083,
+     "19cf962f209ef0dda0f1fe21610aebcc269883f23b3c4df037eb279c6ace0470"
+    ],
+    [
+     218,
+     "etf-sma-trend-atr-stop",
+     0.022341,
+     "4454d235ed213870e250cfaaad7db3cfd50f099610e0938cc0c00d8edbd6ce96"
+    ],
+    [
+     219,
+     "etf-sma-trend-atr-stop",
+     0.03041,
+     "45d4137f940fdabf84ae51f3ccc775603abb752693ab919f477bea90038c6257"
+    ],
+    [
+     220,
+     "etf-sma-trend-atr-stop",
+     0.045642,
+     "f10bf5e054a32f4c12dbc7dd454ed2748df96d3a20f6b39effd228e11f4ac4db"
+    ],
+    [
+     221,
+     "etf-sma-trend-atr-stop",
+     0.047197,
+     "1bc5b0607fdb884c09f513a5abeca5024346a3383ba67da9c9bfff7617cd43de"
+    ],
+    [
+     222,
+     "etf-sma-trend-atr-stop",
+     0.036012,
+     "817665b492156a93698fbd9d7d133818d0036d79ea9776e7e25a220069e467a7"
+    ],
+    [
+     223,
+     "etf-sma-trend-atr-stop",
+     0.024499,
+     "6d88542895800035d2be47eda06491f877cb58610feb8c967b679e8071844306"
+    ],
+    [
+     224,
+     "etf-sma-trend-atr-stop",
+     0.033878,
+     "b25927db0b3e154f465f72d5ce1b92375930627d9ce872175f83f8f11236eb29"
+    ],
+    [
+     225,
+     "etf-sma-trend-atr-stop",
+     0.031324,
+     "95b858c1d71c279f80655d390223a6a142e4e2000e50da50b0313f01603560d8"
+    ],
+    [
+     226,
+     "etf-sma-trend-atr-stop",
+     0.03888,
+     "a90303fc3e089793d4f7168ee595be30912bd9d0b3b4848e9d59a30c3270c6b8"
+    ],
+    [
+     227,
+     "etf-sma-trend-atr-stop",
+     0.028378,
+     "a4fc6096c3c9727b4ff0cea0d6a451428747a2cb3178fcf0c703b511e70c89da"
+    ],
+    [
+     228,
+     "etf-sma-trend-atr-stop",
+     0.037625,
+     "437377c4470a87945b89c2d5478c45398594a5e9a284ab33308c3fabedb3120e"
+    ],
+    [
+     229,
+     "etf-sma-trend-atr-stop",
+     0.042851,
+     "7cf69fa0978a84278d0c075b42649e0ca61d82b3d10afc48e78129ee5d4a3b19"
+    ],
+    [
+     230,
+     "etf-sma-trend-atr-stop",
+     0.037471,
+     "f025c12270e531d967874e5738849fa683e40d42630e034a2c61efe0ad4076bd"
+    ],
+    [
+     231,
+     "etf-sma-trend-atr-stop",
+     0.026054,
+     "8b31af2564070c8d08686edb3fd8d21872b3b2ff4dc107360aa1e2eee1b3f218"
+    ],
+    [
+     232,
+     "etf-sma-trend-atr-stop",
+     0.043178,
+     "7f43c8b6620c3eea1049dcfbce225e33838bb6fd523ee6d5d2f9d981d2bf9d1a"
+    ],
+    [
+     233,
+     "etf-sma-trend-atr-stop",
+     0.04454,
+     "e4fe3ab81382cf4c3bdff4c8b63c4f08da0ee04a56ec7572bb64c3e3d709fd5d"
+    ],
+    [
+     234,
+     "etf-sma-trend-atr-stop",
+     0.03803,
+     "d5e372b64feaa3ee267d3e3033996a252189ed4bc707d7c9eff30a30145fb353"
+    ],
+    [
+     235,
+     "etf-sma-trend-atr-stop",
+     0.031385,
+     "5dde7026d43f0f93042831297293fff19f9e6d869250b4745b8f147ccd08fc1e"
+    ],
+    [
+     236,
+     "etf-sma-trend-atr-stop",
+     0.030709,
+     "0c53e994d6c89170d6257d72f447a24322e6b21ff22fb68ddcd4c162b0a827e8"
+    ],
+    [
+     237,
+     "etf-sma-trend-atr-stop",
+     0.033598,
+     "b0c98e325357fb1aa7d2333c3da10a28be13e251c0f3171b1794e09a34078073"
+    ],
+    [
+     238,
+     "etf-sma-trend-atr-stop",
+     0.026939,
+     "94e8a131a8589b4529e07c5b11e082bf4413f16c9093219c296cfa5f17f0e9ab"
+    ],
+    [
+     239,
+     "etf-sma-trend-atr-stop",
+     0.029101,
+     "a40e30b2f7480d454f0a967b169382fe274fc8c4aa92ff4b675919c7c9e6b9b8"
+    ],
+    [
+     240,
+     "etf-sma-trend-atr-stop",
+     0.038453,
+     "ff915e2f42ae096a6f466f211a5932d52cd30e239af2c149202d6520c109aa49"
+    ],
+    [
+     241,
+     "etf-sma-trend-atr-stop",
+     0.041864,
+     "43e845af617c10e4281731bcca0b97baece659c58054b8e961ec74e5b41fe21d"
+    ],
+    [
+     242,
+     "etf-sma-trend-atr-stop",
+     0.034429,
+     "4fe19352bb5b8f6055ffad0c0403d2dfb7a2992090dd98df016695d47823b4b5"
+    ],
+    [
+     243,
+     "etf-sma-trend-atr-stop",
+     0.027502,
+     "52b40b9344072cf936d5e26870668c3f98641344579815fe47e33aef80ab2059"
+    ],
+    [
+     406,
+     "etf-sma-trend-ls",
+     0.008299,
+     "e7070b458f2ef4058141d768fae65ab265cdbafc6484d57e6dbd9372cd3270b8"
+    ],
+    [
+     407,
+     "etf-sma-trend-ls",
+     0.014947,
+     "53031a2f26fe485645b0c0427caa256891858d1cbc605dd0608af322cf281131"
+    ],
+    [
+     408,
+     "etf-sma-trend-ls",
+     0.011552,
+     "019c1d93f3e74870c1791014cb7b5ea670f0cde78386f40d42161b8d772d820c"
+    ],
+    [
+     409,
+     "etf-sma-trend-ls",
+     0.019551,
+     "df78f433c0f442da1fa09fd21d845be002e8c7413efa348246d75b59a2c7bbd8"
+    ],
+    [
+     410,
+     "etf-sma-trend-ls",
+     0.017946,
+     "74508410556b64a81814a987bef0a8791e5a4e4b0022d9c2f203cc8038840416"
+    ],
+    [
+     411,
+     "etf-sma-trend-ls",
+     0.016464,
+     "7b33ae95d1ef40b99885cf5bd5c7b53c1a8aa06c47d9944dbc16649763fbe1c7"
+    ],
+    [
+     412,
+     "etf-sma-trend-ls",
+     0.005466,
+     "cd90ed0a76d8d7c89c9a9bd3f34efcaf887db5b3a8251df42eb426361e4ca103"
+    ],
+    [
+     413,
+     "etf-sma-trend-ls",
+     0.017916,
+     "d837f0d502b6de17c95310504fa69283876d3064cb453a26d08a11e17ed18aa9"
+    ],
+    [
+     414,
+     "etf-sma-trend-ls",
+     0.013056,
+     "c5862efb8d3faef7b6862d4dad235ec9351ed333e72f8f61e121d111f6cfeeb0"
+    ],
+    [
+     415,
+     "etf-sma-trend-ls",
+     0.007438,
+     "b4fab3f1de5dbe3283e9e9e8994c5dfe20ccc1189533790ddd2136796f79bf95"
+    ],
+    [
+     416,
+     "etf-sma-trend-ls",
+     0.020236,
+     "361b510176469ae2c37d4855aed4cf583eddd13b0743edc2a57701d577a36684"
+    ],
+    [
+     417,
+     "etf-sma-trend-ls",
+     0.01538,
+     "921854c437f9147aabd7b40adc7e90d286ca0074ab8437d9952e3478590cec0e"
+    ],
+    [
+     463,
+     "etf-sma-trend-volmanaged",
+     0.034843,
+     "52c6217da7443c8ef71642bb713845d09889f11b9aaca9b57b8a95774b39b1e0"
+    ],
+    [
+     464,
+     "etf-sma-trend-volmanaged",
+     0.03811,
+     "3aadfdf6d2d46560b3bb822262f82dff7049ead82d94e5356fdc21f72428d614"
+    ],
+    [
+     465,
+     "etf-sma-trend-volmanaged",
+     0.038502,
+     "bd7f457c39260be4c8a4157f844dc9025afb89236a972a9dea0a7acb3219512b"
+    ],
+    [
+     466,
+     "etf-sma-trend-volmanaged",
+     0.04034,
+     "5424df37ef24cd89a45b581db5d96448b7d7c70811bd85afd3e81097b723e30e"
+    ],
+    [
+     467,
+     "etf-sma-trend-volmanaged",
+     0.039125,
+     "58eb41b42782c608e2b62b9c9302d7984a3e4a2ec991863fa629ba77d9298e7f"
+    ],
+    [
+     468,
+     "etf-sma-trend-volmanaged",
+     0.041708,
+     "5dc98bf201fb241cd9c75d50e81a8f009bd488d13e7198bf9f6d45541234a1f3"
+    ],
+    [
+     630,
+     "etf-sma-trend-volmanaged",
+     0.034843,
+     "20c75dcf688ead3bd5bf8a1f65f798e40442013d9ccc64b35f00b6e4df8bde7d"
+    ],
+    [
+     631,
+     "etf-sma-trend-volmanaged",
+     0.03811,
+     "ea49e43c86d5490b8f36931b98903c953a1b263f9030c332a7f5d66023e4f121"
+    ],
+    [
+     632,
+     "etf-sma-trend-volmanaged",
+     0.038502,
+     "43b601ae1c7b182993505cb6e9c624b0a7e7654c954692685cbb46faafc0f52e"
+    ],
+    [
+     633,
+     "etf-sma-trend-volmanaged",
+     0.04034,
+     "7ce8c40d1a462fd3531f67b8a32372e03c8b88105c9428bdb22ad95d3a68dcc2"
+    ],
+    [
+     634,
+     "etf-sma-trend-volmanaged",
+     0.039125,
+     "b237e1dfc63f07df106bd9dd8e88884d0bdf5326b70b858e40ec9f1681bdea65"
+    ],
+    [
+     635,
+     "etf-sma-trend-volmanaged",
+     0.041708,
+     "6814768729d1e452c85ac76d80d8f6de684e7b69ff8042097c314fa25094a5d1"
+    ],
+    [
+     40,
+     "etf-tsmom",
+     0.059807,
+     "9ed9ae9db0d1ec50939ebe314680fc9a0ea725a83ceb9ae83c7f3cd2713b44cd"
+    ],
+    [
+     41,
+     "etf-tsmom",
+     0.062717,
+     "030239732a08ed748d4e7ada789a4b3dc34d2d6e3c7c59651a64890fc8df3dc8"
+    ],
+    [
+     42,
+     "etf-tsmom",
+     0.055193,
+     "e8e1ec0b78ba8c51028e312db87544bc3ed4ae8d20d1d38873768e50a808f781"
+    ],
+    [
+     43,
+     "etf-tsmom",
+     0.056534,
+     "9843b4de39b9a71d20555211445b86ede4a5d35aba00e7902bb5392644e92d45"
+    ],
+    [
+     44,
+     "etf-tsmom",
+     0.066055,
+     "c68eefe8657bcbe5377d17ff84e64ba8f1f387ca90c8574f701aba39e40f1795"
+    ],
+    [
+     45,
+     "etf-tsmom",
+     0.067126,
+     "eb07ab451e163882f96d74141c01f9a86ce8e4967abe8767e86a249e8708bf0a"
+    ],
+    [
+     46,
+     "etf-tsmom",
+     0.064938,
+     "c43cc1c545c60f7896f03c2d9d3632cdab0eccc5d091253242ce32c8a5d49dbd"
+    ],
+    [
+     47,
+     "etf-tsmom",
+     0.059704,
+     "f81debee01c79bed4464fd5c58c8a6dd0d892cd66f39037f4af0e4c204444714"
+    ],
+    [
+     48,
+     "etf-tsmom",
+     0.058506,
+     "377b4198d2aa93b1539b5984c47626d051f3c36ce04bf9491cee6b2407ed13c2"
+    ],
+    [
+     49,
+     "etf-tsmom",
+     0.057974,
+     "7f397fa97aa4b7190290d9c369dd833d7d63de30eaed4a339f2dc4e1ee88de29"
+    ],
+    [
+     50,
+     "etf-tsmom",
+     0.060592,
+     "d1b863624303acd5825c7064055c955325bcc93c5a8685a147f147f8eaefc5ba"
+    ],
+    [
+     51,
+     "etf-tsmom",
+     0.058662,
+     "3978127bbe50c37730e2b84b2cec0a32c5121ddf56cbf835095b27b92a8ccb3c"
+    ],
+    [
+     402,
+     "etf-tsmom-ls",
+     0.037294,
+     "89b7f867456f828e9b60a26efe57fab89bdf510f43f48955882ede0c3817ab3d"
+    ],
+    [
+     403,
+     "etf-tsmom-ls",
+     0.033283,
+     "b8fd9469d4d0fc75be8e1472cfeffea538bc93a1c748aebfe20a75dd43410a03"
+    ],
+    [
+     404,
+     "etf-tsmom-ls",
+     0.029747,
+     "faa5ce0b4eea8283724a69a8ceb757c82e66ccb21892f773ecd702fa3eff0956"
+    ],
+    [
+     405,
+     "etf-tsmom-ls",
+     0.035158,
+     "7a1b8d6a9f13a8ede3a71aeb5a2618e539c8868c50b983090a12c0a0cf432d22"
+    ],
+    [
+     636,
+     "etf-tsmom-ls",
+     0.037293,
+     "85aaa63403adab3e3f9c8871d8741f88175d9a8a96df6d6d44ab1541e9f26a4c"
+    ],
+    [
+     637,
+     "etf-tsmom-ls",
+     0.033283,
+     "a19204b7ade9946f4ac113618628d478362fea4ab40146d80ca2ed84f40c1c10"
+    ],
+    [
+     638,
+     "etf-tsmom-ls",
+     0.029747,
+     "ff4f0f8c9fdab54ac297922245083c34d52964fb34e32c494c62ef68a7e4baa9"
+    ],
+    [
+     639,
+     "etf-tsmom-ls",
+     0.035157,
+     "6e2e2a29509e1549532f170ed98233463679ba754834d07727bea515e7b819f2"
+    ],
+    [
+     505,
+     "multi-asset-trend-ls",
+     0.009049,
+     "2d0c42a404958dff427c1a036a051951c9ebdf9b70c2d3bf18d93bec0b8bed1d"
+    ],
+    [
+     506,
+     "multi-asset-trend-ls",
+     0.014673,
+     "203e92c2ea8c5eac725a3847118a2606628794f673dfd4ed714ff5550d8ac87f"
+    ],
+    [
+     507,
+     "multi-asset-trend-ls",
+     0.035584,
+     "57d85d42e8b377d87e33d1cdbd6058e526832986e3866652165415ff49dc21c0"
+    ],
+    [
+     508,
+     "multi-asset-trend-ls",
+     0.034109,
+     "8922d9ecc77f400ff5ae287170ebe90ae022dec94ac265c41c64f26c8a1c44d0"
+    ],
+    [
+     16,
+     "dual-momentum",
+     0.044083,
+     "07bd7377ca43589646783aee60cc7676fd8c7c0be77941c23c16fdd6dc906178"
+    ],
+    [
+     17,
+     "dual-momentum",
+     0.053708,
+     "a94f7512744f0449f063a747485a7578a33f67f113e83de244e64c33d259581e"
+    ],
+    [
+     18,
+     "dual-momentum",
+     0.032306,
+     "de7208a00b0f1b124230edbcbe5e6c4910f37ea31983799ccbd0104840807771"
+    ],
+    [
+     19,
+     "dual-momentum",
+     0.036891,
+     "beaa045fd3049aa8241cd9902488dfca5b9d2864aba3db1c216665064c2207c9"
+    ],
+    [
+     20,
+     "dual-momentum",
+     0.032155,
+     "25d6189731e61ea14ff0d02cf0dae2a82728001b355a09b2688efebb1bbfb0e6"
+    ],
+    [
+     21,
+     "dual-momentum",
+     0.040542,
+     "aec19fae59d1fc9c19fc50229b995982156026665435d26b94a95fdcb82171fd"
+    ],
+    [
+     88,
+     "sector-momentum",
+     0.034958,
+     "20bc83ac2106b053f653dae031693fc1d236edf6a3d5472721a31fbbd382a712"
+    ],
+    [
+     89,
+     "sector-momentum",
+     0.023416,
+     "50baaf3504111058960e40f7c538a892a986da13dcbd7cd3a5879073c847d9ae"
+    ],
+    [
+     90,
+     "sector-momentum",
+     0.036505,
+     "78e3b095ff4b5e28cd3dee9786abf38f18bfdf7f81510a09a6ca704fe5107ab5"
+    ],
+    [
+     91,
+     "sector-momentum",
+     0.026826,
+     "edfd2088bcca302da2c75b8d9963b0315314468b611725d6bada1eadf21f53dd"
+    ],
+    [
+     92,
+     "sector-momentum",
+     0.041904,
+     "77bea6eb2c3e38ab2b9be9c1ac2f27bd0da5c6c2b25a0591e4fd7c7783cd8296"
+    ],
+    [
+     93,
+     "sector-momentum",
+     0.032784,
+     "da956cd0869af28ee78bb7e7f39064ea22fc029e13d26e5d6b59a5453e876083"
+    ],
+    [
+     94,
+     "sector-momentum",
+     0.039498,
+     "95e51393fa26a8d0149c501a44703ab34968ef1674ba5ab66476e63fdf7de232"
+    ],
+    [
+     95,
+     "sector-momentum",
+     0.03049,
+     "362d708d62d1ce44192c1c8217a9300d9a572674667555859d1c0769813871ba"
+    ],
+    [
+     96,
+     "sector-momentum",
+     0.040016,
+     "47d3b6b859dd5ecc8c8e96e0c32a4f5398c1878d5ad8e0587409902f9c0ecb70"
+    ],
+    [
+     97,
+     "sector-momentum",
+     0.030099,
+     "04d3ac4ed61e38d13bd75806313d7edf6916fd4facd10a2829acc16a055a784b"
+    ],
+    [
+     98,
+     "sector-momentum",
+     0.043943,
+     "21a74a4f3deb5079ba27c94324ba44763bd9aba3e7cdf90d0b0b6355f31c559e"
+    ],
+    [
+     99,
+     "sector-momentum",
+     0.032741,
+     "7fa0fc651c674ba4bb95ba1273904379a3533cb4b03e1bb5991dc4e4d178ff32"
+    ],
+    [
+     100,
+     "sector-momentum",
+     0.036595,
+     "69589968729b49f67168bec8ce4228484d3423f67c0069617e3578ca0bf5d003"
+    ],
+    [
+     101,
+     "sector-momentum",
+     0.02723,
+     "bc852462cb7ff939b03be6e2939c37feeb2be24d05a2109ced5bc99bb70ebdc7"
+    ],
+    [
+     102,
+     "sector-momentum",
+     0.036026,
+     "db68b83c55840e04435f3320eef3f7b4afe4bb5c869186d907fb2ad09cff6e4a"
+    ],
+    [
+     103,
+     "sector-momentum",
+     0.027957,
+     "105cbdff526a79a6f25d815fa82cac8798636112d9e18ae46fafe31b4f1209b8"
+    ],
+    [
+     104,
+     "sector-momentum",
+     0.042922,
+     "f35f83bc4d87431cfd37f93d7671b8634757a284db21e2c0723e219275b369b0"
+    ],
+    [
+     105,
+     "sector-momentum",
+     0.028982,
+     "a53860f74e3aadd3ced9e222fdbec1bbdbbd7856d99a7d7275d769ad811090da"
+    ],
+    [
+     106,
+     "sector-momentum",
+     0.039647,
+     "0fd36970520434df28e1278c20e030ebb1cfa7ea2d765a79930eb6fa06bf4b50"
+    ],
+    [
+     107,
+     "sector-momentum",
+     0.027918,
+     "6e57ccb0752bce61e545a2d92d5ce638b6e058ff4e118a0f234bbab40e14d46f"
+    ],
+    [
+     108,
+     "sector-momentum",
+     0.043312,
+     "b580b3b378f950c0a7c22a9fa0f0a56a1aecb8d6709da3d6f7b50686cc23be53"
+    ],
+    [
+     109,
+     "sector-momentum",
+     0.031731,
+     "214cd7e4536a22ef304f154eb82e537405a41d42641878158226b6eb3239e094"
+    ],
+    [
+     110,
+     "sector-momentum",
+     0.041505,
+     "b3beef0b04926b809300be1c6c3fc886ae4fdc80e5c6cb9b94bbdfa3ee476c8c"
+    ],
+    [
+     111,
+     "sector-momentum",
+     0.028801,
+     "95b5be961ac04dc7015514db2db01e2da3d2d0b3b1638995a7dfbbac6c12fd77"
+    ],
+    [
+     489,
+     "vix-term-regime-ls",
+     0.049578,
+     "93bb12721929431842183d9463b9aec05d0258f87c7be5520ca9c8361c21dadf"
+    ],
+    [
+     490,
+     "vix-term-regime-ls",
+     0.047495,
+     "803836a110bd51114fe0dd6d41a9ef0e1b2f0c84eced5548420068f420f32638"
+    ],
+    [
+     491,
+     "vix-term-regime-ls",
+     0.032971,
+     "822608ccfd9a2c0dba67120a7aa3b80d90d81ecf58f15ed0ab3b9e4f0a2f3948"
+    ],
+    [
+     492,
+     "vix-term-regime-ls",
+     0.045293,
+     "429eee643c815923b5149985ca67a7502aa2ac9d176ed08ef9e286e2b050cf75"
+    ],
+    [
+     493,
+     "vix-term-regime-ls",
+     0.018173,
+     "447befc45ebfeda96214602783e05e99d9ff670e9e8bfc4c958f45f57e97268c"
+    ],
+    [
+     494,
+     "vix-term-regime-ls",
+     0.02981,
+     "b05a06241d185114b29b7266fd93b25d707850a9d9b9f4642d34876c1202e169"
+    ],
+    [
+     495,
+     "vix-term-regime-ls",
+     -0.000674,
+     "1a2d886b3004067dec5cc9d5d588b9cf715e29f46bd61d61e6c957cadbe6b251"
+    ],
+    [
+     496,
+     "vix-term-regime-ls",
+     0.028274,
+     "6e3b3db96bcf90772a43d3e95412db945a66030c33101a1e501b72bdf207df84"
+    ],
+    [
+     129,
+     "sma-trend-broad-replication",
+     0.046735,
+     "7fd5a2a8167b5c5799af621817715ab1c4240cbcc266732b7a1865f88e9dc02b"
+    ],
+    [
+     664,
+     "sma-trend-broad-replication",
+     0.046735,
+     "1bfe4aa89ea97c71bbbc8d769ec3893dc5ee8a3eda47cc2f13abc2198e2379ce"
+    ],
+    [
+     718,
+     "momentum-turning-points",
+     0.015297,
+     "072b32d9598fbb07631940766590051d553a82fbe4313c016977fa19922ae8f1"
+    ],
+    [
+     719,
+     "momentum-turning-points",
+     0.05145,
+     "25d5ab8d562f33b1b9555230ee216216cb56c51f0521e859da2da8266d9317a3"
+    ],
+    [
+     720,
+     "momentum-turning-points",
+     0.016614,
+     "49a907c463361b340fbfb1e8e1dcafb2833c421490de1459758028e381d02adf"
+    ],
+    [
+     721,
+     "momentum-turning-points",
+     0.04597,
+     "f9431c3c4d2b68980d6a677c6ab3a12d24671f329e8127d15f5e8a17987cd96f"
+    ],
+    [
+     481,
+     "commodity-trend-carry-ls",
+     0.013396,
+     "8f6f1c790692402f8294e4584ac59cafb1e73ef74cd61c507361498662918af4"
+    ],
+    [
+     482,
+     "commodity-trend-carry-ls",
+     0.002266,
+     "e9adab68c8c7e5cb342426970172ebf0850f4f2c8797a34c1c78bb770d988a7a"
+    ],
+    [
+     483,
+     "commodity-trend-carry-ls",
+     0.00143,
+     "a5ef41f459a5fb2ebf9b87649ba84afa2985af9d40ff83a5db14a622fbf9231e"
+    ],
+    [
+     484,
+     "commodity-trend-carry-ls",
+     -0.010086,
+     "f73501d7a1f29857f4c065837b49fa3f8416e1ceddef475f5910cd0fc257ec23"
+    ],
+    [
+     485,
+     "commodity-trend-carry-ls",
+     0.010848,
+     "852fe53d4e0a19bacae0a17568ca71c1c8113fd408cb49a3e6b9ac84f62cdce9"
+    ],
+    [
+     486,
+     "commodity-trend-carry-ls",
+     0.005448,
+     "d5794a7b15906c2d08bd69d5912b5a4c087376abbab1d89f5b0cdcb27bc222a6"
+    ],
+    [
+     487,
+     "commodity-trend-carry-ls",
+     0.003568,
+     "952d452bcf7de1ce4e4eb716556f8432a5e61daa33f233873eef5cfd384a2ec2"
+    ],
+    [
+     488,
+     "commodity-trend-carry-ls",
+     -0.010789,
+     "fc0be1f8eb7c6c887868e01651c115c6f9c4b59c17a43748bdce21ed016da2c6"
+    ],
+    [
+     497,
+     "country-momentum-ls",
+     -0.025025,
+     "f53d4295f5eb69b4a40b7fb25e459b1ff9f320dc430d30f1984c11449385b2c4"
+    ],
+    [
+     498,
+     "country-momentum-ls",
+     -0.028681,
+     "2e2ed3650e1d6dd7e43e6ed089063cc38cd68cab6ae865935252bcd007c662fc"
+    ],
+    [
+     499,
+     "country-momentum-ls",
+     -0.02677,
+     "342c97169910561346027eef305cf4b721a88d381caa30299958dd7faa9e8ecd"
+    ],
+    [
+     500,
+     "country-momentum-ls",
+     -0.029492,
+     "cad2747f5e78d5f80855a5fd3c064f5e7c6b8b7274818a98480cc2e94b65be75"
+    ],
+    [
+     501,
+     "country-momentum-ls",
+     -0.030277,
+     "cd20fba49013fcd464b9c7e84aa31598876fb5a28c917eae42906417bf9278ba"
+    ],
+    [
+     502,
+     "country-momentum-ls",
+     -0.032958,
+     "e743a53d9090a5fdd7624f896fb8b4333e43f27f8e65a659d092f3f38c38c5b7"
+    ],
+    [
+     503,
+     "country-momentum-ls",
+     -0.017347,
+     "f45ee0aa14ea293126a1d9861e060cac54a1678fcceac2fc702aacde3faf450b"
+    ],
+    [
+     504,
+     "country-momentum-ls",
+     -0.021919,
+     "a3c1771f60b85aa5b76e48e361c4250898b656bfe4a0c144ea2978440e41dfae"
+    ],
+    [
+     431,
+     "sector-rs-ls",
+     -0.02013,
+     "3e101f5f16a0292049a4590b660ee281ead8789a5310f8ad66eff228a1001206"
+    ],
+    [
+     432,
+     "sector-rs-ls",
+     -0.010085,
+     "8bc217edb0062fa6359cce42599df30000fd982df6568ff0b4e5703193220824"
+    ],
+    [
+     433,
+     "sector-rs-ls",
+     -0.00912,
+     "9bd1519f5090f0564bae921d957c12458600b4c8e356ce074167505d3b770990"
+    ],
+    [
+     434,
+     "sector-rs-ls",
+     -0.008453,
+     "6d0591f78487d7c9d7a08078f97ce7467b0ce57595619854d39db7ca05f198f0"
+    ],
+    [
+     435,
+     "sector-rs-ls",
+     -0.006494,
+     "622f341163bde7eac7885d2c2d417216740a514966751f897e4cd314155f32fb"
+    ],
+    [
+     436,
+     "sector-rs-ls",
+     -0.011427,
+     "dcd49b9eb124f530e1de3c64c5b6cb3ffe699b79e30b7b1e1bbce8af95b4a10f"
+    ],
+    [
+     437,
+     "sector-rs-ls",
+     -0.007154,
+     "4cf4e1c7825d038a2b8037b6bbf7571e35fb66d8f1ccd12e5715690cca6a5b09"
+    ],
+    [
+     438,
+     "sector-rs-ls",
+     -0.005316,
+     "61d010f30b9bd9fc36bc420329083a1c66ffa66e1ca7eaef0c4d0367fddb08d1"
+    ],
+    [
+     780,
+     "consensus-etf-vote",
+     0.051896,
+     "24f0dec160d7a77a7e695a91becbde9deb3513e4df665025e9f07e24f9b61a78"
+    ],
+    [
+     781,
+     "consensus-etf-vote",
+     0.04655,
+     "b5569fbdeff24709430ad603e17a318e6514540b1dab1f7c31a0c7e7b23cc2d5"
+    ],
+    [
+     782,
+     "consensus-etf-vote",
+     0.025098,
+     "56a49f6f4fc25aff72b436f3515afe724a13564b29177a4f325e2013a3023e84"
+    ],
+    [
+     783,
+     "consensus-etf-vote",
+     0.016825,
+     "b02fae8bf0d597757451cd5376868881501acb1f6fb3cf1469c7a1640bdbb56a"
+    ],
+    [
+     784,
+     "consensus-etf-vote",
+     0.040528,
+     "34e2a50e0cbf2a85ea0062fba0e44a560081e44d00a1ae5f418d02e0dba7a548"
+    ],
+    [
+     786,
+     "consensus-etf-vote",
+     0.006805,
+     "0ef3abdf321acd3bbecefad476af4ac22020b01fc9fd726deac39d8a28cca2ea"
+    ],
+    [
+     787,
+     "consensus-etf-vote",
+     0.009358,
+     "b81f4388a73b4669206ef90964cbdbfd59613b9a288209ed1fc9190c1a5ffa55"
+    ],
+    [
+     788,
+     "consensus-etf-vote",
+     0.007794,
+     "a2a384aad22b45a923b22d08d117f2d4092f87dd2a36fbadac52a80eaff3da1d"
+    ],
+    [
+     785,
+     "consensus-etf-vote-ls",
+     0.00966,
+     "cb75333b8100c300955a9902172fc5d118c59d1b2d712483c9b78a6df396c14c"
+    ],
+    [
+     789,
+     "consensus-etf-vote-ls",
+     0.008114,
+     "4051155a94a409edcde71f3ab2a6e2208f3d9ba7b3c9ec636d7d09ef2da73393"
+    ],
+    [
+     790,
+     "consensus-etf-vote-ls",
+     -0.0014,
+     "df87e1ae39bab87df3e52385d8a79bb98282ed5dbe1ef685a3ee0ca57b047372"
+    ]
+   ]
+  }
+ },
+ "trials": 8,
+ "grid": [
+  "3of4",
+  "3of4-scaled",
+  "4of4"
+ ],
+ "references": [
+  "ref:V1",
+  "ref:V2",
+  "ref:V3",
+  "ref:V4",
+  "ref:mean"
+ ],
+ "selected": "3of4-scaled",
+ "selected_config": {
+  "assets": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "TLT",
+   "IEF",
+   "LQD",
+   "GLD",
+   "DBC",
+   "VNQ"
+  ],
+  "short_rule": "none",
+  "sma_window": 200,
+  "mom_lookback": 252,
+  "mom_skip": 21,
+  "value_lookback": 1260,
+  "regime_threshold": 25,
+  "regime_signs": {
+   "SPY": 1,
+   "QQQ": 1,
+   "IWM": 1,
+   "EFA": 1,
+   "EEM": 1,
+   "VNQ": 1,
+   "DBC": 1,
+   "TLT": -1,
+   "IEF": -1,
+   "LQD": 0,
+   "GLD": 0
+  },
+  "vix": "cboe:VIX",
+  "vix3m": "cboe:VIX3M",
+  "target_vol": 0.1,
+  "vol_window": 63,
+  "max_gross": 1.0,
+  "rebalance": 21,
+  "rule": "3of4-scaled"
+ },
+ "dev_sharpe_recorded": 0.148561,
+ "dev_sharpe_recomputed": 0.148561,
+ "registry_dev_dsr": 0.1965,
+ "family": {
+  "experiments": [
+   "etf-sma-trend",
+   "etf-sma-trend-atr-stop",
+   "etf-sma-trend-ls",
+   "etf-sma-trend-volmanaged",
+   "etf-tsmom",
+   "etf-tsmom-ls",
+   "multi-asset-trend-ls",
+   "dual-momentum",
+   "sector-momentum",
+   "vix-term-regime-ls",
+   "sma-trend-broad-replication",
+   "momentum-turning-points",
+   "commodity-trend-carry-ls",
+   "country-momentum-ls",
+   "sector-rs-ls",
+   "consensus-etf-vote",
+   "consensus-etf-vote-ls"
+  ],
+  "trials": 235,
+  "trials_by_experiment": {
+   "etf-sma-trend": 36,
+   "etf-sma-trend-atr-stop": 72,
+   "etf-sma-trend-ls": 12,
+   "etf-sma-trend-volmanaged": 12,
+   "etf-tsmom": 12,
+   "etf-tsmom-ls": 8,
+   "multi-asset-trend-ls": 4,
+   "dual-momentum": 6,
+   "sector-momentum": 24,
+   "vix-term-regime-ls": 8,
+   "sma-trend-broad-replication": 2,
+   "momentum-turning-points": 4,
+   "commodity-trend-carry-ls": 8,
+   "country-momentum-ls": 8,
+   "sector-rs-ls": 8,
+   "consensus-etf-vote": 8,
+   "consensus-etf-vote-ls": 3
+  },
+  "expected_max_sr_per_period": 0.058458,
+  "expected_max_sharpe_ann": 0.928,
+  "dsr": 0.0081
+ },
+ "paired_vs_mean_vote": {
+  "mean_ann": -0.042998,
+  "t_hac": -2.2648,
+  "days": 2414
+ },
+ "short_leg_contribution": null,
+ "cpcv": {
+  "configs": 3,
+  "splits": 45,
+  "paths": 9,
+  "pbo": 0.7778,
+  "logit_median": 0.0,
+  "path_sharpes": [
+   -0.0556,
+   0.0306,
+   -0.0382,
+   0.0182,
+   -0.2142,
+   0.0567,
+   0.1486,
+   -0.0808,
+   -0.2142
+  ],
+  "paths_positive": 4,
+  "path_sharpe_median": -0.0382,
+  "path_sharpe_min": -0.2142,
+  "rows_per_path": [
+   2414
+  ],
+  "selected_counts": {
+   "3of4-scaled": 30,
+   "4of4": 15
+  },
+  "n_folds": 10,
+  "n_test_folds": 2,
+  "purged_size": 5,
+  "embargo_size": 21
+ },
+ "diversity": {
+  "asset_days": 26554,
+  "shares": {
+   "V1": {
+    "long": 0.6778,
+    "abstain_or_neutral": 0.0,
+    "short": 0.3222
+   },
+   "V2": {
+    "long": 0.2727,
+    "abstain_or_neutral": 0.4545,
+    "short": 0.2727
+   },
+   "V3": {
+    "long": 0.2087,
+    "abstain_or_neutral": 0.6309,
+    "short": 0.1604
+   },
+   "V4": {
+    "long": 0.2601,
+    "abstain_or_neutral": 0.4799,
+    "short": 0.2601
+   }
+  },
+  "pairs": {
+   "V1-V2": {
+    "co_active": 0.5455,
+    "agreement": 0.7142,
+    "yule_q_bullish": 0.6238
+   },
+   "V1-V3": {
+    "co_active": 0.3691,
+    "agreement": 0.7213,
+    "yule_q_bullish": 0.4466
+   },
+   "V1-V4": {
+    "co_active": 0.5201,
+    "agreement": 0.371,
+    "yule_q_bullish": -0.3328
+   },
+   "V2-V3": {
+    "co_active": 0.2063,
+    "agreement": 0.5032,
+    "yule_q_bullish": -0.001
+   },
+   "V2-V4": {
+    "co_active": 0.2945,
+    "agreement": 0.2152,
+    "yule_q_bullish": -0.5485
+   },
+   "V3-V4": {
+    "co_active": 0.1986,
+    "agreement": 0.5184,
+    "yule_q_bullish": 0.1008
+   }
+  }
+ },
+ "hit_rate_ic": {
+  "horizon_rows": 21,
+  "base_up": 0.5833,
+  "samples": 1243,
+  "V1": {
+   "n_long": 856,
+   "hit_long": 0.5794,
+   "n_short": 387,
+   "hit_short": 0.4083,
+   "ic": -0.0235
+  },
+  "V2": {
+   "n_long": 339,
+   "hit_long": 0.5782,
+   "n_short": 339,
+   "hit_short": 0.4513,
+   "ic": 0.0369
+  },
+  "V3": {
+   "n_long": 242,
+   "hit_long": 0.5868,
+   "n_short": 217,
+   "hit_short": 0.3641,
+   "ic": -0.0556
+  },
+  "V4": {
+   "n_long": 323,
+   "hit_long": 0.5542,
+   "n_short": 323,
+   "hit_short": 0.4489,
+   "ic": 0.0034
+  },
+  "mean": {
+   "n_long": 673,
+   "hit_long": 0.5869,
+   "n_short": 353,
+   "hit_short": 0.4164,
+   "ic": -0.0167
+  },
+  "consensus": {
+   "n_long": 84,
+   "hit_long": 0.5595,
+   "n_short": 0,
+   "hit_short": null,
+   "ic": -0.0142
+  }
+ },
+ "stats": {
+  "3of4": {
+   "sharpe": 0.10803,
+   "cagr": 0.005334,
+   "vol": 0.076144,
+   "max_dd": -0.147965,
+   "t_stat": 0.373263,
+   "avg_exposure": 0.344294,
+   "turnover_per_year": 6.286731,
+   "cost_drag_per_year": 0.005029,
+   "avg_long": 0.344294,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.013169,
+   "short_gross_per_year": 0.0
+  },
+  "3of4-scaled": {
+   "sharpe": 0.148561,
+   "cagr": 0.007933,
+   "vol": 0.069466,
+   "max_dd": -0.117585,
+   "t_stat": 0.516331,
+   "avg_exposure": 0.315409,
+   "turnover_per_year": 5.689332,
+   "cost_drag_per_year": 0.004551,
+   "avg_long": 0.315409,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.014818,
+   "short_gross_per_year": 0.0
+  },
+  "4of4": {
+   "sharpe": 0.123732,
+   "cagr": 0.002864,
+   "vol": 0.025809,
+   "max_dd": -0.046939,
+   "t_stat": 0.469264,
+   "avg_exposure": 0.038905,
+   "turnover_per_year": 0.933712,
+   "cost_drag_per_year": 0.000747,
+   "avg_long": 0.038905,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.003935,
+   "short_gross_per_year": 0.0
+  },
+  "ref:V1": {
+   "sharpe": 0.823818,
+   "cagr": 0.063687,
+   "vol": 0.078714,
+   "max_dd": -0.1363,
+   "t_stat": 2.653938,
+   "avg_exposure": 0.944352,
+   "turnover_per_year": 4.015161,
+   "cost_drag_per_year": 0.003212,
+   "avg_long": 0.944352,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.067968,
+   "short_gross_per_year": 0.0
+  },
+  "ref:V2": {
+   "sharpe": 0.738956,
+   "cagr": 0.070066,
+   "vol": 0.098183,
+   "max_dd": -0.145538,
+   "t_stat": 2.394858,
+   "avg_exposure": 0.807485,
+   "turnover_per_year": 5.691784,
+   "cost_drag_per_year": 0.004553,
+   "avg_long": 0.807485,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.07712,
+   "short_gross_per_year": 0.0
+  },
+  "ref:V3": {
+   "sharpe": 0.398419,
+   "cagr": 0.028778,
+   "vol": 0.079066,
+   "max_dd": -0.161037,
+   "t_stat": 1.330614,
+   "avg_exposure": 0.389446,
+   "turnover_per_year": 7.809874,
+   "cost_drag_per_year": 0.006248,
+   "avg_long": 0.389446,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.037456,
+   "short_gross_per_year": 0.0
+  },
+  "ref:V4": {
+   "sharpe": 0.267095,
+   "cagr": 0.021775,
+   "vol": 0.099035,
+   "max_dd": -0.278271,
+   "t_stat": 0.919149,
+   "avg_exposure": 0.724834,
+   "turnover_per_year": 2.501457,
+   "cost_drag_per_year": 0.002001,
+   "avg_long": 0.724834,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.028151,
+   "short_gross_per_year": 0.0
+  },
+  "ref:mean": {
+   "sharpe": 0.643369,
+   "cagr": 0.051142,
+   "vol": 0.082873,
+   "max_dd": -0.116315,
+   "t_stat": 2.113563,
+   "avg_exposure": 0.860262,
+   "turnover_per_year": 7.019274,
+   "cost_drag_per_year": 0.005615,
+   "avg_long": 0.860262,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.058842,
+   "short_gross_per_year": 0.0
+  },
+  "cmp:mean vote": {
+   "sharpe": 0.643369,
+   "cagr": 0.051142,
+   "vol": 0.082873,
+   "max_dd": -0.116315,
+   "t_stat": 2.113563,
+   "avg_exposure": 0.860262,
+   "turnover_per_year": 7.019274,
+   "cost_drag_per_year": 0.005615,
+   "avg_long": 0.860262,
+   "avg_short": 0.0,
+   "borrow_drag_per_year": 0.0,
+   "long_gross_per_year": 0.058842,
+   "short_gross_per_year": 0.0
+  }
+ },
+ "conditions": [
+  {
+   "condition": "registry dev DSR",
+   "value": 0.1965,
+   "bar": ">= 0.9",
+   "ok": false
+  },
+  {
+   "condition": "family DSR",
+   "value": 0.0081,
+   "bar": ">= 0.9",
+   "ok": false
+  },
+  {
+   "condition": "paired HAC t vs the mean vote",
+   "value": -2.2648,
+   "bar": ">= 1.0",
+   "ok": false
+  },
+  {
+   "condition": "CPCV PBO",
+   "value": 0.7778,
+   "bar": "< 0.5",
+   "ok": false
+  }
+ ],
+ "holdout_eligible": false,
+ "decision": "dev FAIL: registry dev DSR 0.1965 (needs >= 0.9); family DSR 0.0081 (needs >= 0.9); paired HAC t vs the mean vote -2.2648 (needs >= 1.0); CPCV PBO 0.7778 (needs < 0.5). No holdout (pre-registered)."
+}

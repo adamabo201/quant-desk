@@ -1,0 +1,709 @@
+{
+ "experiment": "kalshi-maker-longshot",
+ "study": "kalshi_maker",
+ "developed_at": "2026-10-23T06:32:25+00:00",
+ "sample": {
+  "dev": {
+   "window": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "slices": 1460,
+   "fills_read": 272765,
+   "slices_capped": 3,
+   "fills_used": 215915,
+   "events": 17269,
+   "markets": 35138,
+   "series": 886
+  },
+  "holdout": {
+   "window": [
+    "2026-01-01",
+    "2026-10-15"
+   ],
+   "slices": 1152,
+   "fills_read": 1975120,
+   "slices_capped": 797,
+   "fills_used": 1582628,
+   "events": 88882,
+   "markets": 170111,
+   "series": 2208
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "max_taker_price": 0.1,
+    "segment": "fast",
+    "fills": 1962,
+    "events": 780,
+    "contracts": 88897.0,
+    "mean_pnl": 0.014606178554956873,
+    "t_event": 2.1604524230774653,
+    "t_date": 2.3618038915443065,
+    "maker_win_rate": 0.9704151996130354,
+    "mean_maker_price": 0.944912089271854,
+    "mean_hold_days": 0.07493539704085335,
+    "roc_ann": 75.73578056111191,
+    "maker_notional_per_day": 303498.1380821918
+   },
+   {
+    "max_taker_price": 0.1,
+    "segment": "slow",
+    "fills": 18467,
+    "events": 3291,
+    "contracts": 1127193.0,
+    "mean_pnl": 0.015771327723823707,
+    "t_event": 3.8468885012020446,
+    "t_date": 3.9181551945127584,
+    "maker_win_rate": 0.9796982415611168,
+    "mean_maker_price": 0.95316112413757,
+    "mean_hold_days": 0.6322184824135904,
+    "roc_ann": 9.550743067732169,
+    "maker_notional_per_day": 5233424.909917807
+   },
+   {
+    "max_taker_price": 0.2,
+    "segment": "fast",
+    "fills": 4183,
+    "events": 1329,
+    "contracts": 182138.0,
+    "mean_pnl": -0.014515741613501849,
+    "t_event": -0.9926512685785872,
+    "t_date": -0.8137635389160578,
+    "maker_win_rate": 0.8909343464845337,
+    "mean_maker_price": 0.893847247691311,
+    "mean_hold_days": 0.07164536470972559,
+    "roc_ann": -82.6601597424581,
+    "maker_notional_per_day": 536730.6378082192
+   },
+   {
+    "max_taker_price": 0.2,
+    "segment": "slow",
+    "fills": 35803,
+    "events": 4893,
+    "contracts": 2042015.0,
+    "mean_pnl": 0.010922265146436246,
+    "t_event": 1.1169596309724388,
+    "t_date": 1.1892369499356774,
+    "maker_win_rate": 0.9272013183056932,
+    "mean_maker_price": 0.9048378229346994,
+    "mean_hold_days": 0.550684425898629,
+    "roc_ann": 7.910253608909786,
+    "maker_notional_per_day": 8322967.1806027405
+   },
+   {
+    "max_taker_price": 0.35,
+    "segment": "fast",
+    "fills": 7412,
+    "events": 1904,
+    "contracts": 300159.0,
+    "mean_pnl": -0.009479150237041031,
+    "t_event": -0.8026605667015544,
+    "t_date": -0.6583949728533489,
+    "maker_win_rate": 0.8287974040425241,
+    "mean_maker_price": 0.8259330554805954,
+    "mean_hold_days": 0.06853565704312516,
+    "roc_ann": -60.791598931929954,
+    "maker_notional_per_day": 761652.8284931508
+   },
+   {
+    "max_taker_price": 0.35,
+    "segment": "slow",
+    "fills": 66712,
+    "events": 7477,
+    "contracts": 3581817.0,
+    "mean_pnl": -0.006243501585368541,
+    "t_event": -0.4895306783963444,
+    "t_date": -0.5209336850400751,
+    "maker_win_rate": 0.8308947665388824,
+    "mean_maker_price": 0.8248094380589516,
+    "mean_hold_days": 0.46637572100083713,
+    "roc_ann": -5.743834188234171,
+    "maker_notional_per_day": 13330782.016767122
+   },
+   {
+    "max_taker_price": 1.0,
+    "segment": "fast",
+    "fills": 21565,
+    "events": 3038,
+    "contracts": 844839.0,
+    "mean_pnl": -0.0028211833367067633,
+    "t_event": -0.4510325669451312,
+    "t_date": -0.4218874336293284,
+    "maker_win_rate": 0.505351907286477,
+    "mean_maker_price": 0.49532370072877796,
+    "mean_hold_days": 0.06843273373739014,
+    "roc_ann": -29.90608003973671,
+    "maker_notional_per_day": 1249496.5906849315
+   },
+   {
+    "max_taker_price": 1.0,
+    "segment": "slow",
+    "fills": 194350,
+    "events": 14231,
+    "contracts": 9751231.0,
+    "mean_pnl": 0.008149981464699167,
+    "t_event": 2.0324969177942855,
+    "t_date": 2.0397172521464375,
+    "maker_win_rate": 0.5524540440073669,
+    "mean_maker_price": 0.5312583102584689,
+    "mean_hold_days": 0.40148750279746254,
+    "roc_ann": 13.057571375440945,
+    "maker_notional_per_day": 24304417.923945207
+   }
+  ],
+  "no_haircut": [
+   {
+    "max_taker_price": 0.1,
+    "segment": "fast",
+    "fills": 1962,
+    "events": 780,
+    "contracts": 88897.0,
+    "mean_pnl": 0.024606178554956875,
+    "t_event": 3.6395884030660683,
+    "t_date": 3.978793498139787,
+    "maker_win_rate": 0.9704151996130354,
+    "mean_maker_price": 0.944912089271854,
+    "mean_hold_days": 0.07493539704085335,
+    "roc_ann": 127.58765973412777
+   },
+   {
+    "max_taker_price": 0.1,
+    "segment": "slow",
+    "fills": 18467,
+    "events": 3291,
+    "contracts": 1127193.0,
+    "mean_pnl": 0.02577132772382371,
+    "t_event": 6.2860544158073495,
+    "t_date": 6.402508613023052,
+    "maker_win_rate": 0.9796982415611168,
+    "mean_maker_price": 0.95316112413757,
+    "mean_hold_days": 0.6322184824135904,
+    "roc_ann": 15.606506561445572
+   },
+   {
+    "max_taker_price": 0.2,
+    "segment": "fast",
+    "fills": 4183,
+    "events": 1329,
+    "contracts": 182138.0,
+    "mean_pnl": -0.004515741613501845,
+    "t_event": -0.3088065880868438,
+    "t_date": -0.25315591680246624,
+    "maker_win_rate": 0.8909343464845337,
+    "mean_maker_price": 0.893847247691311,
+    "mean_hold_days": 0.07164536470972559,
+    "roc_ann": -25.714974340720445
+   },
+   {
+    "max_taker_price": 0.2,
+    "segment": "slow",
+    "fills": 35803,
+    "events": 4893,
+    "contracts": 2042015.0,
+    "mean_pnl": 0.02092226514643625,
+    "t_event": 2.139604307692162,
+    "t_date": 2.278055921084447,
+    "maker_win_rate": 0.9272013183056932,
+    "mean_maker_price": 0.9048378229346994,
+    "mean_hold_days": 0.550684425898629,
+    "roc_ann": 15.15257331352781
+   },
+   {
+    "max_taker_price": 0.35,
+    "segment": "fast",
+    "fills": 7412,
+    "events": 1904,
+    "contracts": 300159.0,
+    "mean_pnl": 0.0005208497629589755,
+    "t_event": 0.044103696581300623,
+    "t_date": 0.03617675181515994,
+    "maker_win_rate": 0.8287974040425241,
+    "mean_maker_price": 0.8259330554805954,
+    "mean_hold_days": 0.06853565704312516,
+    "roc_ann": 3.3403088991948175
+   },
+   {
+    "max_taker_price": 0.35,
+    "segment": "slow",
+    "fills": 66712,
+    "events": 7477,
+    "contracts": 3581817.0,
+    "mean_pnl": 0.0037564984146314664,
+    "t_event": 0.29453363503883634,
+    "t_date": 0.3134277352578999,
+    "maker_win_rate": 0.8308947665388824,
+    "mean_maker_price": 0.8248094380589516,
+    "mean_hold_days": 0.46637572100083713,
+    "roc_ann": 3.455865867411972
+   },
+   {
+    "max_taker_price": 1.0,
+    "segment": "fast",
+    "fills": 21565,
+    "events": 3038,
+    "contracts": 844839.0,
+    "mean_pnl": 0.007178816663293247,
+    "t_event": 1.1477028327599907,
+    "t_date": 1.0735397799802926,
+    "maker_win_rate": 0.505351907286477,
+    "mean_maker_price": 0.49532370072877796,
+    "mean_hold_days": 0.06843273373739014,
+    "roc_ann": 76.09936686130321
+   },
+   {
+    "max_taker_price": 1.0,
+    "segment": "slow",
+    "fills": 194350,
+    "events": 14231,
+    "contracts": 9751231.0,
+    "mean_pnl": 0.018149981464699178,
+    "t_event": 4.526363838348455,
+    "t_date": 4.542443498802669,
+    "maker_win_rate": 0.5524540440073669,
+    "mean_maker_price": 0.5312583102584689,
+    "mean_hold_days": 0.40148750279746254,
+    "roc_ann": 29.079167782743863
+   }
+  ],
+  "by_category_le_0.20": [
+   {
+    "category": "Sports",
+    "fills": 29894,
+    "events": 3364,
+    "mean_pnl": 0.012581019488900948,
+    "t_event": 1.1190991950075655
+   },
+   {
+    "category": "Crypto",
+    "fills": 3911,
+    "events": 1171,
+    "mean_pnl": -0.012444784600487103,
+    "t_event": -0.8080872447522869
+   },
+   {
+    "category": "Climate and Weather",
+    "fills": 2167,
+    "events": 795,
+    "mean_pnl": -0.023689958504422466,
+    "t_event": -1.5813994130838758
+   },
+   {
+    "category": "Mentions",
+    "fills": 1757,
+    "events": 291,
+    "mean_pnl": 0.015566875609201192,
+    "t_event": 2.9761681036016525
+   },
+   {
+    "category": "Entertainment",
+    "fills": 772,
+    "events": 191,
+    "mean_pnl": -0.024835883156255963,
+    "t_event": -1.3679043253258956
+   },
+   {
+    "category": "Economics",
+    "fills": 419,
+    "events": 58,
+    "mean_pnl": 0.03722700449633768,
+    "t_event": 5.835573796050319
+   },
+   {
+    "category": "Financials",
+    "fills": 415,
+    "events": 221,
+    "mean_pnl": -0.038951908558812955,
+    "t_event": -1.3523753129782181
+   },
+   {
+    "category": "Politics",
+    "fills": 370,
+    "events": 68,
+    "mean_pnl": 0.044475844538023286,
+    "t_event": 3.418192594320821
+   },
+   {
+    "category": "Science and Technology",
+    "fills": 147,
+    "events": 22,
+    "mean_pnl": 0.0345654736916549,
+    "t_event": 4.85222275731891
+   },
+   {
+    "category": "Elections",
+    "fills": 126,
+    "events": 35,
+    "mean_pnl": -0.04259929582820712,
+    "t_event": -1.1460957164415255
+   }
+  ],
+  "selected": {
+   "max_taker_price": 0.1,
+   "segment": "slow",
+   "fills": 18467,
+   "events": 3291,
+   "contracts": 1127193.0,
+   "mean_pnl": 0.015771327723823707,
+   "t_event": 3.8468885012020446,
+   "t_date": 3.9181551945127584,
+   "maker_win_rate": 0.9796982415611168,
+   "mean_maker_price": 0.95316112413757,
+   "mean_hold_days": 0.6322184824135904,
+   "roc_ann": 9.550743067732169,
+   "maker_notional_per_day": 5233424.909917807
+  }
+ },
+ "summary": {
+  "verdict_reason": "The dev-selected rule does not clear the holdout bar after the stressed fee and haircut."
+ },
+ "holdout": {
+  "at": "2026-10-23T06:37:15+00:00",
+  "selected": {
+   "max_taker_price": 0.1,
+   "segment": "slow",
+   "fills": 93692,
+   "events": 15532,
+   "contracts": 4948830.3,
+   "mean_pnl": -7.374467861828654e-05,
+   "t_event": -0.010018285304808718,
+   "t_date": -0.009955509471957282,
+   "maker_win_rate": 0.964221365602292,
+   "mean_maker_price": 0.9535361811881083,
+   "mean_hold_days": 0.45036733218002745,
+   "roc_ann": -0.062293848339583145,
+   "maker_notional_per_day": 25802178.661050003
+  },
+  "looks": 1,
+  "cash_rate": 0.0368,
+  "cash_bar": 0.0568,
+  "cash_reason": null,
+  "diagnostics": {
+   "grid": [
+    {
+     "max_taker_price": 0.1,
+     "segment": "fast",
+     "fills": 90902,
+     "events": 5136,
+     "contracts": 3177004.66,
+     "mean_pnl": -0.004480792261044391,
+     "t_event": -0.7899904125864943,
+     "t_date": -0.7775223903017676,
+     "maker_win_rate": 0.964432224030795,
+     "mean_maker_price": 0.9582286797369696,
+     "mean_hold_days": 0.05696089719677793,
+     "roc_ann": -30.121745366691346,
+     "maker_notional_per_day": 9798747.1027625
+    },
+    {
+     "max_taker_price": 0.1,
+     "segment": "slow",
+     "fills": 93692,
+     "events": 15532,
+     "contracts": 4948830.3,
+     "mean_pnl": -7.374467861828654e-05,
+     "t_event": -0.010018285304808718,
+     "t_date": -0.009955509471957282,
+     "maker_win_rate": 0.964221365602292,
+     "mean_maker_price": 0.9535361811881083,
+     "mean_hold_days": 0.45036733218002745,
+     "roc_ann": -0.062293848339583145,
+     "maker_notional_per_day": 25802178.661050003
+    },
+    {
+     "max_taker_price": 0.2,
+     "segment": "fast",
+     "fills": 146755,
+     "events": 7155,
+     "contracts": 4945739.32,
+     "mean_pnl": -0.007359319082682662,
+     "t_event": -0.9174255284498289,
+     "t_date": -0.8871406812742044,
+     "maker_win_rate": 0.9223776699173056,
+     "mean_maker_price": 0.9184921042441841,
+     "mean_hold_days": 0.0566941251639955,
+     "roc_ann": -51.74639054979121,
+     "maker_notional_per_day": 13402667.4992625
+    },
+    {
+     "max_taker_price": 0.2,
+     "segment": "slow",
+     "fills": 176315,
+     "events": 24797,
+     "contracts": 8412808.85,
+     "mean_pnl": -0.0021517943192861195,
+     "t_event": -0.3501054745436043,
+     "t_date": -0.3558079829421616,
+     "maker_win_rate": 0.9178795450701344,
+     "mean_maker_price": 0.9086447433867465,
+     "mean_hold_days": 0.3684715988619286,
+     "roc_ann": -2.297824878635154,
+     "maker_notional_per_day": 36616224.166
+    },
+    {
+     "max_taker_price": 0.35,
+     "segment": "fast",
+     "fills": 238274,
+     "events": 9961,
+     "contracts": 7722408.600000001,
+     "mean_pnl": -0.002413481142845769,
+     "t_event": -0.27010636514192266,
+     "t_date": -0.2697656457450164,
+     "maker_win_rate": 0.8559851313746852,
+     "mean_maker_price": 0.8463380929196106,
+     "mean_hold_days": 0.05566971484732467,
+     "roc_ann": -18.67910455230496,
+     "maker_notional_per_day": 18134368.6783875
+    },
+    {
+     "max_taker_price": 0.35,
+     "segment": "slow",
+     "fills": 307753,
+     "events": 37649,
+     "contracts": 13565262.36,
+     "mean_pnl": 0.0026310035764512884,
+     "t_event": 0.48283934176771975,
+     "t_date": 0.4795555255290356,
+     "maker_win_rate": 0.8512418937100455,
+     "mean_maker_price": 0.8364183983832659,
+     "mean_hold_days": 0.31464425398106904,
+     "roc_ann": 3.5069620985173575,
+     "maker_notional_per_day": 49606339.81651251
+    },
+    {
+     "max_taker_price": 1.0,
+     "segment": "fast",
+     "fills": 677693,
+     "events": 14840,
+     "contracts": 20431686.939999998,
+     "mean_pnl": -0.01023758781385577,
+     "t_event": -4.187559514375742,
+     "t_date": -4.018802776392817,
+     "maker_win_rate": 0.5199667830266785,
+     "mean_maker_price": 0.5175017030801277,
+     "mean_hold_days": 0.05464183301705268,
+     "roc_ann": -129.56179791952167,
+     "maker_notional_per_day": 27892932.3962
+    },
+    {
+     "max_taker_price": 1.0,
+     "segment": "slow",
+     "fills": 904935,
+     "events": 74042,
+     "contracts": 36336681.099999994,
+     "mean_pnl": -0.005845571881854125,
+     "t_event": -2.7610482152435982,
+     "t_date": -2.530825748829994,
+     "maker_win_rate": 0.542389066457696,
+     "mean_maker_price": 0.5352889859357575,
+     "mean_hold_days": 0.2466463695817953,
+     "roc_ann": -14.206439445661763,
+     "maker_notional_per_day": 81677039.144625
+    }
+   ],
+   "no_haircut": [
+    {
+     "max_taker_price": 0.1,
+     "segment": "fast",
+     "fills": 90902,
+     "events": 5136,
+     "contracts": 3177004.66,
+     "mean_pnl": 0.005519207738955607,
+     "t_event": 0.9730692575852304,
+     "t_date": 0.9577117937542037,
+     "maker_win_rate": 0.964432224030795,
+     "mean_maker_price": 0.9582286797369696,
+     "mean_hold_days": 0.05696089719677793,
+     "roc_ann": 37.10240521169433
+    },
+    {
+     "max_taker_price": 0.1,
+     "segment": "slow",
+     "fills": 93692,
+     "events": 15532,
+     "contracts": 4948830.3,
+     "mean_pnl": 0.009926255321381715,
+     "t_event": 1.3484913037958313,
+     "t_date": 1.3400414880725686,
+     "maker_win_rate": 0.964221365602292,
+     "mean_maker_price": 0.9535361811881083,
+     "mean_hold_days": 0.45036733218002745,
+     "roc_ann": 8.384939159756554
+    },
+    {
+     "max_taker_price": 0.2,
+     "segment": "fast",
+     "fills": 146755,
+     "events": 7155,
+     "contracts": 4945739.32,
+     "mean_pnl": 0.0026406809173173365,
+     "t_event": 0.32919188022951246,
+     "t_date": 0.3183250300329056,
+     "maker_win_rate": 0.9223776699173056,
+     "mean_maker_price": 0.9184921042441841,
+     "mean_hold_days": 0.0566941251639955,
+     "roc_ann": 18.56771048104533
+    },
+    {
+     "max_taker_price": 0.2,
+     "segment": "slow",
+     "fills": 176315,
+     "events": 24797,
+     "contracts": 8412808.85,
+     "mean_pnl": 0.007848205680713885,
+     "t_event": 1.2769342076680097,
+     "t_date": 1.2977328771350451,
+     "maker_win_rate": 0.9178795450701344,
+     "mean_maker_price": 0.9086447433867465,
+     "mean_hold_days": 0.3684715988619286,
+     "roc_ann": 8.380820650076357
+    },
+    {
+     "max_taker_price": 0.35,
+     "segment": "fast",
+     "fills": 238274,
+     "events": 9961,
+     "contracts": 7722408.600000001,
+     "mean_pnl": 0.007586518857154235,
+     "t_event": 0.8490503597514678,
+     "t_date": 0.8479793449074985,
+     "maker_win_rate": 0.8559851313746852,
+     "mean_maker_price": 0.8463380929196106,
+     "mean_hold_days": 0.05566971484732467,
+     "roc_ann": 58.715759740192375
+    },
+    {
+     "max_taker_price": 0.35,
+     "segment": "slow",
+     "fills": 307753,
+     "events": 37649,
+     "contracts": 13565262.36,
+     "mean_pnl": 0.012631003576451295,
+     "t_event": 2.3180300883305818,
+     "t_date": 2.302265041476798,
+     "maker_win_rate": 0.8512418937100455,
+     "mean_maker_price": 0.8364183983832659,
+     "mean_hold_days": 0.31464425398106904,
+     "roc_ann": 16.83633241905325
+    },
+    {
+     "max_taker_price": 1.0,
+     "segment": "fast",
+     "fills": 677693,
+     "events": 14840,
+     "contracts": 20431686.939999998,
+     "mean_pnl": -0.0002375878138557639,
+     "t_event": -0.09718237621023386,
+     "t_date": -0.09326597078545905,
+     "maker_win_rate": 0.5199667830266785,
+     "mean_maker_price": 0.5175017030801277,
+     "mean_hold_days": 0.05464183301705268,
+     "roc_ann": -3.0067927022086183
+    },
+    {
+     "max_taker_price": 1.0,
+     "segment": "slow",
+     "fills": 904935,
+     "events": 74042,
+     "contracts": 36336681.099999994,
+     "mean_pnl": 0.004154428118145883,
+     "t_event": 1.9622676057703732,
+     "t_date": 1.7986492794152444,
+     "maker_win_rate": 0.542389066457696,
+     "mean_maker_price": 0.5352889859357575,
+     "mean_hold_days": 0.2466463695817953,
+     "roc_ann": 10.096468349829602
+    }
+   ],
+   "by_category_le_0.20": [
+    {
+     "category": "Sports",
+     "fills": 153826,
+     "events": 20172,
+     "mean_pnl": -0.004598802998467329,
+     "t_event": -0.6806222639515286
+    },
+    {
+     "category": "Crypto",
+     "fills": 139174,
+     "events": 6270,
+     "mean_pnl": -0.007703262060523102,
+     "t_event": -0.9198060022689283
+    },
+    {
+     "category": "Climate and Weather",
+     "fills": 10836,
+     "events": 2897,
+     "mean_pnl": 0.011285244051887758,
+     "t_event": 2.770264835786661
+    },
+    {
+     "category": "Commodities",
+     "fills": 7965,
+     "events": 774,
+     "mean_pnl": 0.0030727669168521153,
+     "t_event": 0.2132387635873597
+    },
+    {
+     "category": "Mentions",
+     "fills": 5088,
+     "events": 633,
+     "mean_pnl": 0.02273740273492984,
+     "t_event": 4.292073508441019
+    },
+    {
+     "category": "Entertainment",
+     "fills": 2742,
+     "events": 396,
+     "mean_pnl": 0.024327626008916494,
+     "t_event": 2.5647114395346073
+    },
+    {
+     "category": "Economics",
+     "fills": 988,
+     "events": 177,
+     "mean_pnl": 0.022595568116755546,
+     "t_event": 2.504989955590309
+    },
+    {
+     "category": "Financials",
+     "fills": 976,
+     "events": 415,
+     "mean_pnl": 0.027624037704145434,
+     "t_event": 2.2211877228786383
+    },
+    {
+     "category": "Politics",
+     "fills": 679,
+     "events": 117,
+     "mean_pnl": 0.01835109772327801,
+     "t_event": 0.6893384567942058
+    },
+    {
+     "category": "Companies",
+     "fills": 408,
+     "events": 1,
+     "mean_pnl": 0.11933859224827091,
+     "t_event": NaN
+    },
+    {
+     "category": "Science and Technology",
+     "fills": 302,
+     "events": 77,
+     "mean_pnl": -0.0012866263633524492,
+     "t_event": -0.08001317484325575
+    },
+    {
+     "category": "Elections",
+     "fills": 83,
+     "events": 22,
+     "mean_pnl": -0.054556851523131056,
+     "t_event": -0.6387997798074434
+    }
+   ]
+  }
+ },
+ "contaminated": false,
+ "verdict": "no edge"
+}

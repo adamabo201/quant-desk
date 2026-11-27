@@ -1,0 +1,614 @@
+{
+ "experiment": "cross-venue-dislocation",
+ "run_at": "2026-09-25T21:23:20+00:00",
+ "verdict": "inconclusive",
+ "contaminated": false,
+ "previous_holdouts": [],
+ "summary": {
+  "verdict_reason": "The selected rule traded on only 0 holdout days (needs 50).",
+  "bar": "holdout net > 0 after stressed costs, >= 50 trade days, date-clustered t >= 2"
+ },
+ "rules": {
+  "selected": "spot/k1.0/h5",
+  "configs_evaluated": 12,
+  "min_trades": 30
+ },
+ "trials": {
+  "this_run": 12,
+  "total": 12
+ },
+ "selected_stats": {
+  "trades": 0,
+  "days": 0
+ },
+ "dev_grid": {
+  "spot/k1.0/h5": {
+   "trades": 0,
+   "days": 0
+  },
+  "spot/k1.0/h60": {
+   "trades": 0,
+   "days": 0
+  },
+  "spot/k1.5/h5": {
+   "trades": 0,
+   "days": 0
+  },
+  "spot/k1.5/h60": {
+   "trades": 0,
+   "days": 0
+  },
+  "spot/k2.0/h5": {
+   "trades": 0,
+   "days": 0
+  },
+  "spot/k2.0/h60": {
+   "trades": 0,
+   "days": 0
+  },
+  "perp/k1.0/h5": {
+   "trades": 0,
+   "days": 0
+  },
+  "perp/k1.0/h60": {
+   "trades": 0,
+   "days": 0
+  },
+  "perp/k1.5/h5": {
+   "trades": 0,
+   "days": 0
+  },
+  "perp/k1.5/h60": {
+   "trades": 0,
+   "days": 0
+  },
+  "perp/k2.0/h5": {
+   "trades": 0,
+   "days": 0
+  },
+  "perp/k2.0/h60": {
+   "trades": 0,
+   "days": 0
+  }
+ },
+ "holdout": {
+  "selected": {
+   "trades": 0,
+   "days": 0,
+   "daily_on_capital": {
+    "ann_return": 0.0,
+    "sharpe": 0.0,
+    "t_stat": 0.0,
+    "max_dd": 0.0
+   },
+   "capacity_per_trade_usd_median": null,
+   "transfer_need_max_drift_notionals": {},
+   "summary_line": "holdout spot/k1.0/h5: 0 trades on 0 days, net None bp/trade after four stressed fills, t None (date-clustered)"
+  },
+  "grid_diagnostic": {
+   "note": "every rule on the holdout, NOT used for selection",
+   "rules": {
+    "spot/k1.0/h5": {
+     "trades": 0,
+     "days": 0
+    },
+    "spot/k1.0/h60": {
+     "trades": 0,
+     "days": 0
+    },
+    "spot/k1.5/h5": {
+     "trades": 0,
+     "days": 0
+    },
+    "spot/k1.5/h60": {
+     "trades": 0,
+     "days": 0
+    },
+    "spot/k2.0/h5": {
+     "trades": 0,
+     "days": 0
+    },
+    "spot/k2.0/h60": {
+     "trades": 0,
+     "days": 0
+    },
+    "perp/k1.0/h5": {
+     "trades": 4,
+     "days": 2,
+     "pairs": 4,
+     "mean_pnl_bp": -49.04,
+     "mean_gross_bp": -2.54,
+     "mean_cost_bp": 46.5,
+     "hit_rate": 0.0,
+     "t_date": -104.95,
+     "t_trade": -34.76,
+     "median_hold_min": 1.0,
+     "mean_pnl_per_day_bp": -98.08
+    },
+    "perp/k1.0/h60": {
+     "trades": 4,
+     "days": 2,
+     "pairs": 4,
+     "mean_pnl_bp": -49.04,
+     "mean_gross_bp": -2.54,
+     "mean_cost_bp": 46.5,
+     "hit_rate": 0.0,
+     "t_date": -104.95,
+     "t_trade": -34.76,
+     "median_hold_min": 1.0,
+     "mean_pnl_per_day_bp": -98.08
+    },
+    "perp/k1.5/h5": {
+     "trades": 2,
+     "days": 1,
+     "pairs": 2,
+     "mean_pnl_bp": -49.97,
+     "mean_gross_bp": -4.97,
+     "mean_cost_bp": 45.0,
+     "hit_rate": 0.0,
+     "t_date": null,
+     "t_trade": -19.28,
+     "median_hold_min": 1.5,
+     "mean_pnl_per_day_bp": -99.95
+    },
+    "perp/k1.5/h60": {
+     "trades": 2,
+     "days": 1,
+     "pairs": 2,
+     "mean_pnl_bp": -49.97,
+     "mean_gross_bp": -4.97,
+     "mean_cost_bp": 45.0,
+     "hit_rate": 0.0,
+     "t_date": null,
+     "t_trade": -19.28,
+     "median_hold_min": 1.5,
+     "mean_pnl_per_day_bp": -99.95
+    },
+    "perp/k2.0/h5": {
+     "trades": 1,
+     "days": 1,
+     "pairs": 1,
+     "mean_pnl_bp": -52.56,
+     "mean_gross_bp": -8.56,
+     "mean_cost_bp": 44.0,
+     "hit_rate": 0.0,
+     "t_date": null,
+     "t_trade": null,
+     "median_hold_min": 2.0,
+     "mean_pnl_per_day_bp": -52.56
+    },
+    "perp/k2.0/h60": {
+     "trades": 1,
+     "days": 1,
+     "pairs": 1,
+     "mean_pnl_bp": -52.56,
+     "mean_gross_bp": -8.56,
+     "mean_cost_bp": 44.0,
+     "hit_rate": 0.0,
+     "t_date": null,
+     "t_trade": null,
+     "median_hold_min": 2.0,
+     "mean_pnl_per_day_bp": -52.56
+    }
+   }
+  }
+ },
+ "census": {
+  "spot/BTC/binance-okx": {
+   "minutes": 172800,
+   "p50_bp": 0.48,
+   "p99_bp": 2.05,
+   "gt5": 3.5e-05,
+   "gt5_persist": 6e-06,
+   "gt10": 1.2e-05,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 84.0
+  },
+  "spot/BTC/binance-bybit": {
+   "minutes": 172800,
+   "p50_bp": 0.44,
+   "p99_bp": 1.9,
+   "gt5": 0.000122,
+   "gt5_persist": 2.3e-05,
+   "gt10": 1.7e-05,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 84.0
+  },
+  "spot/BTC/binance-coinbase": {
+   "minutes": 172781,
+   "p50_bp": 0.72,
+   "p99_bp": 3.08,
+   "gt5": 0.000695,
+   "gt5_persist": 0.000122,
+   "gt10": 0.00011,
+   "gt10_persist": 6e-06,
+   "gt25": 2.3e-05,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 204.0
+  },
+  "spot/BTC/okx-bybit": {
+   "minutes": 172800,
+   "p50_bp": 0.43,
+   "p99_bp": 2.05,
+   "gt5": 0.000139,
+   "gt5_persist": 4.1e-05,
+   "gt10": 6e-06,
+   "gt10_persist": 0.0,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 84.0
+  },
+  "spot/BTC/okx-coinbase": {
+   "minutes": 172781,
+   "p50_bp": 0.7,
+   "p99_bp": 3.23,
+   "gt5": 0.001053,
+   "gt5_persist": 0.000179,
+   "gt10": 0.000133,
+   "gt10_persist": 2.9e-05,
+   "gt25": 1.7e-05,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 204.0
+  },
+  "spot/BTC/bybit-coinbase": {
+   "minutes": 172781,
+   "p50_bp": 0.67,
+   "p99_bp": 3.05,
+   "gt5": 0.000787,
+   "gt5_persist": 0.000139,
+   "gt10": 0.000104,
+   "gt10_persist": 6e-06,
+   "gt25": 1.7e-05,
+   "gt25_persist": 0.0,
+   "gt50": 1.2e-05,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 204.0
+  },
+  "spot/ETH/binance-okx": {
+   "minutes": 172796,
+   "p50_bp": 0.49,
+   "p99_bp": 2.04,
+   "gt5": 9.8e-05,
+   "gt5_persist": 2.9e-05,
+   "gt10": 1.2e-05,
+   "gt10_persist": 0.0,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 84.0
+  },
+  "spot/ETH/binance-bybit": {
+   "minutes": 172791,
+   "p50_bp": 0.5,
+   "p99_bp": 2.16,
+   "gt5": 0.000174,
+   "gt5_persist": 1.7e-05,
+   "gt10": 1.2e-05,
+   "gt10_persist": 0.0,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 84.0
+  },
+  "spot/ETH/binance-coinbase": {
+   "minutes": 172778,
+   "p50_bp": 0.73,
+   "p99_bp": 3.27,
+   "gt5": 0.00125,
+   "gt5_persist": 6.9e-05,
+   "gt10": 0.000145,
+   "gt10_persist": 0.0,
+   "gt25": 2.3e-05,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 204.0
+  },
+  "spot/ETH/okx-bybit": {
+   "minutes": 172787,
+   "p50_bp": 0.52,
+   "p99_bp": 2.31,
+   "gt5": 0.000133,
+   "gt5_persist": 6e-06,
+   "gt10": 6e-06,
+   "gt10_persist": 0.0,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 84.0
+  },
+  "spot/ETH/okx-coinbase": {
+   "minutes": 172774,
+   "p50_bp": 0.77,
+   "p99_bp": 3.48,
+   "gt5": 0.001638,
+   "gt5_persist": 0.000139,
+   "gt10": 0.000179,
+   "gt10_persist": 2.3e-05,
+   "gt25": 2.3e-05,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 204.0
+  },
+  "spot/ETH/bybit-coinbase": {
+   "minutes": 172769,
+   "p50_bp": 0.76,
+   "p99_bp": 3.4,
+   "gt5": 0.001453,
+   "gt5_persist": 8.7e-05,
+   "gt10": 0.000156,
+   "gt10_persist": 0.0,
+   "gt25": 2.3e-05,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 204.0
+  },
+  "spot/SOL/binance-okx": {
+   "minutes": 172798,
+   "p50_bp": 1.03,
+   "p99_bp": 3.17,
+   "gt5": 0.000567,
+   "gt5_persist": 1.7e-05,
+   "gt10": 1.7e-05,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 88.0
+  },
+  "spot/SOL/binance-bybit": {
+   "minutes": 172781,
+   "p50_bp": 1.22,
+   "p99_bp": 3.98,
+   "gt5": 0.002147,
+   "gt5_persist": 0.000191,
+   "gt10": 4.1e-05,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 88.0
+  },
+  "spot/SOL/binance-coinbase": {
+   "minutes": 172772,
+   "p50_bp": 0.97,
+   "p99_bp": 4.21,
+   "gt5": 0.004416,
+   "gt5_persist": 0.00011,
+   "gt10": 0.00037,
+   "gt10_persist": 6e-06,
+   "gt25": 2.9e-05,
+   "gt25_persist": 0.0,
+   "gt50": 1.2e-05,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 208.0
+  },
+  "spot/SOL/okx-bybit": {
+   "minutes": 172779,
+   "p50_bp": 1.21,
+   "p99_bp": 4.03,
+   "gt5": 0.002298,
+   "gt5_persist": 0.000104,
+   "gt10": 3.5e-05,
+   "gt10_persist": 0.0,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 88.0
+  },
+  "spot/SOL/okx-coinbase": {
+   "minutes": 172770,
+   "p50_bp": 1.01,
+   "p99_bp": 4.51,
+   "gt5": 0.006135,
+   "gt5_persist": 0.000214,
+   "gt10": 0.000405,
+   "gt10_persist": 6e-06,
+   "gt25": 2.9e-05,
+   "gt25_persist": 0.0,
+   "gt50": 1.2e-05,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 208.0
+  },
+  "spot/SOL/bybit-coinbase": {
+   "minutes": 172753,
+   "p50_bp": 1.08,
+   "p99_bp": 4.78,
+   "gt5": 0.008029,
+   "gt5_persist": 0.000313,
+   "gt10": 0.000394,
+   "gt10_persist": 6e-06,
+   "gt25": 2.9e-05,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 208.0
+  },
+  "perp/BTC/binance-okx": {
+   "minutes": 172800,
+   "p50_bp": 0.52,
+   "p99_bp": 1.96,
+   "gt5": 8.1e-05,
+   "gt5_persist": 6e-06,
+   "gt10": 1.2e-05,
+   "gt10_persist": 6e-06,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 44.0
+  },
+  "perp/BTC/binance-bybit": {
+   "minutes": 172800,
+   "p50_bp": 0.49,
+   "p99_bp": 2.06,
+   "gt5": 7.5e-05,
+   "gt5_persist": 6e-06,
+   "gt10": 1.2e-05,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 46.0
+  },
+  "perp/BTC/okx-bybit": {
+   "minutes": 172800,
+   "p50_bp": 0.51,
+   "p99_bp": 2.1,
+   "gt5": 4.1e-05,
+   "gt5_persist": 6e-06,
+   "gt10": 1.2e-05,
+   "gt10_persist": 6e-06,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 46.0
+  },
+  "perp/ETH/binance-okx": {
+   "minutes": 172800,
+   "p50_bp": 0.56,
+   "p99_bp": 2.01,
+   "gt5": 8.1e-05,
+   "gt5_persist": 2.3e-05,
+   "gt10": 2.3e-05,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 44.0
+  },
+  "perp/ETH/binance-bybit": {
+   "minutes": 172800,
+   "p50_bp": 0.5,
+   "p99_bp": 2.12,
+   "gt5": 6.4e-05,
+   "gt5_persist": 0.0,
+   "gt10": 6e-06,
+   "gt10_persist": 0.0,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 46.0
+  },
+  "perp/ETH/okx-bybit": {
+   "minutes": 172800,
+   "p50_bp": 0.6,
+   "p99_bp": 2.39,
+   "gt5": 9.8e-05,
+   "gt5_persist": 1.7e-05,
+   "gt10": 1.7e-05,
+   "gt10_persist": 0.0,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 46.0
+  },
+  "perp/SOL/binance-okx": {
+   "minutes": 172800,
+   "p50_bp": 1.22,
+   "p99_bp": 3.84,
+   "gt5": 0.000469,
+   "gt5_persist": 3.5e-05,
+   "gt10": 1.2e-05,
+   "gt10_persist": 6e-06,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 48.0
+  },
+  "perp/SOL/binance-bybit": {
+   "minutes": 172799,
+   "p50_bp": 1.24,
+   "p99_bp": 4.07,
+   "gt5": 0.002407,
+   "gt5_persist": 0.000955,
+   "gt10": 9.8e-05,
+   "gt10_persist": 2.3e-05,
+   "gt25": 6e-06,
+   "gt25_persist": 0.0,
+   "gt50": 6e-06,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 50.0
+  },
+  "perp/SOL/okx-bybit": {
+   "minutes": 172799,
+   "p50_bp": 1.24,
+   "p99_bp": 4.08,
+   "gt5": 0.003032,
+   "gt5_persist": 0.001435,
+   "gt10": 0.000191,
+   "gt10_persist": 0.000122,
+   "gt25": 0.0,
+   "gt25_persist": 0.0,
+   "gt50": 0.0,
+   "gt50_persist": 0.0,
+   "round_trip_bp": 50.0
+  }
+ },
+ "caveats": [
+  "Minute closes are last trades, not synchronized quotes: two venues' closes can be up to a minute apart, which inflates apparent gaps (so the census overstates what is tradable) while the one-minute fill delay removes most real ones.",
+  "Fills are at the next minute's close with no book depth; the capacity column is 1% of the smaller venue's USD volume in the signal minute, a rough ceiling, not a measured fill.",
+  "Coinbase is quoted in USD and converted with its USDT-USD close; holding USD there and USDT elsewhere adds a stablecoin leg that is not charged. Coinbase Advanced taker is taken at the $10k-50k tier (40 bp), which alone rules its pairs out.",
+  "Hyperliquid is excluded: its public API serves only the latest ~5000 one-minute candles, not 120 days.",
+  "VIP tiers or maker rebates (market makers pay ~0-2 bp) would change the cost side; this study assumes a taker with base-tier fees, which is what a new desk account gets.",
+  "1-5 s snapshots were not collected (no historical public source); a snapshot recorder would be needed to test sub-minute latency."
+ ],
+ "runtime_seconds": 5,
+ "costs": {
+  "spot/BTC/binance-okx": 84.0,
+  "spot/BTC/binance-bybit": 84.0,
+  "spot/BTC/binance-coinbase": 204.0,
+  "spot/BTC/okx-bybit": 84.0,
+  "spot/BTC/okx-coinbase": 204.0,
+  "spot/BTC/bybit-coinbase": 204.0,
+  "spot/ETH/binance-okx": 84.0,
+  "spot/ETH/binance-bybit": 84.0,
+  "spot/ETH/binance-coinbase": 204.0,
+  "spot/ETH/okx-bybit": 84.0,
+  "spot/ETH/okx-coinbase": 204.0,
+  "spot/ETH/bybit-coinbase": 204.0,
+  "spot/SOL/binance-okx": 88.0,
+  "spot/SOL/binance-bybit": 88.0,
+  "spot/SOL/binance-coinbase": 208.0,
+  "spot/SOL/okx-bybit": 88.0,
+  "spot/SOL/okx-coinbase": 208.0,
+  "spot/SOL/bybit-coinbase": 208.0,
+  "perp/BTC/binance-okx": 44.0,
+  "perp/BTC/binance-bybit": 46.0,
+  "perp/BTC/okx-bybit": 46.0,
+  "perp/ETH/binance-okx": 44.0,
+  "perp/ETH/binance-bybit": 46.0,
+  "perp/ETH/okx-bybit": 46.0,
+  "perp/SOL/binance-okx": 48.0,
+  "perp/SOL/binance-bybit": 50.0,
+  "perp/SOL/okx-bybit": 50.0
+ }
+}

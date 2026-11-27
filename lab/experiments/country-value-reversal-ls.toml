@@ -1,0 +1,79 @@
+# Research queue row 85 (lab/experiments/QUEUE.md), pre-registered 2026-11-15 for issue #2804 and committed alone, before
+# any trial row or result for this file exists. From the forward plan (docs/research/2026-11-14-forward-plan.md,
+# research agenda question 5): the live book is one effect (trend), so the desk needs an effect with a low or negative
+# published correlation to trend. Asness, Moskowitz & Pedersen (2013) report value and momentum correlated at about -0.5
+# within every asset class they study. For country equity indices their value signal is MSCI book-to-market; the
+# negative 5-year return is their value measure for currencies, commodities and bonds. So the reversal here is a
+# price-only value proxy on countries, and its low correlation to momentum and trend is the claim under test, not a
+# published number for this measure (research-review #2888, finding 1).
+#
+# Not a closed family. The strategy book (docs/research/2026-10-14-strategy-book.md, point 4) closed short-horizon mean
+# reversion (IBS, RSI-2, RSI divergence, pairs, weekend reversal; days to weeks, a liquidity-provision effect) and
+# single-stock long-short. This is a 3- to 5-year reversal across national markets (an overreaction or value effect,
+# De Bondt & Thaler 1985; Richards 1997; Balvers, Wu & Gilliland 2000), on country ETFs, not single stocks. No failed
+# experiment ranks countries by multi-year losses: country-momentum-ls (FAIL) ranks by 6-12 month gains, the opposite
+# sign at a different horizon, and stock-reversal-ls (FAIL) uses the same code on 1-week and 1-month returns of US stocks.
+# No new code: st_reversal_ls (lab/strategies/ls.py) scores each fund by minus its trailing `lookback`-session return.
+#
+# Universe: the 18 country ETFs of country-momentum-ls (SPY stands for the US), the desk's within-asset-class equity
+# panel. Not the six or eleven multi-asset core ETFs the forward plan names: across asset classes a 5-year return rank is
+# mostly a volatility rank (equities against bonds), and DBC's and GLD's fund prices carry futures roll, so a reversal
+# there is not the value measure the papers test. Within one asset class it is.
+#
+# Windows (ADR 0019 OD2, decided here before any result). The 2018+ window is spent desk-wide and these 18 funds' 2018+
+# returns were seen through country-momentum-ls's holdout, so the holdout is a pinned forward window nobody has seen, as
+# dollar-cycle-em-equity (#1198) and bond-equity-cross-momentum did. Dev runs from 2006-01-03 (the youngest funds, EWY, EWT and EWZ,
+# listed 2000-05 to 2000-07, so every fund has the 5-year lookback by then; the registry keeps the earlier closes as
+# warm-up) to 2026-11-13, the last close in the data cache before registration. Every one of the 18 funds has a close on
+# 100% of dev sessions (lab.research.local_ideas.history_problems, run before this commit: no symbol under 80%, #2872).
+#
+# Grid, 4 trials: lookback = 756 (3 years, Richards 1997's horizon) or 1260 (5 years, De Bondt & Thaler 1985, and the
+# 5-year reversal Asness, Moskowitz & Pedersen 2013 use as value outside equities); quantile = 0.2 (the 3 biggest losers long, the 3
+# biggest winners short) or 0.3 (5 a side). Neither ranks every fund (#2672: k = 3 or 5 of 18, so 2k <= 18). Monthly
+# rebalance, gross 1, frozen. Deflated with country-momentum-ls's 8 trials (the same 18 funds ranked by trailing return,
+# the same monthly long-short form), stock-reversal-ls's 4 (the same strategy code) and low-52w-rebound-etf's 1 (De Bondt
+# & Thaler 1985 overreaction on ETFs, the same paper; review finding 5): trial_family, 17 trials in all with this
+# file's 4, the variance floored at this experiment's own (#2244). ibs-reversion and rsi2-pullback (one fund, days, a
+# liquidity-provision effect) are left out as a different effect; a reviewer who disagrees can raise N, never lower it.
+#
+# The score has no skip: a 3- or 5-year return includes the last 12 months, so part of the book bets against the 6-12
+# month country momentum that country-momentum-ls tested (a third of the 756-session window, a fifth of the 1260). The
+# Fama-French long-term reversal factor skips the recent year; st_reversal_ls has no skip argument and adding one is a
+# lab/strategies change, so the rule is kept as coded and the expected negative correlation to country-momentum-ls is
+# partly mechanical (review finding 2).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the 18 funds' returns over all of dev were seen through country-momentum-ls
+# (dev 2001-2017 and its 2018+ holdout); that emerging markets lagged the US after 2010 is public knowledge. The papers'
+# samples (Richards 1970-1995, Balvers et al. 1969-1996, AMP 1972-2011) end before or inside dev. Dev is a check that the
+# rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "National stock markets overreact and mean-revert over three to five years (Richards 1997 'Winner-loser reversals in national stock market indices: can they be explained?', Journal of Finance 52(5); Balvers, Wu & Gilliland 2000 'Mean reversion across national stock markets and parametric contrarian investment strategies', Journal of Finance 55(2)), and this long-horizon reversal is a price-only proxy for value, which Asness, Moskowitz & Pedersen (2013 'Value and momentum everywhere', Journal of Finance 68(3)) find correlated about -0.5 with momentum within asset classes (on country indices they measure value by book-to-market, and use the 5-year reversal outside equities), so a dollar-neutral book long the country ETFs with the lowest trailing 3- or 5-year total return and short those with the highest, rebalanced monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs and borrow with a daily-return correlation to each live trend sleeve (etf-sma-trend, etf-tsmom-ls) no higher than +0.3."
+strategy = "st_reversal_ls"
+universe = ["SPY", "EWJ", "EWG", "EWU", "EWC", "EWA", "EWH", "EWS", "EWZ", "EWT", "EWY", "EWW", "EWP", "EWI", "EWQ", "EWL", "EWN", "EWD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-01-03", "2026-11-13"]
+# Pinned forward holdout: decision days 2026-12-01 through 2027-12-03, 254 NYSE sessions (lab/calendars/nyse.py; >= the
+# 250-day bar). The start is after this PR can merge: if it has not merged by 2026-11-30, a commit before the merge moves
+# start and end forward by the same number of sessions (no data in the window exists yet, so nothing is seen), and
+# updates every copy of the dates: this toml, the look date, QUEUE.md row 85, the cohort-2026-10.toml [[excluded]] why
+# and the changelog fragment. The one
+# look is on or after 2027-12-06, after one research-review. A look before then needs --force, is recorded as
+# holdout.early_look and fails the verdict.
+holdout = ["2026-12-01", "2027-12-03"]
+trial_family = ["country-momentum-ls", "stock-reversal-ls", "low-52w-rebound-etf"]
+cost_bps = 5
+# Stressed as country-momentum-ls: EWQ, EWN and EWD are the thinnest of the 18 (about $15M a day), so 12 bp/side, and
+# a 2%/yr borrow on every short. A 3- to 5-year signal turns over slowly (a fund leaves a side only when its multi-year
+# rank changes), so costs are a small share of the result; capacity is not a constraint at paper size.
+stress_cost_bps = 12
+borrow = {default = 0.02}
+live = false
+notes = "Signal: score = -(close_t / close_{t-lookback} - 1) on Yahoo adjusted closes (total return), a fund eligible once it has lookback + 1 closes (st_reversal_ls, lab/strategies/ls.py). Each rebalance day the top `quantile` of eligible funds by score (the biggest losers) are held long and the bottom `quantile` (the biggest winners) short, equal weight within a side, +0.5 / -0.5 of capital (dollar neutral, gross 1, ADR 0019's short gross <= 50%), k = floor(18 x quantile) = 3 or 5 a side; decided on closes, executed at the next open (so the 15-minutes-early close check does not apply), held 21 sessions. Grid: lookback 756 or 1260, quantile 0.2 or 0.3 (4 trials); fixed rebalance 21, max_gross 1, no volatility target. Selection is mechanical: the highest stressed dev Sharpe. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90 with the 17-trial family, holdout Sharpe and HAC t over T-bills >= 0.4 and >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). The engine credits no interest on a long-short book's collateral and the gate scores returns over T-bills (ADR 0027), so the book must beat the bill rate on its own: a conservative haircut, never lowered. Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial's dev stressed CAGR minus the mean 13-week T-bill over the dev dates (cash_hurdle.cash_rate on Yahoo ^IRX) is >= +0.02; otherwise FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis) >= +0.02; (2) correlation to trend (E3, #2798): the Pearson correlation of this book's daily stressed net returns over the holdout sessions with each live trend sleeve, etf-sma-trend and etf-tsmom-ls (which holds SPY, EFA and EEM), at its recorded selected configuration re-simulated by registry.simulate over the same sessions (the backtest replay, as lab/research/studies/combined_book.py does, not fill NAV) is <= +0.3 for both. It is computed by lab/research/studies/country_value_overlap.py, written and committed before the look, into lab/results/country_value_overlap.json. A PASS that misses (1) is FAIL-cash; one that misses (2) is FAIL-corr (not a non-trend effect) and neither trades. Expected correlations, stated before any return: with etf-sma-trend and etf-tsmom-ls between -0.2 and +0.3, centre about +0.05. Dollar neutral is not beta neutral: multi-year losers lean to high-beta markets (EWZ, EWW, EWY, EWP, EWI) and winners to low-beta ones (SPY over 2010-2026), so the book can carry a positive global-equity beta that a trend sleeve long SPY and EFA shares in uptrends (review finding 3). With country-momentum-ls's selected configuration about -0.3, partly mechanical (the score contains the momentum window, above). Reported at develop on the dev window as diagnostics (never a bar), with each configuration's beta to SPY and to EFA, and at the look with a 21-session block-bootstrap 90% interval. Also reported, never a bar: the excess return with the collateral credited at the T-bill rate, so a FAIL-cash can be read (review finding 9). Power: one year of forward returns gives a Sharpe standard error of about 1, so the look can confirm only a strong effect, and a FAIL is weak evidence against the published one. Prior: McLean & Pontiff (2016) find anomaly returns 58% lower after publication, and value had a poor decade after 2010; halve the papers' figures. Expected FAIL against the cash bar at today's bill rates. A PASS is a study result only: nothing trades without a research-review, a risk verdict, ADR 0019's short-limit PR for a second long-short sleeve and the owner's decision. ADR 0019 OD3 (each short <= 10% of equity): a short is 0.5/3 = 16.7% of sleeve capital at quantile 0.2 and 10% at 0.3, so every configuration fits unchanged only while the sleeve is <= 60% of strategy equity (<= 100% at 0.3); above that the pretrade short check would withhold orders the backtest assumes (review finding 6). Survivorship: the 18 funds were chosen for their history and liquidity today (EWM and EZA left out as thin), inherited from country-momentum-ls so the family shares one panel. Both were long-run laggards in dollars, the names this book would most often hold long, so dropping them on today's volume is ex-post selection that removes candidate longs; its direction on the result is not known in advance (review finding 7). No large iShares country fund in the panel closed during dev."
+
+[fixed]
+rebalance = 21
+max_gross = 1.0
+
+[grid]
+lookback = [756, 1260]
+quantile = [0.2, 0.3]

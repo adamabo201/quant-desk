@@ -1,0 +1,49 @@
+# Research queue row 11 (lab/experiments/QUEUE.md), pre-registered 2026-10-21 and committed alone, before any code, trial
+# row or result for this file exists. A new family for the lab: no earlier experiment used a credit-spread signal.
+#
+# Feasibility and proxies (decided here, before any result). The row asks for SPY or BIL on 1990-2006 / 2007-2017, but
+# SPY lists 1993-01-29 and BIL 2007-05-30 (Yahoo first closes). Proxies are spliced by registry.splice_proxies:
+#   SPY <- VFINX (Vanguard 500 Index Investor, Yahoo first close 1980-01-02; adjusted closes include dividends, so it
+#          is the total return of the same index; daily returns 1994-2006 correlate 0.97 with SPY and compound within
+#          0.1%/yr of it). ^GSPC was refused: it is price only and would understate the equity leg by the dividend yield.
+#   BIL <- VFISX (Vanguard Short-Term Treasury Investor, Yahoo first close 1991-10-28). Yahoo has no T-bill fund with a
+#          total-return price before BIL (money-market funds price at $1), and the backtest has no synthetic cash asset
+#          built from ^IRX, so the nearest Treasury fund is used. It holds 1-3 year Treasuries, not bills: over
+#          1992-2006 it compounded about 5.1%/yr against a 3.8% mean ^IRX, so the safe leg is biased UP by about
+#          1.3%/yr while it is held in dev. In the holdout VFISX fills only 2007-01-03..2007-05-29; real BIL after.
+# Dev window start moved from 1990 to 1992-01-02: VFISX has no price before 1991-10-28, and a 1990-91 dev window would
+# hold uninvested cash at 0% in the off state. BAA10Y starts 1986-01-02, so the 252-observation median and the
+# 21-observation change are warm by 1987. Holdout 2007-01-03..2017-12-29 as the row states (pre-sample of ADR 0019 OD2's
+# seen 2018+ window).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): no experiment has used BAA10Y or any credit signal. SPY's 2007-2017 was inside
+# the development windows of the ETF trend family (etf-sma-trend dev 2006-06..2017 and its variants), so buy-and-hold
+# SPY over the holdout is known; this rule's behaviour on it is not. The researcher knows the 2007-09 credit crisis
+# (Baa-Treasury spread from about 1.6 to above 6), the 2011 and 2015-16 spread widenings and the 2000-02 bear market,
+# eras in which a credit filter is published to have helped; the 2007-2017 holdout is therefore read as a strong test
+# only against the registry bar and the report bars below, not as independent out-of-era evidence.
+hypothesis = "Credit spreads carry information about future equity returns and risk (Fama & French 1989 'Business Conditions and Expected Returns on Stocks and Bonds'; Gilchrist & Zakrajsek 2012 'Credit Spreads and Business Cycle Fluctuations', the excess bond premium): holding the S&P 500 (SPY) while the FRED Moody's Baa minus 10-year Treasury spread (BAA10Y) as published is below its trailing 252-observation median or lower than 21 observations earlier, and Treasury bills (BIL) otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe and a shallower maximum drawdown than buy-and-hold SPY."
+strategy = "credit_filter"
+universe = ["SPY", "BIL"]
+proxies = {SPY = "VFINX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1992-01-02", "2006-12-29"]
+holdout = ["2007-01-03", "2017-12-29"]
+cost_bps = 3
+# Stressed: SPY and BIL each trade far more than $100m a day at 1-cent spreads (about 1 bp); 8 bp/side is the desk's
+# stress for liquid ETFs (dual-momentum, treasury-curve-duration). Proxy rows fill at the next close (open = close), a
+# full day late. Long-only: no borrow.
+stress_cost_bps = 8
+# Owner decision 2026-10-23: 10% of equity with the -25% latched kill, live.ALLOCATION_CAPS (ADR 0019 OD1).
+live = true
+notes = "Signal: FRED BAA10Y (daily, percent; Moody's seasoned Baa corporate bond yield minus the 10-year Treasury constant-maturity yield; keyless fredgraph.csv fetched 2026-10-21 and committed as lab/data_snapshots/fred/BAA10Y.csv because FRED times out from the research runner, read via lab.data.fred). Moody's and H.15 yields are not revised in practice, so the series as fetched is the series as known. Point in time: an observation dated d is used only from the second NYSE session after d (as treasury-curve-duration), so a decision at close t sees observations dated t-2 sessions or earlier. Blank holiday rows are dropped before any window. Rule, frozen, 1 trial: on each observation, risk-on if the spread is strictly below the median of the trailing 252 valid observations (itself included) OR strictly below the valid observation 21 places earlier (falling over 21 sessions); SPY at weight 1.0 while risk-on, else BIL at weight 1.0; BIL too when the signal is not warm or the latest usable observation is more than 10 sessions old. Checked every 21 sessions (monthly), executed at the next open. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90 at 1 trial, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). If the dev DSR is below 0.90 the holdout is never looked at and the verdict is FAIL (develop bar). Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis, Yahoo ^IRX) >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's Sharpe over the same sessions; (3) holdout stressed max drawdown shallower than buy-and-hold SPY's over the same sessions. A registry PASS that misses any of them is recorded in QUEUE.md as FAIL-cash, FAIL-Sharpe or FAIL-DD and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: alpha t >= 1 against SPY is a high bar for a rule that is long SPY most of the time, and 2009 and 2016 rebounds began while spreads were still wide: expected FAIL on alpha or cash. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "BAA10Y"
+window = 252
+fall = 21
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+risky = "SPY"
+safe = "BIL"

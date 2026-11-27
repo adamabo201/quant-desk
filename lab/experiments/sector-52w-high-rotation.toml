@@ -1,0 +1,53 @@
+# Research queue row 18 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. The 52-week-high anchor applied to sectors: stock-52w-high-ls tested it on single
+# stocks (FAIL) and sector-momentum / sector-rs-ls ranked sectors by return (both FAIL); nearness to the high as a
+# sector ranking is untested here.
+#
+# Windows (ADR 0019 OD2, decided here before any result). The nine original SPDR sectors (listed December 1998) were seen
+# 2000+ by sector-momentum, sector-rs-ls, lowvol-sectors, ibs-sectors-replication and curve-slope-sector-tilt, and no
+# pre-sample exists (no sector proxies are used). As dollar-cycle-em-equity (#1198) and curve-slope-sector-tilt
+# (#1209) did, the holdout is a pinned forward window nobody has seen. Dev starts on the first session of 2000, the
+# first month with 252 sessions of history for every fund (the signal's warm-up), and ends at the last close before
+# registration (2026-10-22).
+#
+# Grid, 2 trials: top k = 2 or 3. Everything else is frozen: the 252-session high (the "52-week" of George & Hwang
+# 2004), the monthly check (21 sessions, as every sector experiment here). Deflated together with sector-momentum's 24
+# and sector-rs-ls's 8 trials (trial_family, 34 trials in all): the same funds, the same monthly top-k form.
+#
+# Overlap kill-check, run before develop (study lab/studies/sector_52w_overlap.py, dev window only, no returns): at each
+# monthly check from the first session of dev, the top-k set by nearness is compared with sector_momentum's top-k set at
+# its defaults (12-1 month return: lookback 252, skip 21) with the same k and no trend filter. If the two sets are
+# identical on more than 80% of dev checks for every k, the row stops as a re-run of sector momentum and develop is not
+# run. The study also records the mean 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): sector-momentum's and sector-rs-ls's dev and holdout (2000-2026) showed
+# which sectors led on 6-12 month returns; buy-and-hold sector returns over dev are known (the 2000-02 tech bust, 2008
+# financials, 2014-15 energy, the 2020 crash, 2022). George & Hwang (2004) find nearness to the high subsumes industry
+# momentum on stocks; the researcher has not seen it computed on the SPDR sectors. Dev is a check that the rule is not
+# dead on arrival; the forward holdout is the only test.
+hypothesis = "Investors anchor on the 52-week high and under-react to good news near it (George & Hwang 2004 'The 52-week high and momentum investing', Journal of Finance; Li & Yu 2012 'Investor attention, psychological anchors, and stock return predictability', Journal of Financial Economics), so holding long-only, equal-weight, the top k (2 or 3) of the nine SPDR sectors ranked by close over the highest close of the trailing 252 sessions, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than the equal-weight nine sectors."
+strategy = "sector_52w_high"
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+# EW: the equal-weight nine sectors (registry.EQUAL_WEIGHT, rebalanced daily, no costs).
+benchmark = "EW"
+report_benchmarks = ["SPY"]
+dev = ["2000-01-03", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["sector-momentum", "sector-rs-ls"]
+cost_bps = 3
+# Stressed: each sector SPDR trades hundreds of millions to billions of dollars a day at 1-cent spreads (1-2 bp);
+# 8 bp/side is the desk's stress for liquid ETFs (sector-momentum, lowvol-sectors, curve-slope-sector-tilt).
+# Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: nearness = close / the highest close of the trailing 252 sessions, today included (Yahoo adjusted closes, the desk's bars; George & Hwang use unadjusted prices, a known difference: dividends lift adjusted highs slightly). A decision at close t uses closes up to t and executes at the next open (the engine's convention). Rule: at each check, the k funds with the highest nearness get weight 1/k each, the rest 0; ties (several funds at a new high, nearness 1.0) are broken by universe order (alphabetical), a neutral, pre-set rule; a fund without 252 closes of history or without a price that day is not ranked and gets 0 (cash if fewer than k are ranked: their weight stays 1/k, the rest is cash). Checked every 21 sessions, held in between. Grid: top = 2 or 3 (2 trials). DSR deflation: trial_family = sector-momentum (24) and sector-rs-ls (8), 34 trials in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs EW, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above the equal-weight nine sectors', registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis) >= +0.02; (2) holdout stressed Sharpe above the equal-weight nine sectors' Sharpe over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EW and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: sector-momentum failed its holdout (Sharpe 0.61 vs SPY 0.81), a concentrated 2-3 sector book carries more volatility than the nine, and George & Hwang's effect is strongest in small, illiquid stocks, not in liquid sector funds: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 252
+rebalance = 21
+
+[grid]
+top = [2, 3]

@@ -1,0 +1,29 @@
+{
+ "put_start": "2007-01-03",
+ "put_end": "2026-09-25",
+ "rules": {
+  "start_by": "2007-01-31",
+  "min_coverage": 0.98,
+  "max_missing_run": 5,
+  "big_move": 0.1
+ },
+ "windows": {
+  "dev": {
+   "spy_days": 2769,
+   "coverage": 1.0,
+   "longest_missing_run": 0,
+   "big_move_days": [
+    "2008-10-13"
+   ],
+   "sign_mismatch_days": [],
+   "usable": true
+  },
+  "holdout": {
+   "spy_days": 2195,
+   "coverage": 1.0,
+   "longest_missing_run": 0,
+   "usable": true
+  }
+ },
+ "usable": true
+}

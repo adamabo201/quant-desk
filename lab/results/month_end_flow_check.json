@@ -1,0 +1,58 @@
+{
+ "bil_dev": {
+  "cagr": 0.029931,
+  "max_dd": -0.033869,
+  "sharpe": 1.718154
+ },
+ "detail": {
+  "best_unconditional": -0.02365,
+  "trials": {
+   "threshold=0.0": {
+    "return": -0.005735,
+    "stopped": true
+   },
+   "threshold=0.02": {
+    "return": 0.006287,
+    "stopped": false
+   }
+  }
+ },
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "experiment": "month-end-rebalancing-flow",
+ "share": 0.5,
+ "sixty_forty_dev": {
+  "cagr": 0.087548,
+  "max_dd": -0.314371,
+  "sharpe": 0.834923
+ },
+ "stop": false,
+ "tbill_mean_dev": 0.0251,
+ "tbill_reason": null,
+ "trials_dev": {
+  "threshold=0.0": {
+   "cagr": 0.024196,
+   "max_dd": -0.192005,
+   "sharpe": 0.360319
+  },
+  "threshold=0.02": {
+   "cagr": 0.036218,
+   "max_dd": -0.166159,
+   "sharpe": 0.581687
+  }
+ },
+ "unconditional_dev": {
+  "always_bond": {
+   "cagr": 0.006281,
+   "max_dd": -0.238753,
+   "sharpe": 0.19385
+  },
+  "always_equity": {
+   "cagr": 0.00457,
+   "max_dd": -0.355993,
+   "sharpe": 0.095738
+  }
+ }
+}

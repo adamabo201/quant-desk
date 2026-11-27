@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.lock
+!terminal/**
+!lab/**
+!ops/review_gates.py
+!ops/jobs/**
+!AGENTS.md
+!docs/decisions/LEDGER.md
+!docs/releases/**
+!docs/wiki/**
+!docs/architecture/diagrams/*.svg
+**/__pycache__/
+**/.env*

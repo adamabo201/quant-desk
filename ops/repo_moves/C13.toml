@@ -1,0 +1,19 @@
+# Phase C13 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the trader and the modules around it move into lab/trading/: the Alpaca strategy trader, the demo perps, stops
+# and exits, probes, the pre-trade checks, the STAGING and explore safety gate, the owner switches, the crypto
+# venue switch and the decision traces. Names are kept (none repeats the package name). lab/venue_stats.py stays:
+# under lab/venues/ it would be a money path in CI's strict type check, which it does not pass yet (its own issue).
+
+[modules]
+"lab.live" = "lab.trading.live"
+"lab.perps" = "lab.trading.perps"
+"lab.exits" = "lab.trading.exits"
+"lab.probe" = "lab.trading.probe"
+"lab.pretrade" = "lab.trading.pretrade"
+"lab.safety" = "lab.trading.safety"
+"lab.switches" = "lab.trading.switches"
+"lab.switch_crypto_venue" = "lab.trading.switch_crypto_venue"
+"lab.decision_trace" = "lab.trading.decision_trace"
+
+[packages]
+"lab.trading" = "Trading: the order paths. The Alpaca strategy trader (live), the demo perps hedge and mirror, stops and exits, probes, the pre-trade price and short checks, the STAGING and explore safety gate, the owner switches, the crypto venue switch and the decision traces."

@@ -1,0 +1,216 @@
+# The review gate (docs/process/process.md). The branch rulesets (org Team plan; ops/github/rulesets.sh) require the check
+# `review-gates`, and ops/release.sh merges nothing whose required checks are not green. The rules live in
+# ops/review_gates.py.
+#
+# `review-gates` is a commit status on the PR head that the job `gates-eval` posts (2026-09-26, "stop the redundant
+# failure notifications"): `success` when the gate passes; `pending` when the PR only waits for its risk verdict (a
+# missing or stale RISK APPROVE: exit 3), which blocks the merge but sends no failure notification and leaves the job
+# green; `failure` (and a red job) for real failures: a block label, a BLOCK verdict, a rewritten trials file. The job is named `gates-eval` so its own check run never shadows the `review-gates` status. The status is
+# posted with this job's GITHUB_TOKEN, so GitHub records the GitHub Actions app as its source, which the rulesets'
+# integration_id asks for.
+# Drafts are skipped: agents open PRs as drafts and mark them ready on hand-off (`gh pr ready`); a draft cannot be
+# merged, so the missing status there costs nothing. Verdicts are PR comments posted by ops/verdict.sh, which then
+# (re)sets the label; the label event re-runs this check and flips the status (a comment event would run main's copy
+# of this workflow, not the PR's, so comments do not trigger it).
+#
+# What this can and cannot guarantee:
+# - The script runs from the PR's BASE commit (only the base is checked out; the PR is read through the API), so a
+#   PR cannot change the rules that judge it.
+# - This YAML runs from the PR itself: that is how GitHub runs `pull_request` workflows. `pull_request_target`
+#   (which would run the base's YAML) now always runs the default branch's copy, which is main; a probe PR on
+#   2026-09-26 (#43) produced no run at all. So a PR could edit this file to skip the check. Two controls cover it:
+#   every .github/workflows/* change is a money path (risk:approve), and ops/release.sh re-runs origin/main's
+#   review_gates.py against every PR merged since the last release and refuses the release if any fails.
+# - No bootstrap fallback: if the base has no ops/review_gates.py (only #21, which adds it, and the first release
+#   PR, whose base is main), the check fails. Those two ship once with REQUIRED_CHECKS=ci (docs/process/process.md).
+name: gates
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled, ready_for_review]
+  # A develop PR's push is judged once its ci run completes (2026-10-23, Actions budget: the push-time run waited up
+  # to two billed minutes for ci to start on the self-hosted queue, then failed "ci has not started" and was re-run).
+  # GitHub runs workflow_run from the default branch's copy of this file, so a PR cannot change this path.
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  # The backstop when the ci-completion run never posts (2026-11-09: #2026, #2035, #2038 sat red or without a status
+  # while that run waited in the self-hosted queue or a hand re-run cancelled it). `gates-sweep` dispatches this
+  # workflow on main for each ready PR whose ci finished over eight minutes ago and whose review-gates still waits
+  # (ops/github/gate_sweep.py); a person or ops/release.sh may dispatch it too:
+  # `gh workflow run gates.yml --ref main -f pr=<n>`. Only main's copy honours a dispatch (the job's `if`), so a PR
+  # cannot use one to judge itself with its own YAML; like workflow_run, it reads the PR's head and base through the
+  # API and runs the base's rules.
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: the pull request number to judge at its current head
+        required: true
+        type: number
+  schedule:
+    - cron: "4 * * * *"   # hourly: a billed minute a run (gates-sweep below)
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  checks: read
+  statuses: write
+
+jobs:
+  # Not `review-gates`: that name is the commit status below, which the rulesets and ops/release.sh require.
+  # ADR 0021 (Actions budget, 2026-10-20): a run is a billed minute, and on 2026-10-14 gates ran 7 times per PR. Only
+  # what the gate reads re-runs it: a completed ci run of a PR (which follows every push, ready and (re)open), a base
+  # change (`edited` fires on every title or body edit, and the gate reads neither), and the four labels
+  # review_gates.py judges. A PR into main (the release PR, the back-merge's base is develop) is also judged on its
+  # push events, as before: its workflow_run comes from main's copy, which may predate this path. Any other label
+  # leaves the status it already posted on this head. The concurrency group sits on the job, not the workflow (risk
+  # review of #1123): a run whose job is skipped must never cancel an evaluation in progress; it is the PR's number, so
+  # a label run and a ci-completion run of one PR never post out of order. Its token can post `review-gates` on any
+  # commit, so it runs on GitHub's ARM runner, a fresh VM per run that shares nothing with a PR's code (risk review of
+  # #1123), never on the owner's PC, whose runners run PR code side by side (2026-11-24, #3478; it ran on the GCP light
+  # pool from 2026-10-24 until then). About one billed minute a run, and it judges a PR while the PC is off.
+  gates-eval:
+    if: >-
+      ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
+           && github.event.workflow_run.head_repository.full_name == github.repository)
+          || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+          || (github.event_name == 'pull_request' && !github.event.pull_request.draft
+              && ((github.base_ref == 'main'
+                   && contains(fromJSON('["opened", "reopened", "synchronize", "ready_for_review"]'), github.event.action))
+                  || (github.event.action == 'edited' && github.event.changes.base != null)
+                  || (contains(fromJSON('["labeled", "unlabeled"]'), github.event.action)
+                      && contains(fromJSON('["risk:approve", "risk:block", "qa:block", "release"]'), github.event.label.name)))) }}
+    runs-on: ubuntu-24.04-arm
+    concurrency:
+      group: gates-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || inputs.pr || github.event.workflow_run.head_sha }}
+      cancel-in-progress: true
+    timeout-minutes: 5
+    steps:
+      # The PR this run judges. On workflow_run, the PR whose head is the commit ci ran on, read through the API; a
+      # draft, a closed PR, a fork's PR or a head that moved on since (its own ci run will follow) is skipped. On a
+      # dispatch, the PR named by the input, at whatever head it has now.
+      - name: Find the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BACK_MERGE: ${{ github.head_ref == 'main' && github.base_ref == 'develop' }}
+          RUN_PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          DISPATCH_PR: ${{ inputs.pr }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            printf 'skip=false\nnumber=%s\nhead=%s\nbase=%s\nback_merge=%s\n' "$PR_NUMBER" "$PR_HEAD" "$PR_BASE" \
+              "$BACK_MERGE" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          n=${RUN_PR:-$DISPATCH_PR}
+          case "$n" in *[!0-9]*) n="";; esac
+          [ -n "$n" ] || [ -z "$RUN_SHA" ] || n=$(gh api "repos/$GITHUB_REPOSITORY/commits/$RUN_SHA/pulls" \
+            -q '[.[] | select(.state == "open")][0].number // empty' 2>/dev/null || true)
+          pr=$([ -n "$n" ] && gh api "repos/$GITHUB_REPOSITORY/pulls/$n" \
+            -q '"\(.state) \(.draft) \(.head.sha) \(.base.sha) \(.head.ref == "main" and .base.ref == "develop") \(.head.repo.full_name)"' || true)
+          read -r state draft head base back repo <<< "$pr"
+          [ "$EVENT" != workflow_dispatch ] || RUN_SHA=$head
+          if [ "$state" != open ] || [ "$draft" != false ] || [ "$head" != "$RUN_SHA" ] || [ "$repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "nothing to judge for $RUN_SHA (PR ${n:-none}: ${pr:-not found})"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf 'skip=false\nnumber=%s\nhead=%s\nbase=%s\nback_merge=%s\n' "$n" "$head" "$base" "$back" >> "$GITHUB_OUTPUT"
+      - name: Check out the gate from the base commit
+        if: ${{ steps.pr.outputs.skip != 'true' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.pr.outputs.base }}
+          sparse-checkout: ops
+          path: base
+          persist-credentials: false
+      - name: Evaluate the gate
+        if: ${{ steps.pr.outputs.skip != 'true' }}
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          if [ ! -f base/ops/review_gates.py ]; then
+            echo "::error::the base commit has no ops/review_gates.py (bootstrap: #21 and the first release PR); see docs/process/process.md"
+            echo "state=failure" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          rc=0
+          python3 base/ops/review_gates.py "$PR" || rc=$?
+          case "$rc" in
+            0) state=success;;
+            3) state=pending;;
+            *) state=failure;;
+          esac
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+      # Not on cancel: a newer run for this PR is on its way and posts the status itself.
+      # A run that finds no ci result on the head posts pending, never failure, and does not wait (2026-11-09: a
+      # failure here was red for no fault of the PR, and a re-run by hand cancelled the queued run that would have
+      # cleared it): the ci-completion run judges the head again, and gates-sweep dispatches one if that never posts.
+      - name: Post the review-gates status
+        if: ${{ !cancelled() && steps.pr.outputs.skip != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.gate.outputs.state }}
+          SHA: ${{ steps.pr.outputs.head }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          BACK_MERGE: ${{ steps.pr.outputs.back_merge }}
+        run: |
+          # No success before this head's ci run exists (QA on #128, D1): right after `gh pr ready` the head still
+          # carries the draft's skipped checks, which count as passing. A non-skipped `suites` check run (queued from
+          # the moment ci.yml's run starts) is required alongside this status, so once it exists the PR stays blocked
+          # until the suites pass. Back-merges skip ci's jobs by design. A docs-only PR never runs the suites (ci's
+          # `changes` job skips them on purpose), so there a completed, successful `ci` check run is the evidence that
+          # this head's ci ran (#276: #223 could never pass this step otherwise).
+          if [ "$STATE" = success ] && [ "$BACK_MERGE" != true ]; then
+            seen=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+              -q '[.check_runs[] | select((.name == "suites" and .conclusion != "skipped") or (.name == "ci" and .conclusion == "success"))] | length' 2>/dev/null || echo 0)
+            if [ "${seen:-0}" -eq 0 ]; then
+              STATE=pending; desc="waiting for ci: the gate runs again when it completes"
+            fi
+          fi
+          case "$STATE" in
+            success) desc="gates pass";;
+            pending) desc=${desc:-"waiting for risk review (risk:approve on a money path)"};;
+            *) STATE=failure; desc=${desc:-"gate failed: see the gates-eval run"};;
+          esac
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context=review-gates \
+            -f description="$desc" -f target_url="$RUN_URL" >/dev/null
+          echo "review-gates: $STATE ($desc)"
+          [ "$STATE" != failure ] || exit 1
+
+  # The schedule's only job (2026-11-09): dispatch gates-eval for each ready PR whose ci finished and whose
+  # review-gates still waits (ops/github/gate_sweep.py; it judges nothing and posts no status). It runs main's copy of this
+  # file and of the script (a schedule always does) on GitHub's ARM runner (2026-11-24, #3478: a schedule must run while
+  # the PC is off, and `actions: write` never runs beside PR code): a billed minute a run, so the schedule is hourly, at
+  # most 720 minutes a month (Actions budget, ADR 0021). `actions: write` is what a dispatch needs; it checks out no PR code.
+  gates-sweep:
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+      actions: write
+    concurrency:
+      group: gates-sweep
+      cancel-in-progress: false
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: ops
+          persist-credentials: false
+      - name: Dispatch the gate where ci finished but review-gates still waits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I ops/github/gate_sweep.py

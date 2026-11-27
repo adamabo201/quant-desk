@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "alpaca": {
+      "command": "uvx",
+      "args": ["alpaca-mcp-server==2.4.1"],
+      "env": {
+        "ALPACA_API_KEY": "${ALPACA_STRATEGY_KEY}",
+        "ALPACA_SECRET_KEY": "${ALPACA_STRATEGY_SECRET}",
+        "ALPACA_PAPER_TRADE": "true",
+        "ALPACA_TOOLSETS": "account,assets,stock-data,crypto-data,options-data,corporate-actions,news"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.85",
+        "--headless",
+        "--browser",
+        "chromium",
+        "--isolated"
+      ]
+    }
+  }
+}

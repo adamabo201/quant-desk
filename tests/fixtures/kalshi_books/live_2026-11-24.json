@@ -1,0 +1,1549 @@
+{
+ "source": "Kalshi production market-data API, unauthenticated GETs, recorded 2026-11-24 (#3498); market rule text cut to 60 characters and series lists cut to the series the tests use; otherwise as sent",
+ "orderbooks": {
+  "orderbooks": [
+   {
+    "orderbook_fp": {
+     "no_dollars": [
+      [
+       "0.0100",
+       "5000.00"
+      ],
+      [
+       "0.0300",
+       "500.00"
+      ],
+      [
+       "0.0400",
+       "200.00"
+      ],
+      [
+       "0.0800",
+       "1.00"
+      ],
+      [
+       "0.1200",
+       "125.00"
+      ],
+      [
+       "0.2500",
+       "383.00"
+      ],
+      [
+       "0.2600",
+       "51.00"
+      ],
+      [
+       "0.3900",
+       "10.00"
+      ],
+      [
+       "0.5300",
+       "300.00"
+      ],
+      [
+       "0.5400",
+       "3.00"
+      ],
+      [
+       "0.5900",
+       "1.00"
+      ]
+     ],
+     "yes_dollars": [
+      [
+       "0.1600",
+       "3.00"
+      ],
+      [
+       "0.1800",
+       "1.00"
+      ]
+     ]
+    },
+    "ticker": "KX10YRDIRHW-26NOV27H-T5.00"
+   },
+   {
+    "orderbook_fp": {
+     "no_dollars": [
+      [
+       "0.0100",
+       "5000.00"
+      ],
+      [
+       "0.0200",
+       "2.00"
+      ],
+      [
+       "0.0300",
+       "512.00"
+      ],
+      [
+       "0.0400",
+       "200.00"
+      ],
+      [
+       "0.0500",
+       "42.00"
+      ],
+      [
+       "0.0600",
+       "20.00"
+      ],
+      [
+       "0.0800",
+       "2.00"
+      ],
+      [
+       "0.0900",
+       "1.00"
+      ],
+      [
+       "0.1200",
+       "127.00"
+      ],
+      [
+       "0.1800",
+       "2.00"
+      ],
+      [
+       "0.2500",
+       "2.00"
+      ],
+      [
+       "0.3200",
+       "10.00"
+      ],
+      [
+       "0.3300",
+       "2.00"
+      ],
+      [
+       "0.4000",
+       "2.00"
+      ],
+      [
+       "0.4200",
+       "10.00"
+      ],
+      [
+       "0.4700",
+       "10.00"
+      ],
+      [
+       "0.5200",
+       "1284.00"
+      ],
+      [
+       "0.5300",
+       "17.00"
+      ],
+      [
+       "0.7200",
+       "1.00"
+      ],
+      [
+       "0.7500",
+       "182.00"
+      ],
+      [
+       "0.7700",
+       "600.00"
+      ],
+      [
+       "0.7800",
+       "569.00"
+      ],
+      [
+       "0.7900",
+       "38.00"
+      ],
+      [
+       "0.8000",
+       "117.00"
+      ],
+      [
+       "0.8800",
+       "205.00"
+      ],
+      [
+       "0.8900",
+       "50.00"
+      ],
+      [
+       "0.9000",
+       "205.00"
+      ],
+      [
+       "0.9100",
+       "7.50"
+      ]
+     ],
+     "yes_dollars": [
+      [
+       "0.0200",
+       "18.00"
+      ],
+      [
+       "0.0300",
+       "118.00"
+      ],
+      [
+       "0.0400",
+       "60.00"
+      ],
+      [
+       "0.0500",
+       "114.00"
+      ],
+      [
+       "0.0600",
+       "7.50"
+      ]
+     ]
+    },
+    "ticker": "KX10YRDIRLM-26NOV30L-T4.79"
+   },
+   {
+    "orderbook_fp": {
+     "no_dollars": [
+      [
+       "0.0100",
+       "5000.00"
+      ],
+      [
+       "0.0300",
+       "500.00"
+      ],
+      [
+       "0.0400",
+       "200.00"
+      ],
+      [
+       "0.0500",
+       "60.00"
+      ],
+      [
+       "0.0800",
+       "1.00"
+      ],
+      [
+       "0.1200",
+       "125.00"
+      ],
+      [
+       "0.2500",
+       "458.00"
+      ],
+      [
+       "0.4900",
+       "300.00"
+      ],
+      [
+       "0.5700",
+       "3.00"
+      ],
+      [
+       "0.6300",
+       "1.00"
+      ]
+     ],
+     "yes_dollars": [
+      [
+       "0.0200",
+       "6.00"
+      ],
+      [
+       "0.1200",
+       "10.00"
+      ],
+      [
+       "0.1300",
+       "3.00"
+      ],
+      [
+       "0.1900",
+       "1.00"
+      ]
+     ]
+    },
+    "ticker": "KX10YRDIRHW-26NOV27H-T4.99"
+   },
+   {
+    "orderbook_fp": {
+     "no_dollars": [
+      [
+       "0.0300",
+       "500.00"
+      ],
+      [
+       "0.0400",
+       "200.00"
+      ],
+      [
+       "0.0500",
+       "45.00"
+      ],
+      [
+       "0.0900",
+       "1.00"
+      ],
+      [
+       "0.1200",
+       "125.00"
+      ],
+      [
+       "0.1400",
+       "804.00"
+      ],
+      [
+       "0.6500",
+       "300.00"
+      ]
+     ],
+     "yes_dollars": []
+    },
+    "ticker": "KX10YRDIRHW-26NOV27H-T5.03"
+   },
+   {
+    "orderbook_fp": {
+     "no_dollars": [
+      [
+       "0.0300",
+       "700.00"
+      ],
+      [
+       "0.0900",
+       "1.00"
+      ],
+      [
+       "0.1200",
+       "125.00"
+      ],
+      [
+       "0.1800",
+       "628.00"
+      ],
+      [
+       "0.1900",
+       "54.00"
+      ],
+      [
+       "0.6900",
+       "300.00"
+      ]
+     ],
+     "yes_dollars": []
+    },
+    "ticker": "KX10YRDIRHW-26NOV27H-T5.04"
+   },
+   {
+    "orderbook_fp": {
+     "no_dollars": [
+      [
+       "0.0300",
+       "700.00"
+      ],
+      [
+       "0.0400",
+       "53.00"
+      ],
+      [
+       "0.0900",
+       "1.00"
+      ],
+      [
+       "0.1200",
+       "125.00"
+      ],
+      [
+       "0.2300",
+       "606.00"
+      ],
+      [
+       "0.7200",
+       "300.00"
+      ]
+     ],
+     "yes_dollars": []
+    },
+    "ticker": "KX10YRDIRHW-26NOV27H-T5.05"
+   }
+  ]
+ },
+ "series": {
+  "Mentions": {
+   "series": [
+    {
+     "categories": [
+      "Mentions"
+     ],
+     "category": "Mentions",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/EARNINGSMENTION.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/EARNINGSMENTION.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "one_off",
+     "last_updated_ts": "2026-11-18T17:46:12.165441Z",
+     "tags": [
+      "Earnings"
+     ],
+     "ticker": "KXEARNINGSMENTIONMRVL",
+     "title": "Marvell Technology"
+    },
+    {
+     "categories": [
+      "Mentions"
+     ],
+     "category": "Mentions",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/MENTIONCOMBO.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/MENTIONCOMBO.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "custom",
+     "last_updated_ts": "2026-10-15T08:02:28.792359Z",
+     "tags": null,
+     "ticker": "KXMVEMENTIONSINGLE",
+     "title": "MVE Mention"
+    },
+    {
+     "categories": [
+      "Mentions"
+     ],
+     "category": "Mentions",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/MENTION.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/MENTION.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "one_off",
+     "last_updated_ts": "2026-11-03T19:39:48.103424Z",
+     "tags": null,
+     "ticker": "KXSNOOPMENTION",
+     "title": "Snoop Dogg"
+    },
+    {
+     "categories": [
+      "Mentions"
+     ],
+     "category": "Mentions",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/MENTION.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/MENTION.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "one_off",
+     "last_updated_ts": "2026-11-05T15:04:23.594583Z",
+     "tags": [
+      "Business",
+      "McDonald's"
+     ],
+     "ticker": "KXMCDMENTION",
+     "title": "McDonald's Mention"
+    }
+   ]
+  },
+  "Economics": {
+   "series": [
+    {
+     "categories": [
+      "Financials",
+      "Economics"
+     ],
+     "category": "Financials",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/HOMEVALUE.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/HOMEVALUE.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "monthly",
+     "last_updated_ts": "2026-11-11T21:18:22.848299Z",
+     "tags": [
+      "Real Estate",
+      "Industries",
+      "Housing"
+     ],
+     "ticker": "KXMEMHOME",
+     "title": "Memphis home values"
+    },
+    {
+     "categories": [
+      "Economics"
+     ],
+     "category": "Economics",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "monthly",
+     "last_updated_ts": "2026-11-14T21:06:11.132714Z",
+     "tags": [
+      "Growth"
+     ],
+     "ticker": "KXSKEXPYOY",
+     "title": "South Korea exports YoY"
+    },
+    {
+     "categories": [
+      "Economics"
+     ],
+     "category": "Economics",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/FEDDECISION.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/FEDDECISION.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic_with_maker_fees",
+     "frequency": "custom",
+     "last_updated_ts": "2026-11-13T01:45:12.663437Z",
+     "tags": [
+      "Fed"
+     ],
+     "ticker": "KXFEDDECISION",
+     "title": "Fed meeting"
+    },
+    {
+     "categories": [
+      "Economics"
+     ],
+     "category": "Economics",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/ECONSTAT.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/ECONSTAT.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "annual",
+     "last_updated_ts": "2026-11-14T21:06:10.891954Z",
+     "tags": [
+      "Housing"
+     ],
+     "ticker": "KXCANHOME",
+     "title": "Will Canada’s national average home price exceed X in [month]?"
+    },
+    {
+     "categories": [
+      "Economics"
+     ],
+     "category": "Economics",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/RATECUT.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/RATECUT.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "custom",
+     "last_updated_ts": "2026-10-15T08:02:28.792359Z",
+     "tags": null,
+     "ticker": "KXRATECUTE",
+     "title": "Rate cut at November 2024 meeting"
+    }
+   ]
+  },
+  "Financials": {
+   "series": [
+    {
+     "categories": [
+      "Economics",
+      "Financials"
+     ],
+     "category": "Economics",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/NYSECIRCUIT.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/NYSECIRCUIT.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "custom",
+     "last_updated_ts": "2026-11-13T01:30:24.044966Z",
+     "tags": [
+      "Growth"
+     ],
+     "ticker": "KXNYSECIRCUIT",
+     "title": "NYSE circuit breaker day"
+    },
+    {
+     "categories": [
+      "Financials"
+     ],
+     "category": "Financials",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/CARBONARC.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CARBONARC.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "one_off",
+     "last_updated_ts": "2026-11-19T18:46:14.388687Z",
+     "tags": [
+      "Point of Sale",
+      "Companies"
+     ],
+     "ticker": "KXMONSTERPOS",
+     "title": "Monster Energy Drinks Point of Sale Growth"
+    },
+    {
+     "categories": [
+      "Financials"
+     ],
+     "category": "Financials",
+     "contract_terms_url": "https://assets.kalshi.com/contract_terms/CARBONARC.pdf",
+     "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/CARBONARC.pdf",
+     "exchange_index": 0,
+     "fee_multiplier": 1,
+     "fee_type": "quadratic",
+     "frequency": "one_off",
+     "last_updated_ts": "2026-11-19T18:46:14.594819Z",
+     "tags": [
+      "Advertising Spend",
+      "Companies"
+     ],
+     "ticker": "KXFITNESSADS",
+     "title": "Fitness Centers Ad Spend"
+    }
+   ]
+  }
+ },
+ "markets_window": {
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2026-11-30T23:59:00Z",
+    "created_time": "2026-11-01T17:03:57.02007Z",
+    "early_close_condition": "This market will close and expire early if the economic data is released.",
+    "event_ticker": "KXSKEXPYOY-26NOV30",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-08T01:30:00Z",
+    "expiration_value": "",
+    "floor_strike": 95,
+    "last_price_dollars": "0.6000",
+    "latest_expiration_time": "2026-12-08T01:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.2300",
+    "no_bid_dollars": "0.1300",
+    "no_sub_title": "Above 95.0%",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-01T01:30:00Z",
+    "open_interest_fp": "1.02",
+    "open_time": "2026-11-01T18:00:00Z",
+    "previous_price_dollars": "0.6000",
+    "previous_yes_ask_dollars": "0.8600",
+    "previous_yes_bid_dollars": "0.7700",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the South Korea exports YoY for November 2026 is above 95",
+    "rules_secondary": "",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "greater",
+    "ticker": "KXSKEXPYOY-26NOV30-T95.0",
+    "title": "Will South Korea exports YoY for November 2026 be above 95.0%?",
+    "updated_time": "2026-11-01T18:00:01.98568Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "1.02",
+    "yes_ask_dollars": "0.8700",
+    "yes_ask_size_fp": "200.00",
+    "yes_bid_dollars": "0.7700",
+    "yes_bid_size_fp": "200.00",
+    "yes_sub_title": "Above 95.0%"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-11-30T23:59:00Z",
+    "created_time": "2026-11-01T17:03:57.02007Z",
+    "early_close_condition": "This market will close and expire early if the economic data is released.",
+    "event_ticker": "KXSKEXPYOY-26NOV30",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-08T01:30:00Z",
+    "expiration_value": "",
+    "floor_strike": 90,
+    "last_price_dollars": "0.5800",
+    "latest_expiration_time": "2026-12-08T01:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.1000",
+    "no_bid_dollars": "0.0100",
+    "no_sub_title": "Above 90.0%",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-01T01:30:00Z",
+    "open_interest_fp": "92.00",
+    "open_time": "2026-11-01T18:00:00Z",
+    "previous_price_dollars": "0.5800",
+    "previous_yes_ask_dollars": "0.9200",
+    "previous_yes_bid_dollars": "0.8200",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the South Korea exports YoY for November 2026 is above 90",
+    "rules_secondary": "",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "greater",
+    "ticker": "KXSKEXPYOY-26NOV30-T90.0",
+    "title": "Will South Korea exports YoY for November 2026 be above 90.0%?",
+    "updated_time": "2026-11-01T18:00:01.98568Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "92.00",
+    "yes_ask_dollars": "0.9900",
+    "yes_ask_size_fp": "250.00",
+    "yes_bid_dollars": "0.9000",
+    "yes_bid_size_fp": "200.00",
+    "yes_sub_title": "Above 90.0%"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-11-30T23:59:00Z",
+    "created_time": "2026-11-01T17:03:57.02007Z",
+    "early_close_condition": "This market will close and expire early if the economic data is released.",
+    "event_ticker": "KXSKEXPYOY-26NOV30",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-08T01:30:00Z",
+    "expiration_value": "",
+    "floor_strike": 85,
+    "last_price_dollars": "0.7600",
+    "latest_expiration_time": "2026-12-08T01:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.0300",
+    "no_bid_dollars": "0.0100",
+    "no_sub_title": "Above 85.0%",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-12-01T01:30:00Z",
+    "open_interest_fp": "400.00",
+    "open_time": "2026-11-01T18:00:00Z",
+    "previous_price_dollars": "0.7600",
+    "previous_yes_ask_dollars": "0.9200",
+    "previous_yes_bid_dollars": "0.9100",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the South Korea exports YoY for November 2026 is above 85",
+    "rules_secondary": "",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "greater",
+    "ticker": "KXSKEXPYOY-26NOV30-T85.0",
+    "title": "Will South Korea exports YoY for November 2026 be above 85.0%?",
+    "updated_time": "2026-11-01T18:00:01.98568Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "410.00",
+    "yes_ask_dollars": "0.9900",
+    "yes_ask_size_fp": "250.00",
+    "yes_bid_dollars": "0.9700",
+    "yes_bid_size_fp": "10.00",
+    "yes_sub_title": "Above 85.0%"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-01T00:30:00Z",
+    "created_time": "2026-11-22T02:18:25.113272Z",
+    "custom_strike": {
+     "hockey_team": "24770a4a-6bb0-4ecc-a40b-ad77bcbe403f"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNHLGAME-26NOV28NYIPHI",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-11-29T03:30:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2026-12-01T00:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.5400",
+    "no_bid_dollars": "0.5000",
+    "no_sub_title": "Philadelphia",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-11-29T03:30:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-11-22T02:19:00Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.5200",
+    "previous_yes_bid_dollars": "0.4600",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Philadelphia wins the New York I vs Philadelphia NHL game",
+    "rules_secondary": "If the game is postponed but begins within 48 hours of its o",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNHLGAME-26NOV28NYIPHI-PHI",
+    "title": "Philadelphia wins",
+    "updated_time": "2026-11-22T02:19:01.114788Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.5000",
+    "yes_ask_size_fp": "2.00",
+    "yes_bid_dollars": "0.4600",
+    "yes_bid_size_fp": "51.00",
+    "yes_sub_title": "Philadelphia"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-01T00:30:00Z",
+    "created_time": "2026-11-22T02:18:25.113272Z",
+    "custom_strike": {
+     "hockey_team": "03f52887-5bb7-4b51-954e-433f73474350"
+    },
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNHLGAME-26NOV28NYIPHI",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-11-29T03:30:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.5100",
+    "latest_expiration_time": "2026-12-01T00:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.5200",
+    "no_bid_dollars": "0.4700",
+    "no_sub_title": "New York I",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-11-29T03:30:00Z",
+    "open_interest_fp": "2.89",
+    "open_time": "2026-11-22T02:19:00Z",
+    "previous_price_dollars": "0.5100",
+    "previous_yes_ask_dollars": "0.5200",
+    "previous_yes_bid_dollars": "0.4900",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If New York I wins the New York I vs Philadelphia NHL game o",
+    "rules_secondary": "If the game is postponed but begins within 48 hours of its o",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 45,
+    "status": "active",
+    "strike_type": "structured",
+    "ticker": "KXNHLGAME-26NOV28NYIPHI-NYI",
+    "title": "New York I wins",
+    "updated_time": "2026-11-22T02:19:01.114788Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2.89",
+    "yes_ask_dollars": "0.5300",
+    "yes_ask_size_fp": "414.00",
+    "yes_bid_dollars": "0.4800",
+    "yes_bid_size_fp": "1.00",
+    "yes_sub_title": "New York I"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2026-12-01T00:30:00Z",
+    "created_time": "2026-11-22T08:12:01.14165Z",
+    "early_close_condition": "This market will close and expire after a winner is declared.",
+    "event_ticker": "KXNCAAFTOTAL-26NOV28WASHORE",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-11-29T03:30:00Z",
+    "expiration_value": "",
+    "floor_strike": 71.5,
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2026-12-01T00:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.9400",
+    "no_bid_dollars": "0.9000",
+    "no_sub_title": "Over 71.5 points",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2026-11-29T03:30:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-11-22T08:13:00Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.1300",
+    "previous_yes_bid_dollars": "0.0400",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the teams collectively score more than 71.5 points in the",
+    "rules_secondary": "If the game is postponed but begins within 48 hours of its o",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 180,
+    "status": "active",
+    "strike_type": "greater",
+    "ticker": "KXNCAAFTOTAL-26NOV28WASHORE-72",
+    "title": "Full Game: Over 71.5 points scored",
+    "updated_time": "2026-11-22T08:13:00.914316Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.1000",
+    "yes_ask_size_fp": "550.00",
+    "yes_bid_dollars": "0.0600",
+    "yes_bid_size_fp": "80.00",
+    "yes_sub_title": "Over 71.5 points"
+   }
+  ],
+  "cursor": ""
+ },
+ "markets_pinned": {
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2028-01-26T18:59:00Z",
+    "created_time": "2025-10-02T21:53:09.691882Z",
+    "custom_strike": {
+     "Hike": ">25"
+    },
+    "event_ticker": "KXFEDDECISION-28JAN",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-01-26T19:05:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0600",
+    "latest_expiration_time": "2028-04-26T19:01:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.9500",
+    "no_bid_dollars": "0.7900",
+    "no_sub_title": "Hike >25bps",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "1199.69",
+    "open_time": "2025-10-06T14:00:00Z",
+    "previous_price_dollars": "0.0600",
+    "previous_yes_ask_dollars": "0.2100",
+    "previous_yes_bid_dollars": "0.0900",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Federal Reserve does a Hike of >25bps on January 26, ",
+    "rules_secondary": "This market is mutually exclusive. Therefore, if the Federal",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 297,
+    "status": "active",
+    "strike_type": "custom",
+    "subtitle": "Hike >25bps",
+    "ticker": "KXFEDDECISION-28JAN-H26",
+    "title": "Will the Federal Reserve Hike rates by >25bps at their January 2028 meeting?",
+    "updated_time": "2026-04-09T14:07:31.692027Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2826.65",
+    "yes_ask_dollars": "0.2100",
+    "yes_ask_size_fp": "37.00",
+    "yes_bid_dollars": "0.0500",
+    "yes_bid_size_fp": "21.00",
+    "yes_sub_title": "Hike >25bps"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2028-01-26T18:59:00Z",
+    "created_time": "2025-10-02T21:53:09.691882Z",
+    "custom_strike": {
+     "Hike": "25"
+    },
+    "event_ticker": "KXFEDDECISION-28JAN",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-01-26T19:05:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.1400",
+    "latest_expiration_time": "2028-04-26T19:01:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.8500",
+    "no_bid_dollars": "0.7200",
+    "no_sub_title": "Hike 25bps",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "1925.10",
+    "open_time": "2025-10-06T14:00:00Z",
+    "previous_price_dollars": "0.1400",
+    "previous_yes_ask_dollars": "0.2400",
+    "previous_yes_bid_dollars": "0.1200",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Federal Reserve does a Hike of 25bps on January 26, 2",
+    "rules_secondary": "This market is mutually exclusive. Therefore, if the Federal",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 297,
+    "status": "active",
+    "strike_type": "custom",
+    "subtitle": "Hike 25bps",
+    "ticker": "KXFEDDECISION-28JAN-H25",
+    "title": "Will the Federal Reserve Hike rates by 25bps at their January 2028 meeting?",
+    "updated_time": "2026-04-09T14:07:31.543143Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2715.46",
+    "yes_ask_dollars": "0.2800",
+    "yes_ask_size_fp": "41.00",
+    "yes_bid_dollars": "0.1500",
+    "yes_bid_size_fp": "13.66",
+    "yes_sub_title": "Hike 25bps"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2028-01-26T18:59:00Z",
+    "created_time": "2025-10-02T21:53:09.691882Z",
+    "custom_strike": {
+     "Hike": "0"
+    },
+    "event_ticker": "KXFEDDECISION-28JAN",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-01-26T19:05:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.5900",
+    "latest_expiration_time": "2028-04-26T19:01:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.4000",
+    "no_bid_dollars": "0.3500",
+    "no_sub_title": "Fed maintains rate",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "1213.53",
+    "open_time": "2025-10-06T14:00:00Z",
+    "previous_price_dollars": "0.5900",
+    "previous_yes_ask_dollars": "0.6600",
+    "previous_yes_bid_dollars": "0.6000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Federal Reserve does a Hike of 0bps on January 26, 20",
+    "rules_secondary": "This market is mutually exclusive. Therefore, if the Federal",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 297,
+    "status": "active",
+    "strike_type": "custom",
+    "subtitle": "Hike 0bps",
+    "ticker": "KXFEDDECISION-28JAN-H0",
+    "title": "Will the Federal Reserve Hike rates by 0bps at their January 2028 meeting?",
+    "updated_time": "2026-04-09T14:07:31.442098Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2516.38",
+    "yes_ask_dollars": "0.6500",
+    "yes_ask_size_fp": "12.86",
+    "yes_bid_dollars": "0.6000",
+    "yes_bid_size_fp": "8.06",
+    "yes_sub_title": "Fed maintains rate"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2028-01-26T18:59:00Z",
+    "created_time": "2025-10-02T21:53:09.691882Z",
+    "custom_strike": {
+     "Cut": ">25"
+    },
+    "event_ticker": "KXFEDDECISION-28JAN",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-01-26T19:05:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0400",
+    "latest_expiration_time": "2028-04-26T19:01:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.9700",
+    "no_bid_dollars": "0.9600",
+    "no_sub_title": "Cut >25bps",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "240.00",
+    "open_time": "2025-10-06T14:00:00Z",
+    "previous_price_dollars": "0.0400",
+    "previous_yes_ask_dollars": "0.0400",
+    "previous_yes_bid_dollars": "0.0300",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Federal Reserve does a Cut of   25bps on January 26, ",
+    "rules_secondary": "This market is mutually exclusive. Therefore, if the Federal",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 297,
+    "status": "active",
+    "strike_type": "custom",
+    "subtitle": "Cut >25bps",
+    "ticker": "KXFEDDECISION-28JAN-C26",
+    "title": "Will the Federal Reserve Cut rates by >25bps at their January 2028 meeting?",
+    "updated_time": "2026-04-09T14:07:31.342176Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "2025.76",
+    "yes_ask_dollars": "0.0400",
+    "yes_ask_size_fp": "19.00",
+    "yes_bid_dollars": "0.0300",
+    "yes_bid_size_fp": "100.00",
+    "yes_sub_title": "Cut >25bps"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2028-01-26T18:59:00Z",
+    "created_time": "2025-10-02T21:53:09.691882Z",
+    "custom_strike": {
+     "Cut": "25"
+    },
+    "event_ticker": "KXFEDDECISION-28JAN",
+    "exchange_index": 0,
+    "expected_expiration_time": "2028-01-26T19:05:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0700",
+    "latest_expiration_time": "2028-04-26T19:01:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.9300",
+    "no_bid_dollars": "0.8700",
+    "no_sub_title": "Cut 25bps",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "398.01",
+    "open_time": "2025-10-06T14:00:00Z",
+    "previous_price_dollars": "0.0700",
+    "previous_yes_ask_dollars": "0.1300",
+    "previous_yes_bid_dollars": "0.0700",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Federal Reserve does a Cut of 25bps on January 26, 20",
+    "rules_secondary": "This market is mutually exclusive. Therefore, if the Federal",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 297,
+    "status": "active",
+    "strike_type": "custom",
+    "subtitle": "Cut 25bps",
+    "ticker": "KXFEDDECISION-28JAN-C25",
+    "title": "Will the Federal Reserve Cut rates by 25bps at their January 2028 meeting?",
+    "updated_time": "2026-04-09T14:06:59.192268Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "1220.15",
+    "yes_ask_dollars": "0.1300",
+    "yes_ask_size_fp": "23.00",
+    "yes_bid_dollars": "0.0700",
+    "yes_bid_size_fp": "1.48",
+    "yes_sub_title": "Cut 25bps"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-12-08T18:59:00Z",
+    "created_time": "2025-10-02T21:52:54.966911Z",
+    "custom_strike": {
+     "Hike": ">25"
+    },
+    "event_ticker": "KXFEDDECISION-27DEC",
+    "exchange_index": 0,
+    "expected_expiration_time": "2027-12-08T19:05:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0100",
+    "latest_expiration_time": "2028-03-08T19:01:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "1.0000",
+    "no_bid_dollars": "0.9700",
+    "no_sub_title": "Hike >25bps",
+    "notional_value_dollars": "1.0000",
+    "open_interest_fp": "1610.64",
+    "open_time": "2025-10-06T14:00:00Z",
+    "previous_price_dollars": "0.0100",
+    "previous_yes_ask_dollars": "0.0300",
+    "previous_yes_bid_dollars": "0.0000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If the Federal Reserve does a Hike of   25bps on December 08",
+    "rules_secondary": "The outcomes are mutually exclusive: at most one can resolve",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 297,
+    "status": "active",
+    "strike_type": "custom",
+    "subtitle": "Hike >25bps",
+    "ticker": "KXFEDDECISION-27DEC-H26",
+    "title": "Will the Federal Reserve Hike rates by >25bps at their December 2027 meeting?",
+    "updated_time": "2026-09-28T20:22:43.853201Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "78261.46",
+    "yes_ask_dollars": "0.0300",
+    "yes_ask_size_fp": "1295.19",
+    "yes_bid_dollars": "0.0000",
+    "yes_bid_size_fp": "0.00",
+    "yes_sub_title": "Hike >25bps"
+   }
+  ],
+  "cursor": ""
+ },
+ "events": {
+  "events": [
+   {
+    "category": "Science and Technology",
+    "collateral_return_type": "",
+    "event_ticker": "KXELONMARS-99",
+    "exchange_index": 0,
+    "last_updated_ts": "2026-10-16T03:24:48.885736Z",
+    "mutually_exclusive": false,
+    "series_ticker": "KXELONMARS",
+    "settlement_sources": [
+     {
+      "name": "The Guardian",
+      "url": "https://www.theguardian.com"
+     },
+     {
+      "name": "local news outlets with verifiable mastheads in ",
+      "url": "https://kalshi.com/"
+     },
+     {
+      "name": "official social media accounts of  or their official representatives",
+      "url": "https://kalshi.com/"
+     },
+     {
+      "name": "official government sources of ",
+      "url": "https://kalshi.com/"
+     },
+     {
+      "name": "official representatives or offices of ",
+      "url": "https://kalshi.com/"
+     },
+     {
+      "name": "The New York Times",
+      "url": "https://www.nytimes.com"
+     },
+     {
+      "name": "the Associated Press",
+      "url": "https://www.ap.org"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com"
+     },
+     {
+      "name": "Politico",
+      "url": "https://www.politico.com"
+     },
+     {
+      "name": "Semafor",
+      "url": "https://www.semafor.com/"
+     },
+     {
+      "name": "The Information",
+      "url": "https://www.theinformation.com/"
+     },
+     {
+      "name": "The Washington Post",
+      "url": "https://www.washingtonpost.com/"
+     },
+     {
+      "name": "The Wall Street Journal",
+      "url": "https://www.wsj.com"
+     },
+     {
+      "name": "CNN",
+      "url": "https://www.cnn.com"
+     },
+     {
+      "name": "Fox News",
+      "url": "https://www.foxnews.com/"
+     },
+     {
+      "name": "MSNBC",
+      "url": "https://www.msnbc.com"
+     },
+     {
+      "name": "CNBC",
+      "url": "https://www.cnbc.com"
+     }
+    ],
+    "strike_period": "",
+    "sub_title": "Before 2099",
+    "title": "Will Elon Musk visit Mars in his lifetime?"
+   },
+   {
+    "category": "Elections",
+    "collateral_return_type": "MECNET",
+    "event_ticker": "KXNEXTNATOSECGEN-99",
+    "exchange_index": 0,
+    "last_updated_ts": "2026-10-27T19:53:03.205429Z",
+    "mutually_exclusive": true,
+    "series_ticker": "KXNEXTNATOSECGEN",
+    "settlement_sources": [
+     {
+      "name": "North Atlantic Treaty Organization",
+      "url": "https://www.nato.int/"
+     }
+    ],
+    "strike_period": "",
+    "sub_title": "Before Jan 1, 2099",
+    "title": "Who will be the next Secretary General of NATO?"
+   },
+   {
+    "category": "Mentions",
+    "collateral_return_type": "",
+    "event_ticker": "KXEARNINGSMENTIONMRVL-26DEC01",
+    "exchange_index": 0,
+    "last_updated_ts": "2026-11-17T23:14:15.470386Z",
+    "mutually_exclusive": false,
+    "product_metadata": {
+     "competition": "Marvell Technology, Inc.",
+     "competition_scope": "Earnings Mention"
+    },
+    "series_ticker": "KXEARNINGSMENTIONMRVL",
+    "settlement_sources": [
+     {
+      "name": "Marvell Technology, Inc. Investor Events",
+      "url": "https://investor.marvell.com/news-events/ir-calendar"
+     }
+    ],
+    "strike_period": "",
+    "sub_title": "On Dec 1, 2026",
+    "title": "What will Marvell say during their next earnings call?"
+   }
+  ],
+  "cursor": ""
+ },
+ "markets_event": {
+  "markets": [
+   {
+    "can_close_early": true,
+    "close_time": "2027-03-01T21:30:00Z",
+    "created_time": "2026-11-17T23:11:32.093635Z",
+    "custom_strike": {
+     "Word": "Xconn"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXEARNINGSMENTIONMRVL-26DEC01",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-15T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-03-01T21:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.7200",
+    "no_bid_dollars": "0.6600",
+    "no_sub_title": "Xconn",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2027-03-01T21:30:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-11-18T15:00:00Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.3400",
+    "previous_yes_bid_dollars": "0.2800",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Xconn is said by any Marvell Technology, Inc. representat",
+    "rules_secondary": "How this is resolved\nVideo of Marvell Technology, Inc. earni",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXEARNINGSMENTIONMRVL-26DEC01-XCON",
+    "title": "What will Marvell Technology, Inc. say during their next earnings call?",
+    "updated_time": "2026-11-18T15:00:00.864146Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.3400",
+    "yes_ask_size_fp": "18.00",
+    "yes_bid_dollars": "0.2800",
+    "yes_bid_size_fp": "100.00",
+    "yes_sub_title": "Xconn"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-03-01T21:30:00Z",
+    "created_time": "2026-11-17T23:11:32.093635Z",
+    "custom_strike": {
+     "Word": "Warrant (3+ times)"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXEARNINGSMENTIONMRVL-26DEC01",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-15T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.4500",
+    "latest_expiration_time": "2027-03-01T21:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.6200",
+    "no_bid_dollars": "0.5500",
+    "no_sub_title": "Warrant (3+ times)",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2027-03-01T21:30:00Z",
+    "open_interest_fp": "4.26",
+    "open_time": "2026-11-18T15:00:00Z",
+    "previous_price_dollars": "0.4500",
+    "previous_yes_ask_dollars": "0.4500",
+    "previous_yes_bid_dollars": "0.3800",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Warrant (3+ times) is said by any Marvell Technology, Inc",
+    "rules_secondary": "How this is resolved\nVideo of Marvell Technology, Inc. earni",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXEARNINGSMENTIONMRVL-26DEC01-WARR",
+    "title": "What will Marvell Technology, Inc. say during their next earnings call?",
+    "updated_time": "2026-11-18T15:00:00.864146Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "4.26",
+    "yes_ask_dollars": "0.4500",
+    "yes_ask_size_fp": "96.74",
+    "yes_bid_dollars": "0.3800",
+    "yes_bid_size_fp": "100.00",
+    "yes_sub_title": "Warrant (3+ times)"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-03-01T21:30:00Z",
+    "created_time": "2026-11-17T23:11:32.093635Z",
+    "custom_strike": {
+     "Word": "Trainium"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXEARNINGSMENTIONMRVL-26DEC01",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-15T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-03-01T21:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.9800",
+    "no_bid_dollars": "0.8900",
+    "no_sub_title": "Trainium",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2027-03-01T21:30:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-11-18T15:00:00Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.1100",
+    "previous_yes_bid_dollars": "0.0200",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Trainium is said by any Marvell Technology, Inc. represen",
+    "rules_secondary": "How this is resolved\nVideo of Marvell Technology, Inc. earni",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXEARNINGSMENTIONMRVL-26DEC01-TRAI",
+    "title": "What will Marvell Technology, Inc. say during their next earnings call?",
+    "updated_time": "2026-11-18T15:00:00.864146Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.1100",
+    "yes_ask_size_fp": "198.00",
+    "yes_bid_dollars": "0.0200",
+    "yes_bid_size_fp": "122.00",
+    "yes_sub_title": "Trainium"
+   },
+   {
+    "can_close_early": true,
+    "close_time": "2027-03-01T21:30:00Z",
+    "created_time": "2026-11-17T23:11:32.093635Z",
+    "custom_strike": {
+     "Word": "Teralynx"
+    },
+    "early_close_condition": "This market will close and expire early if the event occurs.",
+    "event_ticker": "KXEARNINGSMENTIONMRVL-26DEC01",
+    "exchange_index": 0,
+    "expected_expiration_time": "2026-12-15T15:00:00Z",
+    "expiration_value": "",
+    "last_price_dollars": "0.0000",
+    "latest_expiration_time": "2027-03-01T21:30:00Z",
+    "market_type": "binary",
+    "no_ask_dollars": "0.7000",
+    "no_bid_dollars": "0.6200",
+    "no_sub_title": "Teralynx",
+    "notional_value_dollars": "1.0000",
+    "occurrence_datetime": "2027-03-01T21:30:00Z",
+    "open_interest_fp": "0.00",
+    "open_time": "2026-11-18T15:00:00Z",
+    "previous_price_dollars": "0.0000",
+    "previous_yes_ask_dollars": "0.3800",
+    "previous_yes_bid_dollars": "0.3000",
+    "price_level_structure": "linear_cent",
+    "price_ranges": [
+     {
+      "end": "1.0000",
+      "start": "0.0000",
+      "step": "0.0100"
+     }
+    ],
+    "result": "",
+    "rules_primary": "If Teralynx is said by any Marvell Technology, Inc. represen",
+    "rules_secondary": "How this is resolved\nVideo of Marvell Technology, Inc. earni",
+    "settlement_bounds_type": "default",
+    "settlement_timer_seconds": 1800,
+    "status": "active",
+    "strike_type": "custom",
+    "ticker": "KXEARNINGSMENTIONMRVL-26DEC01-TERA",
+    "title": "What will Marvell Technology, Inc. say during their next earnings call?",
+    "updated_time": "2026-11-18T15:00:00.864146Z",
+    "volume_24h_fp": "0.00",
+    "volume_fp": "0.00",
+    "yes_ask_dollars": "0.3800",
+    "yes_ask_size_fp": "101.00",
+    "yes_bid_dollars": "0.3000",
+    "yes_bid_size_fp": "45.00",
+    "yes_sub_title": "Teralynx"
+   }
+  ],
+  "cursor": ""
+ }
+}

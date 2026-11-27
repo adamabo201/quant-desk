@@ -1,0 +1,53 @@
+name: Task
+description: A feature or change with an owning role and testable acceptance criteria.
+labels: ["type:feature"]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Owning role
+      options: [backend-engineer, frontend-engineer, devops-engineer, quant-researcher, risk-officer]
+    validations:
+      required: true
+  - type: dropdown
+    id: prio
+    attributes:
+      label: Priority
+      description: P0 = live trading bug or blocker; P1 = next up; P2 = later. An item carried twice goes up one level.
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: The problem and the outcome, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable checklist. The PR copies it and ticks each item with evidence.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and binding docs
+      description: Files the role may touch; AGENTS.md / docs/product/ui-spec.md / docs/process/process.md sections that apply; interfaces with other roles (e.g. a JSON contract).
+  - type: dropdown
+    id: money
+    attributes:
+      label: Can this move money?
+      description: Orders, sizing, stops, limits, venues, allocation. Yes means risk-officer review before merge.
+      options: ["No", "Yes"]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: User request (date), docs/reviews/<file>, or a PR comment link.

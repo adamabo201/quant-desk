@@ -1,0 +1,728 @@
+/* Desk design system v3. Loads last and owns the look: tokens, type (vendored Inter and JetBrains Mono), the shell and the
+   shared components (docs/product/ui-spec.md "Design system v3"; markup helpers in v2-ui.js).
+   Direction (owner, 2026-11-09): Perplexity answer x Bloomberg terminal. Reading zones (the answer block, prose) are soft
+   and calm; data zones (stat strips, panels, tables) are true black with hairlines and tabular monospace figures.
+   Green and red are direction only, amber is the single "needs attention" colour, blue is links.
+   Older sheets (style.css, v2.css, desk.css) keep layout details; anything visual that disagrees with this file loses. */
+
+@font-face { font-family: "Inter Desk"; src: url("/vendor/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono Desk"; src: url("/vendor/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root, body.v2, body.v2.workspace {
+  /* Surfaces step up from a true-black page; --sep is the hairline, --line the stronger rule. */
+  --bg: #000; --bg-1: #07080a; --panel: #0b0c0e; --panel-2: #131417; --panel-3: #1b1d21;
+  --surface-0: var(--bg); --surface-1: var(--panel); --surface-2: var(--panel-2); --surface-3: var(--panel-3);
+  --line: #1c1e22; --line-2: #2c3036; --sep: rgba(255, 255, 255, .08);
+  --fill-1: rgba(255, 255, 255, .06); --fill-2: rgba(255, 255, 255, .1);
+  --text: #eceef1; --text-2: #b9bfc8; --muted: #8e95a1; --dim: #8e95a1;
+  /* --amber is the one attention colour. --cyan is the blue accent for links and focus. TradingView up and down. */
+  --amber: #e9a23b; --amber-2: var(--text-2); --amber-bg: rgba(233, 162, 59, .1);
+  --cyan: #6ea8fe; --cyan-bg: rgba(110, 168, 254, .12); --violet: var(--text-2);
+  --up: #22ab94; --down: #f7525f; --up-bg: rgba(34, 171, 148, .13); --down-bg: rgba(247, 82, 95, .13);
+  /* Charts (chart-theme.js): the grid, the crosshair and zero rule, the model line and the holdout curve; the rest of a chart is the tokens above. */
+  --chart-grid: rgba(255, 255, 255, .045); --chart-rule: #5d6470; --chart-model: #b49cff; --chart-holdout: #4c8ff0;
+  --stale: #8e95a1;
+  --ghost-1: rgba(236, 238, 241, .55); --ghost-2: rgba(236, 238, 241, .3); --ghost-3: rgba(236, 238, 241, .16);
+  --material-sheet: rgba(19, 20, 23, .86); --blur: saturate(180%) blur(20px); --scrim: rgba(0, 0, 0, .6);
+  --elev-1: 0 4px 16px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06);
+  --elev-2: 0 24px 64px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .08);
+  /* Type: Inter for words, JetBrains Mono for data (figures, tickers, mnemonics, key hints). --mono stays the sans so
+     older sheets keep their text; new rules ask for --num. */
+  --sans: "Inter Desk", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --num: "JetBrains Mono Desk", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --code: var(--num); --mono: var(--sans);
+  /* One fluid scale: label 12, data and small text 13, body 15, figures and page titles 22 px up to 1024 px wide, growing to 13.8, 15, 17.3 and 25.4 px at 2560 (clamp). Prose only gets --lh-prose. */
+  --t-0: clamp(12px, 10.8px + .1172vw, 13.8px); --t-1: clamp(13px, 11.667px + .1302vw, 15px); --t-2: clamp(15px, 13.467px + .1497vw, 17.3px); --t-3: clamp(22px, 19.733px + .2214vw, 25.4px);
+  --fs-11: var(--t-0); --fs-12: var(--t-0); --fs-13: var(--t-1); --fs-15: var(--t-2); --fs-17: var(--t-2); --fs-22: var(--t-3);
+  --lh-tight: 1.15; --lh-body: 1.45; --lh-prose: 1.6; --track-tight: -.02em; --track-display: -.03em;
+  /* 4-point spacing; the larger steps grow modestly from 1024 to 2560 px */
+  --sp-1: 2px; --sp-2: 4px; --sp-3: 8px; --sp-4: clamp(12px, 11.333px + .0651vw, 13px); --sp-5: clamp(16px, 14.667px + .1302vw, 18px); --sp-6: clamp(24px, 21.333px + .2604vw, 28px); --sp-7: clamp(32px, 28px + .3906vw, 38px); --sp-8: clamp(48px, 42.667px + .5208vw, 56px);
+  /* radii: chip < control < data panel < soft surface (the answer block, sheets) */
+  --r-xs: 4px; --r-sm: 6px; --r-md: 8px; --r-lg: 14px; --r-full: 999px; --radius: var(--r-md);
+  --head-h: 52px; --tabbar-h: 56px; --gap: var(--sp-4); --page-max: 1920px; --cell-min: 168px; --edge: max(var(--sp-6), calc((100% - var(--page-max)) / 2 + var(--sp-6))); --ctl-sm: 28px; --ctl-md: 36px; --tap: 44px;
+  /* motion: answers an action; 120 press and hover, 200 expand and switch, 250 sheet */
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 250ms; --dur-tick: 800ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-spring: cubic-bezier(.3, 1.08, .5, 1);
+}
+/* Light theme: opt-in through html[data-theme="light"]. TradingView's up and down hues, darkened for 4.5:1 as text on the page background (--bg); amber and cyan darkened for 4.5:1 on white. */
+html[data-theme="light"], html[data-theme="light"] body.v2, html[data-theme="light"] body.v2.workspace {
+  --bg: #f5f5f7; --bg-1: #fbfbfd; --panel: #fff; --panel-2: #f2f2f5; --panel-3: #e8e8ed;
+  --line: #e3e3e8; --line-2: #d2d2d7; --text: #1d1d1f; --text-2: #3a3a3f; --muted: #6e6e73; --dim: #6e6e73;
+  --amber: #b35900; --amber-2: var(--text-2); --amber-bg: rgba(179, 89, 0, .08);
+  --cyan: #0066cc; --cyan-bg: rgba(0, 102, 204, .08); --violet: var(--text-2); --up: #067c68; --down: #d62030;
+  --up-bg: rgba(6, 124, 104, .1); --down-bg: rgba(214, 32, 48, .1);
+  --chart-grid: rgba(0, 0, 0, .06); --chart-rule: #85888f; --chart-model: #6b4fd6; --chart-holdout: #1f6fd0;
+  --surface-0: #f5f5f7; --surface-1: #fff; --surface-2: #fff; --surface-3: #f2f2f5; --sep: rgba(0, 0, 0, .08);
+  --fill-1: rgba(0, 0, 0, .04); --fill-2: rgba(0, 0, 0, .07);
+  --material-sheet: rgba(255, 255, 255, .86); --scrim: rgba(0, 0, 0, .25);
+  --elev-1: 0 4px 16px rgba(0, 0, 0, .08), 0 0 0 1px rgba(0, 0, 0, .05);
+  --elev-2: 0 24px 64px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .06);
+  --stale: #8e8e93; --ghost-1: rgba(29, 29, 31, .55); --ghost-2: rgba(29, 29, 31, .3); --ghost-3: rgba(29, 29, 31, .16);
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, body.v2, body.v2.workspace { --dur-1: 1ms; --dur-2: 1ms; --dur-3: 1ms; --dur-tick: 1ms; --ease-spring: linear; }
+}
+html { background: var(--bg); }
+body.v2 { font: var(--t-1)/1.5 var(--sans); background: var(--bg); color: var(--text); font-feature-settings: "tnum" 1, "cv11" 1, "ss01" 1; -webkit-font-smoothing: antialiased; }
+body.v2 :focus-visible, .v2 :is(button, a, select, summary):focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+/* Older segmented strips (timeframes, views, sorts) read like the new control: a --fill-1 track, the selected one raised. */
+.v2 :is(.workspace-context select, .icon-btn, .workspace-retry, .ev-lookup button) { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); }
+body.v2 ::selection { background: color-mix(in srgb, var(--cyan) 30%, transparent); }
+body.v2 a { color: var(--cyan); }
+body.v2 button { border-radius: var(--radius); background: var(--panel-2); border-color: var(--line-2); }
+body.v2 button:hover { background: var(--panel-3); border-color: var(--line-2); }
+body.v2 code, body.v2 pre { font-family: var(--code); font-size: var(--t-0); }
+body.v2 code { color: var(--text-2); }
+/* Key hints: a small keycap in the data font (the kbd component, v2-ui.js). */
+body.v2 kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border: 1px solid var(--sep); border-bottom-color: var(--line-2); border-radius: var(--r-xs); background: var(--fill-1); color: var(--muted); font: 500 var(--t-0)/1 var(--num); }
+.v2 .up { color: var(--up); } .v2 .down { color: var(--down); }
+
+/* ---------------------------------------------------------------- header: brand, command line, tabs, status (one row) */
+/* Tidy rule 1: one bar. No blur: a backdrop-filter here would trap the phone's fixed tab bar inside the header. */
+.v2 .v-head { box-sizing: border-box; height: calc(var(--head-h) + env(safe-area-inset-top)); gap: var(--sp-4); padding: env(safe-area-inset-top) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left)); background: var(--bg); border-bottom: 1px solid var(--sep); }
+/* The command line (v2-ui.js command bar): a field that reads like a terminal prompt, with its two shortcut keycaps. */
+.v2 #cmd { flex: 0 1 320px; display: flex; align-items: center; gap: var(--sp-3); height: var(--ctl-md); min-width: 36px; padding: 0 var(--sp-3) 0 var(--sp-4);
+  background: var(--bg-1); border: 1px solid var(--sep); border-radius: var(--r-sm); color: var(--muted); font: 400 var(--t-1) var(--sans);
+  transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+.v2 #cmd:hover { background: var(--fill-1); border-color: var(--line-2); color: var(--text); }
+.v2 #cmd:active { background: var(--fill-2); }
+.v2 #cmd .search-icon { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.v2 #cmd .cmd-t { display: block; flex: 1; min-width: 0; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.v2 #cmd .cmd-keys { display: inline-flex; gap: var(--sp-2); }
+.v2 #cmd .cmd-keys kbd:nth-child(n+2) { display: none; }
+@media (min-width: 1100px) { .v2 #cmd .cmd-keys kbd:nth-child(n+2) { display: inline-flex; } }
+.v2 .mark { flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--fill-2); color: var(--text); font: 600 var(--t-2)/1 var(--sans); cursor: pointer; }
+.v2 .mark:hover { background: var(--fill-2); color: var(--text); }
+.v2 .mark:active { background: var(--fill-1); }
+.v2 .brand-word { flex: none; display: none; color: var(--text); font: 600 var(--t-2)/1 var(--sans); white-space: nowrap; }
+.v2 .brand-word:hover { color: var(--text); text-decoration: none; }
+.v2 .envhead { flex: none; padding: 4px 8px; border: 1px solid var(--sep); border-radius: var(--r-full); background: none; color: var(--muted); font: 400 var(--t-1)/1 var(--sans); white-space: nowrap; }
+.v2 .signout, .v2 .signout-pop { padding: 0; border: 0; background: none; color: var(--muted); font: 400 var(--t-1)/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.v2 .signout { flex: none; display: none; min-height: var(--ctl-md); padding: 0 var(--sp-3); border-radius: var(--r-sm); }
+.v2 .signout:hover, .v2 .signout-pop:hover { color: var(--text); }
+.v2 .signout:disabled, .v2 .signout-pop:disabled { opacity: .5; cursor: default; }
+.v2 .signout-pop { min-height: var(--tap); }
+@media (min-width: 640px) { .v2 .signout { display: inline-flex; align-items: center; } .v2 .signout-pop { display: none; } }
+.v2 .nt-trigger { min-height: 32px; border: 0; border-radius: var(--r-sm); background: none; color: var(--muted); }
+.v2 .nt-trigger:hover { background: var(--fill-1); color: var(--text); }
+.v2 .nt-trigger-label { display: none; }
+/* One dot, quiet while all is well; words and amber only when something is wrong. */
+.v2 .hb { flex: none; display: inline-flex; align-items: center; gap: 6px; min-width: 16px; min-height: 32px; color: var(--amber); font: 500 var(--t-1)/1 var(--sans); text-decoration: none; white-space: nowrap; }
+.v2 .hb::before { content: ""; width: 8px; height: 8px; margin: 0 auto; border-radius: 50%; background: var(--ghost-2); box-shadow: none; }
+.v2 .hb.live::before { background: var(--ghost-2); box-shadow: none; }
+.v2 .hb.stale::before, .v2 .hb.snapshot::before { background: currentColor; box-shadow: none; }
+.v2 .hb:hover { text-decoration: none; }
+.v2 .hb-t:empty { display: none; }
+@media (max-width: 767px) { .v2 .hb-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }  /* a phone's bar keeps the amber dot; the words wrapped under the bar onto the page title (#2606) */
+
+/* ---------------------------------------------------------------- tabs: in the bar from 768 px, a bottom bar below */
+.workspace .workspace-frame { display: block; min-height: 0; }
+.workspace .v-tabs { position: relative; inset: auto; flex: 0 0 auto; display: inline-flex; flex-direction: row; gap: 0; width: auto; height: auto; margin-right: auto; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+.workspace .v-tabs a { position: relative; z-index: 1; display: inline-flex; flex-direction: row; justify-content: center; align-items: center; gap: 6px; height: 34px; min-width: 0; padding: 0 var(--sp-4); border: 0; border-radius: var(--r-full); background: none;
+  color: var(--muted); font: 500 var(--t-2)/1 var(--sans); }
+.workspace .v-tabs a:hover { background: none; color: var(--text); text-decoration: none; }
+.workspace .v-tabs a:active { background: none; color: var(--text); }
+.workspace .v-tabs a:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.workspace .v-tabs a[aria-current="page"], .workspace .v-tabs a[aria-current="page"]:hover, .workspace .v-tabs a[aria-current="page"]:active { background: none; color: var(--text); box-shadow: none; }
+.workspace .v-tabs svg { display: none; }
+.workspace .v-tabs .nav-label { flex: none; }
+.workspace .v-tabs kbd { display: none; }
+.tab-pill, .seg-thumb { position: absolute; left: 0; top: 0; z-index: 0; width: var(--iw, 0); height: var(--ih, 0); transform: translate(var(--ix, 0), var(--iy, 0)); opacity: 0; pointer-events: none; }
+.tab-pill.on, .seg-thumb.on { opacity: 1; }
+.tab-pill { border-radius: var(--r-full); background: var(--fill-2); }
+html[data-theme="light"] .tab-pill { background: var(--fill-2); box-shadow: none; }
+@media (min-width: 1280px) { .v2 .brand-word { display: block; margin-right: var(--sp-4); } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .v2 #cmd { flex: 0 0 var(--ctl-md); padding: 0; justify-content: center; }
+  .v2 #cmd .cmd-t, .v2 #cmd kbd { display: none; }
+}
+/* Key numerals on the tabs where there is room (the keys 1 to 5 jump to a page). */
+/* A tablet's bar holds the heartbeat's words ("No heartbeat" is the unhealthy state and stays readable): tighter tabs, never a sideways page. */
+@media (min-width: 768px) and (max-width: 1023px) { .v2 .v-head { gap: var(--sp-2); } .workspace .v-tabs a { padding: 0 var(--sp-2); } }
+@media (min-width: 1280px) { .workspace .v-tabs kbd { display: inline-flex; margin-left: var(--sp-2); background: none; border-color: transparent; } .workspace .v-tabs a[aria-current="page"] kbd { color: var(--text-2); } }
+
+/* ---------------------------------------------------------------- page heading */
+.workspace .workspace-context { display: block; min-height: 0; max-width: var(--page-max); padding: var(--sp-6) var(--sp-6) var(--sp-1); border: 0; }
+.workspace .workspace-title h1 { margin: 0; color: var(--text); font: 600 var(--t-3)/1.25 var(--sans); letter-spacing: var(--track-tight); }
+/* "← Back to …" sits beside the page title, so opening a record never pushes the header down a row. */
+.workspace .workspace-title h1 { display: inline-block; vertical-align: middle; }
+.workspace .workspace-title #context-back { display: inline-flex; vertical-align: middle; margin: 2px 0 0 12px; }
+.workspace .workspace-title #context-back[hidden] { display: none; }
+.workspace #workspace-sources summary { padding: 6px 10px; border: 0; border-radius: var(--r-sm); background: var(--fill-1); color: var(--muted); font-size: var(--fs-12); }
+.workspace .v-page { max-width: var(--page-max); margin: 0 auto; padding: var(--sp-1) var(--sp-6) var(--sp-7); }
+.workspace .workspace-context { margin: 0 auto; }
+/* Reading measure: running text holds 80 characters on any screen; tables, grids and charts keep the full width. */
+.v2 #page :is(p, .cap, .answer-t, .lines .ev, .mk-today-i) { max-inline-size: 80ch; }
+/* Tidy rule 2: a page is one title and one plain sentence; the question is the tab's, never a line above the answer. */
+
+/* ---------------------------------------------------------------- panels and tables */
+/* The one card (Tidy rule 3): same radius, hairline, padding and heading everywhere. */
+.v2 .v-panel { background: var(--surface-1); border: 1px solid var(--sep); border-radius: var(--r-md); }
+/* Panel header strip (the panel component, v2-ui.js): mnemonic, title, tag, the panel's own as-of, tools; hairline below. */
+.v2 .v-bar { gap: var(--sp-3); min-height: 40px; padding: 0 var(--sp-4); border-bottom: 1px solid var(--sep); background: var(--bg-1); border-radius: var(--r-md) var(--r-md) 0 0; }
+.v2 .v-bar h2 { min-width: 0; color: var(--text); font: 600 var(--t-1)/1.25 var(--sans); }
+.v2 .v-body { padding: var(--sp-4); }
+.v2 .v-tag { color: var(--muted); font: 400 var(--t-0) var(--sans); letter-spacing: 0; text-transform: none; }
+.v2 .v-mn { flex: none; padding: 3px 5px; border: 1px solid var(--line-2); border-radius: var(--r-xs); color: var(--text-2); font: 600 var(--t-0)/1 var(--num); letter-spacing: .04em; cursor: help; }
+.v2 .v-asof { flex: none; margin-left: auto; color: var(--muted); font: 400 var(--t-0)/1 var(--num); white-space: nowrap; }
+.v2 .v-asof.warn, .v2 .answer-asof.warn { color: var(--amber); }
+.v2 .v-asof ~ .v-tools { margin-left: 0; }
+@media (max-width: 767px) { .v2 .v-bar { padding-block: var(--sp-2); } .v2 .v-asof { flex: 0 1 auto; min-width: 0; margin-left: 0; white-space: normal; line-height: 1.35; overflow-wrap: anywhere; } }  /* a long as-of (Sectors' input range) wraps, never past the panel (#2606) */
+.v2 .tbl th { padding: 8px 10px; color: var(--muted); font: 500 var(--fs-11)/1.2 var(--sans); letter-spacing: 0; text-transform: none; border-bottom: 1px solid var(--sep); background: var(--surface-1); }
+/* Sentence case for the shared labels (UI_SPEC Overhaul "Type"); badges (PASS, DEMO) keep their own words. */
+.v2 .kv dt, .v2 .ribbon-label, .v2 .v-help h2, .v2 .v-list li small, .v2 .workspace-title > span, .v2 .navigator-kind, .v2 .cockpit-header h3, .v2 .cockpit-stat-lbl, .v2 .page-guide-label {
+  color: var(--muted); font-family: var(--sans); font-size: var(--fs-11); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.v2 .cockpit-header h3 { color: var(--text); font-size: var(--fs-13); font-weight: 600; }
+.v2 .tbl td { height: 44px; padding: 0 10px; border-bottom: 1px solid var(--sep); color: var(--text-2); }
+.v2 .tbl td.n { font-family: var(--num); font-size: var(--t-1); font-variant-numeric: tabular-nums; }
+.v2 .tbl .nm { color: var(--text); font-weight: 600; }
+.v2 .tbl tr.row td { transition: background var(--dur-1) var(--ease-out); }
+.v2 .tbl tr.row:hover td { background: var(--fill-1); }
+.v2 .tbl tr.row.sel td, .v2 .tbl tr.row.open td { background: var(--fill-2); }
+.v2 .tbl tr.row.sel td:first-child { box-shadow: inset 2px 0 0 var(--cyan); }
+.v2 .tbl .grp-h th { background: var(--surface-2); color: var(--text-2); font: 600 var(--fs-12) var(--sans); }
+.v2 .tbl tr.exp > td { background: var(--surface-2); }
+.v2 .chips li, .v2 .nev { border-radius: var(--r-xs); }
+/* Sortable headers (v2-ui.js table({sortTable})): the label is a button; the arrow names the direction. */
+.v2 .sort-h { display: inline-flex; align-items: center; gap: 3px; min-height: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.v2 .sort-h:hover { background: none; color: var(--text); }
+.v2 th[aria-sort="ascending"] .sort-h, .v2 th[aria-sort="descending"] .sort-h { color: var(--text); }
+.v2 th.n .sort-h { flex-direction: row-reverse; }
+.v2 .sort-arrow { min-width: .7em; font-size: var(--fs-11); }
+/* Density: Comfortable rows are 44 px; Compact (brand popover) is 34 px from 1024 px wide. */
+@media (min-width: 1024px) { body.v2.compact-mode .tbl td { height: 34px; } body.v2.compact-mode .v-bar { min-height: 38px; } }
+
+/* ---------------------------------------------------------------- dialogs and footer */
+.v2 .v-box, .v2 .workspace-navigator { background: var(--surface-2); border: 0; border-radius: var(--r-lg); box-shadow: var(--elev-2); }
+.v2 .workspace-navigator .v-input { border-bottom: 1px solid var(--sep); }
+.v2 .workspace-navigator .v-input > span { color: var(--muted); }
+.v2 .workspace-navigator .v-input input { font-family: var(--sans); }
+.v2 .v-backdrop, .v2 .ev-backdrop, .v2 .drawer-backdrop { background: var(--scrim); }
+.workspace .v-foot { align-items: center; max-width: var(--page-max); margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-6); border-top: 1px solid var(--sep); color: var(--muted); font: var(--fs-11) var(--sans); }
+.v2 .foot-help { padding: 0 6px; border: 0; background: var(--fill-1); color: var(--muted); font: var(--fs-11) var(--sans); }
+
+/* ---------------------------------------------------------------- tablets */
+@media (max-width: 1199px) {
+  .workspace .workspace-context select { display: none; }
+}
+
+/* From 1024 px the command line gives way first, so the bar never overflows. */
+@media (min-width: 1024px) { .v2 #cmd { flex-shrink: 8; min-width: 36px; } }
+/* ---------------------------------------------------------------- phones: function keys become a bottom tab bar */
+@media (max-width: 767px) {
+  :root { --head-h: 52px; }
+  .v2 .v-head { gap: var(--sp-3); padding-left: max(var(--sp-4), env(safe-area-inset-left)); padding-right: max(var(--sp-4), env(safe-area-inset-right)); }
+  .v2 #cmd { position: relative; flex: 0 0 36px; width: 36px; height: 36px; margin-left: auto; padding: 0; justify-content: center; }
+  .v2 #cmd .cmd-t, .v2 #cmd kbd { display: none; }
+  /* 44 px hit boxes on the shell: borderless controls grow for real, bordered ones keep their look and extend the hit area. */
+  .v2 :is(#cmd, .mark)::after { content: ""; position: absolute; inset: calc((var(--tap) - 100%) / -2); }
+  .v2 .mark { position: relative; }
+  .v2 :is(.nt-trigger, .hb) { min-height: var(--tap); min-width: var(--tap); justify-content: center; }
+  .v2 .envhead { position: relative; }
+  .workspace .page-segments .seg-ctl > a { min-height: var(--ctl-md); }
+  .workspace .page-segments .seg-ctl > a::before { content: ""; position: absolute; inset: -4px 0; }
+  .v2 .cmdk-close, .v2 .help-close { min-height: var(--tap); min-width: var(--tap); }
+  .workspace .v-tabs { position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); margin: 0; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--sep); background: var(--bg); }
+  .workspace .v-tabs a { flex-direction: column; justify-content: center; gap: 3px; height: var(--tabbar-h); padding: 0; border-radius: 0; font: 500 12px/1 var(--sans); }
+  .workspace .v-tabs a[aria-current="page"] { color: var(--text); }
+  .workspace .v-tabs a[aria-current="page"] svg { stroke-width: 2.1; }
+  .workspace .v-tabs svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .workspace .v-tabs kbd, .tab-pill { display: none; }
+  body.workspace { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  .workspace .workspace-context { padding: var(--sp-5) var(--sp-5) var(--sp-1); }
+  .workspace .v-page { padding: var(--sp-1) var(--sp-5) var(--sp-5); }
+  .workspace .v-foot { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+  .workspace .v-page [id] { scroll-margin-top: calc(var(--head-h) + 8px); }
+}
+
+/* Drawers (chart, evidence): full screen below 1024 px with a 44 px close; from 1024 px as wide as the screen allows, to 1180 px. */
+.v2 .drawer-panel { width: min(1180px, 92vw); }
+@media (min-width: 1101px) { .v2 .drawer-body { grid-template-columns: minmax(0, 1fr) clamp(260px, 22vw, 360px); } }
+@media (max-width: 1023px) {
+  .v2 .drawer-panel, .v2 .ev-panel { width: 100vw; max-width: none; border-left: 0; }
+  .v2 .drawer-head { padding-top: max(var(--sp-4), env(safe-area-inset-top)); padding-left: max(var(--sp-4), env(safe-area-inset-left)); padding-right: max(var(--sp-4), env(safe-area-inset-right)); }
+  .v2 .ev-header { padding-top: max(var(--sp-4), env(safe-area-inset-top)); padding-right: max(var(--sp-4), env(safe-area-inset-right)); }
+  .v2 :is(#chart-close, #evidence-close) { min-width: var(--tap); min-height: var(--tap); }
+}
+
+/* ---------------------------------------------------------------- the Briefing (its home is System; Desk rules: desk.css) */
+.v2 .desk-account-label { margin: 0; color: var(--muted); font: 400 var(--t-1) var(--sans); }
+.v2 .desk-stamp { color: var(--muted); font: 400 var(--t-1) var(--sans); }
+.v2 .d-brief .stat-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--sp-3) 0; }
+.v2 .d-brief .desk-more-kpis .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v2 .d-brief .desk-more-kpis .stat-v { font-size: var(--t-1); line-height: 1.35; letter-spacing: 0; }
+@media (max-width: 1023px) {
+  .v2 .d-brief .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2 .d-brief .desk-more-kpis .stat-strip { grid-template-columns: minmax(0, 1fr); }
+  .v2 .d-brief .stat:last-child:nth-child(n) { grid-column: auto; }
+}
+.v2 .desk-answer { margin: 0 0 var(--sp-4); color: var(--text); font: 500 var(--t-2)/1.45 var(--sans); }
+.v2 .bf-l { grid-template-columns: 84px minmax(0, 1fr); padding: var(--sp-3) 0; border-bottom: 1px solid var(--sep); }
+.v2 .bf-k { color: var(--muted); font: 500 var(--t-1)/1.5 var(--sans); }
+.v2 .bf-t { color: var(--text); font-size: var(--t-1); line-height: 1.5; }
+.v2 .cite { min-width: 17px; padding: 0 5px; color: var(--cyan); background: none; border: 1px solid var(--line-2); border-radius: 9px; font: 500 12px/1.4 var(--sans); }
+.v2 .cite:hover { background: var(--fill-1); }
+.v2 .desk-more-kpis > summary, .v2 .desk-cash-day > summary, .v2 .desk-watch > summary { color: var(--muted); font-size: var(--t-1); }
+@media (max-width: 767px) {
+  .v2 .bf-l { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------- Markets: the mood's one-line gloss under the market state */
+.v2 .mood-headline { margin: 4px 0 12px; color: var(--text); font-size: 15px; line-height: 1.5; }
+.v2 .mood-src { margin: 12px 0 0; color: var(--dim); font: 12px var(--mono); }
+.v2 .snt-bar { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgba(255, 159, 28, .55), var(--line-2) 25%, var(--line-2) 75%, rgba(255, 159, 28, .55)); }
+.v2 .snt-bar i { position: absolute; top: -3px; left: var(--at, 50%); width: 3px; height: 12px; margin-left: -1px; border-radius: 1px; background: var(--text); }
+.v2 .snt-bar.snt-none { background: var(--line); }
+
+/* ---------------------------------------------------------------- chart drawer: a TradingView-style chart pane */
+.v2 .drawer-panel { background: var(--bg); border-left-color: var(--line-2); }
+.v2 .drawer-head { border-bottom-color: var(--line); background: var(--bg); }
+.v2 .drawer-head h2 { font: 600 var(--fs-22)/1.2 var(--sans); letter-spacing: var(--track-tight); }
+.v2 .drawer-quote b { font: 600 24px var(--mono); letter-spacing: -.6px; }
+.v2 .drawer-quote { min-width: 0; max-width: min(50%, 24rem); }
+@media (max-width: 767px) { .v2 .drawer-quote { max-width: 10rem; } }
+.v2 .drawer-change { display: block; font: 400 var(--fs-12)/var(--lh-body) var(--sans); overflow-wrap: anywhere; }
+.v2 .drawer-toolbar { background: var(--bg); border-bottom-color: var(--line); }
+.v2 .drawer-facts { background: var(--panel); border-left-color: var(--line); }
+.v2 .drawer-facts h3 { color: var(--text); font: 600 var(--fs-13) var(--sans); text-transform: none; letter-spacing: 0; }
+.v2 .chart-legend { font-family: var(--mono); color: var(--text-2); }
+.v2 .drawer-foot { background: var(--bg); border-top-color: var(--line); }
+
+/* ---------------------------------------------------------------- polish round 1: answer first */
+/* The page's reading guide opens from the Keys dialog (Tidy rule 2), never above the page. */
+.v2 .page-guide { margin: var(--sp-5) 0 0; padding: var(--sp-5) 0 0; border: 0; border-top: 1px solid var(--sep); border-radius: 0; background: none; }
+.v2 .page-guide-label, .v2 .page-guide > nav { display: none; }
+.v2 .page-guide h2 { margin: 0 0 var(--sp-2); color: var(--text); font: 600 var(--t-2)/1.3 var(--sans); }
+.v2 .page-guide > p { margin: 0 0 var(--sp-3); color: var(--text-2); font-size: var(--t-1); }
+.v2 .page-guide summary { color: var(--cyan); font: 500 var(--t-1) var(--sans); }
+.v2 .page-guide ol { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+/* Phone tables: tighter cell padding so short words (sell, buy, long) never truncate in narrow columns. */
+@media (max-width: 767px) { .v2 .tbl td, .v2 .tbl th { padding-left: 6px; padding-right: 6px; } }
+/* An order's action keeps its qualifier (sell · stop) by wrapping in its narrow column instead of truncating. */
+.v2 .tbl td:has(> .act) { line-height: 1.15; }
+.v2 .tbl .act small { display: block; color: var(--muted); font-size: 12px; }
+@media (min-width: 1024px) { .v2 .tbl .act small { display: inline; margin-left: 4px; } }  /* "sell stop" on one line where there is room */
+/* The line key wraps onto a second row rather than clipping or scrolling out of sight (#2355). */
+.v2 .chart-lines { min-width: 0; }
+.v2 .chart-lines .line-key { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .v2 .chart-lines { flex: 1 1 100%; gap: var(--sp-2) var(--sp-4); } }
+.v2 #chart-subtitle { font-family: var(--mono); color: var(--text-2); }
+@media (max-width: 767px) {
+  .v2 #chart-subtitle { white-space: normal; overflow: visible; text-overflow: clip; }
+  /* The position (entry, P&L, stop) comes before the strategy's background on a phone. */
+  .v2 .drawer-facts { display: flex; flex-direction: column; }
+  .v2 .drawer-facts #position-context { order: 2; }
+}
+/* Touch screens have no keyboard shortcuts to learn: the footer's Keys button only took a full row on phones. */
+@media (hover: none) and (pointer: coarse) { .v2 .foot-help { display: none; } }
+/* Phones: the chart drawer's source footer is small print, so the chart keeps its height. */
+@media (max-width: 640px) { .v2 .drawer-foot { gap: 2px 12px; padding: 5px 12px; font-size: 12px; } }
+/* Touch screens have no arrow keys: the navigator's key hints go; its read-only note stays. */
+@media (hover: none) and (pointer: coarse) { .v2 .navigator-footer > span:first-child { display: none; } }
+/* Touch: the small header controls keep their look but get a hit area about 44 px tall (docs/product/ui-spec.md tap targets). */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 :is(#workspace-sources summary, .mark) { position: relative; }
+  .v2 :is(#workspace-sources summary, .mark)::before { content: ""; position: absolute; inset: -8px -2px; }
+}
+/* Phones: the search categories are one swipeable row, never a second line holding only "Venues". */
+@media (max-width: 767px) { .v2 .navigator-scopes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .v2 .navigator-scopes button { flex: none; } }
+/* Touch: overlay controls (search, notifications) get finger-sized rows; mouse layouts keep their density. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 .workspace-navigator :is(button, a, input), .v2 .nt-panel :is(button, summary) { min-height: 40px; }
+  .v2 .workspace-navigator a { display: flex; align-items: center; }
+  .v2 .nt-coverage summary { min-height: 0; padding-block: 12px; }
+  .v2 .nt-coverage { margin-top: 12px; }
+  .v2 .navigator-scopes { padding-block: 4px; align-items: center; }
+}
+/* Touch: page toggles (By venue / Simple, ALP / KAL, chart timeframes), group toggles and the drawer close are finger-sized too. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 :is(.desk-group-toggle, .icon-btn) { min-height: 40px; }
+  .v2 .icon-btn { min-width: 40px; }
+  .v2 main details > summary { padding-block: 9px; }
+}
+/* The skip link is black on amber when focused (the generic link blue read 1.1:1 on it). */
+.v2 .skip-link, .v2 .skip-link:visited { color: var(--bg); }
+/* On the highlighted search result the kind label steps up to muted, keeping 4.5:1 on the lighter row. */
+.v2 .v-list li:is([aria-selected="true"], :hover) small { color: var(--muted); }
+/* Phones: the instruments table is stacked cards, so its 760px desktop minimum must not push each card past the panel edge. */
+@media (max-width: 640px) { .v2 #market-instruments { min-width: 0; } }
+/* ================================================================ Overhaul 2026-10-30: shared components
+   Segmented control, page segments, sheet, popover, toast, skeleton, number ticks and the page cross-fade.
+   Helpers: v2-ui.js segmented(), skeleton(), table({sortTable}); motion.js for behaviour. */
+.seg-ctl { position: relative; display: inline-flex; align-items: stretch; gap: 0; padding: 2px; border-radius: var(--r-sm); background: var(--fill-1); vertical-align: middle; }
+.v2 .seg-ctl > :is(button, a) { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 0 var(--sp-4); border: 0; border-radius: calc(var(--r-sm) - 2px);
+  background: none; color: var(--muted); font: 500 var(--fs-13)/1 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: color var(--dur-1) var(--ease-out); }
+.v2 .seg-ctl > :is(button, a):hover { background: none; color: var(--text); text-decoration: none; }
+.v2 .seg-ctl > :is([aria-pressed="true"], [aria-current="page"]) { color: var(--text); }
+.seg-thumb { border-radius: calc(var(--r-sm) - 2px); background: var(--surface-3); }
+html[data-theme="light"] .seg-thumb { background: var(--surface-1); box-shadow: var(--elev-1); }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) { .v2 .seg-ctl > :is(button, a) { min-height: 36px; } .v2 .seg-ctl > :is(button, a)::before { content: ""; position: absolute; inset: -4px 0; } }
+.workspace .page-segments { display: inline-flex; margin-left: var(--sp-5); vertical-align: middle; }
+.workspace .page-segments[hidden] { display: none; }
+@media (max-width: 767px) { .workspace .page-segments { display: flex; margin: var(--sp-4) 0 0; } .workspace .page-segments .seg-ctl { flex: 1; } .workspace .page-segments .seg-ctl > a { flex: 1; } }
+
+/* Motion (Tidy rule 5, issue #1772): transitions on tabs, drawers and folds, respecting reduced motion and page budgets. */
+body.v2 .tab-pill { transition: transform var(--dur-2) var(--ease-out), width var(--dur-2) var(--ease-out); }
+body.v2 .tab-pill.no-anim { transition: none !important; }
+.v2 .v-tabs a, .v2 #tabs a { transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+.seg-thumb { transition: transform var(--dur-2) var(--ease-spring), width var(--dur-2) var(--ease-spring); }
+.seg-thumb.no-anim { transition: none !important; }
+
+/* Page cross-fade on tab or segment switch (motion.js pageEnter): content fades, it never slides. */
+.page-enter { animation: page-in var(--dur-2) var(--ease-out); }
+@keyframes page-in { from { opacity: 0; } }
+
+/* Number ticks (motion.js tickNumbers on [data-tick]): changed digits roll once; the cell tint fades over --dur-tick. */
+.tick-roll { display: inline-block; animation: tick-roll var(--dur-2) var(--ease-out); }
+.tick-up { animation: tick-up var(--dur-tick) var(--ease-out); border-radius: var(--r-xs); }
+.tick-down { animation: tick-down var(--dur-tick) var(--ease-out); border-radius: var(--r-xs); }
+@keyframes tick-roll { from { transform: translateY(-.6em); opacity: 0; } }
+@keyframes tick-up { from { background: var(--up-bg); } to { background: transparent; } }
+@keyframes tick-down { from { background: var(--down-bg); } to { background: transparent; } }
+
+/* Folds: chevron rotation and smooth reveal */
+.pg-fold > summary::after { transition: transform var(--dur-2) var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  .pg-fold[open] > :not(summary), .dk-more[open] > :not(summary) { animation: fold-down var(--dur-2) var(--ease-out); }
+}
+@keyframes fold-down { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Drawers & Dialogs: answer their opening with spring/fade */
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .drawer:not([hidden]) .drawer-panel, .v2 .ev-dialog:not([hidden]) .ev-panel { animation: drawer-in var(--dur-3) var(--ease-spring); }
+  .v2 .drawer:not([hidden]) .drawer-backdrop, .v2 .ev-dialog:not([hidden]) .ev-backdrop, .v2 .v-dialog:not([hidden]) .v-backdrop { animation: page-in var(--dur-3) var(--ease-out); }
+  .v2 .v-dialog:not([hidden]) .v-box { animation: pop-in var(--dur-2) var(--ease-out); }
+}
+@keyframes drawer-in { from { transform: translateX(100%); } }
+@keyframes pop-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  body.v2 *, body.v2 *::before, body.v2 *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  body.v2 .tab-pill { transition: none !important; }
+  .page-enter, .tick-roll, .tick-up, .tick-down { animation: none !important; }
+}
+
+/* Skeletons: --fill-1 shapes of the final layout. */
+.skeleton { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0; }
+.skeleton .sk { display: block; height: 12px; border-radius: var(--r-xs); background: var(--fill-1); }
+.skeleton .sk-row { height: 32px; }
+.skeleton .sk-title { width: 30%; height: 14px; }
+.skeleton .sk-figure { width: 45%; height: 34px; border-radius: var(--r-sm); }
+.skeleton .sk-short { width: 60%; }
+
+/* Sheet / drawer (motion.js openSheet): phones: bottom sheet with a grabber (detents 50% and 92%, drag to dismiss);
+   from 1024 px: a 560 px right drawer. Material and blur only here and on the bars. */
+.sheet { position: fixed; inset: 0; z-index: 60; }
+.sheet-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity var(--dur-3) var(--ease-out); }
+.sheet.open .sheet-scrim { opacity: 1; }
+.sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; height: var(--sheet-h, 50dvh); max-height: 92dvh; overflow: hidden;
+  background: var(--material-sheet); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--elev-2);
+  transform: translateY(100%); transition: transform var(--dur-3) var(--ease-spring), height var(--dur-3) var(--ease-spring); }
+.sheet.open .sheet-panel { transform: translateY(var(--drag, 0)); }
+.sheet.closing .sheet-panel { transition-timing-function: var(--ease-out); }
+.sheet-panel.dragging { transition: none; }
+.sheet-grabber { flex: none; width: 100%; height: 20px; cursor: grab; touch-action: none; }
+.sheet-grabber::before { content: ""; display: block; width: 36px; height: 5px; margin: 8px auto 0; border-radius: var(--r-full); background: var(--ghost-3); }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) var(--sp-5) var(--sp-4); border-bottom: 1px solid var(--sep); }
+.sheet-head h2 { margin: 0; font: 600 var(--fs-17)/1.25 var(--sans); letter-spacing: var(--track-tight); }
+.sheet-sub { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-13); }
+.v2 .sheet-close { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-full); background: var(--fill-1); color: var(--muted); }
+.sheet-body { flex: 1; min-height: 0; overflow: auto; padding: var(--sp-5); overscroll-behavior: contain; }
+@media (min-width: 1024px) {
+  .sheet-panel { left: auto; top: 0; width: 560px; height: auto; max-height: none; border-radius: var(--r-lg) 0 0 var(--r-lg); transform: translateX(100%); }
+  .sheet-wide .sheet-panel { width: 70vw; }
+  .sheet.open .sheet-panel { transform: none; }
+  .sheet-grabber { display: none; }
+  .sheet-head { padding-top: var(--sp-5); }
+}
+
+/* Popover (motion.js openPopover): brand menu, column chooser, source details; fades in at its anchor. */
+.popover { position: fixed; left: var(--px, 8px); top: var(--py, 56px); z-index: 70; min-width: 260px; max-width: calc(100vw - 16px); padding: var(--sp-4);
+  background: var(--material-sheet); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: var(--r-lg); box-shadow: var(--elev-1);
+  opacity: 0; transition: opacity var(--dur-1) var(--ease-out); }
+.popover.open { opacity: 1; }
+.popover[hidden] { display: none; }
+.pop-row { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.pop-row .seg-ctl { display: flex; } .v2 .pop-row .seg-ctl > button { flex: 1; }
+.pop-label { color: var(--muted); font: 500 var(--fs-12) var(--sans); }
+.pop-note { margin: 0; color: var(--muted); font-size: var(--t-1); }
+.pop-link { margin: var(--sp-4) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--sep); font-size: var(--t-1); }
+
+/* Toast (motion.js toast): one pill at a time for the outcome of the viewer's own action. */
+.toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-4)); z-index: 80; max-width: calc(100vw - 32px); padding: 10px var(--sp-5);
+  background: var(--material-sheet); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: var(--r-full); box-shadow: var(--elev-1); color: var(--text); font: 500 var(--fs-13) var(--sans);
+  transform: translate(-50%, 12px); opacity: 0; transition: transform var(--dur-2) var(--ease-spring), opacity var(--dur-2) var(--ease-out); }
+.toast.open { transform: translate(-50%, 0); opacity: 1; }
+.toast[hidden] { display: none; }
+@media (min-width: 768px) { .toast { left: auto; right: var(--sp-6); bottom: var(--sp-6); transform: translateY(12px); } .toast.open { transform: none; } }
+
+/* ---------------------------------------------------------------- "What is this" block and the analyst view (#1648 C7, C9) */
+.v2 .drawer-info .drawer-chart-wrap, .v2 .drawer-info .drawer-toolbar, .v2 .drawer-info .drawer-quote { display: none; }
+.v2 .drawer-info .drawer-body { grid-template-columns: minmax(0, 1fr); }
+.v2 .drawer-info .drawer-facts { border-left: 0; max-width: 640px; }
+.v2 .what-is { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); margin-bottom: var(--sp-4); }
+.v2 .what-is .what-def { font: 500 var(--fs-13)/var(--lh-body) var(--sans); margin: 0 0 var(--sp-3); }
+/* One column: "Based on" is a sentence and needs the width; the figures' bold mono is for numbers only. */
+.v2 .what-is .facts { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+.v2 .what-is dd { font: 400 var(--fs-13)/var(--lh-body) var(--sans); color: var(--text-2); overflow-wrap: anywhere; }
+.v2 .what-is dd small { display: block; color: var(--muted); font-size: var(--fs-12); }
+.v2 .subject-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); font-size: var(--fs-13); }
+.v2 .subject-list .num { font-family: var(--mono); font-variant-numeric: tabular-nums; margin-left: var(--sp-3); }
+.v2 .link-btn { font: 600 var(--fs-13) var(--sans); color: var(--text); min-height: 44px; padding: 0 var(--sp-3); cursor: pointer; }
+.v2 .subject-list .link-btn { min-height: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.v2 .av-lead { font: 600 var(--fs-15)/1.4 var(--sans); margin: 0 0 var(--sp-3); }
+.v2 .av-meta { color: var(--muted); font-size: var(--fs-12); margin: 0 0 var(--sp-4); }
+.v2 .av-table td { vertical-align: top; }
+.v2 .av-thesis { display: block; color: var(--text-2); font-size: var(--fs-12); margin-top: var(--sp-2); max-width: 60ch; }
+.v2 .av-did { font-weight: 600; }
+.v2 .av-did.up { color: var(--up); }
+.v2 .av-did.warn { color: var(--text-2); }
+.v2 .av-record { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.v2 .av-older-ideas { margin-top: var(--sp-4); }
+.v2 .av-older-ideas summary { cursor: pointer; color: var(--muted); font: 600 var(--fs-13)/1.4 var(--sans); margin-bottom: var(--sp-2); }
+.v2 .ai-full > summary { min-height: 44px; }
+
+/* ---------------------------------------------------------------- footer: the sources chip and the quiet links */
+.v2 .sources { margin: var(--gap) 0 0; padding: 0; border: 0; background: none; }
+.v2 details.sources > summary { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--sp-4); border-radius: var(--r-full); background: var(--fill-1); color: var(--muted); font: 400 var(--t-1)/1 var(--sans); cursor: pointer; list-style: none; }
+.v2 details.sources > summary::-webkit-details-marker { display: none; }
+.v2 details.sources > summary:hover { background: var(--fill-2); color: var(--text); }
+.v2 details.sources[open] > ol { margin-top: var(--sp-4); }
+.workspace #workspace-sources { position: static; }
+.workspace #workspace-sources summary { padding: 0; background: none; color: var(--muted); font: 400 var(--t-1) var(--sans); cursor: pointer; }
+.workspace #workspace-sources summary::after { content: none; }
+.workspace #workspace-source-detail { position: static; width: 100%; margin-top: var(--sp-3); }
+.workspace .v-foot details[open] { flex-basis: 100%; }
+/* The drawer's venue is a label too; the footer is one quiet left-aligned row. */
+.v2 .venue-tag { border: 1px solid var(--sep); border-radius: var(--r-xs); color: var(--muted); font: 400 var(--t-1)/1.5 var(--sans); }
+.workspace .v-foot { flex-flow: row wrap; justify-content: flex-start; align-items: center; gap: var(--sp-3) var(--sp-5); text-align: left; }
+
+/* ================================================================ Design system v3: shared components (2026-11-09)
+   Markup helpers in v2-ui.js: button, answer, statStrip, panel (header strip above), sourceChips, followUps, kbd, and the
+   command bar. Tokens only: no one-off colour, size or spacing. */
+.ico { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: variants primary, secondary, ghost, danger; sizes sm (28 px) and md (36 px); a 44 px hit area on touch. */
+.v2 .btn { --btn-bg: var(--panel-2); --btn-fg: var(--text-2); --btn-bd: var(--line-2);
+  position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: var(--sp-3); min-height: var(--ctl-md); padding: 0 var(--sp-4);
+  border: 1px solid var(--btn-bd); border-radius: var(--r-sm); background: var(--btn-bg); color: var(--btn-fg); font: 500 var(--t-1)/1 var(--sans); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+.v2 .btn-secondary { --btn-bg: var(--panel-2); --btn-fg: var(--text-2); --btn-bd: var(--line-2); }
+.v2 .btn-sm { min-height: var(--ctl-sm); padding: 0 var(--sp-3); font-size: var(--t-0); }
+.v2 .btn:hover { --btn-bg: var(--panel-3); --btn-fg: var(--text); text-decoration: none; }
+.v2 .btn:active { transform: translateY(1px); --btn-bg: var(--panel-2); }
+.v2 .btn-primary { --btn-bg: var(--text); --btn-fg: var(--bg); --btn-bd: var(--text); }
+.v2 .btn-primary:hover { --btn-bg: var(--text-2); --btn-fg: var(--bg); --btn-bd: var(--text-2); }
+.v2 .btn-primary:active { --btn-bg: var(--muted); --btn-bd: var(--muted); }
+.v2 .btn-ghost { --btn-bg: transparent; --btn-fg: var(--muted); --btn-bd: transparent; }
+.v2 .btn-ghost:hover { --btn-bg: var(--fill-1); --btn-fg: var(--text); }
+.v2 .btn-ghost:active { --btn-bg: var(--fill-2); }
+.v2 .btn-danger { --btn-bg: transparent; --btn-fg: var(--down); --btn-bd: var(--down); }
+.v2 .btn-danger:hover { --btn-bg: var(--down-bg); --btn-fg: var(--down); }
+.v2 .btn:disabled, .v2 .btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.v2 .btn.is-loading { pointer-events: none; }
+.v2 .btn.is-loading .btn-t { opacity: .6; }
+.v2 .btn-icon { width: var(--ctl-md); padding: 0; }
+.v2 .btn-icon.btn-sm { width: var(--ctl-sm); }
+.btn-k { display: inline-flex; gap: var(--sp-1); }
+.btn-k kbd { height: 16px; min-width: 16px; background: none; }
+.btn-spin { flex: none; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-spin .8s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 .btn::before { content: ""; position: absolute; inset: -4px -2px; }
+  .v2 .btn-md { min-height: var(--tap); }
+  .v2 .btn-sm { min-height: 36px; }
+  .btn-k { display: none; }
+}
+
+/* Segmented control, small size (ranges beside a chart). */
+.v2 .seg-sm > :is(button, a) { min-height: 24px; padding: 0 var(--sp-3); font-size: var(--t-0); }
+
+/* The answer block (Perplexity): a soft surface with prose, source chips and follow-up pills. */
+.v2 .answer { margin: 0 0 var(--gap); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--sep); border-radius: var(--r-lg); background: var(--surface-2); }
+.v2 .answer-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-4); margin: 0; }
+.v2 .answer-t { color: var(--text); font: 600 var(--t-3)/1.3 var(--sans); letter-spacing: var(--track-tight); overflow-wrap: anywhere; }
+.v2 .answer-asof { color: var(--muted); font: 400 var(--t-0)/1.4 var(--num); white-space: nowrap; }
+.v2 .answer-pts { display: grid; gap: var(--sp-3); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.v2 .answer-pts .pt { position: relative; max-width: 80ch; padding-left: var(--sp-5); color: var(--text-2); font: 400 var(--t-2)/var(--lh-prose) var(--sans); overflow-wrap: anywhere; }
+.v2 .answer-pts .pt::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--ghost-3); }
+.v2 .answer-pts .pt-warn::before { background: var(--amber); }
+.v2 .answer-pts .pt-up::before { background: var(--up); }
+.v2 .answer-pts .pt-down::before { background: var(--down); }
+.v2 .answer-pts a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: text-decoration-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.v2 .answer-pts a:hover { color: var(--cyan); text-decoration-color: var(--cyan); }
+.v2 .answer-lens { display: flex; gap: var(--sp-3); align-items: flex-start; margin: var(--sp-4) 0 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--sep); min-width: 0; }
+.v2 .lens-tag { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 20px; padding: 0 var(--sp-2); border: 1px solid var(--line-2); border-radius: var(--r-xs); color: var(--text-2); font: 600 var(--t-0)/1 var(--num); }
+.v2 .lens-b { display: grid; gap: var(--sp-1); min-width: 0; }
+.v2 .lens-b p { margin: 0; color: var(--text-2); font: 400 var(--t-1)/1.5 var(--sans); overflow-wrap: anywhere; }
+.v2 .lens-b a { color: inherit; text-decoration: none; }
+.v2 .lens-b a:hover { color: var(--cyan); }
+.v2 .lens-q a { color: var(--text); font-style: italic; }
+.v2 .lens-q small { margin-left: var(--sp-2); color: var(--muted); font: 400 var(--t-0)/1.4 var(--num); overflow-wrap: anywhere; }
+.v2 .lens-q.warn small { color: var(--amber); }
+.v2 .lens-c.pt-warn { color: var(--amber); }
+.v2 .lens-c.pt-up::before, .v2 .lens-c.pt-warn::before { content: "● "; font-size: .8em; }
+.v2 .lens-c.pt-up::before { color: var(--up); }
+@media (pointer: coarse), (max-width: 767px) { .v2 .lens-b a { display: inline-block; padding-block: 12px; margin-block: -12px; } }
+.v2 .src-chips { display: inline-flex; gap: var(--sp-1); margin-left: var(--sp-3); vertical-align: baseline; }
+.v2 .answer-pts .src-chip, .v2 .src-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 var(--sp-2); border-radius: var(--r-xs); background: var(--cyan-bg); color: var(--cyan); font: 500 var(--t-0)/1 var(--num); text-decoration: none; transition: background-color var(--dur-1) var(--ease-out); }
+.v2 .src-chip::before { content: "["; }
+.v2 .src-chip::after { content: "]"; }
+.v2 .src-chip:hover { background: var(--fill-2); color: var(--cyan); text-decoration: none; }
+/* A citation in a sentence keeps its look and gets a 44 px hit box: its transparent border and padding take the taps, a negative margin keeps the line height (#2142 c). */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 .src-chip, .v2 .answer-pts .src-chip { box-sizing: content-box; min-width: 28px; height: 20px; border: 12px solid transparent; border-inline-width: 4px; background-clip: padding-box; margin: -12px -4px; }
+  .v2 :is(a.src-link, .src-mark > a) { padding-block: 15px; }
+  .v2 .src-mark > a { padding-inline: 16px; margin-inline: -16px; }
+  .v2 a.src-link { position: relative; }
+  .v2 a.src-link::after { content: ""; position: absolute; inset: 0 calc((var(--tap) - 100%) / -2); }
+}
+.v2 .follow { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+.v2 .pill { display: inline-flex; align-items: center; gap: var(--sp-3); min-height: var(--ctl-md); padding: 0 var(--sp-4); border: 1px solid var(--line-2); border-radius: var(--r-full); color: var(--text-2); font: 500 var(--t-1)/1 var(--sans); text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.v2 .pill .ico { width: 14px; height: 14px; color: var(--muted); transition: transform var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.v2 .pill:hover { border-color: var(--ghost-3); background: var(--fill-1); color: var(--text); text-decoration: none; }
+.v2 .pill:hover .ico { color: var(--text); transform: translateX(2px); }
+.v2 .pill:active { background: var(--fill-2); }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) { .v2 .pill { min-height: var(--tap); } }
+/* Phones: every control is --tap (44 px) on both sides, so a thumb lands first time (qa/staging/tap-targets.js measures every one at 375 px).
+   A box that can grow grows; a mark inside a line keeps its look and takes the finger with a transparent border or a pseudo-element (above). */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 :is(.skip-link, .foot-help, a.req, .wiki-meta a, .sort-h, .seg-ctl > button, .btn, .rs-record-link, .catalyst-hit, .v-foot :is(a, summary, button), .market-method > summary, small > a, .export-line a, td [data-tip][tabindex]) { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); box-sizing: border-box; }
+  .v2 .export-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-5); }
+}
+/* Phones, the rest of the controls under 44 px at 375 px (measured in the browser): disclosure summaries, list-row links, the picker and the export links. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .v2 main details > summary { min-height: var(--tap); box-sizing: border-box; align-content: center; }
+  .v2 .lines li > a, .v2 .dk-export-bar a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); box-sizing: border-box; }
+  .v2 .market-picker select { min-height: var(--tap); }
+}
+
+/* The stat strip (Bloomberg): label, value, delta, basis; a hairline grid; the whole cell is the link. */
+.v2 .stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--cell-min), 1fr)); gap: 1px; margin: 0; border: 1px solid var(--sep); border-radius: var(--r-md); background: var(--sep); overflow: hidden; }
+.v2 .stat { position: relative; display: grid; align-content: start; gap: var(--sp-2); min-width: 0; padding: var(--sp-4); background: var(--surface-1); transition: background-color var(--dur-1) var(--ease-out); }
+.v2 .stat:has(.stat-link):hover { background: var(--surface-2); }
+.v2 .stat dd { margin: 0; min-width: 0; }
+.v2 .stat dt { color: var(--muted); font: 500 var(--t-0)/1.2 var(--sans); }
+.v2 .stat-v { color: var(--text); font: 600 var(--t-3)/1.1 var(--num); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.v2 .stat-v.up, .v2 .stat-d.up { color: var(--up); }
+.v2 .stat-v.down, .v2 .stat-d.down { color: var(--down); }
+.v2 .stat-na { color: var(--muted); }
+.v2 .stat-link { color: inherit; text-decoration: none; }
+.v2 .stat-link::after { content: ""; position: absolute; inset: 0; }
+.v2 .stat-link:hover { color: inherit; text-decoration: none; }
+.v2 .stat-link:focus-visible { outline-offset: -2px; }
+.v2 .stat-d { color: var(--text-2); font: 500 var(--t-1)/1.2 var(--num); font-variant-numeric: tabular-nums; }
+.v2 .stat-d small { color: var(--muted); font: 400 var(--t-0) var(--sans); }
+.v2 .stat.is-warn .stat-d { color: var(--amber); }
+.v2 .stat-b { color: var(--muted); font: 400 var(--t-0)/1.35 var(--sans); overflow-wrap: anywhere; }
+.v2 .stat-s .spark { display: block; width: 100%; height: 18px; }
+.v2 .stat-meter { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: var(--r-full); background: var(--fill-2); overflow: hidden; }
+.v2 .stat-meter::-webkit-progress-bar { background: var(--fill-2); }
+.v2 .stat-meter::-webkit-progress-value { background: var(--ghost-1); border-radius: var(--r-full); }
+.v2 .stat-meter::-moz-progress-bar { background: var(--ghost-1); border-radius: var(--r-full); }
+.v2 .stat-meter.warn::-webkit-progress-value { background: var(--amber); }
+.v2 .stat-meter.warn::-moz-progress-bar { background: var(--amber); }
+@media (max-width: 1023px) { .v2 .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .v2 .stat:last-child:nth-child(3n+1) { grid-column: 1 / -1; } .v2 .stat:last-child:nth-child(3n+2) { grid-column: span 2; } }
+@media (max-width: 767px) { .v2 .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .v2 .stat:last-child:nth-child(3n+2), .v2 .stat:last-child:nth-child(3n+1) { grid-column: auto; } .v2 .stat:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* The command bar (Bloomberg command line, v2.js paintPalette): a prompt, the field, function codes and records. */
+.v2 .cmdk { top: 10vh; background: var(--surface-2); }
+.v2 .cmdk .v-input { gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--sep); color: var(--text); }
+.v2 .cmdk .v-input > .cmdk-prompt { color: var(--cyan); font: 600 var(--t-2)/1 var(--num); }
+.v2 .cmdk .v-input input { color: var(--text); font: 400 var(--t-2)/24px var(--num); }
+.v2 .cmdk .v-input input:focus-visible { outline: 0; }
+.v2 .cmdk .v-input input::placeholder { color: var(--muted); font-size: var(--t-1); }
+.v2 .cmdk-close { flex: none; padding: 0; border: 0; background: none; cursor: pointer; }
+.v2 .cmdk .navigator-scopes { padding: var(--sp-3) var(--sp-5); }
+.v2 .cmdk .navigator-scopes button { min-height: var(--ctl-sm); border-radius: var(--r-full); font: 500 var(--t-0)/1 var(--sans); }
+.v2 .cmdk .v-list li { border-radius: var(--r-sm); }
+.v2 .cmdk .v-list li small.cmd-code { color: var(--cyan); font: 600 var(--t-0)/1.4 var(--num); letter-spacing: .04em; }
+.v2 .cmdk .v-list li[aria-selected="true"] { border-color: var(--line-2); background: var(--fill-2); box-shadow: inset 2px 0 0 var(--cyan); }
+.v2 .cmdk .navigator-footer { gap: var(--sp-5); justify-content: flex-start; padding: var(--sp-3) var(--sp-5); color: var(--muted); font: 400 var(--t-0)/1 var(--sans); }
+.v2 .cmdk .navigator-footer .navigator-note { margin-left: auto; }
+.v2 .foot-keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); color: var(--muted); }
+@media (max-width: 767px) { .v2 .foot-keys { display: none; } }
+@media (hover: none) and (pointer: coarse) { .v2 .foot-keys, .v2 .cmdk .navigator-footer > span:not(.navigator-note) { display: none; } }
+
+/* ---------------------------------------------------------------- round 2 (2026-11-09, #2019) */
+/* Hover detail (motion.js mountTips): one floating tip with a cell's basis, as-of and source; never covers its cell. */
+.tip { position: fixed; z-index: 90; display: grid; gap: var(--sp-2); max-width: min(320px, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); background: var(--surface-3); color: var(--text-2); box-shadow: var(--elev-1); font: 400 var(--t-0)/1.4 var(--sans); pointer-events: none; animation: tip-in var(--dur-1) var(--ease-out); }
+.tip b { color: var(--text); font-weight: 600; }
+.tip span { font-family: var(--num); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(-2px); } }
+.v2 .stat:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+/* The keyboard row (j and k move it, Enter opens its drawer): a fill and a cyan edge, visible without a pointer. */
+.v2 .tbl tr.row.keyboard-cursor td { background: var(--fill-2); }
+.v2 .tbl tr.row.keyboard-cursor td:first-child { box-shadow: inset 3px 0 0 var(--cyan); }
+.v2 .tbl tr.row[data-row-subject] { cursor: pointer; }
+/* The drawer's key-figure strip (a security page's top line): flush with the header, one row on a desktop, three columns on a phone. */
+.v2 .drawer-stats .stat-strip { border: 0; border-bottom: 1px solid var(--sep); border-radius: 0; }
+.v2 .stat-compact .stat { gap: var(--sp-1); padding: var(--sp-3) var(--sp-4); }
+.v2 .stat-compact .stat-v { font-size: var(--t-2); }
+@media (max-width: 767px) {
+  .v2 .stat-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v2 .stat-compact .stat:last-child:nth-child(3n+2) { grid-column: span 2; }
+  .v2 .stat-compact .stat-b { display: none; }
+  .v2 .stat-compact .stat { padding: var(--sp-3); }
+}
+
+/* Wiki (System -> Wiki, wiki.js; markdown.js output): the page list left, calm prose right; a chip row and one column on a phone. */
+.v2 .wiki { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.v2 .wiki-nav { position: sticky; top: calc(var(--head-h) + var(--sp-4)); min-width: 0; }
+.v2 .wiki-nav ul { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.v2 .wiki-nav a { display: flex; align-items: center; min-height: var(--ctl-md); padding: 0 var(--sp-4); border-radius: var(--r-sm); color: var(--text-2); font: 500 var(--t-1)/1.2 var(--sans); text-decoration: none; overflow-wrap: anywhere; }
+.v2 .wiki-nav a:hover { background: var(--fill-1); color: var(--text); }
+.v2 .wiki-nav a[aria-current="page"] { background: var(--fill-2); color: var(--text); }
+.v2 .wiki-doc { container: wikidoc / inline-size; min-width: 0; padding: var(--sp-6); border: 1px solid var(--sep); border-radius: var(--r-md); background: var(--surface-1); }
+.v2 .wiki-meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0 0 var(--sp-5); color: var(--muted); font: 400 var(--t-1)/var(--lh-body) var(--sans); overflow-wrap: anywhere; }
+.v2 .md { color: var(--text); font: 400 var(--t-2)/var(--lh-prose) var(--sans); overflow-wrap: anywhere; }
+.v2 .md > :first-child { margin-top: 0; }
+.v2 .md > :not(.md-table, .md-pre) { max-width: 80ch; }
+.v2 .md :is(p, ul, ol, blockquote, .md-table, .md-pre) { margin: 0 0 var(--sp-4); }
+.v2 .md :is(ul, ol) { padding-left: var(--sp-6); }
+.v2 .md li + li { margin-top: var(--sp-2); }
+.v2 .md li > :is(ul, ol) { margin: var(--sp-2) 0 0; }
+.v2 .md h2 { margin: 0 0 var(--sp-4); font: 600 var(--t-3)/var(--lh-tight) var(--sans); letter-spacing: var(--track-tight); }
+.v2 .md h3 { margin: var(--sp-7) 0 var(--sp-3); color: var(--text); font: 600 var(--t-2)/var(--lh-tight) var(--sans); }
+.v2 .md :is(h4, h5, h6) { margin: var(--sp-6) 0 var(--sp-3); color: var(--text-2); font: 600 var(--t-1)/var(--lh-tight) var(--sans); }
+.v2 .md a { color: var(--cyan); text-underline-offset: var(--sp-1); }
+.v2 .md a.md-out::after { content: " \2197"; color: var(--muted); }
+.v2 .md code { padding: 0 var(--sp-2); border-radius: var(--r-xs); background: var(--fill-1); font: 400 var(--t-1)/var(--lh-body) var(--code); overflow-wrap: anywhere; }
+.v2 .md .md-pre { overflow-x: auto; padding: var(--sp-4); border: 1px solid var(--sep); border-radius: var(--r-sm); background: var(--surface-0); }
+.v2 .md .md-pre code { padding: 0; background: none; white-space: pre; overflow-wrap: normal; }
+.v2 .md blockquote { padding-left: var(--sp-4); border-left: 2px solid var(--line-2); color: var(--text-2); }
+.v2 .md hr { margin: var(--sp-6) 0; border: 0; border-top: 1px solid var(--sep); }
+.v2 .md .md-table { max-width: 100%; }
+.v2 .md > p:has(> .md-figure) { max-width: none; }  /* a diagram uses the page's width; the SVG brings its own white ground */
+.v2 .md .md-img { display: block; max-width: 100%; height: auto; border: 1px solid var(--sep); border-radius: var(--r-sm); }
+.v2 .md table { width: 100%; table-layout: auto; border-collapse: collapse; font-size: var(--t-1); line-height: var(--lh-body); }
+.v2 .md :is(th, td) { padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--sep); text-align: left; vertical-align: top; }
+.v2 .md th { position: static; color: var(--muted); font-weight: 500; }  /* style.css pins th and sets nowrap: neither in a doc */
+.v2 .md :is(th, td).md-r { text-align: right; }
+.v2 .md :is(th, td).md-c { text-align: center; }
+.v2 .md :is(th, td) { white-space: normal; overflow-wrap: break-word; }
+.v2 .md :is(th, td) code { overflow-wrap: anywhere; }
+.v2 .wiki-loading { max-width: 80ch; }
+@media (max-width: 767px) {
+  .v2 .wiki { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .v2 .wiki-nav { position: static; }
+  .v2 .wiki-nav ul { flex-direction: row; flex-wrap: wrap; gap: var(--sp-2); }
+  .v2 .wiki-nav a { min-height: var(--tap); border: 1px solid var(--sep); }
+  .v2 .wiki-doc { padding: var(--sp-4); }
+}
+/* A markdown table is a stack of cards when the doc column is narrow (a phone, or the two-column wiki at 768): each row a card, each cell "header: value" (markdown.js data-label). */
+@container wikidoc (max-width: 44rem) {
+  .v2 .md :is(table, tbody, tr, td) { display: block; }
+  .v2 .md thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .v2 .md tr { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-4); border: 1px solid var(--sep); border-radius: var(--r-sm); background: var(--surface-0); }
+  .v2 .md td { padding: var(--sp-2) 0; border: 0; text-align: left; }
+  .v2 .md td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; color: var(--muted); font-size: var(--t-1); }
+  .v2 .md td > a:only-child { display: inline-block; min-height: var(--tap); line-height: var(--tap); }
+}

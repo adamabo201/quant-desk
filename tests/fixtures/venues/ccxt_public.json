@@ -1,0 +1,1738 @@
+{
+ "bybit": {
+  "markets": {
+   "BTC/USDT:USDT": {
+    "id": "BTCUSDT",
+    "lowercaseId": null,
+    "symbol": "BTC/USDT:USDT",
+    "base": "BTC",
+    "quote": "USDT",
+    "settle": "USDT",
+    "baseId": "BTC",
+    "quoteId": "USDT",
+    "settleId": "USDT",
+    "type": "swap",
+    "spot": false,
+    "margin": null,
+    "swap": true,
+    "future": false,
+    "option": false,
+    "index": null,
+    "active": true,
+    "contract": true,
+    "linear": true,
+    "inverse": false,
+    "subType": "linear",
+    "taker": 0.0006,
+    "maker": 0.0001,
+    "contractSize": 1.0,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.001,
+     "price": 0.1
+    },
+    "limits": {
+     "leverage": {
+      "min": 1.0,
+      "max": 150.0
+     },
+     "amount": {
+      "min": 0.001,
+      "max": 1500.0
+     },
+     "price": {
+      "min": 0.1,
+      "max": 1999999.8
+     },
+     "cost": {
+      "min": 5.0,
+      "max": null
+     }
+    },
+    "marginModes": {
+     "cross": null,
+     "isolated": null
+    },
+    "created": 1584230400000,
+    "info": {
+     "symbol": "BTCUSDT",
+     "contractType": "LinearPerpetual",
+     "status": "Trading",
+     "baseCoin": "BTC",
+     "quoteCoin": "USDT",
+     "launchTime": "1584230400000",
+     "deliveryTime": "0",
+     "deliveryFeeRate": "",
+     "priceScale": "2",
+     "leverageFilter": {
+      "minLeverage": "1",
+      "maxLeverage": "150.00",
+      "leverageStep": "0.01"
+     },
+     "priceFilter": {
+      "minPrice": "0.10",
+      "maxPrice": "1999999.80",
+      "tickSize": "0.10"
+     },
+     "lotSizeFilter": {
+      "maxOrderQty": "1500.000",
+      "minOrderQty": "0.001",
+      "qtyStep": "0.001",
+      "postOnlyMaxOrderQty": "1500.000",
+      "maxMktOrderQty": "150.000",
+      "minNotionalValue": "5"
+     },
+     "unifiedMarginTrade": true,
+     "fundingInterval": 480,
+     "settleCoin": "USDT",
+     "copyTrading": "both",
+     "upperFundingRate": "0.00333",
+     "lowerFundingRate": "-0.00333",
+     "isPreListing": false,
+     "preListingInfo": null,
+     "riskParameters": {
+      "priceLimitRatioX": "0.01",
+      "priceLimitRatioY": "0.02"
+     },
+     "displayName": "BTCUSDT",
+     "symbolType": "",
+     "forbidUplWithdrawal": false,
+     "symbolId": 5,
+     "fullName": "Bitcoin",
+     "marketRegion": "",
+     "underlyingTicker": ""
+    },
+    "tierBased": true,
+    "percentage": true,
+    "feeSide": "get"
+   },
+   "ETH/USDT:USDT": {
+    "id": "ETHUSDT",
+    "lowercaseId": null,
+    "symbol": "ETH/USDT:USDT",
+    "base": "ETH",
+    "quote": "USDT",
+    "settle": "USDT",
+    "baseId": "ETH",
+    "quoteId": "USDT",
+    "settleId": "USDT",
+    "type": "swap",
+    "spot": false,
+    "margin": null,
+    "swap": true,
+    "future": false,
+    "option": false,
+    "index": null,
+    "active": true,
+    "contract": true,
+    "linear": true,
+    "inverse": false,
+    "subType": "linear",
+    "taker": 0.0006,
+    "maker": 0.0001,
+    "contractSize": 1.0,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.01,
+     "price": 0.01
+    },
+    "limits": {
+     "leverage": {
+      "min": 1.0,
+      "max": 150.0
+     },
+     "amount": {
+      "min": 0.01,
+      "max": 10000.0
+     },
+     "price": {
+      "min": 0.01,
+      "max": 199999.98
+     },
+     "cost": {
+      "min": 5.0,
+      "max": null
+     }
+    },
+    "marginModes": {
+     "cross": null,
+     "isolated": null
+    },
+    "created": 1615766400000,
+    "info": {
+     "symbol": "ETHUSDT",
+     "contractType": "LinearPerpetual",
+     "status": "Trading",
+     "baseCoin": "ETH",
+     "quoteCoin": "USDT",
+     "launchTime": "1615766400000",
+     "deliveryTime": "0",
+     "deliveryFeeRate": "",
+     "priceScale": "2",
+     "leverageFilter": {
+      "minLeverage": "1",
+      "maxLeverage": "150.00",
+      "leverageStep": "0.01"
+     },
+     "priceFilter": {
+      "minPrice": "0.01",
+      "maxPrice": "199999.98",
+      "tickSize": "0.01"
+     },
+     "lotSizeFilter": {
+      "maxOrderQty": "10000.00",
+      "minOrderQty": "0.01",
+      "qtyStep": "0.01",
+      "postOnlyMaxOrderQty": "10000.00",
+      "maxMktOrderQty": "2000.00",
+      "minNotionalValue": "5"
+     },
+     "unifiedMarginTrade": true,
+     "fundingInterval": 480,
+     "settleCoin": "USDT",
+     "copyTrading": "both",
+     "upperFundingRate": "0.00333",
+     "lowerFundingRate": "-0.00333",
+     "isPreListing": false,
+     "preListingInfo": null,
+     "riskParameters": {
+      "priceLimitRatioX": "0.02",
+      "priceLimitRatioY": "0.04"
+     },
+     "displayName": "ETHUSDT",
+     "symbolType": "",
+     "forbidUplWithdrawal": false,
+     "symbolId": 6,
+     "fullName": "Ethereum",
+     "marketRegion": "",
+     "underlyingTicker": ""
+    },
+    "tierBased": true,
+    "percentage": true,
+    "feeSide": "get"
+   }
+  },
+  "fetch_ticker": {
+   "symbol": "BTC/USDT:USDT",
+   "timestamp": null,
+   "datetime": null,
+   "high": 85241.0,
+   "low": 83106.4,
+   "bid": 83789.5,
+   "bidVolume": 5.921,
+   "ask": 83789.6,
+   "askVolume": 1.769,
+   "vwap": 84173.8459930688,
+   "open": 84217.2,
+   "close": 83789.5,
+   "last": 83789.5,
+   "previousClose": null,
+   "change": -427.7,
+   "percentage": -0.5078,
+   "average": 84003.3,
+   "baseVolume": 64727.303,
+   "quoteVolume": 5448346034.2687,
+   "markPrice": 83789.5,
+   "indexPrice": 83832.95,
+   "info": {
+    "symbol": "BTCUSDT",
+    "lastPrice": "83789.50",
+    "indexPrice": "83832.95",
+    "markPrice": "83789.50",
+    "prevPrice24h": "84217.20",
+    "price24hPcnt": "-0.005078",
+    "highPrice24h": "85241.00",
+    "lowPrice24h": "83106.40",
+    "prevPrice1h": "83869.90",
+    "openInterest": "58526.758",
+    "openInterestValue": "4903927789.44",
+    "singleOpenInterest": "29263.379",
+    "singleOpenInterestValue": "2451963894.72",
+    "turnover24h": "5448346034.2687",
+    "volume24h": "64727.3030",
+    "fundingRate": "0.0000189",
+    "nextFundingTime": "1790380800000",
+    "predictedDeliveryPrice": "",
+    "basisRate": "",
+    "deliveryFeeRate": "",
+    "deliveryTime": "0",
+    "ask1Size": "1.769",
+    "bid1Price": "83789.50",
+    "ask1Price": "83789.60",
+    "bid1Size": "5.921",
+    "basis": "",
+    "preOpenPrice": "",
+    "preQty": "",
+    "curPreListingPhase": "",
+    "fundingIntervalHour": "8",
+    "basisRateYear": "",
+    "fundingCap": "0.00333"
+   }
+  },
+  "fetch_order_book": {
+   "symbol": "BTC/USDT:USDT",
+   "bids": [
+    [
+     83789.5,
+     5.928
+    ],
+    [
+     83789.4,
+     0.002
+    ],
+    [
+     83789.2,
+     0.001
+    ],
+    [
+     83789.0,
+     0.002
+    ],
+    [
+     83788.5,
+     0.002
+    ]
+   ],
+   "asks": [
+    [
+     83789.6,
+     1.769
+    ],
+    [
+     83789.7,
+     0.001
+    ],
+    [
+     83790.4,
+     0.002
+    ],
+    [
+     83790.6,
+     0.001
+    ],
+    [
+     83791.3,
+     0.002
+    ]
+   ],
+   "timestamp": 1790358174603,
+   "datetime": "2026-09-25T17:42:54.603Z",
+   "nonce": null
+  },
+  "fetch_ohlcv": [
+   [
+    1790121600000,
+    86168.1,
+    87282.5,
+    83453.7,
+    84355.2,
+    81193.589
+   ],
+   [
+    1790208000000,
+    84355.2,
+    84929.5,
+    82800.0,
+    84367.0,
+    73920.331
+   ],
+   [
+    1790294400000,
+    84367.0,
+    85241.0,
+    83106.4,
+    83789.5,
+    54255.191
+   ]
+  ],
+  "fetch_funding_rate_history": [
+   {
+    "info": {
+     "symbol": "BTCUSDT",
+     "fundingRate": "0.00002517",
+     "fundingRateTimestamp": "1790294400000"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 2.517e-05,
+    "timestamp": 1790294400000,
+    "datetime": "2026-09-25T00:00:00.000Z"
+   },
+   {
+    "info": {
+     "symbol": "BTCUSDT",
+     "fundingRate": "-0.00000134",
+     "fundingRateTimestamp": "1790323200000"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": -1.34e-06,
+    "timestamp": 1790323200000,
+    "datetime": "2026-09-25T08:00:00.000Z"
+   },
+   {
+    "info": {
+     "symbol": "BTCUSDT",
+     "fundingRate": "-0.00000533",
+     "fundingRateTimestamp": "1790352000000"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": -5.33e-06,
+    "timestamp": 1790352000000,
+    "datetime": "2026-09-25T16:00:00.000Z"
+   }
+  ]
+ },
+ "okx": {
+  "markets": {
+   "BTC/USDT:USDT": {
+    "id": "BTC-USDT-SWAP",
+    "lowercaseId": null,
+    "symbol": "BTC/USDT:USDT",
+    "base": "BTC",
+    "quote": "USDT",
+    "settle": "USDT",
+    "baseId": "BTC",
+    "quoteId": "USDT",
+    "settleId": "USDT",
+    "type": "swap",
+    "spot": false,
+    "margin": false,
+    "swap": true,
+    "future": false,
+    "option": false,
+    "index": null,
+    "active": true,
+    "contract": true,
+    "linear": true,
+    "inverse": false,
+    "subType": "linear",
+    "taker": 0.0005,
+    "maker": 0.0002,
+    "contractSize": 0.01,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.01,
+     "price": 0.01
+    },
+    "limits": {
+     "leverage": {
+      "min": 1.0,
+      "max": 100.0
+     },
+     "amount": {
+      "min": 0.01,
+      "max": 100000000.0
+     },
+     "price": {
+      "min": null,
+      "max": null
+     },
+     "cost": {
+      "min": null,
+      "max": null
+     }
+    },
+    "marginModes": {
+     "cross": null,
+     "isolated": null
+    },
+    "created": 1605101026077,
+    "info": {
+     "alias": "",
+     "auctionEndTime": "",
+     "baseCcy": "",
+     "category": "1",
+     "contTdSwTime": "",
+     "ctMult": "1",
+     "ctType": "linear",
+     "ctVal": "0.01",
+     "ctValCcy": "BTC",
+     "expTime": "",
+     "floatPxLmtPct": "0.005",
+     "freq": "",
+     "futureSettlement": false,
+     "groupId": "4",
+     "initPxLmtPct": "0.02",
+     "instCategory": "1",
+     "instFamily": "BTC-USDT",
+     "instId": "BTC-USDT-SWAP",
+     "instIdCode": 2021032601102993,
+     "instType": "SWAP",
+     "lever": "100",
+     "listTime": "1605101026077",
+     "longPosRemainingQuota": "",
+     "lotSz": "0.01",
+     "maxIcebergSz": "100000000.0000000000000000",
+     "maxLmtAmt": "20000000",
+     "maxLmtSz": "100000000",
+     "maxMktAmt": "",
+     "maxMktSz": "35000",
+     "maxPlatOICoinLmt": "",
+     "maxPlatOILmt": "",
+     "maxPxLmtPct": "0.01",
+     "maxStopSz": "35000",
+     "maxTriggerSz": "100000000.0000000000000000",
+     "maxTwapSz": "100000000.0000000000000000",
+     "method": "",
+     "minSz": "0.01",
+     "openType": "fix_price",
+     "optType": "",
+     "posLmtAmt": "350000",
+     "posLmtPct": "35",
+     "preMktSwTime": "",
+     "quoteCcy": "",
+     "rpiMinLevel": "4",
+     "rpiMinPxBand": "20",
+     "ruleType": "normal",
+     "seriesId": "",
+     "settleCcy": "USDT",
+     "shortPosRemainingQuota": "",
+     "state": "live",
+     "stk": "",
+     "tickSz": "0.01",
+     "tradeQuoteCcyList": [],
+     "uly": "BTC-USDT",
+     "upcChg": []
+    },
+    "tierBased": null,
+    "percentage": null,
+    "instIdCode": 2021032601102993
+   },
+   "ETH/USDT:USDT": {
+    "id": "ETH-USDT-SWAP",
+    "lowercaseId": null,
+    "symbol": "ETH/USDT:USDT",
+    "base": "ETH",
+    "quote": "USDT",
+    "settle": "USDT",
+    "baseId": "ETH",
+    "quoteId": "USDT",
+    "settleId": "USDT",
+    "type": "swap",
+    "spot": false,
+    "margin": false,
+    "swap": true,
+    "future": false,
+    "option": false,
+    "index": null,
+    "active": true,
+    "contract": true,
+    "linear": true,
+    "inverse": false,
+    "subType": "linear",
+    "taker": 0.0005,
+    "maker": 0.0002,
+    "contractSize": 0.1,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.01,
+     "price": 0.01
+    },
+    "limits": {
+     "leverage": {
+      "min": 1.0,
+      "max": 100.0
+     },
+     "amount": {
+      "min": 0.01,
+      "max": 100000000.0
+     },
+     "price": {
+      "min": null,
+      "max": null
+     },
+     "cost": {
+      "min": null,
+      "max": null
+     }
+    },
+    "marginModes": {
+     "cross": null,
+     "isolated": null
+    },
+    "created": 1605101056000,
+    "info": {
+     "alias": "",
+     "auctionEndTime": "",
+     "baseCcy": "",
+     "category": "1",
+     "contTdSwTime": "1605101056000",
+     "ctMult": "1",
+     "ctType": "linear",
+     "ctVal": "0.1",
+     "ctValCcy": "ETH",
+     "expTime": "",
+     "floatPxLmtPct": "0.01",
+     "freq": "",
+     "futureSettlement": false,
+     "groupId": "4",
+     "initPxLmtPct": "0.02",
+     "instCategory": "1",
+     "instFamily": "ETH-USDT",
+     "instId": "ETH-USDT-SWAP",
+     "instIdCode": 2021032601102994,
+     "instType": "SWAP",
+     "lever": "100",
+     "listTime": "1605101055676",
+     "longPosRemainingQuota": "",
+     "lotSz": "0.01",
+     "maxIcebergSz": "100000000.0000000000000000",
+     "maxLmtAmt": "20000000",
+     "maxLmtSz": "100000000",
+     "maxMktAmt": "",
+     "maxMktSz": "200000",
+     "maxPlatOICoinLmt": "",
+     "maxPlatOILmt": "",
+     "maxPxLmtPct": "0.02",
+     "maxStopSz": "200000",
+     "maxTriggerSz": "100000000.0000000000000000",
+     "maxTwapSz": "100000000.0000000000000000",
+     "method": "",
+     "minSz": "0.01",
+     "openType": "call_auction",
+     "optType": "",
+     "posLmtAmt": "350000",
+     "posLmtPct": "35",
+     "preMktSwTime": "",
+     "quoteCcy": "",
+     "rpiMinLevel": "4",
+     "rpiMinPxBand": "20",
+     "ruleType": "normal",
+     "seriesId": "",
+     "settleCcy": "USDT",
+     "shortPosRemainingQuota": "",
+     "state": "live",
+     "stk": "",
+     "tickSz": "0.01",
+     "tradeQuoteCcyList": [],
+     "uly": "ETH-USDT",
+     "upcChg": []
+    },
+    "tierBased": null,
+    "percentage": null,
+    "instIdCode": 2021032601102994
+   }
+  },
+  "fetch_ticker": {
+   "symbol": "BTC/USDT:USDT",
+   "timestamp": 1790358174567,
+   "datetime": "2026-09-25T17:42:54.567Z",
+   "high": 85516.94,
+   "low": 82888.0,
+   "bid": 83792.75,
+   "bidVolume": 102.94,
+   "ask": 83793.0,
+   "askVolume": 102.94,
+   "vwap": null,
+   "open": 84216.5,
+   "close": 83819.13,
+   "last": 83819.13,
+   "previousClose": null,
+   "change": -397.37,
+   "percentage": -0.4718434036085565,
+   "average": 84017.81,
+   "baseVolume": 37858401.13,
+   "quoteVolume": null,
+   "markPrice": null,
+   "indexPrice": null,
+   "info": {
+    "instType": "SWAP",
+    "instId": "BTC-USDT-SWAP",
+    "last": "83819.13",
+    "lastSz": "107.69",
+    "askPx": "83793",
+    "askSz": "102.94",
+    "bidPx": "83792.75",
+    "bidSz": "102.94",
+    "open24h": "84216.5",
+    "high24h": "85516.94",
+    "low24h": "82888",
+    "volCcy24h": "378584.0113",
+    "vol24h": "37858401.13",
+    "ts": "1790358174567",
+    "sodUtc0": "84369.4",
+    "sodUtc8": "83752.28"
+   }
+  },
+  "fetch_order_book": {
+   "symbol": "BTC/USDT:USDT",
+   "bids": [
+    [
+     83792.75,
+     102.94,
+     0
+    ],
+    [
+     83792.2,
+     103.04,
+     0
+    ],
+    [
+     83792.1,
+     103.13,
+     0
+    ],
+    [
+     83792.0,
+     0.02,
+     0
+    ],
+    [
+     83791.9,
+     1.87,
+     0
+    ]
+   ],
+   "asks": [
+    [
+     83793.3,
+     0.1,
+     0
+    ],
+    [
+     83793.6,
+     0.01,
+     0
+    ],
+    [
+     83794.1,
+     0.03,
+     0
+    ],
+    [
+     83794.2,
+     1.71,
+     0
+    ],
+    [
+     83794.5,
+     0.01,
+     0
+    ]
+   ],
+   "timestamp": 1790358176306,
+   "datetime": "2026-09-25T17:42:56.306Z",
+   "nonce": null
+  },
+  "fetch_ohlcv": [
+   [
+    1790121600000,
+    86167.4,
+    87395.45,
+    83301.0,
+    84366.0,
+    527230.6784
+   ],
+   [
+    1790208000000,
+    84362.1,
+    85190.95,
+    82457.8,
+    84371.2,
+    469238.7117
+   ],
+   [
+    1790294400000,
+    84369.4,
+    85516.94,
+    82888.0,
+    83819.13,
+    319451.313
+   ]
+  ],
+  "fetch_funding_rate_history": [
+   {
+    "info": {
+     "formulaType": "withRate",
+     "fundingRate": "0.0000372769252675",
+     "fundingTime": "1790294400000",
+     "instId": "BTC-USDT-SWAP",
+     "instType": "SWAP",
+     "method": "current_period",
+     "realizedRate": "0.0000372769252675"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 3.72769252675e-05,
+    "timestamp": 1790294400000,
+    "datetime": "2026-09-25T00:00:00.000Z"
+   },
+   {
+    "info": {
+     "formulaType": "withRate",
+     "fundingRate": "0.0001",
+     "fundingTime": "1790323200000",
+     "instId": "BTC-USDT-SWAP",
+     "instType": "SWAP",
+     "method": "current_period",
+     "realizedRate": "0.0001"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 0.0001,
+    "timestamp": 1790323200000,
+    "datetime": "2026-09-25T08:00:00.000Z"
+   },
+   {
+    "info": {
+     "formulaType": "withRate",
+     "fundingRate": "0.0000709490592606",
+     "fundingTime": "1790352000000",
+     "instId": "BTC-USDT-SWAP",
+     "instType": "SWAP",
+     "method": "current_period",
+     "realizedRate": "0.0000709490592606"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 7.09490592606e-05,
+    "timestamp": 1790352000000,
+    "datetime": "2026-09-25T16:00:00.000Z"
+   }
+  ]
+ },
+ "binanceusdm": {
+  "markets": {
+   "BTC/USDT:USDT": {
+    "id": "BTCUSDT",
+    "lowercaseId": "btcusdt",
+    "symbol": "BTC/USDT:USDT",
+    "base": "BTC",
+    "quote": "USDT",
+    "settle": "USDT",
+    "baseId": "BTC",
+    "quoteId": "USDT",
+    "settleId": "USDT",
+    "type": "swap",
+    "spot": false,
+    "margin": false,
+    "swap": true,
+    "future": false,
+    "option": false,
+    "index": null,
+    "active": true,
+    "contract": true,
+    "linear": true,
+    "inverse": false,
+    "subType": "linear",
+    "taker": 0.0005,
+    "maker": 0.0002,
+    "contractSize": 1.0,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.0001,
+     "price": 0.1,
+     "base": 1e-08,
+     "quote": 1e-08
+    },
+    "limits": {
+     "leverage": {
+      "min": null,
+      "max": null
+     },
+     "amount": {
+      "min": 0.0001,
+      "max": 1000.0
+     },
+     "price": {
+      "min": 261.1,
+      "max": 809484.0
+     },
+     "cost": {
+      "min": 50.0,
+      "max": null
+     },
+     "market": {
+      "min": 0.0001,
+      "max": 120.0
+     }
+    },
+    "marginModes": {
+     "cross": true,
+     "isolated": true
+    },
+    "created": 1569398400000,
+    "info": {
+     "symbol": "BTCUSDT",
+     "pair": "BTCUSDT",
+     "contractType": "PERPETUAL",
+     "deliveryDate": 4133404802000,
+     "onboardDate": 1569398400000,
+     "status": "TRADING",
+     "maintMarginPercent": "2.5000",
+     "requiredMarginPercent": "5.0000",
+     "baseAsset": "BTC",
+     "quoteAsset": "USDT",
+     "marginAsset": "USDT",
+     "pricePrecision": 2,
+     "quantityPrecision": 4,
+     "baseAssetPrecision": 8,
+     "quotePrecision": 8,
+     "underlyingType": "COIN",
+     "underlyingSubType": [],
+     "triggerProtect": "0.0500",
+     "liquidationFee": "0.020000",
+     "marketTakeBound": "0.30",
+     "maxMoveOrderLimit": 1000,
+     "filters": [
+      {
+       "tickSize": "0.10",
+       "maxPrice": "809484",
+       "minPrice": "261.10",
+       "filterType": "PRICE_FILTER"
+      },
+      {
+       "maxQty": "1000",
+       "filterType": "LOT_SIZE",
+       "stepSize": "0.0001",
+       "minQty": "0.0001"
+      },
+      {
+       "filterType": "MARKET_LOT_SIZE",
+       "minQty": "0.0001",
+       "stepSize": "0.0001",
+       "maxQty": "120"
+      },
+      {
+       "filterType": "MAX_NUM_ORDERS",
+       "limit": 10000
+      },
+      {
+       "filterType": "MIN_NOTIONAL",
+       "notional": "50"
+      },
+      {
+       "filterType": "PERCENT_PRICE",
+       "multiplierUp": "1.0500",
+       "multiplierDown": "0.9500",
+       "multiplierDecimal": "4"
+      },
+      {
+       "filterType": "POSITION_RISK_CONTROL",
+       "positionControlSide": "NONE"
+      }
+     ],
+     "orderTypes": [
+      "LIMIT",
+      "MARKET",
+      "STOP",
+      "STOP_MARKET",
+      "TAKE_PROFIT",
+      "TAKE_PROFIT_MARKET",
+      "TRAILING_STOP_MARKET"
+     ],
+     "timeInForce": [
+      "GTC",
+      "IOC",
+      "FOK",
+      "GTX",
+      "GTD"
+     ],
+     "permissionSets": [
+      "GRID",
+      "COPY",
+      "RPI"
+     ]
+    },
+    "tierBased": false,
+    "percentage": true,
+    "feeSide": "get",
+    "stock": false
+   },
+   "ETH/USDT:USDT": {
+    "id": "ETHUSDT",
+    "lowercaseId": "ethusdt",
+    "symbol": "ETH/USDT:USDT",
+    "base": "ETH",
+    "quote": "USDT",
+    "settle": "USDT",
+    "baseId": "ETH",
+    "quoteId": "USDT",
+    "settleId": "USDT",
+    "type": "swap",
+    "spot": false,
+    "margin": false,
+    "swap": true,
+    "future": false,
+    "option": false,
+    "index": null,
+    "active": true,
+    "contract": true,
+    "linear": true,
+    "inverse": false,
+    "subType": "linear",
+    "taker": 0.0005,
+    "maker": 0.0002,
+    "contractSize": 1.0,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.001,
+     "price": 0.01,
+     "base": 1e-08,
+     "quote": 1e-08
+    },
+    "limits": {
+     "leverage": {
+      "min": null,
+      "max": null
+     },
+     "amount": {
+      "min": 0.001,
+      "max": 10000.0
+     },
+     "price": {
+      "min": 39.86,
+      "max": 306177.0
+     },
+     "cost": {
+      "min": 20.0,
+      "max": null
+     },
+     "market": {
+      "min": 0.001,
+      "max": 10000.0
+     }
+    },
+    "marginModes": {
+     "cross": true,
+     "isolated": true
+    },
+    "created": 1569398400000,
+    "info": {
+     "symbol": "ETHUSDT",
+     "pair": "ETHUSDT",
+     "contractType": "PERPETUAL",
+     "deliveryDate": 4133404800000,
+     "onboardDate": 1569398400000,
+     "status": "TRADING",
+     "maintMarginPercent": "2.5000",
+     "requiredMarginPercent": "5.0000",
+     "baseAsset": "ETH",
+     "quoteAsset": "USDT",
+     "marginAsset": "USDT",
+     "pricePrecision": 2,
+     "quantityPrecision": 3,
+     "baseAssetPrecision": 8,
+     "quotePrecision": 8,
+     "underlyingType": "COIN",
+     "underlyingSubType": [],
+     "triggerProtect": "0.0500",
+     "liquidationFee": "0.020000",
+     "marketTakeBound": "0.10",
+     "maxMoveOrderLimit": 10000,
+     "filters": [
+      {
+       "filterType": "PRICE_FILTER",
+       "minPrice": "39.86",
+       "tickSize": "0.01",
+       "maxPrice": "306177"
+      },
+      {
+       "minQty": "0.001",
+       "maxQty": "10000",
+       "stepSize": "0.001",
+       "filterType": "LOT_SIZE"
+      },
+      {
+       "minQty": "0.001",
+       "filterType": "MARKET_LOT_SIZE",
+       "maxQty": "10000",
+       "stepSize": "0.001"
+      },
+      {
+       "filterType": "MAX_NUM_ORDERS",
+       "limit": 10000
+      },
+      {
+       "notional": "20",
+       "filterType": "MIN_NOTIONAL"
+      },
+      {
+       "multiplierDown": "0.9500",
+       "multiplierUp": "1.0500",
+       "multiplierDecimal": "4",
+       "filterType": "PERCENT_PRICE"
+      },
+      {
+       "positionControlSide": "NONE",
+       "filterType": "POSITION_RISK_CONTROL"
+      }
+     ],
+     "orderTypes": [
+      "LIMIT",
+      "MARKET",
+      "STOP",
+      "STOP_MARKET",
+      "TAKE_PROFIT",
+      "TAKE_PROFIT_MARKET",
+      "TRAILING_STOP_MARKET"
+     ],
+     "timeInForce": [
+      "GTC",
+      "IOC",
+      "FOK",
+      "GTX",
+      "GTD"
+     ],
+     "permissionSets": [
+      "GRID",
+      "COPY"
+     ]
+    },
+    "tierBased": false,
+    "percentage": true,
+    "feeSide": "get",
+    "stock": false
+   }
+  },
+  "fetch_ticker": {
+   "symbol": "BTC/USDT:USDT",
+   "timestamp": 1790358174144,
+   "datetime": "2026-09-25T17:42:54.144Z",
+   "high": 85299.0,
+   "low": 83495.4,
+   "bid": null,
+   "bidVolume": null,
+   "ask": null,
+   "askVolume": null,
+   "vwap": 84239.55,
+   "open": 84187.0,
+   "close": 83794.1,
+   "last": 83794.1,
+   "previousClose": null,
+   "change": -392.9,
+   "percentage": -0.467,
+   "average": 83990.5,
+   "baseVolume": 1419190.5557,
+   "quoteVolume": 119551972940.92,
+   "markPrice": null,
+   "indexPrice": null,
+   "info": {
+    "closeTime": 1790358174144,
+    "count": 324190,
+    "firstId": 540860676,
+    "highPrice": "85299.00",
+    "lastId": 541184931,
+    "lastPrice": "83794.10",
+    "lastQty": "0.0010",
+    "lowPrice": "83495.40",
+    "openPrice": "84187.00",
+    "openTime": 1790271720000,
+    "priceChange": "-392.90",
+    "priceChangePercent": "-0.467",
+    "quoteVolume": "119551972940.92",
+    "symbol": "BTCUSDT",
+    "volume": "1419190.5557",
+    "weightedAvgPrice": "84239.55"
+   }
+  },
+  "fetch_order_book": {
+   "symbol": "BTC/USDT:USDT",
+   "bids": [
+    [
+     83794.1,
+     152.2573
+    ],
+    [
+     83789.6,
+     18.7541
+    ],
+    [
+     83789.5,
+     9.3152
+    ],
+    [
+     83789.2,
+     9.3485
+    ],
+    [
+     83788.9,
+     9.4735
+    ]
+   ],
+   "asks": [
+    [
+     83806.9,
+     53.8376
+    ],
+    [
+     83808.0,
+     0.003
+    ],
+    [
+     83809.8,
+     58.5456
+    ],
+    [
+     83817.3,
+     0.0007
+    ],
+    [
+     83822.0,
+     0.0006
+    ]
+   ],
+   "timestamp": 1790358178781,
+   "datetime": "2026-09-25T17:42:58.781Z",
+   "nonce": 437394446386
+  },
+  "fetch_ohlcv": [
+   [
+    1790121600000,
+    86131.3,
+    87235.5,
+    83686.9,
+    84378.5,
+    1365880.0476
+   ],
+   [
+    1790208000000,
+    84378.5,
+    84735.5,
+    82980.2,
+    84370.1,
+    1443528.8325
+   ],
+   [
+    1790294400000,
+    84370.1,
+    85299.0,
+    83495.4,
+    83777.2,
+    1101530.151
+   ]
+  ],
+  "fetch_funding_rate_history": [
+   {
+    "info": {
+     "symbol": "BTCUSDT",
+     "fundingTime": 1790294400000,
+     "fundingRate": "0.00008995",
+     "markPrice": "84374.02268116"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 8.995e-05,
+    "timestamp": 1790294400000,
+    "datetime": "2026-09-25T00:00:00.000Z"
+   },
+   {
+    "info": {
+     "symbol": "BTCUSDT",
+     "fundingTime": 1790323200000,
+     "fundingRate": "0.00010000",
+     "markPrice": "83994.60000000"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 0.0001,
+    "timestamp": 1790323200000,
+    "datetime": "2026-09-25T08:00:00.000Z"
+   },
+   {
+    "info": {
+     "symbol": "BTCUSDT",
+     "fundingTime": 1790352000001,
+     "fundingRate": "0.00010000",
+     "markPrice": "83757.90000000"
+    },
+    "symbol": "BTC/USDT:USDT",
+    "fundingRate": 0.0001,
+    "timestamp": 1790352000001,
+    "datetime": "2026-09-25T16:00:00.001Z"
+   }
+  ]
+ },
+ "_source": "Recorded 2026-09-25 with ccxt 4.5.84 from the public endpoints of bybit demo, okx demo (x-simulated-trading), the binance USD-M testnet and the binance spot testnet: unified ccxt outputs, 2 markets each.",
+ "binance": {
+  "markets": {
+   "BTC/USDT": {
+    "id": "BTCUSDT",
+    "lowercaseId": "btcusdt",
+    "symbol": "BTC/USDT",
+    "base": "BTC",
+    "quote": "USDT",
+    "settle": null,
+    "baseId": "BTC",
+    "quoteId": "USDT",
+    "settleId": null,
+    "type": "spot",
+    "spot": true,
+    "margin": false,
+    "swap": false,
+    "future": false,
+    "option": false,
+    "index": false,
+    "active": true,
+    "contract": false,
+    "linear": null,
+    "inverse": null,
+    "subType": null,
+    "taker": 0.001,
+    "maker": 0.001,
+    "contractSize": null,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 1e-05,
+     "price": 0.01,
+     "base": 1e-08,
+     "quote": 1e-08
+    },
+    "limits": {
+     "leverage": {
+      "min": null,
+      "max": null
+     },
+     "amount": {
+      "min": 1e-05,
+      "max": 9000.0
+     },
+     "price": {
+      "min": 0.01,
+      "max": 1000000.0
+     },
+     "cost": {
+      "min": 5.0,
+      "max": 9000000.0
+     },
+     "market": {
+      "min": 0.0,
+      "max": 105.07867116
+     }
+    },
+    "marginModes": {
+     "cross": false,
+     "isolated": false
+    },
+    "created": null,
+    "info": {
+     "symbol": "BTCUSDT",
+     "status": "TRADING",
+     "baseAsset": "BTC",
+     "baseAssetPrecision": 8,
+     "quoteAsset": "USDT",
+     "quotePrecision": 8,
+     "quoteAssetPrecision": 8,
+     "baseCommissionPrecision": 8,
+     "quoteCommissionPrecision": 8,
+     "orderTypes": [
+      "LIMIT",
+      "LIMIT_MAKER",
+      "MARKET",
+      "STOP_LOSS",
+      "STOP_LOSS_LIMIT",
+      "TAKE_PROFIT",
+      "TAKE_PROFIT_LIMIT"
+     ],
+     "icebergAllowed": true,
+     "ocoAllowed": true,
+     "otoAllowed": true,
+     "opoAllowed": true,
+     "quoteOrderQtyMarketAllowed": true,
+     "allowTrailingStop": true,
+     "cancelReplaceAllowed": true,
+     "amendAllowed": true,
+     "pegInstructionsAllowed": true,
+     "isSpotTradingAllowed": true,
+     "isMarginTradingAllowed": false,
+     "filters": [
+      {
+       "filterType": "PRICE_FILTER",
+       "minPrice": "0.01000000",
+       "maxPrice": "1000000.00000000",
+       "tickSize": "0.01000000"
+      },
+      {
+       "filterType": "LOT_SIZE",
+       "minQty": "0.00001000",
+       "maxQty": "9000.00000000",
+       "stepSize": "0.00001000"
+      },
+      {
+       "filterType": "ICEBERG_PARTS",
+       "limit": 100
+      },
+      {
+       "filterType": "MARKET_LOT_SIZE",
+       "minQty": "0.00000000",
+       "maxQty": "105.07867116",
+       "stepSize": "0.00000000"
+      },
+      {
+       "filterType": "TRAILING_DELTA",
+       "minTrailingAboveDelta": 10,
+       "maxTrailingAboveDelta": 2000,
+       "minTrailingBelowDelta": 10,
+       "maxTrailingBelowDelta": 2000
+      },
+      {
+       "filterType": "PERCENT_PRICE_BY_SIDE",
+       "bidMultiplierUp": "1.2",
+       "bidMultiplierDown": "0.5",
+       "askMultiplierUp": "2",
+       "askMultiplierDown": "0.8",
+       "avgPriceMins": 5
+      },
+      {
+       "filterType": "NOTIONAL",
+       "minNotional": "5.00000000",
+       "applyMinToMarket": true,
+       "maxNotional": "9000000.00000000",
+       "applyMaxToMarket": false,
+       "avgPriceMins": 5
+      },
+      {
+       "filterType": "MAX_NUM_ORDERS",
+       "maxNumOrders": 200
+      },
+      {
+       "filterType": "MAX_NUM_ORDER_LISTS",
+       "maxNumOrderLists": 20
+      },
+      {
+       "filterType": "MAX_NUM_ALGO_ORDERS",
+       "maxNumAlgoOrders": 5
+      },
+      {
+       "filterType": "MAX_NUM_ORDER_AMENDS",
+       "maxNumOrderAmends": 10
+      }
+     ],
+     "permissions": [],
+     "permissionSets": [
+      [
+       "SPOT"
+      ]
+     ],
+     "defaultSelfTradePreventionMode": "EXPIRE_MAKER",
+     "allowedSelfTradePreventionModes": [
+      "NONE",
+      "EXPIRE_TAKER",
+      "EXPIRE_MAKER",
+      "EXPIRE_BOTH",
+      "DECREMENT",
+      "TRANSFER"
+     ]
+    },
+    "tierBased": false,
+    "percentage": true,
+    "feeSide": "get",
+    "stock": false
+   },
+   "ETH/USDT": {
+    "id": "ETHUSDT",
+    "lowercaseId": "ethusdt",
+    "symbol": "ETH/USDT",
+    "base": "ETH",
+    "quote": "USDT",
+    "settle": null,
+    "baseId": "ETH",
+    "quoteId": "USDT",
+    "settleId": null,
+    "type": "spot",
+    "spot": true,
+    "margin": false,
+    "swap": false,
+    "future": false,
+    "option": false,
+    "index": false,
+    "active": true,
+    "contract": false,
+    "linear": null,
+    "inverse": null,
+    "subType": null,
+    "taker": 0.001,
+    "maker": 0.001,
+    "contractSize": null,
+    "expiry": null,
+    "expiryDatetime": null,
+    "strike": null,
+    "optionType": null,
+    "precision": {
+     "amount": 0.0001,
+     "price": 0.01,
+     "base": 1e-08,
+     "quote": 1e-08
+    },
+    "limits": {
+     "leverage": {
+      "min": null,
+      "max": null
+     },
+     "amount": {
+      "min": 0.0001,
+      "max": 9000.0
+     },
+     "price": {
+      "min": 0.01,
+      "max": 1000000.0
+     },
+     "cost": {
+      "min": 5.0,
+      "max": 9000000.0
+     },
+     "market": {
+      "min": 0.0,
+      "max": 2384.35469333
+     }
+    },
+    "marginModes": {
+     "cross": false,
+     "isolated": false
+    },
+    "created": null,
+    "info": {
+     "symbol": "ETHUSDT",
+     "status": "TRADING",
+     "baseAsset": "ETH",
+     "baseAssetPrecision": 8,
+     "quoteAsset": "USDT",
+     "quotePrecision": 8,
+     "quoteAssetPrecision": 8,
+     "baseCommissionPrecision": 8,
+     "quoteCommissionPrecision": 8,
+     "orderTypes": [
+      "LIMIT",
+      "LIMIT_MAKER",
+      "MARKET",
+      "STOP_LOSS",
+      "STOP_LOSS_LIMIT",
+      "TAKE_PROFIT",
+      "TAKE_PROFIT_LIMIT"
+     ],
+     "icebergAllowed": true,
+     "ocoAllowed": true,
+     "otoAllowed": true,
+     "opoAllowed": true,
+     "quoteOrderQtyMarketAllowed": true,
+     "allowTrailingStop": true,
+     "cancelReplaceAllowed": true,
+     "amendAllowed": true,
+     "pegInstructionsAllowed": true,
+     "isSpotTradingAllowed": true,
+     "isMarginTradingAllowed": false,
+     "filters": [
+      {
+       "filterType": "PRICE_FILTER",
+       "minPrice": "0.01000000",
+       "maxPrice": "1000000.00000000",
+       "tickSize": "0.01000000"
+      },
+      {
+       "filterType": "LOT_SIZE",
+       "minQty": "0.00010000",
+       "maxQty": "9000.00000000",
+       "stepSize": "0.00010000"
+      },
+      {
+       "filterType": "ICEBERG_PARTS",
+       "limit": 100
+      },
+      {
+       "filterType": "MARKET_LOT_SIZE",
+       "minQty": "0.00000000",
+       "maxQty": "2384.35469333",
+       "stepSize": "0.00000000"
+      },
+      {
+       "filterType": "TRAILING_DELTA",
+       "minTrailingAboveDelta": 10,
+       "maxTrailingAboveDelta": 2000,
+       "minTrailingBelowDelta": 10,
+       "maxTrailingBelowDelta": 2000
+      },
+      {
+       "filterType": "PERCENT_PRICE_BY_SIDE",
+       "bidMultiplierUp": "1.2",
+       "bidMultiplierDown": "0.5",
+       "askMultiplierUp": "2",
+       "askMultiplierDown": "0.8",
+       "avgPriceMins": 5
+      },
+      {
+       "filterType": "NOTIONAL",
+       "minNotional": "5.00000000",
+       "applyMinToMarket": true,
+       "maxNotional": "9000000.00000000",
+       "applyMaxToMarket": false,
+       "avgPriceMins": 5
+      },
+      {
+       "filterType": "MAX_NUM_ORDERS",
+       "maxNumOrders": 200
+      },
+      {
+       "filterType": "MAX_NUM_ORDER_LISTS",
+       "maxNumOrderLists": 20
+      },
+      {
+       "filterType": "MAX_NUM_ALGO_ORDERS",
+       "maxNumAlgoOrders": 5
+      },
+      {
+       "filterType": "MAX_NUM_ORDER_AMENDS",
+       "maxNumOrderAmends": 10
+      }
+     ],
+     "permissions": [],
+     "permissionSets": [
+      [
+       "SPOT"
+      ]
+     ],
+     "defaultSelfTradePreventionMode": "EXPIRE_MAKER",
+     "allowedSelfTradePreventionModes": [
+      "NONE",
+      "EXPIRE_TAKER",
+      "EXPIRE_MAKER",
+      "EXPIRE_BOTH",
+      "DECREMENT",
+      "TRANSFER"
+     ]
+    },
+    "tierBased": false,
+    "percentage": true,
+    "feeSide": "get",
+    "stock": false
+   }
+  },
+  "fetch_ticker": {
+   "symbol": "BTC/USDT",
+   "timestamp": 1790359220321,
+   "datetime": "2026-09-25T18:00:20.321Z",
+   "high": 86040.32,
+   "low": 83222.01,
+   "bid": 83800.43,
+   "bidVolume": 32.16296,
+   "ask": 83800.44,
+   "askVolume": 7.12027,
+   "vwap": 84209.62068304,
+   "open": 84100.01,
+   "close": 83800.44,
+   "last": 83800.44,
+   "previousClose": 84100.0,
+   "change": -299.57,
+   "percentage": -0.356,
+   "average": 83950.22,
+   "baseVolume": 698.35097,
+   "quoteVolume": 58807870.2873358,
+   "markPrice": null,
+   "indexPrice": null,
+   "info": {
+    "symbol": "BTCUSDT",
+    "priceChange": "-299.57000000",
+    "priceChangePercent": "-0.356",
+    "weightedAvgPrice": "84209.62068304",
+    "prevClosePrice": "84100.00000000",
+    "lastPrice": "83800.44000000",
+    "lastQty": "0.06078000",
+    "bidPrice": "83800.43000000",
+    "bidQty": "32.16296000",
+    "askPrice": "83800.44000000",
+    "askQty": "7.12027000",
+    "openPrice": "84100.01000000",
+    "highPrice": "86040.32000000",
+    "lowPrice": "83222.01000000",
+    "volume": "698.35097000",
+    "quoteVolume": "58807870.28733580",
+    "openTime": 1790272820321,
+    "closeTime": 1790359220321,
+    "firstId": 1631766,
+    "lastId": 1719823,
+    "count": 88058
+   }
+  },
+  "fetch_order_book": {
+   "symbol": "BTC/USDT",
+   "bids": [
+    [
+     83800.43,
+     32.16296
+    ],
+    [
+     83800.42,
+     0.04284
+    ],
+    [
+     83800.41,
+     0.00048
+    ],
+    [
+     83800.28,
+     0.00103
+    ],
+    [
+     83800.0,
+     0.048
+    ]
+   ],
+   "asks": [
+    [
+     83800.44,
+     7.12027
+    ],
+    [
+     83800.45,
+     0.00264
+    ],
+    [
+     83800.46,
+     0.00048
+    ],
+    [
+     83800.96,
+     0.001
+    ],
+    [
+     83801.97,
+     0.00024
+    ]
+   ],
+   "timestamp": null,
+   "datetime": null,
+   "nonce": 8482548
+  },
+  "fetch_ohlcv": [
+   [
+    1790121600000,
+    86208.57,
+    87269.24,
+    79958.36,
+    84397.6,
+    599.11421
+   ],
+   [
+    1790208000000,
+    84397.6,
+    86040.32,
+    82800.0,
+    84410.68,
+    653.86195
+   ],
+   [
+    1790294400000,
+    84410.25,
+    85472.69,
+    83222.01,
+    83800.44,
+    571.23608
+   ]
+  ],
+  "fetch_funding_rate_history": []
+ }
+}

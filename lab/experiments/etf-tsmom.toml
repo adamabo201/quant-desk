@@ -1,0 +1,13 @@
+hypothesis = "Diversified ETFs with positive trailing returns keep trending (time-series momentum); inverse-vol, 10% vol target."
+strategy = "tsmom"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+[grid]
+lookback = [63, 126, 252]
+rebalance = [5, 21]
+target_vol = [0.10, 0.15]

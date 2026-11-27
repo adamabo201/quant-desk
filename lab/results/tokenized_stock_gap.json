@@ -1,0 +1,767 @@
+{
+ "experiment": "tokenized-stock-gap-scorecard",
+ "study": "tokenized_stock_gap",
+ "run_at": "2026-11-24T05:36:16+00:00",
+ "window": [
+  "2025-07-01",
+  "2026-11-13"
+ ],
+ "venues": {
+  "bybit": {
+   "round_trip_bp": 100.0,
+   "feasibility": {
+    "events_at_1": 293,
+    "stop": false,
+    "line": "293 dev events at threshold 1.0 (C 100 bp) over 9 tokens vs >= 30",
+    "census": {
+     "AAPL": {
+      "minutes": 131286,
+      "token_traded": 31149,
+      "stock_traded": 131286,
+      "both_traded": 31149,
+      "gap_ge_C": 25,
+      "pre_open_both": 13653,
+      "pre_open_gap_ge_C": 143,
+      "after_hours_both": 6006,
+      "after_hours_gap_ge_C": 48,
+      "token_traded_share": 0.2373,
+      "both_traded_share": 0.2373,
+      "gap_ge_C_share": 0.0002
+     },
+     "AMZN": {
+      "minutes": 130323,
+      "token_traded": 22450,
+      "stock_traded": 130323,
+      "both_traded": 22450,
+      "gap_ge_C": 27,
+      "pre_open_both": 9536,
+      "pre_open_gap_ge_C": 96,
+      "after_hours_both": 4837,
+      "after_hours_gap_ge_C": 100,
+      "token_traded_share": 0.1723,
+      "both_traded_share": 0.1723,
+      "gap_ge_C_share": 0.0002
+     },
+     "COIN": {
+      "minutes": 131667,
+      "token_traded": 50844,
+      "stock_traded": 131663,
+      "both_traded": 50844,
+      "gap_ge_C": 64,
+      "pre_open_both": 13596,
+      "pre_open_gap_ge_C": 290,
+      "after_hours_both": 5631,
+      "after_hours_gap_ge_C": 102,
+      "token_traded_share": 0.3862,
+      "both_traded_share": 0.3862,
+      "gap_ge_C_share": 0.0005
+     },
+     "CRCL": {
+      "minutes": 131286,
+      "token_traded": 72275,
+      "stock_traded": 131280,
+      "both_traded": 72275,
+      "gap_ge_C": 286,
+      "pre_open_both": 26831,
+      "pre_open_gap_ge_C": 817,
+      "after_hours_both": 12623,
+      "after_hours_gap_ge_C": 180,
+      "token_traded_share": 0.5505,
+      "both_traded_share": 0.5505,
+      "gap_ge_C_share": 0.0022
+     },
+     "GOOGL": {
+      "minutes": 130323,
+      "token_traded": 36855,
+      "stock_traded": 130323,
+      "both_traded": 36855,
+      "gap_ge_C": 153,
+      "pre_open_both": 17293,
+      "pre_open_gap_ge_C": 214,
+      "after_hours_both": 7973,
+      "after_hours_gap_ge_C": 87,
+      "token_traded_share": 0.2828,
+      "both_traded_share": 0.2828,
+      "gap_ge_C_share": 0.0012
+     },
+     "HOOD": {
+      "minutes": 130905,
+      "token_traded": 48490,
+      "stock_traded": 130905,
+      "both_traded": 48490,
+      "gap_ge_C": 72,
+      "pre_open_both": 16807,
+      "pre_open_gap_ge_C": 200,
+      "after_hours_both": 8220,
+      "after_hours_gap_ge_C": 56,
+      "token_traded_share": 0.3704,
+      "both_traded_share": 0.3704,
+      "gap_ge_C_share": 0.0006
+     },
+     "META": {
+      "minutes": 130905,
+      "token_traded": 27247,
+      "stock_traded": 130904,
+      "both_traded": 27247,
+      "gap_ge_C": 75,
+      "pre_open_both": 11598,
+      "pre_open_gap_ge_C": 182,
+      "after_hours_both": 5054,
+      "after_hours_gap_ge_C": 91,
+      "token_traded_share": 0.2081,
+      "both_traded_share": 0.2081,
+      "gap_ge_C_share": 0.0006
+     },
+     "NVDA": {
+      "minutes": 131667,
+      "token_traded": 61881,
+      "stock_traded": 131667,
+      "both_traded": 61881,
+      "gap_ge_C": 22,
+      "pre_open_both": 44741,
+      "pre_open_gap_ge_C": 340,
+      "after_hours_both": 24067,
+      "after_hours_gap_ge_C": 69,
+      "token_traded_share": 0.47,
+      "both_traded_share": 0.47,
+      "gap_ge_C_share": 0.0002
+     },
+     "TSLA": {
+      "minutes": 129942,
+      "token_traded": 52992,
+      "stock_traded": 129942,
+      "both_traded": 52992,
+      "gap_ge_C": 60,
+      "pre_open_both": 28836,
+      "pre_open_gap_ge_C": 284,
+      "after_hours_both": 13606,
+      "after_hours_gap_ge_C": 98,
+      "token_traded_share": 0.4078,
+      "both_traded_share": 0.4078,
+      "gap_ge_C_share": 0.0005
+     }
+    }
+   },
+   "all": {
+    "bybit/k1.0/h5": {
+     "events": 202,
+     "mean_net_bp": -70.51,
+     "mean_gross_bp": 29.49,
+     "t_date": -16.258,
+     "trade_days": 116,
+     "hit_rate": 0.134,
+     "sharpe": -7.16,
+     "sr_per_period": -0.451025,
+     "capacity_return_ann": -0.06278,
+     "mean_event_usd": 2904.0,
+     "half_way_exits": 154,
+     "close_exits": 1,
+     "late_fills": 58,
+     "fills_after_close": 0,
+     "capacity_excess_over_cash": -0.10068,
+     "signals": 293,
+     "skipped_no_bar": 91,
+     "unfilled": 0
+    },
+    "bybit/k1.0/h30": {
+     "events": 202,
+     "mean_net_bp": -64.5,
+     "mean_gross_bp": 35.5,
+     "t_date": -14.955,
+     "trade_days": 116,
+     "hit_rate": 0.149,
+     "sharpe": -7.084,
+     "sr_per_period": -0.446268,
+     "capacity_return_ann": -0.05441,
+     "mean_event_usd": 2904.0,
+     "half_way_exits": 189,
+     "close_exits": 2,
+     "late_fills": 55,
+     "fills_after_close": 0,
+     "capacity_excess_over_cash": -0.09231,
+     "signals": 293,
+     "skipped_no_bar": 91,
+     "unfilled": 0
+    },
+    "bybit/k1.5/h5": {
+     "events": 68,
+     "mean_net_bp": -46.48,
+     "mean_gross_bp": 53.52,
+     "t_date": -5.978,
+     "trade_days": 50,
+     "hit_rate": 0.294,
+     "sharpe": -3.749,
+     "sr_per_period": -0.236135,
+     "capacity_return_ann": -0.00915,
+     "mean_event_usd": 2759.0,
+     "half_way_exits": 50,
+     "close_exits": 0,
+     "late_fills": 18,
+     "fills_after_close": 0,
+     "capacity_excess_over_cash": -0.04705,
+     "signals": 97,
+     "skipped_no_bar": 29,
+     "unfilled": 0
+    },
+    "bybit/k1.5/h30": {
+     "events": 68,
+     "mean_net_bp": -43.51,
+     "mean_gross_bp": 56.49,
+     "t_date": -5.154,
+     "trade_days": 50,
+     "hit_rate": 0.309,
+     "sharpe": -3.433,
+     "sr_per_period": -0.216241,
+     "capacity_return_ann": -0.00922,
+     "mean_event_usd": 2759.0,
+     "half_way_exits": 63,
+     "close_exits": 0,
+     "late_fills": 15,
+     "fills_after_close": 0,
+     "capacity_excess_over_cash": -0.04712,
+     "signals": 97,
+     "skipped_no_bar": 29,
+     "unfilled": 0
+    }
+   },
+   "span": [
+    "2025-07-01",
+    "2026-11-13"
+   ],
+   "selected": {
+    "venue": "bybit",
+    "threshold": 1.5,
+    "hold_minutes": 30
+   },
+   "selected_label": "bybit/k1.5/h30",
+   "cleared_develop_bar": false,
+   "reasons": [
+    "net per event -43.51 bp vs > 0",
+    "date-clustered t -5.154 vs >= 2.0",
+    "events 68 vs >= 50"
+   ],
+   "scorecard": "stop",
+   "dev_dsr_reported": 0.0,
+   "deflation_trials": 47,
+   "secondary": {
+    "zero_latency_entry": {
+     "events": 97,
+     "mean_net_bp": 67.5,
+     "mean_gross_bp": 167.5,
+     "t_date": 6.096,
+     "trade_days": 62,
+     "hit_rate": 0.814,
+     "sharpe": 4.063,
+     "sr_per_period": 0.255933,
+     "capacity_return_ann": 0.01929,
+     "mean_event_usd": 2318.0,
+     "half_way_exits": 88,
+     "close_exits": 2,
+     "late_fills": 34,
+     "fills_after_close": 2,
+     "capacity_excess_over_cash": -0.01861
+    },
+    "usdt_usd_at_events": {
+     "events_with_usdt_close": 68,
+     "median_abs_dev_bp": 3.75,
+     "max_abs_dev_bp": 17.6
+    },
+    "by_token": {
+     "AAPL": {
+      "events": 5,
+      "mean_net_bp": -83.29,
+      "mean_gross_bp": 16.71
+     },
+     "AMZN": {
+      "events": 2,
+      "mean_net_bp": -34.67,
+      "mean_gross_bp": 65.33
+     },
+     "COIN": {
+      "events": 3,
+      "mean_net_bp": -18.89,
+      "mean_gross_bp": 81.11
+     },
+     "CRCL": {
+      "events": 26,
+      "mean_net_bp": -34.19,
+      "mean_gross_bp": 65.81
+     },
+     "GOOGL": {
+      "events": 8,
+      "mean_net_bp": -34.98,
+      "mean_gross_bp": 65.02
+     },
+     "HOOD": {
+      "events": 9,
+      "mean_net_bp": -59.3,
+      "mean_gross_bp": 40.7
+     },
+     "META": {
+      "events": 11,
+      "mean_net_bp": -59.45,
+      "mean_gross_bp": 40.55
+     },
+     "NVDA": {
+      "events": 2,
+      "mean_net_bp": -27.99,
+      "mean_gross_bp": 72.01
+     },
+     "TSLA": {
+      "events": 2,
+      "mean_net_bp": -2.06,
+      "mean_gross_bp": 97.94
+     }
+    },
+    "by_month": {
+     "2025-07": {
+      "events": 10,
+      "mean_net_bp": -25.92,
+      "mean_gross_bp": 74.08
+     },
+     "2025-08": {
+      "events": 4,
+      "mean_net_bp": -38.19,
+      "mean_gross_bp": 61.81
+     },
+     "2025-09": {
+      "events": 3,
+      "mean_net_bp": -35.64,
+      "mean_gross_bp": 64.36
+     },
+     "2025-10": {
+      "events": 5,
+      "mean_net_bp": -24.75,
+      "mean_gross_bp": 75.25
+     },
+     "2025-11": {
+      "events": 10,
+      "mean_net_bp": -62.19,
+      "mean_gross_bp": 37.81
+     },
+     "2025-12": {
+      "events": 1,
+      "mean_net_bp": -97.28,
+      "mean_gross_bp": 2.72
+     },
+     "2026-01": {
+      "events": 9,
+      "mean_net_bp": -0.5,
+      "mean_gross_bp": 99.5
+     },
+     "2026-02": {
+      "events": 3,
+      "mean_net_bp": -61.16,
+      "mean_gross_bp": 38.84
+     },
+     "2026-03": {
+      "events": 4,
+      "mean_net_bp": -61.96,
+      "mean_gross_bp": 38.04
+     },
+     "2026-04": {
+      "events": 6,
+      "mean_net_bp": -103.65,
+      "mean_gross_bp": -3.65
+     },
+     "2026-05": {
+      "events": 5,
+      "mean_net_bp": -79.21,
+      "mean_gross_bp": 20.79
+     },
+     "2026-06": {
+      "events": 5,
+      "mean_net_bp": -37.07,
+      "mean_gross_bp": 62.93
+     },
+     "2026-07": {
+      "events": 1,
+      "mean_net_bp": 9.81,
+      "mean_gross_bp": 109.81
+     },
+     "2026-11": {
+      "events": 2,
+      "mean_net_bp": 16.06,
+      "mean_gross_bp": 116.06
+     }
+    }
+   }
+  },
+  "okx": {
+   "round_trip_bp": 60.0,
+   "feasibility": {
+    "events_at_1": 234,
+    "stop": false,
+    "line": "234 dev events at threshold 1.0 (C 60 bp) over 3 tokens vs >= 30",
+    "census": {
+     "AAPL": {
+      "minutes": 37719,
+      "token_traded": 1291,
+      "stock_traded": 37719,
+      "both_traded": 1291,
+      "gap_ge_C": 609,
+      "pre_open_both": 654,
+      "pre_open_gap_ge_C": 393,
+      "after_hours_both": 233,
+      "after_hours_gap_ge_C": 154,
+      "token_traded_share": 0.0342,
+      "both_traded_share": 0.0342,
+      "gap_ge_C_share": 0.0161
+     },
+     "AMZN": {
+      "minutes": 37338,
+      "token_traded": 0,
+      "stock_traded": 37338,
+      "both_traded": 0,
+      "gap_ge_C": 0,
+      "pre_open_both": 0,
+      "pre_open_gap_ge_C": 0,
+      "after_hours_both": 0,
+      "after_hours_gap_ge_C": 0,
+      "token_traded_share": 0.0,
+      "both_traded_share": 0.0,
+      "gap_ge_C_share": 0.0
+     },
+     "TSLA": {
+      "minutes": 37338,
+      "token_traded": 20,
+      "stock_traded": 37338,
+      "both_traded": 20,
+      "gap_ge_C": 20,
+      "pre_open_both": 129,
+      "pre_open_gap_ge_C": 129,
+      "after_hours_both": 2,
+      "after_hours_gap_ge_C": 2,
+      "token_traded_share": 0.0005,
+      "both_traded_share": 0.0005,
+      "gap_ge_C_share": 0.0005
+     }
+    }
+   },
+   "all": {
+    "okx/k1.0/h5": {
+     "events": 35,
+     "mean_net_bp": -33.18,
+     "mean_gross_bp": 26.82,
+     "t_date": -1.268,
+     "trade_days": 21,
+     "hit_rate": 0.057,
+     "sharpe": -2.52,
+     "sr_per_period": -0.158722,
+     "capacity_return_ann": 0.0114,
+     "mean_event_usd": 2722.0,
+     "half_way_exits": 3,
+     "close_exits": 0,
+     "late_fills": 23,
+     "fills_after_close": 3,
+     "capacity_excess_over_cash": -0.0265,
+     "signals": 234,
+     "skipped_no_bar": 199,
+     "unfilled": 0
+    },
+    "okx/k1.0/h30": {
+     "events": 35,
+     "mean_net_bp": 9.15,
+     "mean_gross_bp": 69.15,
+     "t_date": 0.159,
+     "trade_days": 21,
+     "hit_rate": 0.143,
+     "sharpe": 0.25,
+     "sr_per_period": 0.015779,
+     "capacity_return_ann": 0.08421,
+     "mean_event_usd": 2722.0,
+     "half_way_exits": 7,
+     "close_exits": 1,
+     "late_fills": 27,
+     "fills_after_close": 5,
+     "capacity_excess_over_cash": 0.04631,
+     "signals": 234,
+     "skipped_no_bar": 199,
+     "unfilled": 0
+    },
+    "okx/k1.5/h5": {
+     "events": 7,
+     "mean_net_bp": 93.94,
+     "mean_gross_bp": 153.94,
+     "t_date": 0.662,
+     "trade_days": 6,
+     "hit_rate": 0.286,
+     "sharpe": 1.017,
+     "sr_per_period": 0.064095,
+     "capacity_return_ann": 0.031,
+     "mean_event_usd": 4408.0,
+     "half_way_exits": 1,
+     "close_exits": 0,
+     "late_fills": 4,
+     "fills_after_close": 0,
+     "capacity_excess_over_cash": -0.0069,
+     "signals": 72,
+     "skipped_no_bar": 65,
+     "unfilled": 0
+    },
+    "okx/k1.5/h30": {
+     "events": 7,
+     "mean_net_bp": 261.5,
+     "mean_gross_bp": 321.5,
+     "t_date": 0.863,
+     "trade_days": 6,
+     "hit_rate": 0.286,
+     "sharpe": 1.268,
+     "sr_per_period": 0.079859,
+     "capacity_return_ann": 0.09778,
+     "mean_event_usd": 4408.0,
+     "half_way_exits": 2,
+     "close_exits": 0,
+     "late_fills": 5,
+     "fills_after_close": 0,
+     "capacity_excess_over_cash": 0.05988,
+     "signals": 72,
+     "skipped_no_bar": 65,
+     "unfilled": 0
+    }
+   },
+   "span": [
+    "2026-06-26",
+    "2026-11-13"
+   ],
+   "selected": {
+    "venue": "okx",
+    "threshold": 1.5,
+    "hold_minutes": 30
+   },
+   "selected_label": "okx/k1.5/h30",
+   "cleared_develop_bar": false,
+   "reasons": [
+    "net per event 261.5 bp vs > 0",
+    "date-clustered t 0.863 vs >= 2.0",
+    "events 7 vs >= 50"
+   ],
+   "scorecard": "stop",
+   "dev_dsr_reported": 0.0,
+   "deflation_trials": 47,
+   "secondary": {
+    "zero_latency_entry": {
+     "events": 71,
+     "mean_net_bp": -19.08,
+     "mean_gross_bp": 40.92,
+     "t_date": -0.491,
+     "trade_days": 31,
+     "hit_rate": 0.197,
+     "sharpe": -0.78,
+     "sr_per_period": -0.049136,
+     "capacity_return_ann": 0.08926,
+     "mean_event_usd": 959.0,
+     "half_way_exits": 4,
+     "close_exits": 4,
+     "late_fills": 69,
+     "fills_after_close": 22,
+     "capacity_excess_over_cash": 0.05136
+    },
+    "usdt_usd_at_events": {
+     "events_with_usdt_close": 7,
+     "median_abs_dev_bp": 7.9,
+     "max_abs_dev_bp": 12.4
+    },
+    "by_token": {
+     "AAPL": {
+      "events": 6,
+      "mean_net_bp": 326.6,
+      "mean_gross_bp": 386.6
+     },
+     "TSLA": {
+      "events": 1,
+      "mean_net_bp": -129.1,
+      "mean_gross_bp": -69.1
+     }
+    },
+    "by_month": {
+     "2026-08": {
+      "events": 4,
+      "mean_net_bp": 544.83,
+      "mean_gross_bp": 604.83
+     },
+     "2026-09": {
+      "events": 1,
+      "mean_net_bp": -60.49,
+      "mean_gross_bp": -0.49
+     },
+     "2026-10": {
+      "events": 2,
+      "mean_net_bp": -144.16,
+      "mean_gross_bp": -84.16
+     }
+    }
+   }
+  }
+ },
+ "coverage": {
+  "bybit:AAPL": {
+   "token": "AAPLX",
+   "bars": 720570,
+   "traded_bars": 90599,
+   "first_bar": "2025-07-01 14:30:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-02",
+   "stock_traded_bars": 268877,
+   "split_days": []
+  },
+  "bybit:AMZN": {
+   "token": "AMZNX",
+   "bars": 711930,
+   "traded_bars": 66034,
+   "first_bar": "2025-07-07 14:30:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-08",
+   "stock_traded_bars": 270751,
+   "split_days": []
+  },
+  "bybit:COIN": {
+   "token": "COINX",
+   "bars": 721440,
+   "traded_bars": 122547,
+   "first_bar": "2025-07-01 00:00:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-01",
+   "stock_traded_bars": 241183,
+   "split_days": []
+  },
+  "bybit:CRCL": {
+   "token": "CRCLX",
+   "bars": 720600,
+   "traded_bars": 202056,
+   "first_bar": "2025-07-01 14:00:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-02",
+   "stock_traded_bars": 258542,
+   "split_days": []
+  },
+  "bybit:GOOGL": {
+   "token": "GOOGLX",
+   "bars": 711960,
+   "traded_bars": 112817,
+   "first_bar": "2025-07-07 14:00:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-08",
+   "stock_traded_bars": 270040,
+   "split_days": []
+  },
+  "bybit:HOOD": {
+   "token": "HOODX",
+   "bars": 719160,
+   "traded_bars": 121276,
+   "first_bar": "2025-07-02 14:00:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-03",
+   "stock_traded_bars": 270614,
+   "split_days": []
+  },
+  "bybit:META": {
+   "token": "METAX",
+   "bars": 719130,
+   "traded_bars": 74492,
+   "first_bar": "2025-07-02 14:30:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-03",
+   "stock_traded_bars": 255679,
+   "split_days": []
+  },
+  "bybit:NVDA": {
+   "token": "NVDAX",
+   "bars": 721440,
+   "traded_bars": 253925,
+   "first_bar": "2025-07-01 00:00:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-01",
+   "stock_traded_bars": 328572,
+   "split_days": []
+  },
+  "bybit:TSLA": {
+   "token": "TSLAX",
+   "bars": 710520,
+   "traded_bars": 169128,
+   "first_bar": "2025-07-08 14:00:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2025-07-09",
+   "stock_traded_bars": 323408,
+   "split_days": []
+  },
+  "okx:AAPL": {
+   "token": "AAPLX",
+   "bars": 202695,
+   "traded_bars": 3847,
+   "first_bar": "2026-06-26 05:45:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2026-06-26",
+   "stock_traded_bars": 268877,
+   "split_days": []
+  },
+  "okx:AMZN": {
+   "token": "AMZNX",
+   "bars": 198220,
+   "traded_bars": 0,
+   "first_bar": "2026-06-29 08:20:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2026-06-29",
+   "stock_traded_bars": 270751,
+   "split_days": []
+  },
+  "okx:TSLA": {
+   "token": "TSLAX",
+   "bars": 198293,
+   "traded_bars": 299,
+   "first_bar": "2026-06-29 07:07:00+00:00",
+   "last_bar": "2026-11-13 23:59:00",
+   "entry_session": "2026-06-29",
+   "stock_traded_bars": 323408,
+   "split_days": []
+  }
+ },
+ "splits": {
+  "AAPL": [],
+  "AMZN": [],
+  "COIN": [],
+  "CRCL": [],
+  "GOOGL": [],
+  "HOOD": [],
+  "META": [],
+  "NVDA": [],
+  "TSLA": []
+ },
+ "cash_rate_dev": 0.0379,
+ "holdout": null,
+ "holdout_look_from": "2027-03-01",
+ "contaminated": false,
+ "verdict": "no edge",
+ "scorecard": "stop",
+ "summary": {
+  "verdict_reason": "Dev 2025-07-01..2026-11-13: bybit: bybit/k1.5/h30 fails the dev bar (net per event -43.51 bp vs > 0; date-clustered t -5.154 vs >= 2.0; events 68 vs >= 50); okx: okx/k1.5/h30 fails the dev bar (net per event 261.5 bp vs > 0; date-clustered t 0.863 vs >= 2.0; events 7 vs >= 50); scorecard stop: no venue clears the dev bar, the forward look is cancelled."
+ },
+ "rules": {
+  "selected": {
+   "bybit": {
+    "venue": "bybit",
+    "threshold": 1.5,
+    "hold_minutes": 30
+   },
+   "okx": {
+    "venue": "okx",
+    "threshold": 1.5,
+    "hold_minutes": 30
+   }
+  }
+ },
+ "trials": {
+  "this_run": 8,
+  "deflation": 47
+ },
+ "dev_lookahead": {
+  "status": "unchecked",
+  "reason": "event study on minute bars, no registry Signal: the gap at t reads the closes ending t, the entry t + 1, the exit signal e >= t + 2 and the fill e + 1 or later; truncation and mutation tests in tests/research/studies/test_tokenized_stock_gap.py"
+ },
+ "code_commit": "5a73f71176cb4de984b29f3c7c2b21c7d23a5eb2",
+ "runtime_seconds": 14,
+ "requests": {
+  "requests": 0,
+  "retries": 0
+ }
+}

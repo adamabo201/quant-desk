@@ -1,0 +1,91 @@
+{
+ "experiment": "cot-hedging-pressure-commodities",
+ "hypothesis": "Commodity futures pay a premium to speculators who take the other side of producers' hedging (Keynes 1930; de Roon, Nijman & Veld 2000 'Hedging pressure effects in futures markets', JF 55(3); Bessembinder 1992), so holding each of five commodity ETFs (USO, UNG, GLD, SLV, CPER) in its fifth of the book while its CFTC producer/merchant net short share is above its trailing 156-report median, else that fifth in BIL, rebalanced weekly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold DBC.",
+ "strategy": "cot_hedging_pressure",
+ "universe": [
+  "USO",
+  "UNG",
+  "GLD",
+  "SLV",
+  "CPER",
+  "BIL"
+ ],
+ "benchmark": "DBC",
+ "dev": [
+  "2009-07-01",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 12,
+ "developed_at": "2026-10-24T03:16:33+00:00",
+ "trials": 11,
+ "selected": {
+  "codes": {
+   "USO": "067651",
+   "UNG": "023651",
+   "GLD": "088691",
+   "SLV": "084691",
+   "CPER": "085692"
+  },
+  "window": 156,
+  "release_lag_days": 3,
+  "rebalance": 5
+ },
+ "dev_stats": {
+  "start": "2009-07-01",
+  "end": "2026-10-22",
+  "days": 4355,
+  "cagr": 0.010436,
+  "vol": 0.113408,
+  "sharpe": 0.148416,
+  "sortino": 0.191518,
+  "max_dd": -0.480426,
+  "t_stat": 0.648836,
+  "psr": 0.730745,
+  "hit_rate": 0.524336,
+  "sr_per_period": 0.009349,
+  "calmar": 0.021722,
+  "turnover_per_year": 6.457681,
+  "cost_drag_per_year": 0.007749,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.024468,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.3451,
+ "dev_benchmark": {
+  "start": "2009-07-01",
+  "end": "2026-10-22",
+  "days": 4355,
+  "cagr": 0.033096,
+  "vol": 0.175674,
+  "sharpe": 0.273496,
+  "sortino": 0.37693,
+  "max_dd": -0.661442,
+  "t_stat": 1.119929,
+  "psr": 0.87118,
+  "hit_rate": 0.525737,
+  "sr_per_period": 0.017229,
+  "calmar": 0.050036
+ },
+ "grid_sharpes": [
+  0.148
+ ],
+ "deflation": {
+  "trial_family": [
+   "commodity-trend-carry-ls",
+   "inflation-momentum-commodities"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 11,
+  "n_trials": 11,
+  "var_floor": null
+ }
+}

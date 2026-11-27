@@ -1,0 +1,76 @@
+{
+ "experiment": "treasury-curve-duration",
+ "hypothesis": "The term premium is predictable from the slope of the yield curve (Fama & Bliss 1987 'The Information in Long-Maturity Forward Rates'; Campbell & Shiller 1991 'Yield Spreads and Interest Rate Movements: A Bird's Eye View'; Cochrane & Piazzesi 2005 'Bond Risk Premia'): holding intermediate Treasuries (IEF) while the FRED 10-year minus 3-month constant-maturity spread (T10Y3M) is above its own trailing median, and Treasury bills (BIL) otherwise, earns at least 1%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than buy-and-hold IEF.",
+ "strategy": "curve_duration",
+ "universe": [
+  "IEF",
+  "BIL"
+ ],
+ "benchmark": "IEF",
+ "dev": [
+  "2007-06-01",
+  "2026-09-30"
+ ],
+ "holdout_window": [
+  "2026-10-15",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-14T21:21:36+00:00",
+ "trials": 3,
+ "selected": {
+  "series": "T10Y3M",
+  "publication_lag_sessions": 2,
+  "max_stale_sessions": 10,
+  "rebalance": 21,
+  "risky": "IEF",
+  "safe": "BIL",
+  "window": 252
+ },
+ "dev_stats": {
+  "start": "2007-06-01",
+  "end": "2026-09-30",
+  "days": 4864,
+  "cagr": 0.025508,
+  "vol": 0.052988,
+  "sharpe": 0.501845,
+  "sortino": 0.590983,
+  "max_dd": -0.130401,
+  "t_stat": 2.405876,
+  "psr": 0.986531,
+  "hit_rate": 0.56119,
+  "sr_per_period": 0.031613,
+  "calmar": 0.195612,
+  "turnover_per_year": 3.523026,
+  "cost_drag_per_year": 0.002818,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.029401,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9795,
+ "dev_benchmark": {
+  "start": "2007-06-01",
+  "end": "2026-09-30",
+  "days": 4864,
+  "cagr": 0.030336,
+  "vol": 0.069704,
+  "sharpe": 0.463589,
+  "sortino": 0.718495,
+  "max_dd": -0.239248,
+  "t_stat": 2.19139,
+  "psr": 0.979313,
+  "hit_rate": 0.521451,
+  "sr_per_period": 0.029203,
+  "calmar": 0.126796
+ },
+ "grid_sharpes": [
+  0.502,
+  0.438,
+  0.415
+ ]
+}

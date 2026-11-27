@@ -1,0 +1,25 @@
+# Pre-registered 2026-11-12 by the local idea loop (lab/local_ideas.py, ADR 0036).
+hypothesis = "Gold outperforms during low real interest rate environments (Liu and Teng, 2017); this timing effect should be replicable with other precious metals like silver after costs."
+strategy = "gold_real_rate"
+universe = ["SLB", "PFE"]
+benchmark = "GLD"
+dev = ["2005-01-03", "2026-10-22"]
+holdout = ["2026-10-26", "2027-10-29"]
+cost_bps = 3
+stress_cost_bps = 8
+notes = "Proposed by the local model qwen3:14b on 2026-11-12 from the template gold-real-rate-timing (lab/local_ideas.py, ADR 0036); its citation is unverified until the research-review checks it. Why: Silver (SLB) and pharmaceuticals (PFE) are economically sensitive to interest rates in different ways, providing a novel replication context."
+live = false
+trial_family = ["gold-real-rate-timing"]
+
+[proxies]
+
+[fixed]
+series = "DFII10"
+window = 63
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+risky = "GLD"
+safe = "BIL"
+
+[grid]

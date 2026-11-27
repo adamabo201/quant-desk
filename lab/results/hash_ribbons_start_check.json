@@ -1,0 +1,35 @@
+{
+ "btc_from_first_entry": {
+  "cagr": 0.641559,
+  "days": 4286,
+  "end": "2026-10-23",
+  "max_dd": -0.831871,
+  "sharpe": 1.086494,
+  "start": "2015-01-28"
+ },
+ "btc_full_dev": {
+  "cagr": 0.530126,
+  "days": 4419,
+  "end": "2026-10-23",
+  "max_dd": -0.831871,
+  "sharpe": 0.975945,
+  "start": "2014-09-17"
+ },
+ "experiment": "bitcoin-hash-ribbons",
+ "selected": {
+  "fast": 30,
+  "lag_days": 2,
+  "price_fast": 10,
+  "price_slow": 20,
+  "slow": 60,
+  "variant": "edwards"
+ },
+ "trial": {
+  "cagr": 0.605407,
+  "days": 4286,
+  "end": "2026-10-23",
+  "max_dd": -0.710843,
+  "sharpe": 1.097852,
+  "start": "2015-01-28"
+ }
+}

@@ -1,0 +1,83 @@
+hypothesis = "Index options are priced above their expected payoff (the variance risk premium; Carr & Wu 2009, Israelov & Nielsen 2015), so the best of three CBOE S&P 500 option-strategy indices, the 30-delta buy-write BXMD, the iron condor CNDR and the 5% protective put PPUT (the premium-paying control; Israelov 2017), earns a higher Sharpe than SPY after stressed SPY-option execution costs."
+strategy = "option_index_hold"
+universe = ["cboe:BXMD", "cboe:CNDR", "cboe:PPUT"]
+signal_symbols = ["^VIX"]
+benchmark = "SPY"
+report_benchmarks = ["cboe:BXM", "cboe:PUT"]
+dev = ["1993-02-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+# Cost in bp per unit of turnover. One roll unit is option premium worth 1% of notional (lab/strategies_optidx.py),
+# so the same number is the percent of premium paid per option transaction: base 2%, stress 5% (verdict).
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+notes = "Index evidence, an upper bound on what our own fills would earn: CBOE prices these options at mid quotes or a VWAP, settles them in cash (European SPX) and pays no costs; a SPY version crosses the bid/ask on every leg, holds American physically settled options in 100-share lots, and earns T-bill yield only by holding BIL/SGOV. The backtest charges a stressed premium-based roll cost on top of the index. Not a relabel of spy-putwrite-vrp (ATM put-write, FAIL): PUT and BXM are holdout reference series only, never trials. CLL (95-110 collar) is not a candidate: CBOE's free file starts 2008-08-26 (it cannot cover the dev window) and lacks about 44 trading days since, many of them roll days. The researcher saw each file's first and last dates, rows per year and missing-day lists (no returns) before this spec, knows the published BXM/PUT records in broad terms, and saw BXM's and PUT's 2018+ holdout in spy-putwrite-vrp, so the holdout is not fully blind. Even a PASS does not trade: an Alpaca options execution path, a risk review and a separate allocation decision come first."
+
+[grid]
+index = ["cboe:BXMD", "cboe:CNDR", "cboe:PPUT"]
+
+# ---------------------------------------------------------------------------------------------
+# Pre-registration (committed and pushed before any backtest; issue #636, tracking #627)
+#
+# Question: which CBOE option-strategy index, if any, earns a real options sleeve on a risk-adjusted basis against
+# SPY once real SPY-option execution costs are charged? This is the evidence step before live options execution.
+#
+# Data (free, keyless; DATA_VERSION 2): CBOE <NAME>_History.csv via lab.data (`cboe:` symbols, close-only, the
+#   continuous daily record only) for BXMD, CNDR, PPUT and, for holdout reporting, BXM and PUT; SPY total return and
+#   ^VIX from the existing Yahoo loader. CBOE's values before each index's launch (BXMD, CNDR, PPUT launched after
+#   2008) are CBOE's own back-calculations under the launch methodology.
+#
+# Data feasibility step (lab/studies/option_indices.py `check`, run once before develop), per candidate index:
+#   1. the file downloads without a key or payment;
+#   2. its continuous daily record starts on or before 1993-02-01 (the dev start);
+#   3. in each window it prints on >= 98% of SPY trading days;
+#   4. no run of more than 5 SPY days without a print;
+#   5. dev window only: every day the index moves more than 8% is a day SPY moved at least 3% either way (a large
+#      index move on a quiet market day is a bad print). The holdout gets only checks 3 and 4, so no holdout return
+#      is looked at before the one look.
+#   If any candidate fails: stop and report; no develop run and no edit of this grid.
+#
+# Model (lab/strategies_optidx.py, strategy option_index_hold): hold 1.0x the chosen index, decided once, from the
+#   first close on which both the index and ^VIX exist (1990), so there is no signal and nothing to look ahead with.
+#   Timing: index levels are published after the cash close; on close-only data (open = close) the next-open entry
+#   only delays the entry by one day, and the entry falls before the dev window.
+#   Roll cost: on each monthly expiration (third Friday, the Thursday before an NYSE holiday;
+#   lab.strategies.monthly_expirations) the held weight is charged extra turnover equal to the option premium a SPY
+#   version trades, in units of 1% of notional:
+#     units = 2 transactions x sum_legs |qty| x BS premium_leg / account value / 1%,
+#   Black-Scholes with r = q = 0, one month to expiry, and the previous close's VIX as every leg's volatility:
+#     BXMD: short one 0.30-delta call (account = index - call);
+#     PPUT: long one put struck at 95% of the index (account = index + put);
+#     CNDR: short the 0.20-delta put and call, long the 0.05-delta put and call, T-bills = 10 x the wider wing
+#           (CBOE's sizing: the maximum loss is about 10% of the account).
+#   Two transactions per option per cycle: every option is opened and then closed before expiry (no early
+#   assignment before SPY's ex-dividend day, no physical settlement), conservative because an option that expires
+#   worthless costs nothing to close. VIX understates OTM put volatility (skew) and overstates OTM call volatility.
+#
+# Costs, per option transaction, percent of that option's premium (the same number in bp of notional per unit):
+#   base   2% (cost_bps = 2);
+#   stress 5% (stress_cost_bps = 5, the verdict's cost).
+#   A typical SPY monthly half-spread is ~0.3-0.8% of premium near the money and ~1-2.5% on 5-delta wings, so
+#   both levels are conservative; they also cover regulatory fees (Alpaca charges no options commission). At VIX 20
+#   the model trades per roll about 2.2% of notional in premium for BXMD, 1.1% for PPUT and 6.3% for CNDR (the
+#   condor is 10x levered to its maximum loss), a stress drag of roughly 1.3%, 0.7% and 3.8% a year.
+#   Not charged (each small): SPY's 0.09% expense ratio, a BIL/SGOV fee on CNDR's collateral.
+#
+# Grid: index in {BXMD, CNDR, PPUT}: 3 configurations, 3 trials. Cost levels are not a grid (base and stress are the
+#   holdout's two cost runs). Selection is mechanical: the highest stressed dev Sharpe.
+#
+# Windows: dev 1993-02-01..2017-12-31 (SPY's first full month to the ETF convention's holdout start; includes 1998,
+#   2000-02, 2008, 2011 and 2015); holdout 2018-01-01 onward. All three candidates cover both windows.
+#
+# Decision rule (bars unchanged): the holdout runs once and only if the selected config's dev DSR (over the 3
+#   trials) >= 0.90. PASS / INCUBATE / FAIL exactly as lab.registry.verdict with DEFAULT_PROMOTION (holdout Sharpe
+#   >= 0.4, t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). The hypothesis's own claim is also
+#   reported: the selected index's stressed Sharpe above SPY's in dev and in the holdout.
+#
+# Reporting only (lab/studies/option_indices.py `report`, no trials, no effect on selection or verdict): for each
+#   trial in dev and SPY, Sharpe, Sortino, max drawdown and daily CVaR(95%) (mean of the worst 5% of days),
+#   turnover and cost drag; the first-order break-even cost (percent of premium per transaction at which the
+#   stressed Sharpe falls to SPY's). In the holdout only the selected config (from the registry's published stress
+#   returns) and SPY, plus the break-even at which alpha reaches zero. Non-selected candidates' holdouts are never
+#   computed.
+# ---------------------------------------------------------------------------------------------

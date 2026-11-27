@@ -1,0 +1,15 @@
+{
+ "agreement": 0.6732,
+ "checks": 407,
+ "dev": [
+  "1992-11-02",
+  "2026-10-22"
+ ],
+ "equity_leg_on_share": 0.4742,
+ "experiment": "bond-equity-cross-momentum",
+ "limit": 0.8,
+ "over_limit": false,
+ "own_trend_on_share": 0.801,
+ "tbill_mean_dev": 0.0248,
+ "tbill_reason": null
+}

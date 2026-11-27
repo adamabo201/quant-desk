@@ -1,0 +1,23 @@
+hypothesis = "Kaminski & Lo (2014) and Clare et al. (2013) on trailing stops in trend following: an ATR stop (fixed or chandelier trailing, optional ATR take-profit) checked daily on the biweekly BTC/ETH momentum sleeve limits crash losses between rebalances and improves risk-adjusted return after 40 bp/side costs."
+strategy = "crypto_trend"
+universe = ["BTC/USD", "ETH/USD"]
+benchmark = "BTC/USD"
+dev = ["2018-01-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Exit overlay (lab/exits.py) on the live crypto-trend sleeve; base config fixed at its selected values, only overlay parameters gridded. exit_tp = 0 means no take-profit; exit_cooloff = 0 means re-enter only on a fresh strategy signal. Validation only."
+[fixed]
+lookback = 112
+rebalance = 14
+target_vol = 0.4
+exit_atr = 20
+[grid]
+exit_k = [2, 3, 4]
+exit_trailing = [false, true]
+exit_tp = [0, 4, 6]
+exit_trigger = ["close", "intraday"]
+exit_cooloff = [0, 5]
+[promotion]
+max_holdout_dd = -0.45

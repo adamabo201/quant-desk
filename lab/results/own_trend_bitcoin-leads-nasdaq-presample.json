@@ -1,0 +1,15 @@
+{
+ "cost_bps": 10,
+ "dev": [
+  "2014-11-25",
+  "2016-06-30"
+ ],
+ "experiment": "bitcoin-leads-nasdaq-presample",
+ "qqq_own_trend_dev": {
+  "cagr": -0.128561,
+  "end": "2016-06-30",
+  "max_dd": -0.207169,
+  "sharpe": -1.191936,
+  "start": "2014-11-25"
+ }
+}

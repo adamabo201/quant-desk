@@ -1,0 +1,28 @@
+# Phase O3 of the repository reorganization (#2231 ops/docs plan step 3): the GCP
+# scripts move into ops/gcp/, the GitHub settings and repo-automation scripts into ops/github/ (prefixes dropped,
+# default 2), and the production alerts job into ops/jobs/. Paths only: the dotted names (`from ops import alerts`,
+# `from ops.alerts import ...`, `from ops import wiki|image_check`), the sys.path lines of the ops tests that import a
+# moved script by bare name, and each moved script's own repo-root lookup are hand edits (the phase file's
+# Deviations). agent_registry.py and actions_minutes.py stay at ops/ until O2: the PC improve loop (ops/pc_loop.sh,
+# O2's file) allows exactly `python3 ops/<name>.py`. Run: python3 ops/repo_move.py --no-import ops/repo_moves/O3.toml
+
+[paths]
+"ops/gcp_cd.sh" = "ops/gcp/cd.sh"
+"ops/gcp_infra.sh" = "ops/gcp/infra.sh"
+"ops/gcp_preview.sh" = "ops/gcp/preview_deploy.sh"
+"ops/preview.sh" = "ops/gcp/preview.sh"
+"ops/tf_guard.py" = "ops/gcp/tf_guard.py"
+"ops/github_labels.sh" = "ops/github/labels.sh"
+"ops/github_rulesets.sh" = "ops/github/rulesets.sh"
+"ops/github_settings.sh" = "ops/github/settings.sh"
+"ops/ghrest" = "ops/github/ghrest"
+"ops/gate_sweep.py" = "ops/github/gate_sweep.py"
+"ops/issue_closure.py" = "ops/github/issue_closure.py"
+"ops/prune_branches.py" = "ops/github/prune_branches.py"
+"ops/prune_stale_branches.sh" = "ops/github/prune_stale_branches.sh"
+"ops/review_target.py" = "ops/github/review_target.py"
+"ops/digest.py" = "ops/github/digest.py"
+"ops/wiki.py" = "ops/github/wiki.py"
+"ops/batch.sh" = "ops/github/batch.sh"
+"ops/image_check.py" = "ops/github/image_check.py"
+"ops/alerts.py" = "ops/jobs/alerts.py"

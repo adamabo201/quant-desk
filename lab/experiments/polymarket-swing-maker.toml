@@ -1,0 +1,28 @@
+hypothesis = "Patient liquidity provision on discrete event prediction markets earns the wide bid-ask spread and the 15-25% maker fee rebate (Burgi, Deng & Whelan 2025; Snowberg & Wolfers 2010) while avoiding adverse selection from HFT snipers that dominate continuous fast-moving crypto/sports contracts: quoting 2-sided resting limit orders inside the 3-6c spread on discrete event markets (Mentions, Technology milestones, Economics releases) with a minimum 48h horizon yields positive net return per contract after a 1c queue haircut."
+kind = "market_making"
+study = "polymarket_swing_maker"
+strategy = "polymarket_swing_maker"
+universe = ["polymarket_discrete_categories"]
+benchmark = "cash"
+instrument = "binary"
+dev = ["2024-01-01", "2026-08-01"]
+holdout = ["2026-08-02", "2026-10-27"]
+live = false
+notes = """QUEUE row 61: Polymarket patient swing market making. Pre-registered 2026-10-27.
+Following the findings of row 19, 22, and 58, continuous fast-moving brackets suffer from sniper toxicity. Discrete non-latency-sensitive categories (Mentions, Economics, Technology) have wider spreads (3-6c) where retail takes and makers capture both spread and the 15-25% fee rebate.
+Data: Polymarket public historical trade and quote tape.
+Evaluation: Clustered t-stat >= 2, net per contract > 0 after 1c queue penalty.
+"""
+
+[fixed]
+family = "prediction_maker"
+deflation_family = ["kalshi-maker-longshot", "kalshi-maker-categories-forward", "polymarket-maker-rebate"]
+min_spread_cents = 0.03
+queue_haircut_cents = 0.01
+rebate_fraction = 0.50
+horizon_min_hours = 48
+
+[grid]
+categories = [["mentions", "economics"], ["mentions", "economics", "tech"]]
+max_quote_size_usd = [100.0, 250.0]
+fade_edge_cents = [0.01, 0.02]

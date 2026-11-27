@@ -1,0 +1,159 @@
+{
+ "experiment": "crypto-intraday-momentum",
+ "run_at": "2026-10-23T20:50:33+00:00",
+ "verdict": "FAIL-costs",
+ "verdict_line": "FAIL-costs: untradable, stop (1); holdout not evaluated (gross per trade below 2x the stressed cost (first -1.6 bp vs 15.2 bp, day +3.1 bp vs 15.2 bp); always-long gross -6.5%/yr vs the rule's +11.3%/yr (day); dev DSR 0.00 vs 0.9 (30 trials incl. crypto-trend, crypto-xsmom); dev excess over T-bill -46.5% vs >= 3%; dev Sharpe -4.59 vs >= 1.0)",
+ "reasons": [
+  "gross per trade below 2x the stressed cost (first -1.6 bp vs 15.2 bp, day +3.1 bp vs 15.2 bp)",
+  "always-long gross -6.5%/yr vs the rule's +11.3%/yr (day)",
+  "dev DSR 0.00 vs 0.9 (30 trials incl. crypto-trend, crypto-xsmom)",
+  "dev excess over T-bill -46.5% vs >= 3%",
+  "dev Sharpe -4.59 vs >= 1.0"
+ ],
+ "contaminated": false,
+ "summary": {
+  "verdict_reason": "FAIL-costs: untradable, stop (1); holdout not evaluated: gross per trade below 2x the stressed cost (first -1.6 bp vs 15.2 bp, day +3.1 bp vs 15.2 bp); always-long gross -6.5%/yr vs the rule's +11.3%/yr (day); dev DSR 0.00 vs 0.9 (30 trials incl. crypto-trend, crypto-xsmom); dev excess over T-bill -46.5% vs >= 3%; dev Sharpe -4.59 vs >= 1.0",
+  "bar": "costs and calendar stops, then dev DSR >= 0.90, excess over the 13-week T-bill >= 3%/yr and Sharpe >= 1.0"
+ },
+ "selected": {
+  "signal": "day"
+ },
+ "dev_dsr": 0.0,
+ "dev_bar_passed": false,
+ "trials": {
+  "this_run": 2,
+  "own": 2,
+  "deflation": 30
+ },
+ "stops": {
+  "costs": {
+   "stopped": true,
+   "first": {
+    "trades": 3332,
+    "gross_per_trade": -0.000161,
+    "cost_per_trade": 0.001515,
+    "ok": false
+   },
+   "day": {
+    "trades": 3335,
+    "gross_per_trade": 0.00031,
+    "cost_per_trade": 0.001515,
+    "ok": false
+   }
+  },
+  "calendar": {
+   "stopped": false,
+   "rule_gross_total": 1.034519,
+   "always_long_gross_total": -0.595288,
+   "rule_gross_per_year": 0.113088,
+   "always_long_gross_per_year": -0.065073
+  }
+ },
+ "dev": {
+  "selected": {
+   "start": "2017-09-01",
+   "end": "2026-10-22",
+   "days": 3339,
+   "cagr": -0.358491,
+   "vol": 0.095748,
+   "sharpe": -4.585675,
+   "sortino": -6.214547,
+   "max_dd": -0.982777,
+   "t_stat": -13.792749,
+   "psr": 0.0,
+   "hit_rate": 0.293553,
+   "sr_per_period": -0.240025,
+   "calmar": -0.364774,
+   "alpha_ann": -0.433062,
+   "beta": -0.012338,
+   "alpha_t": -13.550562,
+   "corr": -0.085798,
+   "ann_return": -0.439071,
+   "excess_over_cash": -0.464971,
+   "trades": 3335,
+   "gross_per_year": 0.113088,
+   "cost_per_year": 0.552159
+  },
+  "all": {
+   "first": {
+    "start": "2017-09-01",
+    "end": "2026-10-22",
+    "days": 3339,
+    "cagr": -0.45971,
+    "vol": 0.096158,
+    "sharpe": -6.348562,
+    "sortino": -7.345926,
+    "max_dd": -0.996627,
+    "t_stat": -18.388345,
+    "psr": 0.0,
+    "hit_rate": 0.269508,
+    "sr_per_period": -0.332299,
+    "calmar": -0.461266,
+    "alpha_ann": -0.618408,
+    "beta": 0.013615,
+    "alpha_t": -18.695938,
+    "corr": 0.094278,
+    "ann_return": -0.610463,
+    "excess_over_cash": -0.636363,
+    "trades": 3332,
+    "gross_per_year": -0.058796,
+    "cost_per_year": 0.551668
+   },
+   "day": {
+    "start": "2017-09-01",
+    "end": "2026-10-22",
+    "days": 3339,
+    "cagr": -0.358491,
+    "vol": 0.095748,
+    "sharpe": -4.585675,
+    "sortino": -6.214547,
+    "max_dd": -0.982777,
+    "t_stat": -13.792749,
+    "psr": 0.0,
+    "hit_rate": 0.293553,
+    "sr_per_period": -0.240025,
+    "calmar": -0.364774,
+    "alpha_ann": -0.433062,
+    "beta": -0.012338,
+    "alpha_t": -13.550562,
+    "corr": -0.085798,
+    "ann_return": -0.439071,
+    "excess_over_cash": -0.464971,
+    "trades": 3335,
+    "gross_per_year": 0.113088,
+    "cost_per_year": 0.552159
+   }
+  },
+  "selected_net_by_year": {
+   "2017": -0.2714,
+   "2018": -0.5923,
+   "2019": -0.3817,
+   "2020": -0.2823,
+   "2021": -0.1652,
+   "2022": -0.4039,
+   "2023": -0.4883,
+   "2024": -0.5054,
+   "2025": -0.5538,
+   "2026": -0.3723
+  }
+ },
+ "cash_rate_dev": 0.0259,
+ "costs": {
+  "round_trip": 0.0014,
+  "mean_funding_charge": 0.000115
+ },
+ "coverage": {
+  "days": 3339,
+  "trade_bars": 3336,
+  "first_bars": 3336,
+  "day_bars": 3335,
+  "funding_prints": 2465
+ },
+ "code_commit": "cb784bef9b4f799734b32d320dba5929057f9943",
+ "holdout_look_from": "2027-11-01",
+ "runtime_seconds": 100,
+ "requests": {
+  "requests": 243,
+  "retries": 0
+ }
+}

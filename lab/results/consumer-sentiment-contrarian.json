@@ -1,0 +1,89 @@
+{
+ "experiment": "consumer-sentiment-contrarian",
+ "hypothesis": "Household sentiment is a contrarian signal for stocks (Fisher & Statman 2000 'Investor sentiment and stock returns', Financial Analysts Journal 56(2); Baker & Wurgler 2006 'Investor sentiment and the cross-section of stock returns', Journal of Finance 61(4)): holding SPY while the University of Michigan consumer sentiment index is below its trailing median, and a 60/40 SPY/IEF otherwise, checked monthly, earns a higher stressed Sharpe than the fixed 60/40 with a shallower max drawdown and at least 2%/yr over the 13-week T-bill.",
+ "strategy": "sentiment_contrarian",
+ "universe": [
+  "SPY",
+  "IEF"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1992-01-02",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-24T02:51:12+00:00",
+ "trials": 9,
+ "selected": {
+  "series": "UMCSENT",
+  "release_day": 2,
+  "rebalance": 21,
+  "window": 120
+ },
+ "dev_stats": {
+  "start": "1992-01-02",
+  "end": "2026-10-23",
+  "days": 8765,
+  "cagr": 0.098299,
+  "vol": 0.15922,
+  "sharpe": 0.668542,
+  "sortino": 0.841901,
+  "max_dd": -0.551894,
+  "t_stat": 4.599959,
+  "psr": 0.999959,
+  "hit_rate": 0.545361,
+  "sr_per_period": 0.042114,
+  "calmar": 0.178111,
+  "turnover_per_year": 0.874022,
+  "cost_drag_per_year": 0.000699,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.10711,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.996,
+ "dev_benchmark": {
+  "start": "1992-01-02",
+  "end": "2026-10-23",
+  "days": 8765,
+  "cagr": 0.10691,
+  "vol": 0.18302,
+  "sharpe": 0.646644,
+  "sortino": 0.825498,
+  "max_dd": -0.551894,
+  "t_stat": 4.445464,
+  "psr": 0.999928,
+  "hit_rate": 0.544074,
+  "sr_per_period": 0.040735,
+  "calmar": 0.193715
+ },
+ "grid_sharpes": [
+  0.669,
+  0.636
+ ],
+ "deflation": {
+  "trial_family": [
+   "credit-spread-equity-filter",
+   "growth-trend-equity-timing",
+   "oil-shock-equity-timing",
+   "fed-policy-stance-equity"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 9,
+  "n_trials": 9,
+  "var_floor": 2.086924499999992e-06
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "selected window 120: dev stressed Sharpe 0.67 vs the fixed 60/40's 0.83, max DD -55.2% vs -31.4%: below it on Sharpe and far deeper on drawdown",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-24, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 44 (ADR 0042 B, #3587)"
+ ]
+}

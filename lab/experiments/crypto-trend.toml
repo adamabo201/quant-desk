@@ -1,0 +1,14 @@
+hypothesis = "BTC/ETH time-series momentum with vol targeting survives Alpaca's ~25 bp/side crypto fees at weekly rebalancing."
+strategy = "crypto_trend"
+universe = ["BTC/USD", "ETH/USD"]
+benchmark = "BTC/USD"
+dev = ["2018-01-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 30
+stress_cost_bps = 40
+[grid]
+lookback = [14, 28, 56, 112]
+rebalance = [7, 14]
+target_vol = [0.4, 0.6]
+[promotion]
+max_holdout_dd = -0.45

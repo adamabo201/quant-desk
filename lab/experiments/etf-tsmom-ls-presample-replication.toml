@@ -1,0 +1,45 @@
+# Pre-registration for #617 (program 2026-10-07, item 7). Committed and pushed before any trial row or result.
+#
+# Data-availability probe (Yahoo first closes only; no returns were computed; the full output is in the PR):
+#   SPY 1993-01-29: no proxy needed.
+#   QQQ 1999-03-10 <- ^NDX    1985-10-01 (a price index: no dividends)
+#   IWM 2000-05-26 <- NAESX   1980-01-02
+#   EFA 2001-08-27 <- VGTSX   1996-04-29
+#   EEM 2003-04-14 <- VEIEX   1994-05-04
+#   TLT 2002-07-30 <- VUSTX   1986-05-19
+#   IEF 2002-07-30 <- VFITX   1991-10-28
+#   LQD 2002-07-30 <- VWESX   1980-01-02
+#   GLD 2004-11-18 <- GC=F    2000-08-30 (the only candidate; gold enters the book only once it has 126 sessions)
+#   DBC 2006-02-06 <- ^SPGSCI 1984-01-03 (earliest of ^SPGSCI, PCRIX 2002-07-01 and QRAAX, which Yahoo does not serve)
+#   VNQ 2004-09-29 <- VGSIX   1996-05-13
+# Proxies were chosen by coverage alone: the earliest first close among #617's candidates, provided it has a close on
+# its ETF's first listed day (registry.splice_proxies requires one). Every chosen proxy has one.
+#
+# Decision rule (pre-registered in #617 and here; stressed 8 bp costs and 1%/yr borrow throughout):
+# - The gate is registry.verdict at DEFAULT_PROMOTION (no [promotion] table). The single holdout look runs only if the
+#   dev DSR clears registry.dev_bar_check (0.90; 1 trial). Otherwise the result is "develop bar", the holdout stays
+#   unrun, and the windows are not widened.
+# - The short book is measured on the holdout window by lab.studies.long_short's per-asset-class decomposition
+#   (class sums equal the book): its gross contribution (backtest gross_short) against its own drag, which is the
+#   stressed cost of the short side's turnover (the change in each weight's negative part) plus all borrow, per year.
+# - A gate PASS whose short-book gross is at least its cost and borrow drag counts as out-of-era support.
+# - A FAIL, a develop-bar stop or a negative short book (gross minus its own cost and borrow below zero) reads as
+#   "the short leg is a paid hedge, not a return source".
+# - Either way the result is context for the owner: live = false; no allocation, cap or bar changes.
+hypothesis = "Time-series momentum both ways (Moskowitz, Ooi & Pedersen 2012) is a property of asset-class trends, not of the 2006-2026 sample: etf-tsmom-ls's selected configuration, unchanged, clears the default gate on 1997-2006 proxies of its 11 ETFs after stressed costs and borrow, and its short book earns at least its own cost and borrow drag."
+strategy = "tsmom_ls"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+proxies = {QQQ = "^NDX", IWM = "NAESX", EFA = "VGTSX", EEM = "VEIEX", TLT = "VUSTX", IEF = "VFITX", LQD = "VWESX", GLD = "GC=F", DBC = "^SPGSCI", VNQ = "VGSIX"}
+benchmark = "SPY"
+dev = ["1997-01-02", "2001-12-31"]
+holdout = ["2002-01-02", "2006-05-31"]
+cost_bps = 3
+stress_cost_bps = 8
+borrow = {default = 0.01}
+live = false
+notes = "Out-of-era replication of etf-tsmom-ls: its selected configuration (lookback 126, rebalance 5, chosen on 2006-2017) is frozen; no grid, 1 trial. The holdout ends 2006-05-31, the day before etf-tsmom-ls's development window starts. Proxy fills: before an ETF lists, its proxy's closes are spliced in, scaled to meet the first real close (a constant factor that cancels in every return and in this signal), with open = close, so a next_open trade decided at close t fills at close t+1, a full day late; real opens are used from each listing date. Executability: the mutual-fund proxies (NAESX, VGTSX, VEIEX, VUSTX, VFITX, VWESX, VGSIX) cannot be sold short, and ^NDX and ^SPGSCI are indexes, so this tests the signal, not a book that could have been traded then. ^NDX is a price index without dividends; ^SPGSCI and GC=F are price series that carry no collateral yield; GC=F has one print (2001-09-14) when NYSE was closed, which becomes a flat day for the other assets. Prior knowledge: the 2000-2002 bear market, the 2000-2003 Treasury rally and the 2002-2006 commodity and REIT rise are known, and TSMOM's strong record in such years is published; that is why the config is frozen and nothing is selected here. No lab experiment has run time-series momentum, or any rule on this 11-ETF universe, on these windows (the ETF family's development windows start 2006-06-01), and none has used any part of 1997-2006 as a holdout; equity-only experiments (turn-of-month from 1994; overnight-drift, pre-fomc, ibs-reversion, rsi2-pullback, sector-momentum and sector-rs-ls from 2000; country-momentum-ls from 2001; halloween from 2003; ibs-international from 2004) had development windows overlapping the era. A 1-trial DSR over a 5-year window may stop at the develop bar; that is a legitimate pre-registered outcome."
+[fixed]
+lookback = 126
+rebalance = 5
+target_vol = 0.10
+max_gross = 1.0

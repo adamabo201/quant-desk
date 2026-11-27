@@ -1,0 +1,29 @@
+hypothesis = "Hierarchical Risk Parity (López de Prado 2016, 'Building Diversified Portfolios that Outperform Out of Sample'): allocating across correlated strategy sleeves with HRP on trailing returns gives a higher stressed net Sharpe than our live rule of weighting sleeves in proportion to their Sharpe (capped at 70% each), because Sharpe estimates are noisy and that rule ignores how correlated the sleeves are."
+kind = "allocator_study"
+study = "allocators"
+strategy = "allocator"
+universe = ["etf-sma-trend", "etf-tsmom-ls", "etf-sma-trend-volmanaged", "ibs-reversion", "sma-trend-broad-replication", "crypto-trend", "crypto-trend-basket", "crypto-trend-atr-stop", "crypto-trend-basket-atr-stop"]
+benchmark = "sharpe_rule"
+# Top-level windows are the ETF set's, for the leaderboard; each set's dev and holdout windows are in [fixed]
+# (windows, holdout_windows), and the study reads only those. The crypto set: dev 2019-10-01..2021-12-31, holdout 2023-01-01 on.
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+live = false
+notes = "Allocator study (python -m lab.studies.allocators; skfolio from requirements-research.txt), development window only in this run. Two sleeve sets, each on the window inside every member's own development window: ETF sleeves 2006-06-01..2017-12-31 (holdout later: 2018-01-01 on), crypto sleeves 2019-10-01..2021-12-31 (holdout later: 2023-01-01 on, after every crypto member's dev window). The sleeves' own holdouts were already looked at when they passed, so a later allocator holdout is new only for the allocation question. Live allocation rules (lab.live.promoted_weights, registry.INCUBATION) are unchanged by this experiment whatever it shows: a change would need a holdout PASS, risk review and the user's decision."
+
+[fixed]
+sets = {etf = ["etf-sma-trend", "etf-tsmom-ls", "etf-sma-trend-volmanaged", "ibs-reversion", "sma-trend-broad-replication"], crypto = ["crypto-trend", "crypto-trend-basket", "crypto-trend-atr-stop", "crypto-trend-basket-atr-stop"]}
+windows = {etf = ["2006-06-01", "2017-12-31"], crypto = ["2019-10-01", "2021-12-31"]}
+holdout_windows = {etf = ["2018-01-01"], crypto = ["2023-01-01"]}
+sleeve_returns = "each experiment's dev-selected configuration (results/<name>.json 'selected'), registry.simulate at its stress_cost_bps with prices cut at its dev end; in-sample for the sleeve's own selection (the same bias for every allocator)"
+estimation = "trailing lookback rows of in-window sleeve returns only; the first allocation needs a full lookback, so every allocator is scored on the same dates"
+rebalance_rows = 21
+weights = "long-only, fully invested; weights drift with sleeve returns between rebalances"
+costs = "stressed: at each rebalance, sum |target - drifted weight| x the sleeve experiment's stress_cost_bps (ETF 5-8 bp, crypto 40 bp)"
+allocators = {sharpe_rule = "lab.live.promoted_weights(trailing annualized Sharpe): the live rule (proportional to Sharpe floored at 0, cap 70%, equal if none positive)", hrp = "skfolio HierarchicalRiskParity defaults (variance, Pearson distance, Ward linkage)", inverse_vol = "weights proportional to 1 / trailing volatility (reference)", equal = "1/N (reference)"}
+selection = "per set, the lookback with the higher HRP dev net Sharpe"
+decision = "HRP goes to its one holdout look (a later PR) only if, in both sets at the selected lookback, its dev net Sharpe exceeds sharpe_rule's and the paired daily return difference (hrp - sharpe_rule) has HAC t >= 1; otherwise FAIL on dev and nothing changes"
+trials = "16 = 2 sets x 4 allocators x 2 lookbacks, all appended to results/trials.jsonl"
+
+[grid]
+lookback_rows = [126, 252]

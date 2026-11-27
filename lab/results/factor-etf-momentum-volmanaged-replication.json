@@ -1,0 +1,111 @@
+{
+ "experiment": "factor-etf-momentum-volmanaged-replication",
+ "hypothesis": "Factor momentum persists after transaction costs, as shown by Moskowitz, Ooi & Pedersen 2012; applying volatility-managed trend following to factor ETFs should yield similar performance.",
+ "strategy": "vol_managed",
+ "universe": [
+  "MTUM",
+  "QUAL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1997-01-02",
+  "2001-12-31"
+ ],
+ "holdout_window": [
+  "2002-01-02",
+  "2006-05-31"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-15T00:32:04+00:00",
+ "trials": 137,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "vol_window": 63,
+  "target_vol": 0.15
+ },
+ "dev_stats": {
+  "start": "2001-12-31",
+  "end": "2001-12-31",
+  "days": 1,
+  "cagr": 0.0,
+  "vol": NaN,
+  "sharpe": 0.0,
+  "sortino": null,
+  "max_dd": 0.0,
+  "t_stat": 0.0,
+  "psr": 0.0,
+  "hit_rate": null,
+  "sr_per_period": 0.0,
+  "calmar": null,
+  "turnover_per_year": 0.0,
+  "cost_drag_per_year": 0.0,
+  "avg_long": 0.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.0,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.0
+ },
+ "dev_dsr": 0.0,
+ "dev_benchmark": {
+  "start": "1997-01-02",
+  "end": "2001-12-31",
+  "days": 1257,
+  "cagr": 0.105208,
+  "vol": 0.213697,
+  "sharpe": 0.575075,
+  "sortino": 0.853883,
+  "max_dd": -0.355523,
+  "t_stat": 1.477548,
+  "psr": 0.899755,
+  "hit_rate": 0.516413,
+  "sr_per_period": 0.036226,
+  "calmar": 0.295924
+ },
+ "grid_sharpes": [
+  0.0,
+  0.0
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 0.0,
+  "median_sharpe": 0.0,
+  "sharpe": 0.0
+ },
+ "dev_drawdown": null,
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.0167,
+  "rf_days": 1,
+  "sharpe": 0.0,
+  "t_stat": 0.0,
+  "alpha_ann": null,
+  "beta": null,
+  "alpha_t": null
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend",
+   "etf-sma-trend-volmanaged",
+   "etf-sma-trend-presample-replication",
+   "etf-sma-trend-atr-stop",
+   "etf-sma-trend-ls",
+   "sma-trend-broad-replication",
+   "etf-sma-trend-volmanaged-presample-replication"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 137,
+  "n_trials": 137,
+  "var_floor": 0.0
+ }
+}

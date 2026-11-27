@@ -1,0 +1,105 @@
+{
+ "experiment": "curve-slope-sector-tilt",
+ "hypothesis": "The yield-curve slope leads the business cycle (Estrella & Hardouvelis 1991 'The term structure as a predictor of real economic activity', Journal of Finance; Estrella & Mishkin 1998 'Predicting U.S. recessions: financial variables as leading indicators', Review of Economics and Statistics) and sectors load on the cycle differently (Conover, Jensen, Johnson & Mercer 2008 'Sector rotation and monetary conditions', Journal of Investing): holding the cyclical SPDR sectors (XLY, XLI, XLB, XLF, XLK) equal-weight while the FRED 10-year minus 3-month spread (T10Y3M) is above its trailing 252-session median, and the defensive sectors (XLP, XLU, XLV) equal-weight otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than the equal-weight nine sectors.",
+ "strategy": "curve_sectors",
+ "universe": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "benchmark": "EW",
+ "dev": [
+  "1999-01-04",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T14:31:37+00:00",
+ "trials": 4,
+ "selected": {
+  "series": "T10Y3M",
+  "window": 252,
+  "publication_lag_sessions": 2,
+  "max_stale_sessions": 10,
+  "rebalance": 21,
+  "cyclicals": [
+   "XLY",
+   "XLI",
+   "XLB",
+   "XLF",
+   "XLK"
+  ],
+  "defensives": [
+   "XLP",
+   "XLU",
+   "XLV"
+  ]
+ },
+ "dev_stats": {
+  "start": "1999-01-04",
+  "end": "2026-10-22",
+  "days": 6994,
+  "cagr": 0.082648,
+  "vol": 0.19004,
+  "sharpe": 0.513059,
+  "sortino": 0.649108,
+  "max_dd": -0.580829,
+  "t_stat": 3.032614,
+  "psr": 0.996471,
+  "hit_rate": 0.540749,
+  "sr_per_period": 0.03232,
+  "calmar": 0.142294,
+  "turnover_per_year": 3.67515,
+  "cost_drag_per_year": 0.00294,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.101145,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9924,
+ "dev_benchmark": {
+  "start": "1999-01-04",
+  "end": "2026-10-22",
+  "days": 6994,
+  "cagr": 0.094323,
+  "vol": 0.180556,
+  "sharpe": 0.589752,
+  "sortino": 0.742458,
+  "max_dd": -0.525305,
+  "t_stat": 3.477813,
+  "psr": 0.998991,
+  "hit_rate": 0.547755,
+  "sr_per_period": 0.037151,
+  "calmar": 0.179558
+ },
+ "grid_sharpes": [
+  0.513
+ ],
+ "deflation": {
+  "trial_family": [
+   "treasury-curve-duration"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 4,
+  "n_trials": 4,
+  "var_floor": null
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "dev stressed Sharpe 0.51 vs the equal-weight nine sectors 0.59: below the benchmark's Sharpe, FAIL-EW (+6.2%/yr over cash clears +2%)",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-23, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 17 (ADR 0042 B, #3587)"
+ ]
+}

@@ -1,0 +1,1859 @@
+{
+"_note": "Public mainnet responses recorded 2026-09-25 ~20:21 UTC (BTC; USDT-USD on Coinbase and Kraken for the FX leg, the Kraken one ~20:40 UTC). Trimmed: bnf_funding_info to BTC/ETH/SOL plus one 4-hour symbol, hl_ctx to BTC/ETH/SOL, krf_funding_hist to its last 5 rows, krf_book to 5 bids (ascending, as sent) and 4 asks.",
+"bn_book_spot": {
+"askPrice": "83997.77000000",
+"askQty": "4.90762000",
+"bidPrice": "83997.76000000",
+"bidQty": "0.14831000",
+"symbol": "BTCUSDT"
+},
+"bn_depth_spot": {
+"asks": [
+[
+"83997.77000000",
+"4.90762000"
+],
+[
+"83997.78000000",
+"0.00012000"
+],
+[
+"83997.79000000",
+"0.00012000"
+],
+[
+"83997.89000000",
+"0.00014000"
+],
+[
+"83997.90000000",
+"0.01145000"
+]
+],
+"bids": [
+[
+"83997.76000000",
+"0.15113000"
+],
+[
+"83997.75000000",
+"0.00082000"
+],
+[
+"83997.74000000",
+"0.00012000"
+],
+[
+"83997.29000000",
+"0.00006000"
+],
+[
+"83997.08000000",
+"0.00007000"
+]
+],
+"lastUpdateId": 100685326338
+},
+"bn_klines_spot": [
+[
+1790121600000,
+"86208.57000000",
+"87278.54000000",
+"83500.01000000",
+"84397.60000000",
+"22150.93277000",
+1790207999999,
+"1887736866.15679790",
+3301896,
+"10334.67252000",
+"881464898.31627080",
+"0"
+],
+[
+1790208000000,
+"84397.60000000",
+"84942.45000000",
+"82874.93000000",
+"84410.24000000",
+"18703.61971000",
+1790294399999,
+"1572042147.67339670",
+3293051,
+"8797.50585000",
+"739743588.45265620",
+"0"
+],
+[
+1790294400000,
+"84410.24000000",
+"85255.00000000",
+"83183.00000000",
+"83997.76000000",
+"16708.27644000",
+1790380799999,
+"1407067804.96852150",
+2678597,
+"7885.16582000",
+"664450400.67551800",
+"0"
+]
+],
+"bnf_book": {
+"askPrice": "83955.00",
+"askQty": "12.376",
+"bidPrice": "83954.90",
+"bidQty": "2.039",
+"lastUpdateId": 11659578996684,
+"symbol": "BTCUSDT",
+"time": 1790367685287
+},
+"bnf_depth": {
+"E": 1790367687434,
+"T": 1790367687432,
+"asks": [
+[
+"83955.00",
+"12.394"
+],
+[
+"83955.10",
+"0.111"
+],
+[
+"83955.20",
+"0.007"
+],
+[
+"83955.50",
+"0.060"
+],
+[
+"83955.60",
+"0.002"
+]
+],
+"bids": [
+[
+"83954.90",
+"1.579"
+],
+[
+"83954.80",
+"0.034"
+],
+[
+"83954.70",
+"0.002"
+],
+[
+"83954.60",
+"0.002"
+],
+[
+"83954.50",
+"0.500"
+]
+],
+"lastUpdateId": 11659579169264
+},
+"bnf_funding_hist": [
+{
+"fundingRate": "0.00000214",
+"fundingTime": 1790294400002,
+"markPrice": "84370.00000000",
+"rateType": "Regular",
+"symbol": "BTCUSDT"
+},
+{
+"fundingRate": "0.00003512",
+"fundingTime": 1790323200000,
+"markPrice": "83994.60000000",
+"rateType": "Regular",
+"symbol": "BTCUSDT"
+},
+{
+"fundingRate": "-0.00000574",
+"fundingTime": 1790352000002,
+"markPrice": "83767.10000000",
+"rateType": "Regular",
+"symbol": "BTCUSDT"
+}
+],
+"bnf_funding_info": [
+{
+"adjustedFundingRateCap": "0.00300",
+"adjustedFundingRateFloor": "-0.00300",
+"disclaimer": true,
+"fundingIntervalHours": 8,
+"symbol": "ETHUSDT",
+"updateTime": null
+},
+{
+"adjustedFundingRateCap": "0.00300",
+"adjustedFundingRateFloor": "-0.00300",
+"disclaimer": true,
+"fundingIntervalHours": 8,
+"symbol": "BTCUSDT",
+"updateTime": null
+},
+{
+"adjustedFundingRateCap": "0.00375",
+"adjustedFundingRateFloor": "-0.00375",
+"disclaimer": true,
+"fundingIntervalHours": 8,
+"symbol": "SOLUSDT",
+"updateTime": null
+},
+{
+"adjustedFundingRateCap": "0.02000000",
+"adjustedFundingRateFloor": "-0.02000000",
+"disclaimer": false,
+"fundingIntervalHours": 4,
+"symbol": "LPTUSDT",
+"updateTime": 1752854309429
+}
+],
+"bnf_klines": [
+[
+1790121600000,
+"86158.60",
+"87247.30",
+"83450.10",
+"84355.10",
+"209009.754",
+1790207999999,
+"17788925404.32450",
+4365683,
+"101374.290",
+"8628525686.44950",
+"0"
+],
+[
+1790208000000,
+"84355.20",
+"84901.60",
+"82832.00",
+"84370.00",
+"159086.819",
+1790294399999,
+"13359972851.93700",
+4156006,
+"78540.867",
+"6597300200.51730",
+"0"
+],
+[
+1790294400000,
+"84370.10",
+"85224.00",
+"83130.10",
+"83954.90",
+"125264.182",
+1790380799999,
+"10541273789.79940",
+3174093,
+"60876.360",
+"5123597438.38490",
+"0"
+]
+],
+"bnf_premium": {
+"estimatedSettlePrice": "83993.30731333",
+"indexPrice": "83997.66456522",
+"interestRate": "0.00010000",
+"lastFundingRate": "0.00005127",
+"markPrice": "83959.30698551",
+"nextFundingTime": 1790380800000,
+"symbol": "BTCUSDT",
+"time": 1790367686000
+},
+"by_book": {
+"result": {
+"a": [
+[
+"83953.40",
+"4.103"
+],
+[
+"83953.50",
+"0.785"
+],
+[
+"83953.60",
+"0.067"
+],
+[
+"83953.70",
+"0.003"
+],
+[
+"83954.00",
+"0.001"
+]
+],
+"b": [
+[
+"83953.30",
+"3.161"
+],
+[
+"83953.20",
+"0.012"
+],
+[
+"83953.10",
+"1.615"
+],
+[
+"83953.00",
+"0.001"
+],
+[
+"83952.90",
+"1.615"
+]
+],
+"cts": 1790367688400,
+"s": "BTCUSDT",
+"seq": 816138030937,
+"ts": 1790367688402,
+"u": 27895120
+},
+"retCode": 0,
+"retExtInfo": {},
+"retMsg": "OK",
+"time": 1790367688588
+},
+"by_funding_hist": {
+"result": {
+"category": "linear",
+"list": [
+{
+"fundingRate": "-0.00000533",
+"fundingRateTimestamp": "1790352000000",
+"symbol": "BTCUSDT"
+},
+{
+"fundingRate": "-0.00000134",
+"fundingRateTimestamp": "1790323200000",
+"symbol": "BTCUSDT"
+},
+{
+"fundingRate": "0.00002517",
+"fundingRateTimestamp": "1790294400000",
+"symbol": "BTCUSDT"
+}
+]
+},
+"retCode": 0,
+"retExtInfo": {},
+"retMsg": "OK",
+"time": 1790367688912
+},
+"by_kline": {
+"result": {
+"category": "linear",
+"list": [
+[
+"1790294400000",
+"84367",
+"85241",
+"83106.4",
+"83953.3",
+"57296.548",
+"4821151087.9054"
+],
+[
+"1790208000000",
+"84355.2",
+"84929.5",
+"82800",
+"84367",
+"73920.331",
+"6208347062.577"
+],
+[
+"1790121600000",
+"86168.1",
+"87282.5",
+"83453.7",
+"84355.2",
+"81193.589",
+"6919355836.0749"
+]
+],
+"symbol": "BTCUSDT"
+},
+"retCode": 0,
+"retExtInfo": {},
+"retMsg": "OK",
+"time": 1790367689152
+},
+"by_tick_lin": {
+"result": {
+"category": "linear",
+"list": [
+{
+"ask1Price": "83953.40",
+"ask1Size": "4.111",
+"basis": "",
+"basisRate": "",
+"basisRateYear": "",
+"bid1Price": "83953.30",
+"bid1Size": "3.161",
+"curPreListingPhase": "",
+"deliveryFeeRate": "",
+"deliveryTime": "0",
+"fundingCap": "0.00333",
+"fundingIntervalHour": "8",
+"fundingRate": "0.00001451",
+"highPrice24h": "85241.00",
+"indexPrice": "83996.58",
+"lastPrice": "83953.30",
+"lowPrice24h": "83106.40",
+"markPrice": "83957.63",
+"nextFundingTime": "1790380800000",
+"openInterest": "57953.678",
+"openInterestValue": "4865653454.66",
+"preOpenPrice": "",
+"preQty": "",
+"predictedDeliveryPrice": "",
+"prevPrice1h": "83944.00",
+"prevPrice24h": "84221.00",
+"price24hPcnt": "-0.003178",
+"singleOpenInterest": "28976.839",
+"singleOpenInterestValue": "2432826727.33",
+"symbol": "BTCUSDT",
+"turnover24h": "5178444684.0537",
+"volume24h": "61538.3120"
+}
+]
+},
+"retCode": 0,
+"retExtInfo": {},
+"retMsg": "OK",
+"time": 1790367688033
+},
+"by_tick_spot": {
+"result": {
+"category": "spot",
+"list": [
+{
+"ask1Price": "83992.3",
+"ask1Size": "0.376842",
+"bid1Price": "83992.2",
+"bid1Size": "0.100224",
+"highPrice24h": "85258.6",
+"lastPrice": "83992.2",
+"lowPrice24h": "83166.3",
+"prevPrice24h": "84257.2",
+"price24hPcnt": "-0.0031",
+"symbol": "BTCUSDT",
+"turnover24h": "414321140.41043736",
+"usdIndexPrice": "83982.090441",
+"volume24h": "4921.081271"
+}
+]
+},
+"retCode": 0,
+"retExtInfo": {},
+"retMsg": "OK",
+"time": 1790367688355
+},
+"cb_book1": {
+"asks": [
+[
+"83982.12",
+"0.14189245",
+5
+]
+],
+"auction": null,
+"auction_mode": false,
+"bids": [
+[
+"83982.11",
+"0.02420761",
+3
+]
+],
+"sequence": 136786125941,
+"time": "2026-09-25T20:21:27.379023546Z"
+},
+"cb_candles": [
+[
+1790294400,
+83091.19,
+85250,
+84385.47,
+83982.11,
+6825.8477185
+],
+[
+1790208000,
+82708.96,
+84929.78,
+84378.31,
+84385.46,
+6839.37550902
+],
+[
+1790121600,
+83513,
+87282.81,
+86198.05,
+84378.31,
+7836.10064765
+]
+],
+"cb_usdt": {
+"asks": [
+[
+"0.99974",
+"4001.04",
+2
+]
+],
+"auction": null,
+"auction_mode": false,
+"bids": [
+[
+"0.99973",
+"64104.58",
+5
+]
+],
+"sequence": 1977088223,
+"time": "2026-09-25T20:25:01.286149395Z"
+},
+"hl_candles": [
+{
+"T": 1790121599999,
+"c": "86237.0",
+"h": "86762.0",
+"i": "1d",
+"l": "85158.0",
+"n": 366327,
+"o": "86662.0",
+"s": "BTC",
+"t": 1790035200000,
+"v": "32119.75993"
+},
+{
+"T": 1790207999999,
+"c": "84366.0",
+"h": "87333.0",
+"i": "1d",
+"l": "83440.0",
+"n": 447702,
+"o": "86237.0",
+"s": "BTC",
+"t": 1790121600000,
+"v": "48812.13517"
+},
+{
+"T": 1790294399999,
+"c": "84385.0",
+"h": "84925.0",
+"i": "1d",
+"l": "82835.0",
+"n": 383149,
+"o": "84365.0",
+"s": "BTC",
+"t": 1790208000000,
+"v": "48632.74712"
+},
+{
+"T": 1790380799999,
+"c": "83972.0",
+"h": "85277.0",
+"i": "1d",
+"l": "83133.0",
+"n": 278093,
+"o": "84386.0",
+"s": "BTC",
+"t": 1790294400000,
+"v": "31824.05185"
+}
+],
+"hl_ctx": [
+{
+"collateralToken": 0,
+"marginTables": [
+[
+50,
+{
+"description": "",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 50
+}
+]
+}
+],
+[
+51,
+{
+"description": "tiered 10x",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 10
+},
+{
+"lowerBound": "3000000.0",
+"maxLeverage": 5
+}
+]
+}
+],
+[
+52,
+{
+"description": "tiered 10x (2)",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 10
+},
+{
+"lowerBound": "20000000.0",
+"maxLeverage": 5
+}
+]
+}
+],
+[
+53,
+{
+"description": "tiered 20x",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 20
+},
+{
+"lowerBound": "40000000.0",
+"maxLeverage": 10
+}
+]
+}
+],
+[
+54,
+{
+"description": "tiered 20x (2)",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 20
+},
+{
+"lowerBound": "70000000.0",
+"maxLeverage": 10
+}
+]
+}
+],
+[
+55,
+{
+"description": "tiered 25x",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 25
+},
+{
+"lowerBound": "100000000.0",
+"maxLeverage": 15
+}
+]
+}
+],
+[
+56,
+{
+"description": "tiered 40x",
+"marginTiers": [
+{
+"lowerBound": "0.0",
+"maxLeverage": 40
+},
+{
+"lowerBound": "150000000.0",
+"maxLeverage": 20
+}
+]
+}
+]
+],
+"universe": [
+{
+"marginTableId": 56,
+"maxLeverage": 40,
+"name": "BTC",
+"szDecimals": 5
+},
+{
+"marginTableId": 55,
+"maxLeverage": 25,
+"name": "ETH",
+"szDecimals": 4
+},
+{
+"marginTableId": 54,
+"maxLeverage": 20,
+"name": "SOL",
+"szDecimals": 2
+}
+]
+},
+[
+{
+"dayBaseVlm": "35185.26655",
+"dayNtlVlm": "2962869133.8266706467",
+"funding": "0.0000125",
+"impactPxs": [
+"83970.9",
+"83972.0"
+],
+"markPx": "83971.0",
+"midPx": "83971.5",
+"openInterest": "38855.42308",
+"oraclePx": "83998.0",
+"premium": "-0.0003095312",
+"prevDayPx": "84251.0"
+},
+{
+"dayBaseVlm": "342081.0521",
+"dayNtlVlm": "923121624.1783201694",
+"funding": "0.0000125",
+"impactPxs": [
+"2691.4",
+"2691.6"
+],
+"markPx": "2691.72",
+"midPx": "2691.55",
+"openInterest": "1107169.2347999995",
+"oraclePx": "2691.7",
+"premium": "-0.0000371512",
+"prevDayPx": "2688.0"
+},
+{
+"dayBaseVlm": "4435212.7099999981",
+"dayNtlVlm": "531465288.4961000085",
+"funding": "0.0000125",
+"impactPxs": [
+"121.7012",
+"121.72"
+],
+"markPx": "121.72",
+"midPx": "121.715",
+"openInterest": "6193427.9400000004",
+"oraclePx": "121.72",
+"premium": "0.0",
+"prevDayPx": "116.81"
+}
+]
+],
+"hl_funding_hist": [
+{
+"coin": "BTC",
+"fundingRate": "0.0000125",
+"premium": "-0.0002083901",
+"time": 1790359200046
+},
+{
+"coin": "BTC",
+"fundingRate": "0.0000125",
+"premium": "-0.0002480721",
+"time": 1790362800061
+},
+{
+"coin": "BTC",
+"fundingRate": "0.0000125",
+"premium": "-0.0002972382",
+"time": 1790366400094
+}
+],
+"hl_l2": {
+"coin": "BTC",
+"levels": [
+[
+{
+"n": 3,
+"px": "83971.0",
+"sz": "0.33908"
+},
+{
+"n": 3,
+"px": "83970.0",
+"sz": "0.77533"
+},
+{
+"n": 4,
+"px": "83968.0",
+"sz": "0.78689"
+},
+{
+"n": 2,
+"px": "83967.0",
+"sz": "0.22996"
+},
+{
+"n": 2,
+"px": "83966.0",
+"sz": "0.04072"
+},
+{
+"n": 2,
+"px": "83965.0",
+"sz": "0.7793"
+},
+{
+"n": 1,
+"px": "83964.0",
+"sz": "0.005"
+},
+{
+"n": 4,
+"px": "83963.0",
+"sz": "0.02055"
+},
+{
+"n": 7,
+"px": "83962.0",
+"sz": "1.98063"
+},
+{
+"n": 5,
+"px": "83961.0",
+"sz": "1.02281"
+},
+{
+"n": 8,
+"px": "83960.0",
+"sz": "2.33"
+},
+{
+"n": 4,
+"px": "83959.0",
+"sz": "1.1989"
+},
+{
+"n": 5,
+"px": "83958.0",
+"sz": "1.12228"
+},
+{
+"n": 7,
+"px": "83957.0",
+"sz": "1.07499"
+},
+{
+"n": 4,
+"px": "83956.0",
+"sz": "1.98681"
+},
+{
+"n": 3,
+"px": "83955.0",
+"sz": "1.10815"
+},
+{
+"n": 4,
+"px": "83954.0",
+"sz": "1.23623"
+},
+{
+"n": 4,
+"px": "83953.0",
+"sz": "1.4324"
+},
+{
+"n": 3,
+"px": "83952.0",
+"sz": "1.67334"
+},
+{
+"n": 2,
+"px": "83951.0",
+"sz": "0.8821"
+}
+],
+[
+{
+"n": 64,
+"px": "83972.0",
+"sz": "11.77722"
+},
+{
+"n": 3,
+"px": "83973.0",
+"sz": "0.44959"
+},
+{
+"n": 3,
+"px": "83974.0",
+"sz": "0.99096"
+},
+{
+"n": 6,
+"px": "83976.0",
+"sz": "2.13775"
+},
+{
+"n": 9,
+"px": "83977.0",
+"sz": "1.81063"
+},
+{
+"n": 8,
+"px": "83978.0",
+"sz": "2.66369"
+},
+{
+"n": 10,
+"px": "83979.0",
+"sz": "5.40029"
+},
+{
+"n": 5,
+"px": "83980.0",
+"sz": "0.24921"
+},
+{
+"n": 8,
+"px": "83981.0",
+"sz": "1.59681"
+},
+{
+"n": 9,
+"px": "83982.0",
+"sz": "3.50049"
+},
+{
+"n": 2,
+"px": "83983.0",
+"sz": "0.83309"
+},
+{
+"n": 3,
+"px": "83984.0",
+"sz": "1.8848"
+},
+{
+"n": 4,
+"px": "83985.0",
+"sz": "2.02795"
+},
+{
+"n": 6,
+"px": "83986.0",
+"sz": "1.29977"
+},
+{
+"n": 4,
+"px": "83987.0",
+"sz": "1.03776"
+},
+{
+"n": 9,
+"px": "83988.0",
+"sz": "4.48699"
+},
+{
+"n": 6,
+"px": "83989.0",
+"sz": "3.70532"
+},
+{
+"n": 6,
+"px": "83990.0",
+"sz": "2.94235"
+},
+{
+"n": 8,
+"px": "83991.0",
+"sz": "1.28235"
+},
+{
+"n": 7,
+"px": "83992.0",
+"sz": "3.08548"
+}
+]
+],
+"time": 1790367692643
+},
+"kalshi_book": {
+"orderbook_fp": {
+"no_dollars": [
+[
+"0.3800",
+"200.00"
+],
+[
+"0.3900",
+"200.00"
+],
+[
+"0.4000",
+"4522.00"
+],
+[
+"0.4100",
+"3522.00"
+],
+[
+"0.4200",
+"3649.00"
+]
+],
+"yes_dollars": [
+[
+"0.5200",
+"3200.00"
+],
+[
+"0.5300",
+"3200.00"
+],
+[
+"0.5400",
+"3522.00"
+],
+[
+"0.5500",
+"651.00"
+],
+[
+"0.5600",
+"1698.01"
+]
+]
+}
+},
+"kalshi_candles": {
+"candlesticks": [
+{
+"end_period_ts": 1790367300,
+"open_interest_fp": "121.34",
+"price": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4900",
+"mean_dollars": "0.4900",
+"open_dollars": "0.4900",
+"previous_dollars": "0.4900"
+},
+"volume_fp": "0.70",
+"yes_ask": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4800",
+"open_dollars": "0.4900"
+},
+"yes_bid": {
+"close_dollars": "0.4700",
+"high_dollars": "0.4700",
+"low_dollars": "0.4700",
+"open_dollars": "0.4700"
+}
+},
+{
+"end_period_ts": 1790367360,
+"open_interest_fp": "170.58",
+"price": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4900",
+"mean_dollars": "0.4900",
+"open_dollars": "0.4900",
+"previous_dollars": "0.4900"
+},
+"volume_fp": "49.24",
+"yes_ask": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4900",
+"open_dollars": "0.4900"
+},
+"yes_bid": {
+"close_dollars": "0.4700",
+"high_dollars": "0.4700",
+"low_dollars": "0.4700",
+"open_dollars": "0.4700"
+}
+},
+{
+"end_period_ts": 1790367420,
+"open_interest_fp": "250.95",
+"price": {
+"close_dollars": "0.4700",
+"high_dollars": "0.4700",
+"low_dollars": "0.4700",
+"mean_dollars": "0.4700",
+"open_dollars": "0.4700",
+"previous_dollars": "0.4900"
+},
+"volume_fp": "80.37",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.4900",
+"open_dollars": "0.4900"
+},
+"yes_bid": {
+"close_dollars": "0.4800",
+"high_dollars": "0.4800",
+"low_dollars": "0.4700",
+"open_dollars": "0.4700"
+}
+},
+{
+"end_period_ts": 1790367480,
+"open_interest_fp": "250.95",
+"price": {
+"previous_dollars": "0.4700"
+},
+"volume_fp": "0.00",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4800",
+"open_dollars": "0.4800"
+}
+},
+{
+"end_period_ts": 1790367540,
+"open_interest_fp": "250.95",
+"price": {
+"previous_dollars": "0.4700"
+},
+"volume_fp": "0.00",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4900",
+"open_dollars": "0.4900"
+}
+},
+{
+"end_period_ts": 1790367600,
+"open_interest_fp": "250.95",
+"price": {
+"previous_dollars": "0.4700"
+},
+"volume_fp": "0.00",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4900",
+"open_dollars": "0.4900"
+}
+},
+{
+"end_period_ts": 1790367660,
+"open_interest_fp": "250.95",
+"price": {
+"previous_dollars": "0.4700"
+},
+"volume_fp": "0.00",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4900",
+"open_dollars": "0.4900"
+}
+},
+{
+"end_period_ts": 1790367720,
+"open_interest_fp": "250.95",
+"price": {
+"close_dollars": "0.4800",
+"high_dollars": "0.4800",
+"low_dollars": "0.4800",
+"mean_dollars": "0.4800",
+"open_dollars": "0.4800",
+"previous_dollars": "0.4700"
+},
+"volume_fp": "20.64",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.4800",
+"high_dollars": "0.4900",
+"low_dollars": "0.4800",
+"open_dollars": "0.4900"
+}
+},
+{
+"end_period_ts": 1790367780,
+"open_interest_fp": "250.95",
+"price": {
+"previous_dollars": "0.4800"
+},
+"volume_fp": "0.00",
+"yes_ask": {
+"close_dollars": "0.5000",
+"high_dollars": "0.5000",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.4900",
+"high_dollars": "0.4900",
+"low_dollars": "0.4800",
+"open_dollars": "0.4800"
+}
+},
+{
+"end_period_ts": 1790367840,
+"open_interest_fp": "253.95",
+"price": {
+"close_dollars": "0.5200",
+"high_dollars": "0.5200",
+"low_dollars": "0.5000",
+"mean_dollars": "0.5197",
+"open_dollars": "0.5000",
+"previous_dollars": "0.4800"
+},
+"volume_fp": "76.31",
+"yes_ask": {
+"close_dollars": "0.5400",
+"high_dollars": "0.5400",
+"low_dollars": "0.5000",
+"open_dollars": "0.5000"
+},
+"yes_bid": {
+"close_dollars": "0.5300",
+"high_dollars": "0.5300",
+"low_dollars": "0.4900",
+"open_dollars": "0.4900"
+}
+}
+],
+"ticker": "KXBTCD-26SEP2617-T83999.99"
+},
+"kalshi_market": {
+"market": {
+"can_close_early": true,
+"close_time": "2026-09-26T21:00:00Z",
+"created_time": "2026-09-25T09:00:31.628959Z",
+"event_ticker": "KXBTCD-26SEP2617",
+"exchange_index": 2,
+"expected_expiration_time": "2026-09-26T21:05:00Z",
+"expiration_time": "2026-10-03T21:00:00Z",
+"expiration_value": "",
+"floor_strike": 83999.99,
+"last_price_dollars": "0.5200",
+"latest_expiration_time": "2026-10-03T21:00:00Z",
+"liquidity_dollars": "0.0000",
+"market_type": "binary",
+"no_ask_dollars": "0.4400",
+"no_bid_dollars": "0.4200",
+"no_sub_title": "$84,000 or above",
+"notional_value_dollars": "1.0000",
+"occurrence_datetime": "2026-09-26T21:05:00Z",
+"open_interest_fp": "253.95",
+"open_time": "2026-09-25T20:00:00Z",
+"previous_price_dollars": "0.0000",
+"previous_yes_ask_dollars": "0.0000",
+"previous_yes_bid_dollars": "0.0000",
+"price_level_structure": "linear_cent",
+"price_ranges": [
+{
+"end": "1.0000",
+"start": "0.0000",
+"step": "0.0100"
+}
+],
+"result": "",
+"rules_primary": "If the simple average of the sixty seconds of CF Benchmarks' Bitcoin Real-Time Index (BRTI) before 5 PM EDT is above 83999.99 at 5 PM EDT on Sep 26, 2026, then the market resolves to Yes.",
+"rules_secondary": "Not all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI). At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices.",
+"settlement_timer_seconds": 60,
+"status": "active",
+"strike_type": "greater",
+"subtitle": "$84,000 or above",
+"ticker": "KXBTCD-26SEP2617-T83999.99",
+"title": "Bitcoin price on Sep 26, 2026?",
+"updated_time": "2026-09-25T20:00:00.831951Z",
+"volume_24h_fp": "250.95",
+"volume_fp": "347.90",
+"yes_ask_dollars": "0.5800",
+"yes_ask_size_fp": "3649.00",
+"yes_bid_dollars": "0.5600",
+"yes_bid_size_fp": "1698.00",
+"yes_sub_title": "$84,000 or above"
+}
+},
+"kr_depth": {
+"error": [],
+"result": {
+"XXBTZUSD": {
+"asks": [
+[
+"83983.50000",
+"1.962",
+1790367690
+],
+[
+"83984.50000",
+"0.001",
+1790367677
+],
+[
+"83985.30000",
+"1.778",
+1790367677
+],
+[
+"83985.40000",
+"2.977",
+1790367676
+],
+[
+"83985.80000",
+"2.977",
+1790367676
+]
+],
+"bids": [
+[
+"83983.40000",
+"0.001",
+1790367685
+],
+[
+"83980.50000",
+"0.001",
+1790367601
+],
+[
+"83979.80000",
+"0.001",
+1790367684
+],
+[
+"83979.70000",
+"0.003",
+1790367688
+],
+[
+"83979.60000",
+"0.018",
+1790367689
+]
+]
+}
+}
+},
+"kr_ohlc": {
+"error": [],
+"result": {
+"XXBTZUSD": [
+[
+1790121600,
+"86199.4",
+"87274.4",
+"83501.0",
+"84384.6",
+"85115.1",
+"3504.64548619",
+145001
+],
+[
+1790208000,
+"84384.5",
+"84914.8",
+"82832.3",
+"84380.0",
+"84060.4",
+"3362.85864323",
+139286
+],
+[
+1790294400,
+"84380.0",
+"85247.4",
+"83163.6",
+"83983.5",
+"84126.4",
+"2824.91046926",
+120152
+]
+],
+"last": 1790208000
+}
+},
+"kr_usdt_depth": {
+"error": [],
+"result": {
+"USDTZUSD": {
+"asks": [
+[
+"0.99981000",
+"252006.953",
+1790368438
+]
+],
+"bids": [
+[
+"0.99980000",
+"1157460.526",
+1790368438
+]
+]
+}
+}
+},
+"krf_book": {
+"orderBook": {
+"asks": [
+[
+83975,
+0.0841
+],
+[
+83976,
+0.0001
+],
+[
+83978,
+0.0854
+],
+[
+83980,
+0.0817
+]
+],
+"bids": [
+[
+1,
+52
+],
+[
+83967,
+0.0077
+],
+[
+83968,
+0.057
+],
+[
+83973,
+0.0168
+],
+[
+83974,
+0.7236
+]
+]
+},
+"result": "success",
+"serverTime": "2026-09-25T20:21:32.665Z"
+},
+"krf_chart": {
+"candles": [
+{
+"close": "84368",
+"high": "87279",
+"low": "83500",
+"open": "86206",
+"time": 1790121600000,
+"volume": "5366.861400000000"
+},
+{
+"close": "84383.0",
+"high": "85027.00000000000000000000",
+"low": "82834",
+"open": "84368",
+"time": 1790208000000,
+"volume": "4985.174400000000"
+},
+{
+"close": "83978",
+"high": "85277",
+"low": "83139",
+"open": "84383.0",
+"time": 1790294400000,
+"volume": "3848.11470000000"
+}
+],
+"more_candles": false
+},
+"krf_funding_hist": {
+"rates": [
+{
+"fundingRate": -0.33236181265802794,
+"relativeFundingRate": -3.966766666667e-06,
+"timestamp": "2026-09-25T16:00:00Z"
+},
+{
+"fundingRate": 0.4557241902688054,
+"relativeFundingRate": 5.442670833333e-06,
+"timestamp": "2026-09-25T17:00:00Z"
+},
+{
+"fundingRate": 0.912482213835,
+"relativeFundingRate": 1.089345e-05,
+"timestamp": "2026-09-25T18:00:00Z"
+},
+{
+"fundingRate": 0.308919621379,
+"relativeFundingRate": 3.6795875e-06,
+"timestamp": "2026-09-25T19:00:00Z"
+},
+{
+"fundingRate": 0.06456060091394467,
+"relativeFundingRate": 7.68591666667e-07,
+"timestamp": "2026-09-25T20:00:00Z"
+}
+],
+"result": "success",
+"serverTime": "2026-09-25T20:21:31.693Z"
+},
+"krf_ticker": {
+"result": "success",
+"serverTime": "2026-09-25T20:21:31.444Z",
+"ticker": {
+"ask": 83975,
+"askSize": 0.0841,
+"bid": 83974,
+"bidSize": 0.7043,
+"change24h": -0.29,
+"fundingRate": 0.06456060091394467,
+"fundingRatePrediction": 0.21546540136494466,
+"high24h": 85277,
+"indexPrice": 83978.03,
+"last": 83978,
+"lastSize": 0.0004,
+"lastTime": "2026-09-25T20:21:30.727102Z",
+"low24h": 83139,
+"markPrice": 83974.9700851772,
+"open24h": 84225,
+"openInterest": 2171.3842,
+"pair": "XBT:USD",
+"postOnly": false,
+"suspended": false,
+"symbol": "PF_XBTUSD",
+"tag": "perpetual",
+"vol24h": 4097.2475,
+"volumeQuote": 344713165.0041,
+"vwap24h": 84132.86358808
+}
+},
+"okx_books_swap": {
+"code": "0",
+"data": [
+{
+"asks": [
+[
+"83950.1",
+"533.57",
+"0",
+"52"
+],
+[
+"83950.2",
+"25.07",
+"0",
+"4"
+],
+[
+"83950.3",
+"55.67",
+"0",
+"3"
+],
+[
+"83950.4",
+"25.55",
+"0",
+"3"
+],
+[
+"83950.5",
+"48.69",
+"0",
+"2"
+]
+],
+"bids": [
+[
+"83950",
+"238.31",
+"0",
+"32"
+],
+[
+"83949.7",
+"0.01",
+"0",
+"1"
+],
+[
+"83949.6",
+"0.02",
+"0",
+"2"
+],
+[
+"83949.5",
+"1.27",
+"0",
+"1"
+],
+[
+"83949.3",
+"0.01",
+"0",
+"1"
+]
+],
+"seqId": 342067264747,
+"ts": "1790367683200"
+}
+],
+"msg": ""
+},
+"okx_candles": {
+"code": "0",
+"data": [
+[
+"1790294400000",
+"84409.9",
+"85258.8",
+"83174.7",
+"83995.4",
+"4775.43377496",
+"401921863.520287306",
+"401921863.520287306",
+"0"
+],
+[
+"1790208000000",
+"84399.5",
+"84944.4",
+"82874.5",
+"84409.8",
+"7733.78272937",
+"650063210.267021581",
+"650063210.267021581",
+"1"
+],
+[
+"1790121600000",
+"86209.2",
+"87283",
+"83500.2",
+"84399.5",
+"8084.52345268",
+"687814070.519875716",
+"687814070.519875716",
+"1"
+]
+],
+"msg": ""
+},
+"okx_funding": {
+"code": "0",
+"data": [
+{
+"formulaType": "withRate",
+"fundingRate": "0.0000105209786174",
+"fundingTime": "1790380800000",
+"impactValue": "20000.0000000000000000",
+"instId": "BTC-USDT-SWAP",
+"instType": "SWAP",
+"interestRate": "0.0001000000000000",
+"maxFundingRate": "0.00375",
+"method": "current_period",
+"minFundingRate": "-0.00375",
+"nextFundingRate": "",
+"nextFundingTime": "1790409600000",
+"premium": "-0.0005202250896110",
+"prevFundingTime": "1790352000000",
+"settFundingRate": "0.0000341625964238",
+"settState": "settled",
+"ts": "1790367669952"
+}
+],
+"msg": ""
+},
+"okx_funding_hist": {
+"code": "0",
+"data": [
+{
+"formulaType": "withRate",
+"fundingRate": "0.0000341625964238",
+"fundingTime": "1790352000000",
+"instId": "BTC-USDT-SWAP",
+"instType": "SWAP",
+"method": "current_period",
+"realizedRate": "0.0000341625964238"
+},
+{
+"formulaType": "withRate",
+"fundingRate": "0.0000718624451426",
+"fundingTime": "1790323200000",
+"instId": "BTC-USDT-SWAP",
+"instType": "SWAP",
+"method": "current_period",
+"realizedRate": "0.0000718624451426"
+},
+{
+"formulaType": "withRate",
+"fundingRate": "-0.0000037995722708",
+"fundingTime": "1790294400000",
+"instId": "BTC-USDT-SWAP",
+"instType": "SWAP",
+"method": "current_period",
+"realizedRate": "-0.0000037995722708"
+}
+],
+"msg": ""
+},
+"okx_instruments": {
+"code": "0",
+"data": [
+{
+"alias": "",
+"auctionEndTime": "",
+"baseCcy": "",
+"category": "1",
+"contTdSwTime": "1611916860000",
+"ctMult": "1",
+"ctType": "linear",
+"ctVal": "0.01",
+"ctValCcy": "BTC",
+"expTime": "",
+"floatPxLmtPct": "0.005",
+"freq": "",
+"futureSettlement": false,
+"groupId": "4",
+"initPxLmtPct": "0.02",
+"instCategory": "1",
+"instFamily": "BTC-USDT",
+"instId": "BTC-USDT-SWAP",
+"instIdCode": 10459,
+"instType": "SWAP",
+"lever": "100",
+"listTime": "1573557408000",
+"longPosRemainingQuota": "",
+"lotSz": "0.01",
+"maxIcebergSz": "100000000.0000000000000000",
+"maxLmtAmt": "20000000",
+"maxLmtSz": "100000000",
+"maxMktAmt": "",
+"maxMktSz": "35000",
+"maxPlatOICoinLmt": "",
+"maxPlatOILmt": "",
+"maxPxLmtPct": "0.01",
+"maxStopSz": "35000",
+"maxTriggerSz": "100000000.0000000000000000",
+"maxTwapSz": "100000000.0000000000000000",
+"method": "",
+"minSz": "0.01",
+"openType": "call_auction",
+"optType": "",
+"posLmtAmt": "250000",
+"posLmtPct": "30",
+"preMktSwTime": "",
+"quoteCcy": "",
+"rpiMinLevel": "3",
+"rpiMinPxBand": "20",
+"ruleType": "normal",
+"seriesId": "",
+"settleCcy": "USDT",
+"shortPosRemainingQuota": "",
+"state": "live",
+"stk": "",
+"tickSz": "0.1",
+"tradeQuoteCcyList": [],
+"uly": "BTC-USDT",
+"upcChg": []
+}
+],
+"msg": ""
+},
+"okx_ticker_spot": {
+"code": "0",
+"data": [
+{
+"askPx": "83995.4",
+"askSz": "1.13005142",
+"bidPx": "83995.3",
+"bidSz": "0.17397919",
+"high24h": "85258.8",
+"instId": "BTC-USDT",
+"instType": "SPOT",
+"last": "83995.4",
+"lastSz": "0.00027",
+"low24h": "83174.7",
+"open24h": "84235.8",
+"sodUtc0": "84409.9",
+"sodUtc8": "83800",
+"ts": "1790367681264",
+"vol24h": "5150.67004384",
+"volCcy24h": "433553737.710887152"
+}
+],
+"msg": ""
+},
+"okx_ticker_swap": {
+"code": "0",
+"data": [
+{
+"askPx": "83950.1",
+"askSz": "538.89",
+"bidPx": "83950",
+"bidSz": "197.98",
+"high24h": "85242.2",
+"instId": "BTC-USDT-SWAP",
+"instType": "SWAP",
+"last": "83950",
+"lastSz": "0.07",
+"low24h": "83118",
+"open24h": "84196.9",
+"sodUtc0": "84369.4",
+"sodUtc8": "83760",
+"ts": "1790367682070",
+"vol24h": "7959035.78",
+"volCcy24h": "79590.3578"
+}
+],
+"msg": ""
+}
+}

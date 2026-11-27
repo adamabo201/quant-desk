@@ -1,0 +1,1 @@
+"""The desk analyst: its documents validated before the bot uses them (the AI-ideas sleeve's entries, exits and stops), its scorecard, the scored position calls, the shadow AI ideas, the scored vetoes and their retros."""

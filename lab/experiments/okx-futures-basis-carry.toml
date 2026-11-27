@@ -1,0 +1,40 @@
+hypothesis = "Cash-and-carry on dated futures (Schmeling, Schrimpf & Todorov 2023 'Crypto Carry', BIS WP 1087, on the futures basis as the crypto carry premium; Makarov & Schoar 2020 on persistent crypto arbitrage spreads): the OKX BTC and ETH quarterly futures trade at a premium to spot that is locked at entry and paid at expiry, so buying spot and shorting the coin-margined quarterly when its annualised basis net of stressed costs is above the 13-week T-bill plus a hurdle, and holding to expiry, earns at least 2%/yr more than the T-bill."
+kind = "crypto_study"
+study = "okx_basis_carry"
+strategy = "okx_basis_carry"
+universe = ["BTC", "ETH"]
+benchmark = "BTC/USD"
+instrument = "future"
+dev = ["2021-09-25", "2023-12-29"]
+holdout = ["2023-12-30", "2026-09-25"]
+live = false
+notes = """Study (python -m lab.studies.okx_basis_carry; dev only by default, --holdout is the one look). Pre-registered 2026-10-21 after the feasibility probe (lab/studies/okx_basis_data.py, run 39565587087, dates and counts only: no price, basis or return of any futures contract was loaded) and before any futures price of this study was read.
+
+Feasibility, disclosed: the probe's own rule (F2) failed. OKX's history-candles refuses every expired quarterly (code 51001 before 2022-12, 50047 'already settled' after), and its historical-data downloads (market-data-history module 2, 'futureschain-candlesticks', 1-minute bars of all four dated contracts of a family) start with September 2021: none for 2021-03 or 2021-06. The probe also could not match the contract names inside the 2021-09..2023-06 files to the instId form (2023-09 onward matched). So the dev window starts with the first cycle the files cover: entries after the 2021-09-24 expiry, cycles expiring 2021-12-31..2023-12-29 (9 cycles); holdout cycles 2024-03-29..2026-09-25 (11 cycles), more than 3 years of expiries in all. As row 11 did for its fund proxies, the window moved for data availability only, before any result. The study resolves contract names itself (instId form, case-insensitive, 6- or 8-digit expiry); if any dev cycle's contract is still unresolved or has a 00:00 mark on fewer than 90% of its entry-window days, it writes a diagnostic result, appends no trial and stops.
+
+Instrument: the coin-margined (inverse) quarterly BTC-USD-YYMMDD / ETH-USD-YYMMDD, chosen because it is the one family listed continuously through 2026 (the probe's USDT-margined files thin out in 2026-03). Position: hold Q coins of spot (USDT treated as $1) as the contract's margin and short N = Q x F0 USD of the inverse future, so the USD value is Q x F0 x S_t / F_t (delta-neutral; at 1x on coin collateral the short cannot reach maintenance margin, so capital_per_notional = 1.0). Spot marks: OKX spot BTC-USDT / ETH-USDT 1Dutc closes (00:00 UTC); expiry: spot sold at the 08:00 UTC close of the 07:00 1H candle, the future at its last 1-minute close.
+
+Rule: the cycle's contract is the quarterly expiring at the next quarter end after the previous quarterly expiry E_prev. On each day D in (E_prev, E - 14 days], from D's 00:00 marks: annualised basis b = (F/S - 1) x 365 / tau, tau = days from D 00:00 to E 08:00; annualised cost c = round_trip_cost x 365 / tau; r = the 13-week T-bill yield (Yahoo ^IRX) of the last close before D. Enter on the first D with b - c - r >= entry_hurdle, filled at D+1's 00:00 marks with stressed costs; hold to expiry; no early exit; at most one entry per cycle. Idle capital earns 0 (the T-bill comparison is on the whole book). Coin set BTC+ETH: equal capital per coin, each sleeve compounding on its own, book = their sum. A missing 00:00 mark while held keeps the last ratio (that day returns 0, counted in the report); a missing mark on D or D+1 means no entry that day.
+
+Costs: stressed fill = cost_stress x (taker + half-spread) per leg per side: spot 2 x (10 + 0.5) bp, future 2 x (5 + 0.5) bp, both legs on entry and on exit (the delivery is charged as a taker fill and the spot is sold), so every cycle pays the full round trip and the roll.
+
+Gate: the registry backtest bar unchanged (dev DSR >= 0.90 over every trial of this experiment and of perp-funding-carry and crypto-funding-carry-xs (`deflation_family`: the same crypto-carry effect), holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 holdout days, one look), PLUS the queue row's bar: annual return minus the mean 13-week T-bill over the same window >= 2%/yr, on dev for the holdout to be looked at and on the holdout for a PASS. Selection: the highest dev Sharpe of the 4 trials. The holdout is looked at only if the dev-selected trial clears both dev checks, and only after a research-review; otherwise FAIL at the develop bar and 2024+ is never evaluated for this rule.
+
+Seen data, disclosed: ADR 0019 OD2 names no window for this instrument and no dated-futures basis has been loaded by this desk. But perp-funding-carry's holdout showed 2024-2026 OKX BTC/ETH funding (its dev-best OKX rule earned about 3.2%/yr against a 4.3% T-bill), and the quarterly basis is closely tied to expected funding, so the 2024+ holdout is not independent of what the desk has seen. Expected outcome stated before the run: FAIL more likely than PASS, for that reason."""
+
+[fixed]
+family = "USD"                                # coin-margined inverse quarterlies
+deflation_family = ["perp-funding-carry", "crypto-funding-carry-xs"]
+first_month = "2021-09"                        # first month of OKX's futureschain downloads (probe run 39565587087)
+entry_buffer_days = 14                         # no entry in the last 14 days before expiry
+min_mark_cover = 0.90                          # each dev cycle's contract: 00:00 marks on >= 90% of entry-window days
+capital_per_notional = 1.0
+cost_stress = 2.0
+taker_fee_bp = {spot = 10.0, future = 5.0}     # OKX base tier (spot 0.10%, futures 0.05%)
+half_spread_bp = {BTC = 0.5, ETH = 0.5}
+min_excess_over_cash = 0.02                    # the queue row's bar, dev (to look) and holdout (to pass)
+trials = "4 = 2 entry hurdles x 2 coin sets"
+
+[grid]
+entry_hurdle = [0.02, 0.05]                    # annualised basis net of costs minus the T-bill
+coins = [["BTC"], ["BTC", "ETH"]]

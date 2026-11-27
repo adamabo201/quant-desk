@@ -1,0 +1,1538 @@
+{
+ "experiment": "binance-quarterly-basis-carry",
+ "run_at": "2026-10-23T12:00:42+00:00",
+ "verdict": "no edge",
+ "verdict_line": "FAIL at the develop bar: BTC+ETH/h0.02; holdout not evaluated (dev DSR 0.00 vs 0.9 (56 trials incl. the carry family); dev excess over T-bill +2.1% vs >= 2%)",
+ "reasons": [
+  "dev DSR 0.00 vs 0.9 (56 trials incl. the carry family)",
+  "dev excess over T-bill +2.1% vs >= 2%"
+ ],
+ "contaminated": false,
+ "summary": {
+  "verdict_reason": "FAIL at the develop bar: BTC+ETH/h0.02; holdout not evaluated: dev DSR 0.00 vs 0.9 (56 trials incl. the carry family); dev excess over T-bill +2.1% vs >= 2%",
+  "bar": "registry DEFAULT_PROMOTION unchanged, plus excess over the 13-week T-bill >= 2%/yr"
+ },
+ "selected": {
+  "entry_hurdle": 0.02,
+  "coins": [
+   "BTC",
+   "ETH"
+  ]
+ },
+ "dev_dsr": 0.0,
+ "dev_bar_passed": false,
+ "trials": {
+  "this_run": 4,
+  "own": 4,
+  "deflation": 56
+ },
+ "dev": {
+  "selected": {
+   "start": "2020-09-26",
+   "end": "2026-09-25",
+   "days": 2191,
+   "cagr": 0.053111,
+   "vol": 0.04083,
+   "sharpe": 1.287885,
+   "sortino": 1.116038,
+   "max_dd": -0.042259,
+   "t_stat": 3.555263,
+   "psr": 0.999227,
+   "hit_rate": 0.57656,
+   "sr_per_period": 0.067411,
+   "calmar": 1.256789,
+   "alpha_ann": 0.066231,
+   "beta": -0.026887,
+   "alpha_t": 4.760605,
+   "corr": -0.377439,
+   "ann_return": 0.052584,
+   "excess_over_cash": 0.021284,
+   "entries": 24,
+   "cycles": 48,
+   "gap_days": 0
+  },
+  "all": {
+   "BTC/h0.02": {
+    "start": "2020-09-26",
+    "end": "2026-09-25",
+    "days": 2191,
+    "cagr": 0.051666,
+    "vol": 0.041119,
+    "sharpe": 1.245732,
+    "sortino": 1.131964,
+    "max_dd": -0.041471,
+    "t_stat": 3.434465,
+    "psr": 0.998985,
+    "hit_rate": 0.556298,
+    "sr_per_period": 0.065205,
+    "calmar": 1.245837,
+    "alpha_ann": 0.064614,
+    "beta": -0.026383,
+    "alpha_t": 4.605847,
+    "corr": -0.367768,
+    "ann_return": 0.051223,
+    "excess_over_cash": 0.019923,
+    "entries": 12,
+    "cycles": 24,
+    "gap_days": 0
+   },
+   "BTC+ETH/h0.02": {
+    "start": "2020-09-26",
+    "end": "2026-09-25",
+    "days": 2191,
+    "cagr": 0.053111,
+    "vol": 0.04083,
+    "sharpe": 1.287885,
+    "sortino": 1.116038,
+    "max_dd": -0.042259,
+    "t_stat": 3.555263,
+    "psr": 0.999227,
+    "hit_rate": 0.57656,
+    "sr_per_period": 0.067411,
+    "calmar": 1.256789,
+    "alpha_ann": 0.066231,
+    "beta": -0.026887,
+    "alpha_t": 4.760605,
+    "corr": -0.377439,
+    "ann_return": 0.052584,
+    "excess_over_cash": 0.021284,
+    "entries": 24,
+    "cycles": 48,
+    "gap_days": 0
+   },
+   "BTC/h0.05": {
+    "start": "2020-09-26",
+    "end": "2026-09-25",
+    "days": 2191,
+    "cagr": 0.050894,
+    "vol": 0.03976,
+    "sharpe": 1.268464,
+    "sortino": 1.013518,
+    "max_dd": -0.041471,
+    "t_stat": 3.44321,
+    "psr": 0.999172,
+    "hit_rate": 0.567827,
+    "sr_per_period": 0.066394,
+    "calmar": 1.227212,
+    "alpha_ann": 0.061998,
+    "beta": -0.022786,
+    "alpha_t": 4.453784,
+    "corr": -0.328481,
+    "ann_return": 0.050434,
+    "excess_over_cash": 0.019134,
+    "entries": 10,
+    "cycles": 24,
+    "gap_days": 0
+   },
+   "BTC+ETH/h0.05": {
+    "start": "2020-09-26",
+    "end": "2026-09-25",
+    "days": 2191,
+    "cagr": 0.047899,
+    "vol": 0.039299,
+    "sharpe": 1.210228,
+    "sortino": 0.941348,
+    "max_dd": -0.042254,
+    "t_stat": 3.27705,
+    "psr": 0.998552,
+    "hit_rate": 0.579128,
+    "sr_per_period": 0.063346,
+    "calmar": 1.133584,
+    "alpha_ann": 0.059481,
+    "beta": -0.023485,
+    "alpha_t": 4.300303,
+    "corr": -0.342524,
+    "ann_return": 0.047561,
+    "excess_over_cash": 0.016261,
+    "entries": 20,
+    "cycles": 48,
+    "gap_days": 0
+   }
+  },
+  "selected_by_year": {
+   "2020": 0.0119,
+   "2021": 0.1234,
+   "2022": 0.0248,
+   "2023": -0.0032,
+   "2024": 0.1423,
+   "2025": 0.0286,
+   "2026": 0.0
+  }
+ },
+ "cash_rate_dev": 0.0313,
+ "trades_dev": {
+  "BTC/h0.02": {
+   "BTC": [
+    {
+     "expiry": "2020-12-25",
+     "entered": true,
+     "decided": "2020-09-26",
+     "filled": "2020-09-27",
+     "days_held": 89,
+     "basis_ann": 0.06107389563499982,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0009000000357627869,
+     "cycle_return": 0.012189483421471747
+    },
+    {
+     "expiry": "2021-03-26",
+     "entered": true,
+     "decided": "2020-12-26",
+     "filled": "2020-12-27",
+     "days_held": 89,
+     "basis_ann": 0.1924655926543088,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0007500000298023224,
+     "cycle_return": 0.054901026837068434
+    },
+    {
+     "expiry": "2021-06-25",
+     "entered": true,
+     "decided": "2021-03-27",
+     "filled": "2021-03-28",
+     "days_held": 89,
+     "basis_ann": 0.2237820560923867,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00014999999664723872,
+     "cycle_return": 0.05417586220225412
+    },
+    {
+     "expiry": "2021-09-24",
+     "entered": true,
+     "decided": "2021-07-01",
+     "filled": "2021-07-02",
+     "days_held": 84,
+     "basis_ann": 0.049553475888143995,
+     "cost_ann": 0.027375,
+     "cash": 0.00039999999105930326,
+     "cycle_return": 0.010120665386669447
+    },
+    {
+     "expiry": "2021-12-31",
+     "entered": true,
+     "decided": "2021-09-25",
+     "filled": "2021-09-26",
+     "days_held": 96,
+     "basis_ann": 0.058586290722127954,
+     "cost_ann": 0.024,
+     "cash": 0.0002500000037252903,
+     "cycle_return": 0.00872374603279491
+    },
+    {
+     "expiry": "2022-03-25",
+     "entered": true,
+     "decided": "2022-01-01",
+     "filled": "2022-01-02",
+     "days_held": 82,
+     "basis_ann": 0.07704554586382065,
+     "cost_ann": 0.028032,
+     "cash": 0.00032999999821186065,
+     "cycle_return": 0.009353392728228549
+    },
+    {
+     "expiry": "2022-06-24",
+     "entered": true,
+     "decided": "2022-04-05",
+     "filled": "2022-04-06",
+     "days_held": 79,
+     "basis_ann": 0.054729989643211165,
+     "cost_ann": 0.02907883817427386,
+     "cash": 0.005379999876022339,
+     "cycle_return": 0.003029317736022996
+    },
+    {
+     "expiry": "2022-09-30",
+     "entered": false
+    },
+    {
+     "expiry": "2022-12-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-03-31",
+     "entered": false
+    },
+    {
+     "expiry": "2023-06-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-09-29",
+     "entered": false
+    },
+    {
+     "expiry": "2023-12-29",
+     "entered": false
+    },
+    {
+     "expiry": "2024-03-29",
+     "entered": true,
+     "decided": "2023-12-30",
+     "filled": "2023-12-31",
+     "days_held": 89,
+     "basis_ann": 0.17438616090396683,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05179999828338623,
+     "cycle_return": 0.036119719183476784
+    },
+    {
+     "expiry": "2024-06-28",
+     "entered": true,
+     "decided": "2024-03-30",
+     "filled": "2024-03-31",
+     "days_held": 89,
+     "basis_ann": 0.2743160782903323,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05203000068664551,
+     "cycle_return": 0.06292849895643315
+    },
+    {
+     "expiry": "2024-09-27",
+     "entered": true,
+     "decided": "2024-06-29",
+     "filled": "2024-06-30",
+     "days_held": 89,
+     "basis_ann": 0.10942414250858212,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.052129998207092285,
+     "cycle_return": 0.020672394355570223
+    },
+    {
+     "expiry": "2024-12-27",
+     "entered": true,
+     "decided": "2024-10-15",
+     "filled": "2024-10-16",
+     "days_held": 72,
+     "basis_ann": 0.10124990182947481,
+     "cost_ann": 0.031854545454545455,
+     "cash": 0.0451800012588501,
+     "cycle_return": 0.011273662705891585
+    },
+    {
+     "expiry": "2025-03-28",
+     "entered": true,
+     "decided": "2024-12-28",
+     "filled": "2024-12-29",
+     "days_held": 89,
+     "basis_ann": 0.13613330445589567,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.04177999973297119,
+     "cycle_return": 0.025107638281511857
+    },
+    {
+     "expiry": "2025-06-27",
+     "entered": false
+    },
+    {
+     "expiry": "2025-09-26",
+     "entered": false
+    },
+    {
+     "expiry": "2025-12-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-03-27",
+     "entered": false
+    },
+    {
+     "expiry": "2026-06-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-09-25",
+     "entered": false
+    }
+   ]
+  },
+  "BTC+ETH/h0.02": {
+   "BTC": [
+    {
+     "expiry": "2020-12-25",
+     "entered": true,
+     "decided": "2020-09-26",
+     "filled": "2020-09-27",
+     "days_held": 89,
+     "basis_ann": 0.06107389563499982,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0009000000357627869,
+     "cycle_return": 0.012189483421471747
+    },
+    {
+     "expiry": "2021-03-26",
+     "entered": true,
+     "decided": "2020-12-26",
+     "filled": "2020-12-27",
+     "days_held": 89,
+     "basis_ann": 0.1924655926543088,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0007500000298023224,
+     "cycle_return": 0.054901026837068434
+    },
+    {
+     "expiry": "2021-06-25",
+     "entered": true,
+     "decided": "2021-03-27",
+     "filled": "2021-03-28",
+     "days_held": 89,
+     "basis_ann": 0.2237820560923867,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00014999999664723872,
+     "cycle_return": 0.05417586220225412
+    },
+    {
+     "expiry": "2021-09-24",
+     "entered": true,
+     "decided": "2021-07-01",
+     "filled": "2021-07-02",
+     "days_held": 84,
+     "basis_ann": 0.049553475888143995,
+     "cost_ann": 0.027375,
+     "cash": 0.00039999999105930326,
+     "cycle_return": 0.010120665386669447
+    },
+    {
+     "expiry": "2021-12-31",
+     "entered": true,
+     "decided": "2021-09-25",
+     "filled": "2021-09-26",
+     "days_held": 96,
+     "basis_ann": 0.058586290722127954,
+     "cost_ann": 0.024,
+     "cash": 0.0002500000037252903,
+     "cycle_return": 0.00872374603279491
+    },
+    {
+     "expiry": "2022-03-25",
+     "entered": true,
+     "decided": "2022-01-01",
+     "filled": "2022-01-02",
+     "days_held": 82,
+     "basis_ann": 0.07704554586382065,
+     "cost_ann": 0.028032,
+     "cash": 0.00032999999821186065,
+     "cycle_return": 0.009353392728228549
+    },
+    {
+     "expiry": "2022-06-24",
+     "entered": true,
+     "decided": "2022-04-05",
+     "filled": "2022-04-06",
+     "days_held": 79,
+     "basis_ann": 0.054729989643211165,
+     "cost_ann": 0.02907883817427386,
+     "cash": 0.005379999876022339,
+     "cycle_return": 0.003029317736022996
+    },
+    {
+     "expiry": "2022-09-30",
+     "entered": false
+    },
+    {
+     "expiry": "2022-12-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-03-31",
+     "entered": false
+    },
+    {
+     "expiry": "2023-06-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-09-29",
+     "entered": false
+    },
+    {
+     "expiry": "2023-12-29",
+     "entered": false
+    },
+    {
+     "expiry": "2024-03-29",
+     "entered": true,
+     "decided": "2023-12-30",
+     "filled": "2023-12-31",
+     "days_held": 89,
+     "basis_ann": 0.17438616090396683,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05179999828338623,
+     "cycle_return": 0.036119719183476784
+    },
+    {
+     "expiry": "2024-06-28",
+     "entered": true,
+     "decided": "2024-03-30",
+     "filled": "2024-03-31",
+     "days_held": 89,
+     "basis_ann": 0.2743160782903323,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05203000068664551,
+     "cycle_return": 0.06292849895643315
+    },
+    {
+     "expiry": "2024-09-27",
+     "entered": true,
+     "decided": "2024-06-29",
+     "filled": "2024-06-30",
+     "days_held": 89,
+     "basis_ann": 0.10942414250858212,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.052129998207092285,
+     "cycle_return": 0.020672394355570223
+    },
+    {
+     "expiry": "2024-12-27",
+     "entered": true,
+     "decided": "2024-10-15",
+     "filled": "2024-10-16",
+     "days_held": 72,
+     "basis_ann": 0.10124990182947481,
+     "cost_ann": 0.031854545454545455,
+     "cash": 0.0451800012588501,
+     "cycle_return": 0.011273662705891585
+    },
+    {
+     "expiry": "2025-03-28",
+     "entered": true,
+     "decided": "2024-12-28",
+     "filled": "2024-12-29",
+     "days_held": 89,
+     "basis_ann": 0.13613330445589567,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.04177999973297119,
+     "cycle_return": 0.025107638281511857
+    },
+    {
+     "expiry": "2025-06-27",
+     "entered": false
+    },
+    {
+     "expiry": "2025-09-26",
+     "entered": false
+    },
+    {
+     "expiry": "2025-12-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-03-27",
+     "entered": false
+    },
+    {
+     "expiry": "2026-06-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-09-25",
+     "entered": false
+    }
+   ],
+   "ETH": [
+    {
+     "expiry": "2020-12-25",
+     "entered": true,
+     "decided": "2020-09-26",
+     "filled": "2020-09-27",
+     "days_held": 89,
+     "basis_ann": 0.07187456223277866,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0009000000357627869,
+     "cycle_return": 0.019057514363059802
+    },
+    {
+     "expiry": "2021-03-26",
+     "entered": true,
+     "decided": "2020-12-26",
+     "filled": "2020-12-27",
+     "days_held": 89,
+     "basis_ann": 0.152129692063647,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0007500000298023224,
+     "cycle_return": 0.045528723118931635
+    },
+    {
+     "expiry": "2021-06-25",
+     "entered": true,
+     "decided": "2021-03-27",
+     "filled": "2021-03-28",
+     "days_held": 89,
+     "basis_ann": 0.21991063839436886,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00014999999664723872,
+     "cycle_return": 0.04944708923205687
+    },
+    {
+     "expiry": "2021-09-24",
+     "entered": true,
+     "decided": "2021-07-01",
+     "filled": "2021-07-02",
+     "days_held": 84,
+     "basis_ann": 0.060052877738741996,
+     "cost_ann": 0.027375,
+     "cash": 0.00039999999105930326,
+     "cycle_return": 0.0008100467632790043
+    },
+    {
+     "expiry": "2021-12-31",
+     "entered": true,
+     "decided": "2021-09-25",
+     "filled": "2021-09-26",
+     "days_held": 96,
+     "basis_ann": 0.06830218573823656,
+     "cost_ann": 0.024,
+     "cash": 0.0002500000037252903,
+     "cycle_return": 0.006611146703582982
+    },
+    {
+     "expiry": "2022-03-25",
+     "entered": true,
+     "decided": "2022-01-01",
+     "filled": "2022-01-02",
+     "days_held": 82,
+     "basis_ann": 0.08541418790445696,
+     "cost_ann": 0.028032,
+     "cash": 0.00032999999821186065,
+     "cycle_return": 0.010176184731048643
+    },
+    {
+     "expiry": "2022-06-24",
+     "entered": true,
+     "decided": "2022-03-26",
+     "filled": "2022-03-27",
+     "days_held": 89,
+     "basis_ann": 0.05507042311489017,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.005199999809265137,
+     "cycle_return": 0.02699629105646517
+    },
+    {
+     "expiry": "2022-09-30",
+     "entered": false
+    },
+    {
+     "expiry": "2022-12-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-03-31",
+     "entered": false
+    },
+    {
+     "expiry": "2023-06-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-09-29",
+     "entered": false
+    },
+    {
+     "expiry": "2023-12-29",
+     "entered": false
+    },
+    {
+     "expiry": "2024-03-29",
+     "entered": true,
+     "decided": "2023-12-30",
+     "filled": "2023-12-31",
+     "days_held": 89,
+     "basis_ann": 0.16642480490566994,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05179999828338623,
+     "cycle_return": 0.04568050340950314
+    },
+    {
+     "expiry": "2024-06-28",
+     "entered": true,
+     "decided": "2024-03-30",
+     "filled": "2024-03-31",
+     "days_held": 89,
+     "basis_ann": 0.26277295758306884,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05203000068664551,
+     "cycle_return": 0.06787210340056649
+    },
+    {
+     "expiry": "2024-09-27",
+     "entered": true,
+     "decided": "2024-06-29",
+     "filled": "2024-06-30",
+     "days_held": 89,
+     "basis_ann": 0.12643617804904253,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.052129998207092285,
+     "cycle_return": 0.02339961994136397
+    },
+    {
+     "expiry": "2024-12-27",
+     "entered": true,
+     "decided": "2024-10-30",
+     "filled": "2024-10-31",
+     "days_held": 57,
+     "basis_ann": 0.117991294744364,
+     "cost_ann": 0.04004571428571428,
+     "cash": 0.044800000190734865,
+     "cycle_return": 0.004298932242282394
+    },
+    {
+     "expiry": "2025-03-28",
+     "entered": true,
+     "decided": "2024-12-28",
+     "filled": "2024-12-29",
+     "days_held": 89,
+     "basis_ann": 0.12661731142271515,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.04177999973297119,
+     "cycle_return": 0.025540088972910935
+    },
+    {
+     "expiry": "2025-06-27",
+     "entered": false
+    },
+    {
+     "expiry": "2025-09-26",
+     "entered": false
+    },
+    {
+     "expiry": "2025-12-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-03-27",
+     "entered": false
+    },
+    {
+     "expiry": "2026-06-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-09-25",
+     "entered": false
+    }
+   ]
+  },
+  "BTC/h0.05": {
+   "BTC": [
+    {
+     "expiry": "2020-12-25",
+     "entered": true,
+     "decided": "2020-10-09",
+     "filled": "2020-10-10",
+     "days_held": 76,
+     "basis_ann": 0.08226543486897064,
+     "cost_ann": 0.03020689655172414,
+     "cash": 0.0008799999952316285,
+     "cycle_return": 0.015507067548230058
+    },
+    {
+     "expiry": "2021-03-26",
+     "entered": true,
+     "decided": "2020-12-26",
+     "filled": "2020-12-27",
+     "days_held": 89,
+     "basis_ann": 0.1924655926543088,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0007500000298023224,
+     "cycle_return": 0.05490102683706821
+    },
+    {
+     "expiry": "2021-06-25",
+     "entered": true,
+     "decided": "2021-03-27",
+     "filled": "2021-03-28",
+     "days_held": 89,
+     "basis_ann": 0.2237820560923867,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00014999999664723872,
+     "cycle_return": 0.05417586220225412
+    },
+    {
+     "expiry": "2021-09-24",
+     "entered": false
+    },
+    {
+     "expiry": "2021-12-31",
+     "entered": true,
+     "decided": "2021-10-02",
+     "filled": "2021-10-03",
+     "days_held": 89,
+     "basis_ann": 0.07965001355997171,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00028000000864267347,
+     "cycle_return": 0.011592891292417029
+    },
+    {
+     "expiry": "2022-03-25",
+     "entered": true,
+     "decided": "2022-01-02",
+     "filled": "2022-01-03",
+     "days_held": 81,
+     "basis_ann": 0.0845019902893614,
+     "cost_ann": 0.02837246963562753,
+     "cash": 0.00032999999821186065,
+     "cycle_return": 0.008680797120151906
+    },
+    {
+     "expiry": "2022-06-24",
+     "entered": false
+    },
+    {
+     "expiry": "2022-09-30",
+     "entered": false
+    },
+    {
+     "expiry": "2022-12-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-03-31",
+     "entered": false
+    },
+    {
+     "expiry": "2023-06-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-09-29",
+     "entered": false
+    },
+    {
+     "expiry": "2023-12-29",
+     "entered": false
+    },
+    {
+     "expiry": "2024-03-29",
+     "entered": true,
+     "decided": "2023-12-30",
+     "filled": "2023-12-31",
+     "days_held": 89,
+     "basis_ann": 0.17438616090396683,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05179999828338623,
+     "cycle_return": 0.036119719183476784
+    },
+    {
+     "expiry": "2024-06-28",
+     "entered": true,
+     "decided": "2024-03-30",
+     "filled": "2024-03-31",
+     "days_held": 89,
+     "basis_ann": 0.2743160782903323,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05203000068664551,
+     "cycle_return": 0.06292849895643315
+    },
+    {
+     "expiry": "2024-09-27",
+     "entered": true,
+     "decided": "2024-07-01",
+     "filled": "2024-07-02",
+     "days_held": 87,
+     "basis_ann": 0.13078386730670433,
+     "cost_ann": 0.026445283018867925,
+     "cash": 0.052129998207092285,
+     "cycle_return": 0.021301840022859952
+    },
+    {
+     "expiry": "2024-12-27",
+     "entered": true,
+     "decided": "2024-11-11",
+     "filled": "2024-11-12",
+     "days_held": 45,
+     "basis_ann": 0.15624931927367047,
+     "cost_ann": 0.05041726618705036,
+     "cash": 0.04422999858856201,
+     "cycle_return": 0.013928322911815894
+    },
+    {
+     "expiry": "2025-03-28",
+     "entered": true,
+     "decided": "2024-12-28",
+     "filled": "2024-12-29",
+     "days_held": 89,
+     "basis_ann": 0.13613330445589567,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.04177999973297119,
+     "cycle_return": 0.025107638281511857
+    },
+    {
+     "expiry": "2025-06-27",
+     "entered": false
+    },
+    {
+     "expiry": "2025-09-26",
+     "entered": false
+    },
+    {
+     "expiry": "2025-12-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-03-27",
+     "entered": false
+    },
+    {
+     "expiry": "2026-06-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-09-25",
+     "entered": false
+    }
+   ]
+  },
+  "BTC+ETH/h0.05": {
+   "BTC": [
+    {
+     "expiry": "2020-12-25",
+     "entered": true,
+     "decided": "2020-10-09",
+     "filled": "2020-10-10",
+     "days_held": 76,
+     "basis_ann": 0.08226543486897064,
+     "cost_ann": 0.03020689655172414,
+     "cash": 0.0008799999952316285,
+     "cycle_return": 0.015507067548230058
+    },
+    {
+     "expiry": "2021-03-26",
+     "entered": true,
+     "decided": "2020-12-26",
+     "filled": "2020-12-27",
+     "days_held": 89,
+     "basis_ann": 0.1924655926543088,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0007500000298023224,
+     "cycle_return": 0.05490102683706821
+    },
+    {
+     "expiry": "2021-06-25",
+     "entered": true,
+     "decided": "2021-03-27",
+     "filled": "2021-03-28",
+     "days_held": 89,
+     "basis_ann": 0.2237820560923867,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00014999999664723872,
+     "cycle_return": 0.05417586220225412
+    },
+    {
+     "expiry": "2021-09-24",
+     "entered": false
+    },
+    {
+     "expiry": "2021-12-31",
+     "entered": true,
+     "decided": "2021-10-02",
+     "filled": "2021-10-03",
+     "days_held": 89,
+     "basis_ann": 0.07965001355997171,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00028000000864267347,
+     "cycle_return": 0.011592891292417029
+    },
+    {
+     "expiry": "2022-03-25",
+     "entered": true,
+     "decided": "2022-01-02",
+     "filled": "2022-01-03",
+     "days_held": 81,
+     "basis_ann": 0.0845019902893614,
+     "cost_ann": 0.02837246963562753,
+     "cash": 0.00032999999821186065,
+     "cycle_return": 0.008680797120151906
+    },
+    {
+     "expiry": "2022-06-24",
+     "entered": false
+    },
+    {
+     "expiry": "2022-09-30",
+     "entered": false
+    },
+    {
+     "expiry": "2022-12-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-03-31",
+     "entered": false
+    },
+    {
+     "expiry": "2023-06-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-09-29",
+     "entered": false
+    },
+    {
+     "expiry": "2023-12-29",
+     "entered": false
+    },
+    {
+     "expiry": "2024-03-29",
+     "entered": true,
+     "decided": "2023-12-30",
+     "filled": "2023-12-31",
+     "days_held": 89,
+     "basis_ann": 0.17438616090396683,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05179999828338623,
+     "cycle_return": 0.036119719183476784
+    },
+    {
+     "expiry": "2024-06-28",
+     "entered": true,
+     "decided": "2024-03-30",
+     "filled": "2024-03-31",
+     "days_held": 89,
+     "basis_ann": 0.2743160782903323,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05203000068664551,
+     "cycle_return": 0.06292849895643315
+    },
+    {
+     "expiry": "2024-09-27",
+     "entered": true,
+     "decided": "2024-07-01",
+     "filled": "2024-07-02",
+     "days_held": 87,
+     "basis_ann": 0.13078386730670433,
+     "cost_ann": 0.026445283018867925,
+     "cash": 0.052129998207092285,
+     "cycle_return": 0.021301840022859952
+    },
+    {
+     "expiry": "2024-12-27",
+     "entered": true,
+     "decided": "2024-11-11",
+     "filled": "2024-11-12",
+     "days_held": 45,
+     "basis_ann": 0.15624931927367047,
+     "cost_ann": 0.05041726618705036,
+     "cash": 0.04422999858856201,
+     "cycle_return": 0.013928322911815894
+    },
+    {
+     "expiry": "2025-03-28",
+     "entered": true,
+     "decided": "2024-12-28",
+     "filled": "2024-12-29",
+     "days_held": 89,
+     "basis_ann": 0.13613330445589567,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.04177999973297119,
+     "cycle_return": 0.025107638281511857
+    },
+    {
+     "expiry": "2025-06-27",
+     "entered": false
+    },
+    {
+     "expiry": "2025-09-26",
+     "entered": false
+    },
+    {
+     "expiry": "2025-12-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-03-27",
+     "entered": false
+    },
+    {
+     "expiry": "2026-06-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-09-25",
+     "entered": false
+    }
+   ],
+   "ETH": [
+    {
+     "expiry": "2020-12-25",
+     "entered": true,
+     "decided": "2020-09-28",
+     "filled": "2020-09-29",
+     "days_held": 87,
+     "basis_ann": 0.0829905784407744,
+     "cost_ann": 0.026445283018867925,
+     "cash": 0.0009000000357627869,
+     "cycle_return": 0.010117893099012232
+    },
+    {
+     "expiry": "2021-03-26",
+     "entered": true,
+     "decided": "2020-12-26",
+     "filled": "2020-12-27",
+     "days_held": 89,
+     "basis_ann": 0.152129692063647,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.0007500000298023224,
+     "cycle_return": 0.04552872311893186
+    },
+    {
+     "expiry": "2021-06-25",
+     "entered": true,
+     "decided": "2021-03-27",
+     "filled": "2021-03-28",
+     "days_held": 89,
+     "basis_ann": 0.21991063839436886,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.00014999999664723872,
+     "cycle_return": 0.04944708923205687
+    },
+    {
+     "expiry": "2021-09-24",
+     "entered": true,
+     "decided": "2021-09-02",
+     "filled": "2021-09-03",
+     "days_held": 21,
+     "basis_ann": 0.15652195381114856,
+     "cost_ann": 0.10459701492537313,
+     "cash": 0.00039999999105930326,
+     "cycle_return": 0.0016867135092049068
+    },
+    {
+     "expiry": "2021-12-31",
+     "entered": true,
+     "decided": "2021-09-27",
+     "filled": "2021-09-28",
+     "days_held": 94,
+     "basis_ann": 0.08359735656532112,
+     "cost_ann": 0.024503496503496505,
+     "cash": 0.0002500000037252903,
+     "cycle_return": 0.007354860675262476
+    },
+    {
+     "expiry": "2022-03-25",
+     "entered": true,
+     "decided": "2022-01-01",
+     "filled": "2022-01-02",
+     "days_held": 82,
+     "basis_ann": 0.08541418790445696,
+     "cost_ann": 0.028032,
+     "cash": 0.00032999999821186065,
+     "cycle_return": 0.010176184731048643
+    },
+    {
+     "expiry": "2022-06-24",
+     "entered": false
+    },
+    {
+     "expiry": "2022-09-30",
+     "entered": false
+    },
+    {
+     "expiry": "2022-12-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-03-31",
+     "entered": false
+    },
+    {
+     "expiry": "2023-06-30",
+     "entered": false
+    },
+    {
+     "expiry": "2023-09-29",
+     "entered": false
+    },
+    {
+     "expiry": "2023-12-29",
+     "entered": false
+    },
+    {
+     "expiry": "2024-03-29",
+     "entered": true,
+     "decided": "2023-12-30",
+     "filled": "2023-12-31",
+     "days_held": 89,
+     "basis_ann": 0.16642480490566994,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05179999828338623,
+     "cycle_return": 0.04568050340950314
+    },
+    {
+     "expiry": "2024-06-28",
+     "entered": true,
+     "decided": "2024-03-30",
+     "filled": "2024-03-31",
+     "days_held": 89,
+     "basis_ann": 0.26277295758306884,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.05203000068664551,
+     "cycle_return": 0.06787210340056649
+    },
+    {
+     "expiry": "2024-09-27",
+     "entered": false
+    },
+    {
+     "expiry": "2024-12-27",
+     "entered": true,
+     "decided": "2024-11-11",
+     "filled": "2024-11-12",
+     "days_held": 45,
+     "basis_ann": 0.14539246490223423,
+     "cost_ann": 0.05041726618705036,
+     "cash": 0.04422999858856201,
+     "cycle_return": 0.005888157162100116
+    },
+    {
+     "expiry": "2025-03-28",
+     "entered": true,
+     "decided": "2024-12-28",
+     "filled": "2024-12-29",
+     "days_held": 89,
+     "basis_ann": 0.12661731142271515,
+     "cost_ann": 0.025859778597785977,
+     "cash": 0.04177999973297119,
+     "cycle_return": 0.025540088972910935
+    },
+    {
+     "expiry": "2025-06-27",
+     "entered": false
+    },
+    {
+     "expiry": "2025-09-26",
+     "entered": false
+    },
+    {
+     "expiry": "2025-12-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-03-27",
+     "entered": false
+    },
+    {
+     "expiry": "2026-06-26",
+     "entered": false
+    },
+    {
+     "expiry": "2026-09-25",
+     "entered": false
+    }
+   ]
+  }
+ },
+ "costs": {
+  "BTC": {
+   "round_trip": 0.0064
+  },
+  "ETH": {
+   "round_trip": 0.0064
+  }
+ },
+ "coverage": {
+  "BTC": {
+   "contracts": {
+    "BTCUSD_201225": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2020-07-02"
+    },
+    "BTCUSD_210326": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2020-09-26"
+    },
+    "BTCUSD_210625": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2020-12-26"
+    },
+    "BTCUSD_210924": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2021-03-27"
+    },
+    "BTCUSD_211231": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2021-06-26"
+    },
+    "BTCUSD_220325": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2021-09-25"
+    },
+    "BTCUSD_220624": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-01-01"
+    },
+    "BTCUSD_220930": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-03-26"
+    },
+    "BTCUSD_221230": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-06-25"
+    },
+    "BTCUSD_230331": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-10-01"
+    },
+    "BTCUSD_230630": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-12-31"
+    },
+    "BTCUSD_230929": {
+     "cover": 0.948,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-04-01"
+    },
+    "BTCUSD_231229": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-07-01"
+    },
+    "BTCUSD_240329": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-09-30"
+    },
+    "BTCUSD_240628": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-12-30"
+    },
+    "BTCUSD_240927": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-03-30"
+    },
+    "BTCUSD_241227": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-06-29"
+    },
+    "BTCUSD_250328": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-09-28"
+    },
+    "BTCUSD_250627": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-12-28"
+    },
+    "BTCUSD_250926": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-03-29"
+    },
+    "BTCUSD_251226": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-06-28"
+    },
+    "BTCUSD_260327": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-09-27"
+    },
+    "BTCUSD_260626": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-12-27"
+    },
+    "BTCUSD_260925": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2026-03-28"
+    }
+   },
+   "spot_cover": 1.0
+  },
+  "ETH": {
+   "contracts": {
+    "ETHUSD_201225": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2020-08-06"
+    },
+    "ETHUSD_210326": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2020-09-26"
+    },
+    "ETHUSD_210625": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2020-12-26"
+    },
+    "ETHUSD_210924": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2021-03-27"
+    },
+    "ETHUSD_211231": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2021-06-26"
+    },
+    "ETHUSD_220325": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2021-09-25"
+    },
+    "ETHUSD_220624": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-01-01"
+    },
+    "ETHUSD_220930": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-03-26"
+    },
+    "ETHUSD_221230": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-06-25"
+    },
+    "ETHUSD_230331": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-10-01"
+    },
+    "ETHUSD_230630": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2022-12-31"
+    },
+    "ETHUSD_230929": {
+     "cover": 0.948,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-04-01"
+    },
+    "ETHUSD_231229": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-07-01"
+    },
+    "ETHUSD_240329": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-09-30"
+    },
+    "ETHUSD_240628": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2023-12-30"
+    },
+    "ETHUSD_240927": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-03-30"
+    },
+    "ETHUSD_241227": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-06-29"
+    },
+    "ETHUSD_250328": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-09-28"
+    },
+    "ETHUSD_250627": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2024-12-28"
+    },
+    "ETHUSD_250926": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-03-29"
+    },
+    "ETHUSD_251226": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-06-28"
+    },
+    "ETHUSD_260327": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-09-27"
+    },
+    "ETHUSD_260626": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2025-12-27"
+    },
+    "ETHUSD_260925": {
+     "cover": 1.0,
+     "settles": true,
+     "spot8": true,
+     "first_mark": "2026-03-28"
+    }
+   },
+   "spot_cover": 1.0
+  }
+ },
+ "code_commit": "2b8744181013a8e02b0e041be74840cb6fe937d3",
+ "holdout_look_from": "2027-10-01",
+ "runtime_seconds": 99,
+ "requests": {
+  "requests": 530,
+  "retries": 0
+ }
+}

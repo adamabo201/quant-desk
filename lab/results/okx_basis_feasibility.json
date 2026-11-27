@@ -1,0 +1,2798 @@
+{
+ "rule": ", written before the probe ran (the probe stores dates and counts only, never a price, a basis or\na return):",
+ "contracts": {
+  "BTC-USD-200327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USD-200626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USD-200925": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USD-201225": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USD-210326": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-210625": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-210924": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-211231": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-220325": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-220624": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-220930": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USD-221230": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-221230 has already settled. To check the relevant candlestick data, plea",
+   "in_file": false
+  },
+  "BTC-USD-230331": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-230331 has already settled. To check the relevant candlestick data, plea",
+   "in_file": false
+  },
+  "BTC-USD-230630": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-230630 has already settled. To check the relevant candlestick data, plea",
+   "in_file": false
+  },
+  "BTC-USD-230929": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-230929 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-231229": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-231229 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-240329": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-240329 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-240628": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-240628 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-240927": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-240927 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-241227": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-241227 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-250328": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-250328 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-250627": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-250627 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-250926": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-250926 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-251226": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-251226 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-260327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-260327 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-260626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USD-260626 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "BTC-USD-260925": {
+   "n_days": 201,
+   "first": "2026-03-09",
+   "last": "2026-09-25",
+   "cover": 1.0,
+   "in_file": false
+  },
+  "BTC-USDT-200327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USDT-200626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USDT-200925": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USDT-201225": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "BTC-USDT-210326": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-210625": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-210924": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-211231": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-220325": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-220624": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-220930": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "BTC-USDT-221230": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-221230 has already settled. To check the relevant candlestick data, ple",
+   "in_file": false
+  },
+  "BTC-USDT-230331": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-230331 has already settled. To check the relevant candlestick data, ple",
+   "in_file": false
+  },
+  "BTC-USDT-230630": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-230630 has already settled. To check the relevant candlestick data, ple",
+   "in_file": false
+  },
+  "BTC-USDT-230929": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-230929 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-231229": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-231229 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-240329": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-240329 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-240628": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-240628 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-240927": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-240927 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-241227": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-241227 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-250328": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-250328 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-250627": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-250627 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-250926": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-250926 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-251226": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 BTC-USDT-251226 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "BTC-USDT-260327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": true
+  },
+  "BTC-USDT-260626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": true
+  },
+  "BTC-USDT-260925": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-200327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USD-200626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USD-200925": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USD-201225": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USD-210326": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-210625": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-210924": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-211231": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-220325": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-220624": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-220930": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USD-221230": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-221230 has already settled. To check the relevant candlestick data, plea",
+   "in_file": false
+  },
+  "ETH-USD-230331": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-230331 has already settled. To check the relevant candlestick data, plea",
+   "in_file": false
+  },
+  "ETH-USD-230630": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-230630 has already settled. To check the relevant candlestick data, plea",
+   "in_file": false
+  },
+  "ETH-USD-230929": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-230929 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-231229": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-231229 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-240329": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-240329 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-240628": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-240628 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-240927": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-240927 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-241227": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-241227 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-250328": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-250328 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-250627": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-250627 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-250926": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-250926 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-251226": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-251226 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-260327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-260327 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-260626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USD-260626 has already settled. To check the relevant candlestick data, plea",
+   "in_file": true
+  },
+  "ETH-USD-260925": {
+   "n_days": 201,
+   "first": "2026-03-09",
+   "last": "2026-09-25",
+   "cover": 1.0,
+   "in_file": false
+  },
+  "ETH-USDT-200327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USDT-200626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USDT-200925": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USDT-201225": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist."
+  },
+  "ETH-USDT-210326": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-210625": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-210924": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-211231": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-220325": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-220624": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-220930": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  },
+  "ETH-USDT-221230": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-221230 has already settled. To check the relevant candlestick data, ple",
+   "in_file": false
+  },
+  "ETH-USDT-230331": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-230331 has already settled. To check the relevant candlestick data, ple",
+   "in_file": false
+  },
+  "ETH-USDT-230630": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-230630 has already settled. To check the relevant candlestick data, ple",
+   "in_file": false
+  },
+  "ETH-USDT-230929": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-230929 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-231229": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-231229 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-240329": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-240329 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-240628": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-240628 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-240927": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-240927 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-241227": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-241227 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-250328": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-250328 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-250627": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-250627 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-250926": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-250926 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-251226": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 50047 ETH-USDT-251226 has already settled. To check the relevant candlestick data, ple",
+   "in_file": true
+  },
+  "ETH-USDT-260327": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": true
+  },
+  "ETH-USDT-260626": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": true
+  },
+  "ETH-USDT-260925": {
+   "n_days": 0,
+   "first": null,
+   "last": null,
+   "cover": 0.0,
+   "error": "code 51001 Instrument ID, Instrument ID code, or Spread ID doesn't exist.",
+   "in_file": false
+  }
+ },
+ "spot": {
+  "BTC": {
+   "n_days": 2106,
+   "first": "2020-12-25",
+   "cover": 1.0
+  },
+  "ETH": {
+   "n_days": 2106,
+   "first": "2020-12-25",
+   "cover": 1.0
+  }
+ },
+ "files": {
+  "BTC-USD:2021-03": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "BTC-USD:2021-06": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "BTC-USD:2021-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2021-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2021-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2021-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2022-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2022-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2022-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2022-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2022-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2022-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2022-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2022-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178434,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2023-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2023-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2023-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2023-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172792,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2023-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2023-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2023-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2023-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2024-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2024-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2024-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2024-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259470,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2024-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2024-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2024-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2024-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2025-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2025-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 282694,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2025-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2025-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 302400,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2025-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2025-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 302400,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2025-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2025-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2026-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2026-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USD:2026-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USD-futureschain-candlesticks-2026-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2021-03": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "BTC-USDT:2021-06": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "BTC-USDT:2021-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2021-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2021-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2021-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2022-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2022-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2022-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2022-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2022-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2022-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2022-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2022-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178464,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2023-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2023-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2023-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2023-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172792,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2023-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2023-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2023-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2023-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2024-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2024-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2024-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2024-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259469,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2024-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2024-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2024-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2024-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2025-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2025-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2025-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2025-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2025-09": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2025-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2025-12": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2025-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2026-03": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2026-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 83040,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2026-06": {
+   "n_files": 1,
+   "names": [
+    "BTC-USDT-futureschain-candlesticks-2026-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 36960,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "BTC-USDT:2026-09": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "ETH-USD:2021-03": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "ETH-USD:2021-06": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "ETH-USD:2021-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2021-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2021-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2021-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2022-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2022-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2022-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2022-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2022-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2022-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2022-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2022-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178434,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2023-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2023-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2023-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2023-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172792,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2023-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2023-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2023-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2023-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2024-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2024-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2024-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2024-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 199922,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2024-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2024-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2024-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2024-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2025-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2025-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2025-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2025-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2025-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2025-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2025-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2025-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2026-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2026-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 267840,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USD:2026-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USD-futureschain-candlesticks-2026-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 259200,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2021-03": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "ETH-USDT:2021-06": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  },
+  "ETH-USDT:2021-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2021-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2021-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2021-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2022-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2022-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2022-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2022-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2022-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2022-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2022-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2022-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178497,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2023-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2023-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2023-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2023-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172792,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2023-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2023-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2023-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2023-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2024-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2024-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2024-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2024-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172979,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2024-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2024-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2024-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2024-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2025-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2025-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2025-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2025-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2025-09": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2025-09.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 172800,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2025-12": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2025-12.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 178560,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2026-03": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2026-03.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 83040,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2026-06": {
+   "n_files": 1,
+   "names": [
+    "ETH-USDT-futureschain-candlesticks-2026-06.zip?v=1001"
+   ],
+   "opened": [
+    {
+     "rows": 36960,
+     "columns": [
+      "instrument_name",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol",
+      "vol_ccy",
+      "vol_quote",
+      "open_time",
+      "confirm"
+     ]
+    }
+   ]
+  },
+  "ETH-USDT:2026-09": {
+   "n_files": 0,
+   "names": [],
+   "opened": []
+  }
+ },
+ "errors": {},
+ "reachable": true,
+ "modules": {
+  "1": [],
+  "2": [],
+  "3": "HTTPError HTTP Error 400: Bad Request"
+ },
+ "verdict": {
+  "F1_reachable": true,
+  "F2_dev_expiries": false,
+  "F3_holdout_expiries": true,
+  "F4_spot": true,
+  "per_coin": {
+   "BTC": {
+    "USD": {
+     "dev_ok": 2,
+     "hold_ok": 11
+    },
+    "USDT": {
+     "dev_ok": 2,
+     "hold_ok": 10
+    }
+   },
+   "ETH": {
+    "USD": {
+     "dev_ok": 2,
+     "hold_ok": 11
+    },
+    "USDT": {
+     "dev_ok": 2,
+     "hold_ok": 10
+    }
+   }
+  },
+  "n_dev_expiries": 12,
+  "n_hold_expiries": 11,
+  "feasible": false
+ },
+ "requests": {
+  "requests": 331,
+  "retries": 1,
+  "throttled": 1
+ }
+}

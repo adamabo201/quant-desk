@@ -1,0 +1,19 @@
+hypothesis = "The VIX term structure marks the equity risk regime (Johnson 2017 'Risk Premia and the VIX Term Structure', JFQA; Simon & Campasano 2014): while VIX sits below VIX3M (contango) investors earn the variance risk premium and equities drift up, while backwardation (VIX at or above VIX3M) marks stress with poor risk-adjusted equity returns, so holding SPY and QQQ in contango and going flat or short in backwardation, decided on the prior close, beats buy-and-hold on a risk-adjusted basis after stressed costs and borrow."
+strategy = "vix_regime_ls"
+universe = ["SPY", "QQQ"]
+signal_symbols = ["^VIX", "^VIX3M"]
+benchmark = "SPY"
+dev = ["2007-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+notes = "A different hypothesis from vol-carry (which harvested contango by holding SVXY and failed): here the curve only times SPY/QQQ exposure. ^VIX3M (formerly ^VXV) starts July 2006. Signals use the 16:15 ET VIX closes and trade at the next open, so the close-timing check does not apply. The vol-carry holdout already showed how the 2018+ curve behaved, so this holdout is not fully blind. Shorts pay the stressed 1%/yr ETF borrow."
+
+[fixed]
+assets = ["SPY", "QQQ"]
+
+[grid]
+threshold = [0.95, 1.0]
+smooth = [1, 5]
+off = ["flat", "short"]

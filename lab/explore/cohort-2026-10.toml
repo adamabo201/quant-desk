@@ -1,0 +1,1826 @@
+# Explore tier, cohort 1 (lab/explore/PROTOCOL.md). Exploration, not evidence: these records never enter
+# lab/results/trials.jsonl, the leaderboard or registry.verdict(), and nothing here changes a verdict or a live
+# allocation. Pre-registration only: nothing trades until the explore trader (W5c, risk-reviewed) ships and its first
+# release PR sets `start` and `review`. lab.explore.roster.validate(trading=True) refuses any order before then, and the
+# trader trades only members with ready = true (lab.explore.roster.tradeable).
+#
+# Members come from the mechanical admission rule (lab.explore.roster.admission, "mechanical-v1"). Each member's
+# hypothesis, verdict, gate_reasons, strategy, config and holdout are copied verbatim from lab/results/<name>.json,
+# and its traded inputs (universe, signal_symbols, proxies, instrument) from its spec, whose git blob id is recorded
+# as spec_blob; the validator refuses any drift, and any spec [fixed] key the frozen config lacks. A spec re-pinned
+# after a `live`-only edit keeps its registered blob as first_spec_blob, which the validator rebuilds from the spec by
+# undoing that one line; any other difference is refused (PROTOCOL.md section 3). The explore trader
+# reads a member's parameters from `config` only (lab.explore.roster.member_config).
+# `expected` holds model estimates (GBM at the holdout Sharpe and vol, marked daily), recomputed by the validator.
+# `size` is recomputed by the validator from the decided rule (lab.explore.roster.cohort_sizes), never trusted from here.
+#
+# User decisions of 2026-09-28 on #507's proposals (AGENTS.md, explore tier), relayed by the coordinator:
+# - equal-risk sizes, at most 10% of the explore account per member, and long exposure of at most 100% of the
+#   account (no borrowing for longs). The cohort gets 95% and the same-day AI sleeve 5% (a sizing detail within the
+#   decision);
+# - a -20% latched kill per member, a -10% tier pause and a 126-session box;
+# - the six close-executed members trade the early signal (explore only);
+# - promotion by a new experiment with a forward holdout of at least 126 sessions ("Faster: 126 days"). The desk
+#   records it as promotion to INCUBATE only, which lowers INCUBATE's entry holdout requirement from 250 to 126 days
+#   for explore promotions; AGENTS.md and ADR 0007 bind that reading (to INCUBATE, never straight to PASS), and only a
+#   new owner decision could change it, since PASS directly would widen the PASS bar;
+# - a $5,000 crypto budget.
+# Desk safeguards added in QA of #507, not user decisions: the cohort's simulated t bar in the override, one registered
+# promotion experiment per member per cohort (no unregistered one), a holdout end pinned in advance with the one look
+# there, the recorded first commit and GitHub merge, and the frozen spec blobs.
+
+schema = 1
+cohort = "2026-10"
+label = "exploration, not evidence"
+protocol = "lab/explore/PROTOCOL.md"
+issue = 505
+registered = "2026-09-28"
+admission = "mechanical-v1"
+box_sessions = 126
+start = ""   # set by the explore trader's first release PR; no order before it is set
+review = ""  # set with start: NYSE session 126 counting start as session 1 (lab.explore.roster.review_date)
+status = "sizes, kills, pause, box, early signal, promotion route and crypto budget decided by the user 2026-09-28; W5c's implementation, the rounding rule and the short margin (the explore account must be a margin account with shorting enabled) await risk review; D3 (mechanical admission) awaits the owner's confirmation"
+
+[rules]
+decided = "2026-09-28"
+by = "user"
+member_kill = -0.2    # per member, on its model NAV from its peak; latched and flattened, only the owner clears it
+tier_pause = -0.1     # a venue book 10% below its peak pauses new entries and adds until the owner clears it
+sizing = "equal-risk"
+kill_basis = "member model NAV marked on closes, as the live kills; fill NAV is recorded beside it"
+rounding = "whole shares toward zero, as lab.trading.live; the rounding gap is recorded each session, never resized"
+
+[promotion]
+decided = "2026-09-28"  # the 126-session route ("Faster: 126 days")
+by = "user"
+tier = "INCUBATE"        # the rule in force (AGENTS.md, ADR 0007); PASS directly would widen the PASS bar
+min_forward_sessions = 126
+# The promotion toml's [promotion] table, exactly (lab.explore.roster.promotion_override). registry.verdict enforces it, so
+# it binds what live.passing trades; a member's promotion claim here is only a record. min_holdout_t is the desk's
+# safeguard (QA of #507): the simulated 95th percentile of the best of cohort_n zero-edge registry holdout t-statistics
+# (lab.research.metrics.newey_west_t, 126 sessions of iid N(0, 1) returns, 20,000,000 draws, seed 20260929; estimate 3.1452,
+# MC standard error 0.0019, rounded up from the +2 SE bound), used for every holdout length.
+override = { min_holdout_days = 126, min_holdout_alpha_t = inf, min_holdout_t = 3.15 }
+cohort_n = 27
+fwer = 0.05
+route = "one new pre-registered lab/experiments toml per member per cohort, registered in the member's promotion table in the same PR, that tests the member's frozen strategy, config and traded inputs on a pinned forward holdout (holdout = [start, end], the start on or after the cohort start, the end at least 126 NYSE sessions on), whose [promotion] table is exactly `override`, merged into develop before its holdout starts, evaluated once at the pinned end"
+lowers = "the owner's decision lowers INCUBATE's entry holdout requirement from 250 to 126 days for explore promotions: registry.Experiment.load merges the override over DEFAULT_PROMOTION, min_holdout_alpha_t = inf leaves verdict() only its INCUBATE branch (alpha t >= 0.5 and Sharpe >= 0.5), never PASS, and min_holdout_t raises the holdout t bar from 1.0 to the cohort bar"
+pass_route = "INCUBATE graduation (6 months of positive forward results, -25% kill), then the normal gate with DEFAULT_PROMOTION's 250 holdout days; never straight from explore"
+
+[budgets.alpaca-explore]
+account = "the Alpaca explore paper account (ALPACA_EXPLORE_KEY/SECRET), never the strategy account"
+max_long_gross = 0.95  # the cohort's worst-case long exposure: every member at its code-derived maximum at once
+reserved = { ai-same-day = 0.05 }  # the same-day AI sleeve trades 5% of this account (AGENTS.md, 2026-09-28)
+member_cap = 0.1
+
+[budgets.crypto-demo]
+account = "Bybit demo spot, pending the venue census (W7a); OKX demo if the census says so"
+budget_env = "EXPLORE_CRYPTO_BUDGET_USD"  # separate from PERPS_BUDGET_USD (user decision 2026-09-28)
+budget_usd = 5000
+max_long_gross = 1.0
+member_cap = 1.0
+
+[comparators.cash]
+what = "BIL total return (1-3 month T-bills): what the member's capital earns doing nothing"
+
+[comparators.spy]
+what = "SPY total return: holding the US market instead"
+
+[comparators.passive-6040]
+what = "60% SPY / 40% IEF, rebalanced on the first session of each month"
+weights = { SPY = 0.6, IEF = 0.4 }
+
+[comparators.passive-crypto]
+what = "50% BTC / 50% ETH spot, rebalanced on the first UTC day of each month"
+weights = { "BTC/USD" = 0.5, "ETH/USD" = 0.5 }
+
+[[member]]
+id = "X01"
+experiment = "commodity-trend-carry-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.51 vs 0.9 (8 trials)", "holdout Sharpe 0.39 vs 0.4"]
+strategy = "trend_carry_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0437
+max_long_gross = 1.0
+kill = -0.2
+comparator = "cash"
+hypothesis = "Commodity futures returns are predicted by their own trend (Moskowitz, Ooi & Pedersen 2012) and by the slope of the futures curve (Erb & Harvey 2006; Koijen, Moskowitz, Pedersen & Vrugt 2018 'Carry'), so a vol-targeted long/short book of liquid commodity ETFs (gold, silver, crude, natural gas, agriculture, copper) that is long in uptrends and short in downtrends, with crude and natural gas also tilted by the roll yield read from front-month vs 12-month funds (USO vs USL, UNG vs UNL), earns a premium after stressed costs and borrow."
+config = { assets = ["GLD", "SLV", "USO", "UNG", "DBA", "CPER"], pairs = { USO = "USL", UNG = "UNL" }, target_vol = 0.1, vol_window = 63, carry_window = 63, max_gross = 1.0, carry = false, lookback = 126, rebalance = 5 }
+universe = ["GLD", "SLV", "USO", "UNG", "DBA", "CPER"]
+signal_symbols = ["USL", "UNL"]
+proxies = {}
+instrument = "spot"
+spec_blob = "f27b1720cc0d9919d4597960422969fa6d94fdbe"  # lab/experiments/commodity-trend-carry-ls.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "48d0b80b648cf73b87a221aaa64ef3b6cec69878"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-25", days = 2195, sharpe = 0.394762, t_stat = 1.215341, vol = 0.099634, cagr = 0.034956, max_dd = -0.147084, alpha_t = 1.261878, beta = -0.010597 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.3948, vol = 0.0996, years = 0.5, steps = 126, mean = 0.0199, median = 0.0173, band_lo = -0.094, band_hi = 0.1423, p_loss = 0.4036, p_kill = 0.001 }
+
+[member.card]
+mechanism = "Commodity time-series momentum on GLD, SLV, USO, UNG, DBA and CPER: long after a positive 126-day return, short after a negative one, inverse-vol weighted, the book at 10% vol, weekly. The selected config switched the carry tilt off, so this is pure trend."
+who_pays = "Hedgers and slow producers and consumers who adjust to supply shocks gradually, and investors who under-react to persistent supply and demand news (Moskowitz, Ooi & Pedersen 2012)."
+works_when = "Sustained commodity moves: supply shocks, inflation bursts and long bear trends such as 2022 energy."
+fails_when = "Range-bound commodities and sharp reversals (OPEC surprises, weather-driven gas spikes), where it buys highs and shorts lows. Shorts on UNG, DBA and CPER pay stressed borrow. Holdout Sharpe 0.39."
+role = ["momentum", "diversifier"]
+useful_for = "A commodity return stream with holdout beta -0.01 to SPY that could diversify the equity-heavy book in inflationary regimes."
+learn = "How a long/short commodity ETF book behaves when held: contango drag in USO and UNG, whether UNG, DBA and CPER can be shorted, and whether weekly fills track the model."
+
+[[member]]
+id = "X02"
+experiment = "country-momentum-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.06 vs 0.9 (8 trials)", "holdout Sharpe -0.02 vs 0.4", "holdout t -0.06 vs 1.0", "holdout alpha t -0.13 vs 1.0 (beta 0.00)"]
+strategy = "sector_rs_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0566
+max_long_gross = 0.5
+kill = -0.2
+comparator = "cash"
+hypothesis = "Country equity index momentum (Asness, Liew & Stevens 1997; Bhojraj & Swaminathan 2006 'Macromomentum'; Asness, Moskowitz & Pedersen 2013): national stock markets with the strongest trailing 6-12 month returns keep outperforming the weakest because macro news diffuses slowly across borders, so a dollar-neutral book long the strongest and short the weakest liquid country ETFs, monthly, earns a market-neutral premium after stressed costs and borrow."
+config = { rebalance = 21, lookback = 252, skip = 21, top = 3 }
+universe = ["SPY", "EWJ", "EWG", "EWU", "EWC", "EWA", "EWH", "EWS", "EWZ", "EWT", "EWY", "EWW", "EWP", "EWI", "EWQ", "EWL", "EWN", "EWD"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "d59f425cc6b2961d64b38ed46f8ffbfdebf1b5f8"  # lab/experiments/country-momentum-ls.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "b0f80fc826a0f492d904523bc5af531203558521"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-25", days = 2195, sharpe = -0.020445, t_stat = -0.064317, vol = 0.07703, cagr = -0.004535, max_dd = -0.231187, alpha_t = -0.12851, beta = 0.002875 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = -0.0204, vol = 0.077, years = 0.5, steps = 126, mean = -0.0008, median = -0.0023, band_lo = -0.0878, band_hi = 0.0912, p_loss = 0.5166, p_kill = 0.0001 }
+
+[member.card]
+mechanism = "Cross-country momentum: each month, long the three of 18 country ETFs with the best 12-1 month return and short the three worst, 0.5 of capital per side, dollar neutral."
+who_pays = "Investors who under-react to macro news that diffuses slowly across borders (Asness, Moskowitz & Pedersen 2013), and home-biased allocators who rebalance late."
+works_when = "Persistent divergence between national markets, such as a dollar or commodity cycle that keeps some countries ahead for quarters."
+fails_when = "Momentum crashes, when last year's losers rebound together, and low country dispersion. Holdout Sharpe -0.02."
+role = ["momentum", "diversifier"]
+useful_for = "A beta-free equity stream (holdout beta 0.00) that tests whether cross-country ranking carries information the long-only trend sleeves lack."
+learn = "Whether a dollar-neutral ETF book can be held cleanly: shorts on thin country ETFs (EWQ, EWN, EWD), whole-share rounding across six names, and the cost of carrying a book with near-zero expected drift."
+
+[[member]]
+id = "X03"
+experiment = "crypto-risk-regime"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout max DD -50.8% vs -45%", "holdout alpha t 0.99 vs 1.0 (beta 0.65)"]
+strategy = "crypto_risk_regime"
+execution = "next_open"
+signal = "completed bars"
+venue = "crypto-demo"
+ready = false
+not_ready = ["venue-pending"]
+size = 0.5776
+max_long_gross = 1.0
+kill = -0.2
+comparator = "passive-crypto"
+hypothesis = "Crypto risk-on/risk-off rotation: an equal-weight alt basket when BTC is above its SMA and most coins are too (broad alt season), BTC alone when the uptrend is narrow, cash when BTC is below its SMA; weekly/biweekly decisions keep turnover low enough to survive 30-40 bp/side costs."
+config = { min_history = 90, breadth_min = 0.65, rebalance = 7, window = 50 }
+universe = ["AAVE/USD", "ADA/USD", "ARB/USD", "AVAX/USD", "BAT/USD", "BCH/USD", "BONK/USD", "BTC/USD", "CRV/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "FIL/USD", "GRT/USD", "HYPE/USD", "LDO/USD", "LINK/USD", "LTC/USD", "ONDO/USD", "PEPE/USD", "POL/USD", "RENDER/USD", "SHIB/USD", "SKY/USD", "SOL/USD", "SUSHI/USD", "TRUMP/USD", "UNI/USD", "WIF/USD", "XRP/USD", "XTZ/USD", "YFI/USD"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "167c251b6694b22bbe8b450d162c7fa4e2f1e8d5"  # lab/experiments/crypto-risk-regime.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "e2c3726223038992dfaafc42118d66fad470bf08"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2023-01-01", end = "2026-09-25", days = 1364, sharpe = 1.159642, t_stat = 2.021936, vol = 0.487591, cagr = 0.563716, max_dd = -0.508327, alpha_t = 0.991589, beta = 0.646887 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 1.1596, vol = 0.4876, years = 0.5, steps = 183, mean = 0.3267, median = 0.2502, band_lo = -0.291, band_hi = 1.2043, p_loss = 0.2586, p_kill = 0.7463 }
+
+[member.card]
+mechanism = "Weekly alt-season rotation on the 32-coin universe. It holds an equal-weight alt basket when BTC is above its 50-day SMA and at least 65% of coins are above theirs. It holds BTC alone when breadth is narrower, and cash when BTC is below its SMA."
+who_pays = "Late-cycle buyers who chase alts after BTC rallies. The rule is paid for bearing alt beta only when breadth confirms risk-on."
+works_when = "Broad crypto bull phases where alts outrun BTC, and clean BTC bear trends where it sits in cash."
+fails_when = "Sharp alt drawdowns inside a BTC uptrend and whipsaw around the 50-day SMA. The holdout drew down -50.8%, beyond its -45% bar."
+role = ["regime flag", "momentum"]
+useful_for = "A breadth-based crypto risk flag that other crypto sleeves could read. Its forward record shows whether breadth adds anything beyond the BTC trend."
+learn = "How a 32-coin weekly rotation fills on a demo venue (thin alts, spread and fees at about 20 turns a year), and how often the -20% kill ends it inside the box (the model puts it at about three in four)."
+
+[[member]]
+id = "X04"
+experiment = "crypto-trend-ls-etf"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout Sharpe 0.18 vs 0.4", "holdout t 0.38 vs 1.0", "holdout max DD -53.4% vs -45%", "holdout alpha t 0.48 vs 1.0 (beta -0.07)"]
+strategy = "crypto_trend_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0107
+max_long_gross = 1.0
+kill = -0.2
+comparator = "cash"
+hypothesis = "Crypto time-series momentum both ways (Liu & Tsyvinski 2021; Moskowitz, Ooi & Pedersen 2012), traded through spot bitcoin/ether ETFs because Alpaca cannot short coins: long IBIT/ETHA while BTC/ETH trend up and short them while they trend down, vol-targeted, beats the long-or-cash sleeve after ETF costs and a stressed 5%/yr borrow."
+config = { signals = { IBIT = "BTC/USD", ETHA = "ETH/USD" }, target_vol = 0.4, vol_window = 20, periods = 252, lookback = 20, rebalance = 5 }
+universe = ["IBIT", "ETHA"]
+signal_symbols = ["BTC/USD", "ETH/USD"]
+proxies = { IBIT = "BTC/USD", ETHA = "ETH/USD" }
+instrument = "spot"
+spec_blob = "8ab338555e4b893a5c8995ee68b192f06e7f1797"  # lab/experiments/crypto-trend-ls-etf.toml as registered (git hash-object)
+holdout = { start = "2022-01-03", end = "2026-09-24", days = 1186, sharpe = 0.178481, t_stat = 0.378895, vol = 0.40629, cagr = -0.009944, max_dd = -0.533705, alpha_t = 0.4806, beta = -0.072998 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.1785, vol = 0.4063, years = 0.5, steps = 126, mean = 0.0369, median = -0.005, band_lo = -0.3797, band_hi = 0.5961, p_loss = 0.507, p_kill = 0.7466 }
+
+[member.card]
+mechanism = "Crypto time-series momentum both ways through spot ETFs. It holds IBIT and ETHA long while BTC and ETH have a positive 20-day return and short them while it is negative, inverse-vol weighted at a 40% vol target, weekly."
+who_pays = "Slow crypto flows that extend trends (Liu & Tsyvinski 2021). On the short side, the payers are holders who sell late in drawdowns."
+works_when = "Long directional crypto trends either way, such as the 2022 bear market, when the short leg earns what the long-or-cash sleeves leave behind."
+fails_when = "Fast V-shaped reversals and ranges: the 20-day signal flips often (about 25 turns a year), and ETF shorts pay a stressed 5%/yr borrow. The holdout drew down -53%."
+role = ["momentum", "hedge"]
+useful_for = "A way to hold short crypto exposure on a US equity account, hedging the long-only crypto sleeves' drawdowns."
+learn = "Whether IBIT and ETHA shorts are available and at what borrow, and how US-hours ETF fills track 24/7 coin signals across weekend gaps."
+
+[[member]]
+id = "X05"
+experiment = "crypto-xsmom"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout max DD -64.1% vs -45%", "holdout alpha t -0.19 vs 1.0 (beta 0.82)"]
+strategy = "crypto_xsmom"
+execution = "next_open"
+signal = "completed bars"
+venue = "crypto-demo"
+ready = false
+not_ready = ["venue-pending"]
+size = 0.4223
+max_long_gross = 1.0
+kill = -0.2
+comparator = "passive-crypto"
+hypothesis = "Cross-sectional crypto momentum (Liu, Tsyvinski & Wu 2022): holding the top-k Alpaca coins by 2-8 week return, rebalanced weekly, beats BTC after 30-40 bp/side costs; a BTC-above-100d-SMA filter avoids crypto bear markets."
+config = { rebalance = 7, market_sma = 100, min_history = 90, lookback = 28, market_filter = true, top = 5 }
+universe = ["AAVE/USD", "ADA/USD", "ARB/USD", "AVAX/USD", "BAT/USD", "BCH/USD", "BONK/USD", "BTC/USD", "CRV/USD", "DOGE/USD", "DOT/USD", "ETH/USD", "FIL/USD", "GRT/USD", "HYPE/USD", "LDO/USD", "LINK/USD", "LTC/USD", "ONDO/USD", "PEPE/USD", "POL/USD", "RENDER/USD", "SHIB/USD", "SKY/USD", "SOL/USD", "SUSHI/USD", "TRUMP/USD", "UNI/USD", "WIF/USD", "XRP/USD", "XTZ/USD", "YFI/USD"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "09df7bd372822b5d2e2d1475725f3a24930994dd"  # lab/experiments/crypto-xsmom.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "052d21c6eb635d91b037c8ba508fb57a7fe7aa97"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2023-01-01", end = "2026-09-25", days = 1364, sharpe = 0.591661, t_stat = 1.130606, vol = 0.666781, cagr = 0.190307, max_dd = -0.640696, alpha_t = -0.187553, beta = 0.821137 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.5917, vol = 0.6668, years = 0.5, steps = 183, mean = 0.2181, median = 0.0899, band_lo = -0.4981, band_hi = 1.367, p_loss = 0.4275, p_kill = 0.967 }
+
+[member.card]
+mechanism = "Cross-sectional crypto momentum: each week hold the five coins with the best 28-day return, equal weight, only while BTC is above its 100-day SMA."
+who_pays = "Attention-driven buyers who keep chasing the coins that just rallied (Liu, Tsyvinski & Wu 2022)."
+works_when = "Crypto bull markets with persistent leadership, such as a sector narrative that runs for weeks."
+fails_when = "Rotations where last month's leaders crash first, and BTC-led rallies the five-coin book misses. Holdout beta 0.82, alpha t -0.19, drawdown -64%."
+role = ["momentum"]
+useful_for = "An expected-loss control: it shows what fee drag (about 27 turns a year at a 40 bp stress) does to a popular momentum idea."
+learn = "How a concentrated weekly coin rotation fills on a demo venue, how its losses cluster, and how early the -20% kill fires. Its model kill probability is the cohort's highest."
+
+[[member]]
+id = "X06"
+experiment = "dual-momentum"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t -0.21 vs 1.0 (beta 0.53)"]
+strategy = "dual_momentum"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0292
+max_long_gross = 1.0
+kill = -0.2
+comparator = "passive-6040"
+hypothesis = "Antonacci GEM: own the stronger of US/international equities while it beats T-bills, else intermediate Treasuries."
+config = { lookback = 126, rebalance = 21 }
+universe = ["SPY", "EFA", "IEF", "BIL"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "144def9b607eac382cb2b99ee15f13ceb5a310e7"  # lab/experiments/dual-momentum.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "88c87880ea6d52afaca595f450432099d1f6024e"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.510589, t_stat = 1.633795, vol = 0.149285, cagr = 0.067189, max_dd = -0.297782, alpha_t = -0.212232, beta = 0.534855 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.5106, vol = 0.1493, years = 0.5, steps = 126, mean = 0.0388, median = 0.0331, band_lo = -0.1316, band_hi = 0.229, p_loss = 0.3789, p_kill = 0.0293 }
+
+[member.card]
+mechanism = "Antonacci's Global Equity Momentum: each month hold SPY or EFA, whichever had the higher 126-day return, if it beat T-bills (BIL); otherwise hold IEF."
+who_pays = "Investors who under-react to broad equity trends and flee late in bear markets. The switch to bonds sidesteps part of long equity drawdowns."
+works_when = "Long, slow bear markets and persistent US-versus-international leadership."
+fails_when = "Fast crashes and V-shaped recoveries, where a monthly six-month signal switches late both ways. Holdout alpha t -0.21."
+role = ["momentum", "regime flag"]
+useful_for = "A simple risk-on/risk-off flag a portfolio could use to size its equity exposure."
+learn = "How rarely it trades (a few switches a year), and whether its switch dates look sensible against SPY's drawdowns while held."
+
+[[member]]
+id = "X07"
+experiment = "etf-sma-trend-atr-stop"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.61 vs 0.9 (72 trials)"]
+strategy = "sma_trend"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = false
+not_ready = ["exit-overlay"]
+size = 0.0732
+max_long_gross = 1.0
+kill = -0.2
+comparator = "passive-6040"
+hypothesis = "Kaminski & Lo (2014): stop-losses add value when returns have momentum, so an ATR stop (fixed or chandelier trailing, optional ATR take-profit) checked daily on the Faber SMA sleeve, whose own exit only moves on its monthly rebalance, cuts tail losses and raises risk-adjusted return after stressed costs."
+config = { window = 150, rebalance = 21, band = 0.02, exit_atr = 20, exit_cooloff = 0, exit_k = 3, exit_tp = 0, exit_trailing = false, exit_trigger = "close" }
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "2841bdb584507e3417fa949a46d200a72f5df54f"  # lab/experiments/etf-sma-trend-atr-stop.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.721654, t_stat = 2.266191, vol = 0.059566, cagr = 0.042064, max_dd = -0.08875, alpha_t = 1.262912, beta = 0.146121 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.7217, vol = 0.0596, years = 0.5, steps = 126, mean = 0.0217, median = 0.0208, band_lo = -0.0475, band_hi = 0.0941, p_loss = 0.3123, p_kill = 0.0 }
+
+[member.card]
+mechanism = "The live Faber rule (150-day SMA, 2% band, monthly) on SPY, EFA, IEF, DBC, VNQ and GLD, plus a fixed 3xATR(20) stop checked on each close that exits a position between rebalances."
+who_pays = "The same under-reacting investors the base trend rule earns from. The stop adds nothing to be paid for; it only changes when losses are cut (Kaminski & Lo 2014)."
+works_when = "Fast crashes inside a monthly rebalance window, when the stop exits before the next rebalance would."
+fails_when = "Volatile uptrends that shake it out on a 3-ATR dip and leave it in cash until a fresh signal (cooloff 0). Dev DSR 0.61."
+role = ["momentum", "hedge"]
+useful_for = "A live A/B beside the PASS etf-sma-trend sleeve: the same signal with a stop, on a separate account."
+learn = "Whether stops fire where the model says, what a stop-out costs in missed recovery, and how its fills differ from the live sleeve's on the same symbols. It is not ready until the explore trader applies its exit rule."
+
+[[member]]
+id = "X08"
+experiment = "etf-sma-trend-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.74 vs 0.9 (12 trials)"]
+strategy = "sma_trend_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0441
+max_long_gross = 1.0
+kill = -0.2
+comparator = "cash"
+hypothesis = "Faber's trend rule with a short leg (Faber 2007; Moskowitz, Ooi & Pedersen 2012 on trends persisting in both directions): shorting each asset class while it trades below its long moving average, instead of holding cash, adds return and diversification after stressed costs and borrow."
+config = { band = 0.02, rebalance = 21, window = 150 }
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "a47842e9ea2123e54f33ad8566eeb44f6981ea03"  # lab/experiments/etf-sma-trend-ls.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.417163, t_stat = 1.3465, vol = 0.098887, cagr = 0.037042, max_dd = -0.203136, alpha_t = 1.759657, beta = -0.078127 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.4172, vol = 0.0989, years = 0.5, steps = 126, mean = 0.0208, median = 0.0183, band_lo = -0.0923, band_hi = 0.1425, p_loss = 0.3974, p_kill = 0.0009 }
+
+[member.card]
+mechanism = "Faber's trend rule with a short leg: each of SPY, EFA, IEF, DBC, VNQ and GLD is long above its 150-day SMA (+2% band) and short below it (-2%), equal weight, monthly."
+who_pays = "Trends persist in both directions (Moskowitz, Ooi & Pedersen 2012). Sellers who capitulate late in downtrends pay the short leg."
+works_when = "Broad bear markets across asset classes, such as 2022 with stocks, bonds and REITs falling together, when shorts earn instead of sitting in cash."
+fails_when = "Bull markets with shallow corrections, where shorts below the SMA are squeezed back above it. Shorts also pay a stressed 1%/yr borrow. Dev DSR 0.74."
+role = ["momentum", "hedge"]
+useful_for = "A hedge candidate against the long-only trend sleeve: holdout beta -0.08 against the base rule's 0.21."
+learn = "How often the short leg is on while held, what it costs in quiet markets, and whether ETF shorts are available at the modelled borrow."
+
+[[member]]
+id = "X09"
+experiment = "etf-tsmom"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t 0.23 vs 1.0 (beta 0.27)"]
+strategy = "tsmom"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0461
+max_long_gross = 1.0
+kill = -0.2
+comparator = "passive-6040"
+hypothesis = "Diversified ETFs with positive trailing returns keep trending (time-series momentum); inverse-vol, 10% vol target."
+config = { lookback = 126, rebalance = 5, target_vol = 0.15 }
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "a0955f718cbe66a22171369aafeb284465e1caad"  # lab/experiments/etf-tsmom.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "7d179ccd16ad0aa3325d7d6194008f8c5a9f4ce4"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.496413, t_stat = 1.501603, vol = 0.094635, cagr = 0.043404, max_dd = -0.248296, alpha_t = 0.225855, beta = 0.268642 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.4964, vol = 0.0946, years = 0.5, steps = 126, mean = 0.0238, median = 0.0215, band_lo = -0.085, band_hi = 0.1403, p_loss = 0.3754, p_kill = 0.0004 }
+
+[member.card]
+mechanism = "Long-or-cash time-series momentum on 11 ETFs: hold each asset whose 126-day return is positive, inverse-vol weighted, the book at 15% vol, weekly."
+who_pays = "Investors who under-react to news and then chase (Moskowitz, Ooi & Pedersen 2012). The cash leg gives up the short-side premium."
+works_when = "Sustained multi-asset trends, stepping to cash as assets turn down."
+fails_when = "Choppy markets that trigger weekly flips, and joint reversals across asset classes. Holdout alpha t 0.23 at beta 0.27."
+role = ["momentum"]
+useful_for = "The long-only twin of the live etf-tsmom-ls sleeve: holding both shows what the short leg adds or costs forward."
+learn = "How the two versions diverge while held, and how weekly vol targeting turns into actual share changes."
+
+[[member]]
+id = "X10"
+experiment = "halloween"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t -1.34 vs 1.0 (beta 0.65)"]
+strategy = "halloween"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.029
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "Halloween effect: US equities earn most of their excess return November-April; hold Treasuries (or cash) May-October."
+config = { safe = "IEF" }
+universe = ["SPY", "IEF"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "dc0d43d339a030aef0c946b4bd705dcfab0b2ad1"  # lab/experiments/halloween.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "4282c94255921bad9f960b4f83172688042ed550"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2016-01-04", end = "2026-09-24", days = 2697, sharpe = 0.449914, t_stat = 1.657398, vol = 0.150299, cagr = 0.057921, max_dd = -0.337172, alpha_t = -1.337724, beta = 0.654057 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.4499, vol = 0.1503, years = 0.5, steps = 126, mean = 0.0344, median = 0.0286, band_lo = -0.1364, band_hi = 0.225, p_loss = 0.3955, p_kill = 0.0334 }
+
+[member.card]
+mechanism = "Sell in May: hold SPY from November through April and IEF from May through October."
+who_pays = "A seasonal pattern in the equity premium (Bouman & Jacobsen 2002), often put down to seasonal risk appetite. No identified counterparty pays it."
+works_when = "Years with summer equity weakness and bond rallies."
+fails_when = "Strong summer equity rallies, and summers when bonds fall too (2022). Holdout alpha t -1.34."
+role = ["seasonality"]
+useful_for = "A calendar control: one switch each way a year, so a 126-session box tests almost nothing."
+learn = "Mostly operational: whether a twice-a-year switch goes out on the right day. On the live path it switches one session late, because its signal reads the next row of the price index. With about one switch in the box, its record is nearly uninformative, and it is labelled that way."
+
+[[member]]
+id = "X11"
+experiment = "ibs-international-replication"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout Sharpe 0.31 vs 0.4", "holdout t 0.90 vs 1.0", "holdout alpha t -0.05 vs 1.0 (beta 0.46)"]
+strategy = "ibs_reversion"
+execution = "close"
+signal = "early signal"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0333
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "Replication: the IBS reversal with frozen parameters on liquid non-US country ETFs (different market microstructure and trading hours)."
+config = { entry = 0.1, exit = 0.7, max_hold = 3, trend_window = 0 }
+universe = ["EFA", "EWJ", "EWG", "EWU", "EWC", "EWA", "EEM"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "0d39a2fbe80c25977e03576395cee9aaea3dd8d9"  # lab/experiments/ibs-international-replication.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2193, sharpe = 0.30804, t_stat = 0.902461, vol = 0.13094, cagr = 0.032367, max_dd = -0.203777, alpha_t = -0.046295, beta = 0.463442 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.308, vol = 0.1309, years = 0.5, steps = 126, mean = 0.0204, median = 0.016, band_lo = -0.1275, band_hi = 0.1831, p_loss = 0.4319, p_kill = 0.0165 }
+
+[member.card]
+mechanism = "IBS reversal on seven non-US country ETFs (EFA, EWJ, EWG, EWU, EWC, EWA, EEM). It buys at the close when the close sits in the bottom 10% of the day's range, and sells on a close above 70% of the range or after three days."
+who_pays = "Liquidity demanders who sell into the close (Nagel 2012). For US-listed foreign ETFs the effect mixes with the gap between the home market and the US close."
+works_when = "Calm markets with short, noisy dips that revert within days."
+fails_when = "Trending sell-offs, where buying the weak close adds to losers. Holdout Sharpe 0.31 at beta 0.46."
+role = ["mean reversion"]
+useful_for = "A replication control for ibs-reversion: the same frozen rule on a universe where it failed."
+learn = "Whether the early-signal IBS decays on foreign ETFs as it does on US index ETFs. Its turnover (about 120 turns a year) is paid through market-on-close orders."
+
+[[member]]
+id = "X12"
+experiment = "ibs-reversion"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.89 vs 0.9 (48 trials)"]
+strategy = "ibs_reversion"
+execution = "close"
+signal = "early signal"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0355
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "Index ETFs that close near the day's low mean-revert over the next days (IBS); traded market-on-close."
+config = { entry = 0.1, exit = 0.7, max_hold = 3, trend_window = 0 }
+universe = ["SPY", "QQQ", "IWM", "DIA"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "ca34d2a4a46119b2710744d31993903b88139030"  # lab/experiments/ibs-reversion.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.909656, t_stat = 2.747821, vol = 0.122907, cagr = 0.109902, max_dd = -0.140301, alpha_t = 1.391606, beta = 0.366493 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.9097, vol = 0.1229, years = 0.5, steps = 126, mean = 0.0575, median = 0.0535, band_lo = -0.0868, band_hi = 0.2154, p_loss = 0.2743, p_kill = 0.0033 }
+early_evidence = "lab/results/ibs_timing.json#signal_at_1530.sharpe"
+# expected_early mixes windows: the 15:30 Sharpe is from 2023-26 (ibs_timing.json), the vol from the 2018-26 holdout
+expected_early = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.3014, vol = 0.1229, years = 0.5, steps = 126, mean = 0.0187, median = 0.0149, band_lo = -0.1203, band_hi = 0.1708, p_loss = 0.4326, p_kill = 0.0102 }
+
+[member.card]
+mechanism = "IBS reversal on SPY, QQQ, IWM and DIA. It buys at the close when the close sits in the bottom 10% of the day's range, and sells on a close above 70% or after three days."
+who_pays = "Liquidity demanders who sell into the close. The buyer is paid for supplying liquidity (Nagel 2012)."
+works_when = "Range-bound and gently rising markets with frequent intraday dips."
+fails_when = "Trending sell-offs, and a signal computed before the close. At 15:30 ET its 2023-26 Sharpe fell from 1.24 to 0.30 (lab/results/ibs_timing.json); dev DSR was 0.89 against 0.90."
+role = ["mean reversion"]
+useful_for = "The cohort's largest trade sample (about 84 turns a year), and the fastest way to learn what market-on-close fills cost."
+learn = "How much of the backtest survives the early signal with real MOC fills. This is the timing decay the IBS study measured, now seen with our own orders."
+
+[[member]]
+id = "X13"
+experiment = "ibs-sectors-replication"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout Sharpe 0.07 vs 0.4", "holdout t 0.24 vs 1.0", "holdout max DD -42.7% vs -35%", "holdout alpha t -1.98 vs 1.0 (beta 0.60)"]
+strategy = "ibs_reversion"
+execution = "close"
+signal = "early signal"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0246
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "Replication: the IBS reversal found on index ETFs also works, with the same frozen parameters, on the nine SPDR sector ETFs."
+config = { entry = 0.1, exit = 0.7, max_hold = 3, trend_window = 0 }
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "cee77d0be4d3857addd526be7166e46e5e73bebe"  # lab/experiments/ibs-sectors-replication.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.067278, t_stat = 0.236184, vol = 0.17676, cagr = -0.003818, max_dd = -0.426675, alpha_t = -1.977946, beta = 0.597504 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.0673, vol = 0.1768, years = 0.5, steps = 126, mean = 0.006, median = -0.0019, band_lo = -0.1873, band_hi = 0.226, p_loss = 0.506, p_kill = 0.1215 }
+
+[member.card]
+mechanism = "IBS reversal on the nine SPDR sector ETFs with the same frozen rule: buy a close in the bottom 10% of the range, exit above 70% or after three days."
+who_pays = "Liquidity demanders in sector ETFs, if the index-ETF effect carries over. The holdout says it mostly does not (Sharpe 0.07, drawdown -43%)."
+works_when = "Calm markets where sector dips are noise rather than rotation."
+fails_when = "Sector rotations and trends, where a weak close signals more selling. Very high turnover (about 170 turns a year) magnifies costs."
+role = ["mean reversion"]
+useful_for = "An expected-loss control for the IBS family: a universe where the rule already failed."
+learn = "Cost realism for a very high-turnover MOC strategy on sector ETFs, and how quickly the -20% kill binds."
+
+[[member]]
+id = "X14"
+experiment = "momentum-turning-points"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t 0.74 vs 1.0 (beta 0.11)"]
+strategy = "tsmom_turning_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.062
+max_long_gross = 1.0
+kill = -0.2
+comparator = "cash"
+hypothesis = "Momentum turning points (Garg, Goulding, Harvey & Mazzoleni 2021, 'Momentum Turning Points', JFE): when an ETF's 12-month and 1-month trends disagree (a correction or a rebound), time-series momentum that trades at an intermediate speed (flat) or at the speed learned from earlier turning points, instead of following the slow 12-month sign, earns a higher risk-adjusted premium after stressed costs and borrow than slow momentum does across equity, bond, credit, gold, commodity and REIT ETFs."
+config = { slow = 252, fast = 21, horizon = 21, min_obs = 252, target_vol = 0.1, vol_window = 63, max_gross = 1.0, rebalance = 5, rule = "dynamic" }
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "cfa19af9a0c0b16aa9ba86391e0f97c687c7778e"  # lab/experiments/momentum-turning-points.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-25", days = 2195, sharpe = 0.465257, t_stat = 1.43011, vol = 0.070325, cagr = 0.030705, max_dd = -0.176034, alpha_t = 0.741603, beta = 0.107958 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.4653, vol = 0.0703, years = 0.5, steps = 126, mean = 0.0165, median = 0.0152, band_lo = -0.0645, band_hi = 0.1018, p_loss = 0.3805, p_kill = 0.0 }
+
+[member.card]
+mechanism = "Time-series momentum on 11 ETFs whose speed depends on whether each asset's 12-month and 1-month trends agree. Bull and bear states follow the slow sign; corrections and rebounds take the sign learned from earlier turning points. Inverse-vol weighted, 10% vol target, weekly."
+who_pays = "The same under-reaction as slow momentum, with less given back at turning points (Garg, Goulding, Harvey & Mazzoleni 2021)."
+works_when = "Markets that turn: a sharp correction inside an uptrend, or a rebound inside a downtrend, where slow momentum sits on the wrong side."
+fails_when = "Whipsaw around turning points, where the learned sign flips and pays costs. Holdout Sharpe 0.47 (below the 0.5 incubation bar), alpha t 0.74."
+role = ["momentum"]
+useful_for = "Pre-registered as the candidate to replace etf-tsmom-ls's signal. Holding both shows how the two diverge at turns."
+learn = "Where its positions differ from the live etf-tsmom-ls sleeve's, and whether those differences pay while held."
+
+[[member]]
+id = "X15"
+experiment = "multi-asset-trend-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.85 vs 0.9 (4 trials)", "holdout Sharpe 0.32 vs 0.4"]
+strategy = "trend_multi_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0748
+max_long_gross = 1.0
+kill = -0.2
+comparator = "cash"
+hypothesis = "Multi-horizon trend following across asset classes (Hurst, Ooi & Pedersen 2017 'A Century of Evidence on Trend-Following Investing'): averaging the signs of short, medium and 12-month returns and giving every asset equal risk across US and international equities (incl. QQQ), Treasuries, credit, TIPS, gold, silver, crude, natural gas, agriculture, REITs and the US dollar, long or short, earns a premium after stressed costs and borrow that is lowly correlated with equities."
+config = { assets = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "HYG", "TIP", "GLD", "SLV", "USO", "UNG", "DBA", "VNQ", "UUP"], target_vol = 0.1, vol_window = 63, max_gross = 1.0, horizons = [63, 126, 252], rebalance = 5 }
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "HYG", "TIP", "GLD", "SLV", "USO", "UNG", "DBA", "VNQ", "UUP"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "b12f411d53efc50655083553486fb32b8bfc99ce"  # lab/experiments/multi-asset-trend-ls.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "12fb4fe0aa14874edef3ecc7f60eda3611739441"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-25", days = 2195, sharpe = 0.31965, t_stat = 1.043959, vol = 0.058293, cagr = 0.017077, max_dd = -0.137679, alpha_t = 1.256208, beta = -0.024531 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.3196, vol = 0.0583, years = 0.5, steps = 126, mean = 0.0094, median = 0.0085, band_lo = -0.0576, band_hi = 0.0793, p_loss = 0.4186, p_kill = 0.0 }
+
+[member.card]
+mechanism = "Multi-horizon trend on 17 ETFs. Each asset's signal is the average sign of its 63-, 126- and 252-day returns (graded, long or short), with equal risk per asset, the book at 10% vol, weekly."
+who_pays = "A century of trend premia across asset classes (Hurst, Ooi & Pedersen 2017), from under-reaction and slow institutional flows."
+works_when = "Crisis years with long trends across many asset classes, when trend has historically helped most."
+fails_when = "Range-bound years and sharp simultaneous reversals. Shorts on USO, UNG, SLV and DBA pay stressed borrow. Holdout Sharpe 0.32."
+role = ["momentum", "diversifier"]
+useful_for = "The lab's broadest trend book, with holdout beta -0.02: a diversifier for the equity-heavy sleeves."
+learn = "How a 17-ETF long/short book rounds to whole shares at a small size, and how its drawdowns line up with the live trend sleeves'."
+
+[[member]]
+id = "X16"
+experiment = "news-drift-big-names"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.39 vs 0.9 (12 trials)", "holdout alpha t 0.49 vs 1.0 (beta 0.99)"]
+strategy = "news_drift"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = false
+not_ready = ["alt-data"]
+size = 0.0227
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "News vs no-news (Chan 2003, 'Stock price reaction to news and no-news: drift and reversal'; Tetlock 2010): among the desk brief's big liquid US names, a large market-adjusted daily move that comes with material company news keeps drifting in its direction over the next 1-4 weeks while a large move without news partly reverses, so trading continuation after news moves and reversal after no-news moves (or either side, or the long leg alone) beats the equal-weight universe after stressed costs and borrow."
+config = { z = 2.0, vol_window = 60, max_positions = 20, market = "SPY", max_symbols = 3, min_importance = 2, hold = 20, long_only = true, mode = "both" }
+universe = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "JPM", "V", "MA", "LLY", "UNH", "XOM", "CVX", "JNJ", "PG", "HD", "COST", "WMT", "ABBV", "MRK", "KO", "PEP", "BAC", "WFC", "GS", "MS", "ORCL", "CRM", "ADBE", "AMD", "INTC", "QCOM", "TXN", "MU", "AMAT", "LRCX", "NFLX", "DIS", "CMCSA", "T", "VZ", "TMUS", "CSCO", "IBM", "NOW", "UBER", "PLTR", "PANW", "CRWD", "ANET", "MCD", "SBUX", "NKE", "LOW", "TJX", "BKNG", "CAT", "DE", "GE", "RTX", "BA", "LMT", "HON", "UPS", "UNP", "LIN", "NEE", "DUK", "SO", "PLD", "AMT", "TMO", "DHR", "ABT", "ISRG", "AMGN", "GILD", "PFE", "BMY", "CVS", "CI", "BLK", "SCHW", "AXP", "C", "SPGI", "COIN", "MSTR", "HOOD", "SMCI", "DELL", "ARM", "SNOW", "SHOP", "PYPL"]
+signal_symbols = ["SPY"]
+proxies = {}
+instrument = "spot"
+spec_blob = "87ec53eea5cc15a6b19637998b1a80116f14c57f"  # lab/experiments/news-drift-big-names.toml as registered (git hash-object)
+holdout = { start = "2022-01-03", end = "2026-09-25", days = 1187, sharpe = 1.039596, t_stat = 2.387406, vol = 0.191434, cagr = 0.198038, max_dd = -0.23916, alpha_t = 0.49024, beta = 0.986196 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 1.0396, vol = 0.1914, years = 0.5, steps = 126, mean = 0.1046, median = 0.0946, band_lo = -0.1239, band_hi = 0.3675, p_loss = 0.2523, p_kill = 0.0576 }
+
+[member.card]
+mechanism = "On a 2-sigma market-adjusted daily move in one of about 100 big US names, it buys at the next open in two cases: the move was up and came with material company news, or it was down with no news. Each position is held 20 sessions, at most 20 at a time."
+who_pays = "Investors who under-react to real news (drift), and liquidity traders who over-sell on no news (reversal) (Chan 2003; Tetlock 2010)."
+works_when = "News-rich bull markets. Its 2022-26 holdout had beta 0.99, so most of its return was the market."
+fails_when = "Bear markets (it is long-only with beta near 1), and news tagging that misses or mislabels a story. The universe was chosen in September 2026, so it carries hindsight bias. Dev DSR 0.39."
+role = ["event"]
+useful_for = "The non-AI comparator for the owner's AI same-day news sleeve: a mechanical news rule on the same kind of names."
+learn = "How a news-conditioned rule trades in real time (news latency, tagging errors), and whether it adds anything to SPY beyond its beta. It is not ready until its Benzinga news cache exists in production."
+
+[[member]]
+id = "X17"
+experiment = "pre-fomc"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout Sharpe -0.30 vs 0.4", "holdout t -0.98 vs 1.0", "holdout alpha t -1.57 vs 1.0 (beta 0.04)"]
+strategy = "pre_fomc"
+execution = "close"
+signal = "early signal"
+venue = "alpaca-explore"
+ready = false
+not_ready = ["next-row-calendar"]
+size = 0.1
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "Lucca-Moench pre-FOMC drift: US equities earn outsized returns into scheduled FOMC statements."
+config = { days_before = 1, hold_after = 0 }
+universe = ["SPY"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "3ca02a3ce6cb164633fc790913fa862e3a3eda21"  # lab/experiments/pre-fomc.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "d1b8e30e700cff15eea73534a7182f3b652960b2"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2016-01-04", end = "2026-09-24", days = 2697, sharpe = -0.300439, t_stat = -0.982128, vol = 0.034479, cagr = -0.010898, max_dd = -0.115848, alpha_t = -1.57314, beta = 0.037701 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = -0.3004, vol = 0.0345, years = 0.5, steps = 126, mean = -0.0052, median = -0.0055, band_lo = -0.0446, band_hi = 0.0352, p_loss = 0.5889, p_kill = 0.0 }
+
+[member.card]
+mechanism = "Hold SPY from the close before each scheduled FOMC statement day to the close of that day (Lucca & Moench 2015)."
+who_pays = "A premium for the uncertainty resolved at the announcement, or informed pre-positioning. The published effect has weakened since its discovery."
+works_when = "Meetings where the market drifts up into the statement."
+fails_when = "Post-publication, the drift has largely gone. Holdout Sharpe -0.30 over 2016-26."
+role = ["event", "seasonality"]
+useful_for = "A calendar control with a public schedule, so its early signal is the same as the final one."
+learn = "Very little: about four meetings fall inside the box. It is not ready: its signal reads the next row of the price index, so on a live panel it never enters until the trader feeds the next NYSE session."
+
+[[member]]
+id = "X18"
+experiment = "rsi2-pullback"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout Sharpe 0.12 vs 0.4", "holdout t 0.40 vs 1.0", "holdout max DD -41.0% vs -35%", "holdout alpha t -1.77 vs 1.0 (beta 0.49)"]
+strategy = "rsi2"
+execution = "close"
+signal = "early signal"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0303
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "Connors RSI(2): short oversold dips inside a 200-day uptrend revert within days."
+config = { entry = 10, exit_sma = 10 }
+universe = ["SPY", "QQQ", "IWM", "DIA"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "d5d14a0b5da0705312174be4c51f5154f56e0df7"  # lab/experiments/rsi2-pullback.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "4fb1d20cd4e802ea032dd75862b16690d54bdf2f"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.11918, t_stat = 0.395642, vol = 0.143734, cagr = 0.006713, max_dd = -0.410478, alpha_t = -1.767482, beta = 0.489627 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.1192, vol = 0.1437, years = 0.5, steps = 126, mean = 0.0086, median = 0.0034, band_lo = -0.1511, band_hi = 0.186, p_loss = 0.4867, p_kill = 0.0408 }
+
+[member.card]
+mechanism = "Connors RSI(2): buy at the close when an index ETF's 2-day RSI drops below 10 while it is above its 200-day SMA, and sell on a close above its 10-day SMA."
+who_pays = "Short-term over-reaction by sellers inside an uptrend. It is a popular retail rule, so any premium is likely competed away."
+works_when = "Steady bull markets with brief pullbacks."
+fails_when = "Pullbacks that turn into corrections, and the 2018+ regime where it lost alpha (holdout alpha t -1.77, drawdown -41%)."
+role = ["mean reversion"]
+useful_for = "An expected-loss control for a well-known retail indicator."
+learn = "Whether a popular retail rule loses money forward as the holdout says, and how its early-signal fills compare."
+
+[[member]]
+id = "X19"
+experiment = "sector-momentum"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t 0.40 vs 1.0 (beta 0.46)"]
+strategy = "sector_momentum"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0319
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "US sectors with the strongest 12-1 month returns outperform over the next month; cash when SPY is below its 200d SMA."
+config = { lookback = 126, skip = 21, top = 4, trend_filter = true }
+universe = ["SPY", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "65e3a018941c0ed96a658ca5bf138691dd490b1d"  # lab/experiments/sector-momentum.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "05fec60147b47272c79ad59fea2a5cecc04ba4bd"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.60889, t_stat = 1.970834, vol = 0.13655, cagr = 0.076558, max_dd = -0.215447, alpha_t = 0.397148, beta = 0.455072 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.6089, vol = 0.1366, years = 0.5, steps = 126, mean = 0.0424, median = 0.0376, band_lo = -0.1148, band_hi = 0.2162, p_loss = 0.3511, p_kill = 0.0137 }
+
+[member.card]
+mechanism = "Hold the four SPDR sectors with the best 126-day return (skipping the last 21 days), equal weight, monthly. Go to cash when SPY is below its 200-day SMA."
+who_pays = "Industry momentum (Moskowitz & Grinblatt 1999): investors under-react to industry news."
+works_when = "Markets with persistent sector leadership, such as a multi-quarter tech or energy run."
+fails_when = "Sector rotations and V-shaped markets. Its holdout return was mostly beta (0.46), with alpha t 0.40."
+role = ["momentum"]
+useful_for = "A long-only sector rotation that shows how much of 'momentum' is just market beta."
+learn = "How its monthly picks compare with SPY while held, and how the 200-day filter behaves in a real drawdown."
+
+[[member]]
+id = "X20"
+experiment = "sector-rs-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.21 vs 0.9 (8 trials)", "holdout Sharpe -0.04 vs 0.4", "holdout t -0.14 vs 1.0", "holdout alpha t -0.12 vs 1.0 (beta -0.00)"]
+strategy = "sector_rs_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0529
+max_long_gross = 0.5
+kill = -0.2
+comparator = "cash"
+hypothesis = "Industry momentum (Moskowitz & Grinblatt 1999): the US sectors with the strongest trailing 6-12 month returns keep outperforming the weakest, so long the strongest and short the weakest SPDR sectors, monthly, earns a market-neutral premium after stressed costs and borrow."
+config = { lookback = 252, skip = 21, top = 3 }
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "f1dba697ae67add6ef81cb57adb57a5dd004c45e"  # lab/experiments/sector-rs-ls.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = -0.044175, t_stat = -0.140231, vol = 0.082483, cagr = -0.007024, max_dd = -0.243457, alpha_t = -0.118685, beta = -0.003639 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = -0.0442, vol = 0.0825, years = 0.5, steps = 126, mean = -0.0018, median = -0.0035, band_lo = -0.0947, band_hi = 0.0968, p_loss = 0.5241, p_kill = 0.0002 }
+
+[member.card]
+mechanism = "Long the three SPDR sectors with the best 12-1 month return and short the three worst, 0.5 of capital per side, monthly."
+who_pays = "Industry momentum, if it exists in these nine sectors. The holdout found none (Sharpe -0.04)."
+works_when = "Long sector trends where laggards keep lagging."
+fails_when = "Sector mean reversion, and momentum crashes where the shorted laggards rebound."
+role = ["momentum", "diversifier"]
+useful_for = "A beta-free sector spread (holdout beta 0.00) and an expected-null control."
+learn = "What a zero-drift dollar-neutral sector book costs to hold (borrow, rounding, turnover) when nothing pays for it."
+
+[[member]]
+id = "X21"
+experiment = "stock-52w-high-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.03 vs 0.9 (3 trials)", "holdout Sharpe -0.39 vs 0.4", "holdout t -1.15 vs 1.0", "holdout max DD -60.6% vs -35%", "holdout alpha t -0.32 vs 1.0 (beta -0.27)"]
+strategy = "high52_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0306
+max_long_gross = 0.5
+kill = -0.2
+comparator = "cash"
+hypothesis = "52-week-high momentum (George & Hwang 2004): US large caps trading nearest their 52-week high outperform those furthest below it, because investors anchor on the high and under-react to news; long the nearest and short the furthest quantile, monthly, earns a premium after stressed costs and 3%/yr borrow."
+config = { rebalance = 21, window = 252, min_history = 252, max_gross = 1.0, quantile = 0.1 }
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "ff2f5361c76139368763f2eff4f09657c5a7c5fa"  # lab/experiments/stock-52w-high-ls.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = -0.388579, t_stat = -1.150479, vol = 0.142453, cagr = -0.063438, max_dd = -0.605916, alpha_t = -0.315143, beta = -0.270339 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = -0.3886, vol = 0.1425, years = 0.5, steps = 126, mean = -0.0273, median = -0.0322, band_lo = -0.18, band_hi = 0.1422, p_loss = 0.6275, p_kill = 0.0758 }
+
+[member.card]
+mechanism = "Each month, long the tenth of 91 large US stocks trading nearest their 52-week high and short the tenth furthest below it, dollar neutral (George & Hwang 2004)."
+who_pays = "Investors who anchor on the 52-week high and under-react to good news near it."
+works_when = "Markets where leaders keep leading and laggards keep lagging."
+fails_when = "Junk rallies and recoveries where the most beaten-down stocks rebound (holdout Sharpe -0.39, drawdown -61%). The 2016 universe is survivorship-biased."
+role = ["momentum"]
+useful_for = "An expected-loss control: its dev DSR was 0.03 and its holdout lost."
+learn = "Whether a single-stock long/short book can be held at this size at all (whole-share shorts on about nine names), and how fast the -20% kill ends it."
+
+[[member]]
+id = "X22"
+experiment = "stock-momentum-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.52 vs 0.9 (6 trials)", "holdout Sharpe 0.33 vs 0.4", "holdout t 0.96 vs 1.0"]
+strategy = "xs_momentum_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0816
+max_long_gross = 0.5
+kill = -0.2
+comparator = "cash"
+hypothesis = "Cross-sectional 12-1 month momentum (Jegadeesh & Titman 1993) in US large caps, long the top and short the bottom quantile with volatility-managed exposure (Barroso & Santa-Clara 2015; Daniel & Moskowitz 2016), earns a positive premium after stressed costs and 3%/yr borrow without momentum crashes."
+config = { lookback = 252, skip = 21, rebalance = 21, vol_window = 126, max_gross = 1.0, min_history = 252, quantile = 0.1, target_vol = 0.05 }
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "3aa11948f9736cad410f8e5d2138a90353c114a4"  # lab/experiments/stock-momentum-ls.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.330414, t_stat = 0.958039, vol = 0.053452, cagr = 0.016366, max_dd = -0.099383, alpha_t = 1.107977, beta = -0.016517 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.3304, vol = 0.0535, years = 0.5, steps = 126, mean = 0.0089, median = 0.0081, band_lo = -0.0526, band_hi = 0.0728, p_loss = 0.415, p_kill = 0.0 }
+
+[member.card]
+mechanism = "Cross-sectional 12-1 month momentum in 91 large US stocks: long the top tenth, short the bottom tenth, the book scaled to 5% vol, monthly (Jegadeesh & Titman 1993; Barroso & Santa-Clara 2015)."
+who_pays = "Investors who under-react to firm news. Vol management avoids part of the momentum-crash risk."
+works_when = "Steady markets with persistent winners."
+fails_when = "Momentum crashes, when losers rebound sharply after a sell-off. At a 5% vol target the book is small (average gross about 0.43), so costs and rounding loom large."
+role = ["momentum", "diversifier"]
+useful_for = "A beta-free equity factor stream (holdout beta -0.02)."
+learn = "Whether a low-vol single-stock factor book can be held in whole shares at this size, and what borrow its shorts really pay."
+
+[[member]]
+id = "X23"
+experiment = "stock-reversal-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.02 vs 0.9 (4 trials)", "holdout Sharpe -0.59 vs 0.4", "holdout t -1.75 vs 1.0", "holdout max DD -57.8% vs -35%", "holdout alpha t -2.49 vs 1.0 (beta 0.18)"]
+strategy = "st_reversal_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0334
+max_long_gross = 0.5
+kill = -0.2
+comparator = "cash"
+hypothesis = "Short-term reversal (Lehmann 1990; Jegadeesh 1990): among liquid US large caps, last week's (or month's) losers beat its winners over the next week because liquidity providers are paid for absorbing order flow; a weekly long-losers / short-winners book survives hard-stressed costs (15 bp/side) and 3%/yr borrow."
+config = { rebalance = 5, min_history = 252, max_gross = 1.0, lookback = 21, quantile = 0.1 }
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "1eca8709e8d12eb3b999c149b01942873cc8210a"  # lab/experiments/stock-reversal-ls.toml as registered (git hash-object)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = -0.588704, t_stat = -1.751841, vol = 0.130486, cagr = -0.081811, max_dd = -0.577811, alpha_t = -2.487921, beta = 0.18109 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = -0.5887, vol = 0.1305, years = 0.5, steps = 126, mean = -0.0377, median = -0.0418, band_lo = -0.1767, band_hi = 0.1153, p_loss = 0.6781, p_kill = 0.0606 }
+
+[member.card]
+mechanism = "Weekly short-term reversal in 91 large US stocks: long the tenth with the worst 21-day return and short the tenth with the best, dollar neutral (Lehmann 1990; Jegadeesh 1990)."
+who_pays = "Liquidity demanders whose order flow moves prices temporarily. The reverting side is paid for providing liquidity."
+works_when = "Calm, liquidity-driven markets with no news behind the moves."
+fails_when = "News- and trend-driven markets, where losers keep losing (holdout Sharpe -0.59, drawdown -58%). Weekly turnover (about 47 turns a year) at a hard 15 bp stress."
+role = ["mean reversion"]
+useful_for = "An expected-loss control for single-stock reversal at weekly speed."
+learn = "How quickly a losing high-turnover book reaches the -20% kill, and what it really costs to run."
+
+[[member]]
+id = "X24"
+experiment = "three-pillar-score"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t -0.17 vs 1.0 (beta 0.97)"]
+strategy = "factor_score"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = false
+not_ready = ["alt-data"]
+size = 0.0276
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "A rank score built from published cross-sectional effects in candles (12-1 momentum, Jegadeesh & Titman 1993; 1-month reversal; 52-week high, George & Hwang 2004; low volatility, Ang et al. 2006; high-volume premium, Gervais et al. 2001), news (headline tone, Tetlock 2007; low coverage, Fang & Peress 2009) and point-in-time fundamentals (earnings yield, Basu 1977; gross profitability, Novy-Marx 2013; asset growth, Cooper et al. 2008; accruals, Sloan 1996), in every combination of the three pillars, picks large-cap US stocks whose long-only top quintile beats the equal-weight universe after costs."
+config = { quantile = 0.2, min_history = 252, pillars = "F", rebalance = 21 }
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "6abb4c7d451c8dc767ffd5adacf2b2e282eef24e"  # lab/experiments/three-pillar-score.toml as registered (git hash-object)
+holdout = { start = "2022-01-03", end = "2026-09-24", days = 1186, sharpe = 0.683894, t_stat = 1.561116, vol = 0.157637, cagr = 0.100071, max_dd = -0.181828, alpha_t = -0.168049, beta = 0.970744 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.6839, vol = 0.1576, years = 0.5, steps = 126, mean = 0.0554, median = 0.0488, band_lo = -0.1269, band_hi = 0.2599, p_loss = 0.3344, p_kill = 0.0319 }
+
+[member.card]
+mechanism = "Long-only top fifth of 91 large US stocks, ranked each month on point-in-time fundamentals: earnings yield, gross profitability, low asset growth and low accruals (the F pillar)."
+who_pays = "Investors who overpay for growth and glamour and under-price profitable, conservative firms (Basu 1977; Novy-Marx 2013; Cooper et al. 2008; Sloan 1996)."
+works_when = "Value and quality rallies, when profitable, cheap firms outperform."
+fails_when = "Growth-led markets such as large-cap tech leadership. Its holdout was mostly beta (0.97), with alpha t -0.17."
+role = ["factor"]
+useful_for = "The lab's only fundamentals-driven member: a way to see value and quality tilts while held."
+learn = "Whether the SEC XBRL point-in-time pipeline supports a live monthly rebalance, and how the picks differ from the market. It is not ready until its XBRL and news caches exist in production."
+
+[[member]]
+id = "X25"
+experiment = "turn-of-month"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout alpha t -0.03 vs 1.0 (beta 0.26)"]
+strategy = "turn_of_month"
+execution = "close"
+signal = "early signal"
+venue = "alpaca-explore"
+ready = false
+not_ready = ["next-row-calendar"]
+size = 0.0513
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "US equities earn a disproportionate share of returns around month-end (last trading day to third of the next month)."
+config = { after = 3, before = 3 }
+universe = ["SPY"]
+signal_symbols = []
+proxies = {}
+instrument = "spot"
+spec_blob = "40f2fc860401fa5e9a2943ce380c6fd9e1ce653b"  # lab/experiments/turn-of-month.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "b026126cc98feaef7ea02cc5cb764a036bb1b84d"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2013-01-02", end = "2026-09-24", days = 3453, sharpe = 0.456303, t_stat = 1.892133, vol = 0.084975, cagr = 0.035781, max_dd = -0.16019, alpha_t = -0.034446, beta = 0.255981 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.4563, vol = 0.085, years = 0.5, steps = 126, mean = 0.0196, median = 0.0177, band_lo = -0.078, band_hi = 0.1235, p_loss = 0.3849, p_kill = 0.0001 }
+
+[member.card]
+mechanism = "Hold SPY from the close three sessions before month-end through the third session of the next month; cash otherwise."
+who_pays = "Month-end flows: pay-day and pension contributions and window dressing around the turn of the month (Lakonishok & Smidt 1988; Ogden 1990)."
+works_when = "Months where flows lift the market around the turn."
+fails_when = "A calendar effect arbitraged away or swamped by macro news. Holdout alpha t -0.03 at beta 0.26."
+role = ["seasonality"]
+useful_for = "A cheap calendar probe: the schedule is known in advance, so its early signal is the same as the final one."
+learn = "About six turns fall inside the box. It is not ready: its signal reads the next row of the price index, so on a live panel it never enters until the trader feeds the next NYSE session."
+
+[[member]]
+id = "X26"
+experiment = "vix-term-regime-ls"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["dev DSR 0.90 vs 0.9 (8 trials)"]
+strategy = "vix_regime_ls"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0299
+max_long_gross = 1.0
+kill = -0.2
+comparator = "spy"
+hypothesis = "The VIX term structure marks the equity risk regime (Johnson 2017 'Risk Premia and the VIX Term Structure', JFQA; Simon & Campasano 2014): while VIX sits below VIX3M (contango) investors earn the variance risk premium and equities drift up, while backwardation (VIX at or above VIX3M) marks stress with poor risk-adjusted equity returns, so holding SPY and QQQ in contango and going flat or short in backwardation, decided on the prior close, beats buy-and-hold on a risk-adjusted basis after stressed costs and borrow."
+config = { assets = ["SPY", "QQQ"], off = "flat", smooth = 1, threshold = 0.95 }
+universe = ["SPY", "QQQ"]
+signal_symbols = ["^VIX", "^VIX3M"]
+proxies = {}
+instrument = "spot"
+spec_blob = "7f43bfe6fef2dffcc69d3710be6582f0bd258f91"  # lab/experiments/vix-term-regime-ls.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "89334b8987f34b76d3151b2f858f78ca759076bd"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.797525, t_stat = 2.441806, vol = 0.145603, cagr = 0.111243, max_dd = -0.293948, alpha_t = 1.196454, beta = 0.481519 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.7975, vol = 0.1456, years = 0.5, steps = 126, mean = 0.0598, median = 0.0542, band_lo = -0.11, band_hi = 0.2487, p_loss = 0.3042, p_kill = 0.016 }
+
+[member.card]
+mechanism = "Hold SPY and QQQ, equal weight, while VIX/VIX3M is below 0.95 (contango), and go flat at or above 0.95. The decision is made on the prior close and traded at the next open."
+who_pays = "Investors paying the variance risk premium in calm regimes. Backwardation marks stress, when equities earn poor risk-adjusted returns (Johnson 2017; Simon & Campasano 2014)."
+works_when = "Volatility shocks that show in the VIX curve before equities fall (it steps aside), and calm bull markets."
+fails_when = "Fast rebounds after a VIX spike, when it re-enters late, and false alarms that sell calm markets. Its dev DSR missed the bar by 0.0013."
+role = ["regime flag"]
+useful_for = "A market-stress flag that every other sleeve could read (contango on or off)."
+learn = "How often the regime flips while held, how its exits line up with SPY's drawdowns, and whether it is worth building into sizing elsewhere."
+
+[[member]]
+id = "X27"
+experiment = "vol-carry"
+source = "results"
+verdict = "FAIL"
+gate_reasons = ["holdout Sharpe 0.02 vs 0.4", "holdout t 0.08 vs 1.0", "holdout alpha t -0.81 vs 1.0 (beta 0.14)"]
+strategy = "vol_carry"
+execution = "next_open"
+signal = "completed bars"
+venue = "alpaca-explore"
+ready = true
+not_ready = []
+size = 0.0538
+max_long_gross = 0.4
+kill = -0.2
+comparator = "cash"
+hypothesis = "Short-VIX ETF earns the volatility risk premium while the VIX curve is in contango; exit when it flattens."
+config = { ratio_max = 0.9, weight = 0.4 }
+universe = ["SVXY"]
+signal_symbols = ["^VIX", "^VIX3M"]
+proxies = {}
+instrument = "spot"
+spec_blob = "178a0f442f489ba2018e4a2648dc42c079ca16a2"  # lab/experiments/vol-carry.toml re-pinned in #2880 (only its live switch)
+first_spec_blob = "78b31cc0e95626bbe42db2905846d082d3a386ee"  # as registered; the validator rebuilds it from the spec (#2913)
+holdout = { start = "2018-01-02", end = "2026-09-24", days = 2194, sharpe = 0.02463, t_stat = 0.078741, vol = 0.081102, cagr = -0.001314, max_dd = -0.184616, alpha_t = -0.809675, beta = 0.138534 }
+expected = { model = "GBM at the holdout Sharpe and vol, marked daily (model estimate)", sharpe = 0.0246, vol = 0.0811, years = 0.5, steps = 126, mean = 0.001, median = -0.0006, band_lo = -0.0906, band_hi = 0.0982, p_loss = 0.5045, p_kill = 0.0001 }
+
+[member.card]
+mechanism = "Hold 40% of capital in SVXY (short VIX futures) while VIX/VIX3M is below 0.9 (steep contango); cash otherwise."
+who_pays = "Buyers of volatility insurance pay the variance risk premium to its sellers."
+works_when = "Calm markets with a steep VIX futures curve rolling down."
+fails_when = "Volatility spikes: short-vol products gap overnight (February 2018), and a daily signal cannot exit in time. Holdout Sharpe 0.02."
+role = ["carry"]
+useful_for = "A carry stream and a tail-risk lesson: the only member that sells insurance."
+learn = "How SVXY behaves between signal checks, how gap risk shows up in the NAV, and whether the contango filter exits before spikes."
+
+[[excluded]]
+experiment = "crypto-trend"
+reasons = ["gated"]
+why = "INCUBATE and live on the strategy account; its card is in sleeve-cards.toml."
+
+[[excluded]]
+experiment = "crypto-trend-atr-stop"
+reasons = ["gated"]
+why = "PASS validation reference: the stop the live crypto-trend sleeve already trades."
+
+[[excluded]]
+experiment = "crypto-trend-basket"
+reasons = ["gated"]
+why = "INCUBATE and live on the strategy account; its card is in sleeve-cards.toml."
+
+[[excluded]]
+experiment = "crypto-trend-basket-atr-stop"
+reasons = ["gated"]
+why = "PASS validation reference: the stop the live basket sleeve already trades."
+
+[[excluded]]
+experiment = "etf-sma-trend"
+reasons = ["gated"]
+why = "PASS and live on the strategy account; INCUBATE (10%) since ADR 0027 rescored it on returns above T-bills (2026-10-25). Its card is in sleeve-cards.toml."
+
+[[excluded]]
+experiment = "etf-sma-trend-volmanaged"
+reasons = ["gated"]
+why = "PASS (INCUBATE since ADR 0027, 2026-10-25), live=false: a sizing overlay for etf-sma-trend. Its route is the strategy account through a risk-reviewed PR, not explore."
+
+[[excluded]]
+experiment = "etf-tsmom-ls"
+reasons = ["rescored"]
+why = "PASS and live (capped at 10%) until ADR 0027 rescored it FAIL on returns above T-bills (2026-10-25): it earned about the bill rate. A gate FAIL after the fact, not an explore pick."
+
+[[excluded]]
+experiment = "sma-trend-broad-replication"
+reasons = ["rescored"]
+why = "PASS replication of the live trend rule until ADR 0027 rescored it FAIL on returns above T-bills (2026-10-25). Validation evidence, not an explore pick."
+
+[[excluded]]
+experiment = "overnight-drift"
+reasons = ["legs"]
+why = "Held close-to-open as legs, which the live trader cannot execute (about 440 turns a year)."
+
+[[excluded]]
+experiment = "donchian-breakout-ls"
+reasons = ["no-holdout"]
+why = "Long/short Donchian channel breakout, pre-registered 2026-10-07 after this roster (#608). It failed the develop bar (dev DSR 0.56 vs 0.90 at 2 trials), so its holdout was never run. It is not a member of this cohort; only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "fx-carry-etf-ls"
+reasons = ["no-holdout"]
+why = "G10 currency carry with CurrencyShares ETFs, pre-registered 2026-10-14 after this roster (#1008). It failed the develop bar (dev DSR 0.12 vs 0.90 at 3 trials), so its holdout was never run. It is not a member of this cohort; only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "treasury-curve-duration"
+reasons = ["no-holdout"]
+why = "Duration timing by the yield-curve slope (IEF or BIL by T10Y3M against its trailing median), pre-registered 2026-10-14 after this roster (research queue item 7). Its holdout is a pinned forward window (2026-10-15..2027-10-29), so no look yet (strategy curve_duration in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "gold-real-rate-timing"
+reasons = ["no-holdout"]
+why = "Gold timed by the 10-year TIPS real yield (GLD or BIL by DFII10 against its trailing 63-observation mean), pre-registered 2026-10-23 after this roster (research queue row 13). Its holdout is a pinned forward window (2026-10-26..2027-10-29), so no look yet (strategy gold_real_rate in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "dollar-cycle-em-equity"
+reasons = ["no-holdout"]
+why = "Emerging-market equities timed by the dollar (EEM or BIL by Yahoo DX-Y.NYB against its trailing 126- or 252-session mean), pre-registered 2026-10-23 after this roster (research queue row 15). Its holdout is a pinned forward window (2026-10-26..2027-10-29), so no look yet (strategy dollar_em in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "curve-slope-sector-tilt"
+reasons = ["no-holdout"]
+why = "Sectors tilted by the yield-curve slope (the cyclical SPDR sectors while FRED T10Y3M is above its trailing 252-session median, else the defensives), pre-registered 2026-10-23 after this roster (research queue row 17) and FAIL at develop the same day (Sharpe 0.51 below the equal-weight sectors' 0.59), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy curve_sectors in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "oil-shock-equity-timing"
+reasons = ["no-holdout"]
+why = "The S&P 500 timed by oil (SPY, or BIL after a month in which FRED DCOILWTICO rose above zero or above its trailing 60-month median), pre-registered 2026-10-23 after this roster (research queue row 16). Its holdout is a pinned forward window (2026-10-26..2027-10-29) and it failed its develop bar (dev Sharpe below buy-and-hold SPY's), so that holdout is never looked at (strategy oil_shock in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "golden-cross-etf"
+reasons = ["no-holdout"]
+why = "Long each of six ETFs while its 50-session average is above its 200-session average (golden/death cross), pre-registered 2026-11-02 after this roster (research queue row 63) with a pinned forward holdout (2026-11-03..2027-11-08) not yet looked at; it cleared the develop bar (DSR 0.98) but is not a member of this cohort, and only a later cohort's own roster PR could add it (strategy golden_cross in lab/strategies/signals.py)."
+
+[[excluded]]
+experiment = "macd-trend-etf"
+reasons = ["no-holdout"]
+why = "Long each of six ETFs while its MACD (12,26,9) line is above its signal line, pre-registered 2026-11-02 after this roster (research queue row 64) and FAIL at develop the same day (DSR 0.57, Sharpe 0.27), so its pinned forward holdout is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it (strategy macd_trend in lab/strategies/signals.py)."
+
+[[excluded]]
+experiment = "high-52w-trend-etf"
+reasons = ["no-holdout"]
+why = "Long each of six ETFs while its close is within 10% of its 252-session high, pre-registered 2026-11-02 after this roster (research queue row 65) and FAIL at develop the same day (DSR 0.41, Sharpe 0.65), so its pinned forward holdout is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it (strategy high_52w_trend in lab/strategies/signals.py)."
+
+[[excluded]]
+experiment = "low-52w-rebound-etf"
+reasons = ["no-holdout"]
+why = "Buy each of six ETFs at a 252-session closing low and hold 21 sessions, pre-registered 2026-11-02 after this roster (research queue row 66) and FAIL at develop the same day (DSR 0.00, Sharpe 0.06), so its pinned forward holdout is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it (strategy low_52w_rebound in lab/strategies/signals.py)."
+
+[[excluded]]
+experiment = "kama-trend-etf"
+reasons = ["no-holdout"]
+why = "Long each of six ETFs while its Kaufman Adaptive Moving Average (KAMA) efficiency-ratio filtered trend is positive, pre-registered 2026-11-07 after this roster (research queue row 69) with a pinned forward holdout (2026-11-08..2027-11-08) not yet looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it (strategy kama_trend in lab/strategies/library.py)."
+
+[[excluded]]
+experiment = "sector-52w-high-rotation"
+reasons = ["no-holdout"]
+why = "The top 2 or 3 SPDR sectors by nearness to their 252-session high, monthly, pre-registered 2026-10-23 after this roster (research queue row 18) and FAIL at develop the same day (Sharpe 0.45 below the equal-weight sectors' 0.57, DSR 0.13), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy sector_52w_high in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "bond-equity-cross-momentum"
+reasons = ["no-holdout"]
+why = "SPY only while SPY's and IEF's 12-month returns beat T-bills, alone or 50/50 with a bond leg (IEF when its 12-month return beats T-bills and SPY's does not), monthly, pre-registered 2026-10-23 after this roster (research queue row 24). Its holdout is a pinned forward window (2026-10-26..2027-10-29), so no look yet (strategy bond_equity_xmom in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "country-value-reversal-ls"
+reasons = ["no-holdout"]
+why = "Long the 18 country ETFs' biggest 3- or 5-year losers, short the winners, monthly, pre-registered 2026-11-15 after this roster (research queue row 85, #2804). Its holdout is a pinned forward window (2026-12-01..2027-12-03), so no look yet (strategy st_reversal_ls in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "growth-trend-equity-timing"
+reasons = ["no-holdout"]
+why = "SPY unless it is below its 210-session average and unemployment (FRED UNRATENSA) is above its 12-month average, then BIL, monthly, pre-registered 2026-10-23 after this roster (research queue row 25). Its holdout is a pinned forward window (2026-10-26..2027-10-29), so no look yet (strategy growth_trend in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "macro-momentum-duration"
+reasons = ["no-holdout"]
+why = "IEF while unemployment's trend is up and/or inflation's trend is down (FRED UNRATENSA, CPIAUCNS), else BIL, monthly, pre-registered 2026-10-23 after this roster (research queue row 26) and FAIL at develop the same day (the selected trial +0.2%/yr over bills, under its +1% bar), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy macro_momentum_duration in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "month-end-rebalancing-flow"
+reasons = ["no-holdout"]
+why = "SPY or IEF in the last 5 sessions of a month, against the month's stock-bond return gap (Harvey, Mazzoleni & Melone 2025), else BIL, pre-registered 2026-10-23 after this roster (research queue row 28) and FAIL at develop the same day (dev DSR 0.55 and Sharpe 0.58 under the 60/40 portfolio's 0.83), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy month_end_flow in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "copper-gold-duration"
+reasons = ["no-holdout"]
+why = "IEF while the copper-to-gold ratio (Yahoo HG=F / GC=F) is below its level 63 or 126 sessions earlier, else BIL, monthly, pre-registered 2026-10-23 after this roster (research queue row 29) and FAIL at develop the same day (the selected trial's Sharpe 0.56 under buy-and-hold IEF's 0.57), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy copper_gold_duration in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "sector-residual-momentum"
+reasons = ["no-holdout"]
+why = "The top 3 or 4 of the nine SPDR sectors by volatility-scaled 12-1 month residual return against SPY, monthly, pre-registered 2026-10-23 after this roster (research queue row 30) and FAIL at develop the same day (dev DSR 0.38 over 36 trials, under the 0.90 bar), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy sector_residual_momentum in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "breakeven-tips-rotation"
+reasons = ["no-holdout"]
+why = "TIP while the FRED 10-year breakeven (T10YIE) is above its value 63 or 126 observations earlier, else IEF, monthly, pre-registered 2026-10-23 after this roster (research queue row 31) and FAIL at develop the same day (the selected trial's Sharpe 0.566 under the 50/50 TIP/IEF portfolio's 0.568), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy breakeven_rotation in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "high-yield-credit-trend"
+reasons = ["no-holdout"]
+why = "High-yield bonds timed by their own spread (HYG while FRED BAA10Y is at or below its trailing 63- or 126-observation mean, else IEF, monthly), pre-registered 2026-10-23 after this roster (research queue row 32). Its holdout is a pinned forward window (2026-10-26..2027-10-29), so no look yet (strategy credit_trend in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "inflation-momentum-commodities"
+reasons = ["no-holdout"]
+why = "DBC while CPI year-on-year inflation (FRED CPIAUCNS) is above its value 12 months earlier (optionally also DBC above its 210-session average), else BIL, monthly, pre-registered 2026-10-24 after this roster (research queue row 33) and FAIL at develop the same day (dev DSR 0.17, +1.2%/yr over bills under the +2% bar), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy inflation_commodities in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "treasury-auction-cycle"
+reasons = ["no-holdout"]
+why = "IEF except over the 5 or 3 sessions up to each 10-year note auction (BIL then), pre-registered 2026-10-24 after this roster (research queue row 36) and stopped the same day by its pre-registered costs check (a mean 6 bp gain per auction against 32 bp of stressed cost), so develop never ran and its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy auction_cycle in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "fomc-cycle-even-weeks"
+reasons = ["no-holdout"]
+why = "SPY on the sessions of even FOMC-cycle weeks (0, 2, 4, 6, or 0 and 2), else BIL, pre-registered 2026-10-24 after this roster (research queue row 34) and FAIL at develop the same day (dev DSR 0.25, +1.0%/yr stressed against a 1.9% T-bill), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at (strategy fomc_cycle in lab/strategies/ls.py); it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "stock-bond-correlation-hedge"
+reasons = ["no-holdout"]
+why = "A 60/40 SPY/IEF that holds its 40% in BIL while the trailing SPY-IEF return correlation is above 0, pre-registered 2026-10-24 after this roster (research queue row 38, strategy correlation_hedge in lab/strategies/ls.py). It failed its pre-registered develop bar on 2026-10-24 (dev Sharpe and max drawdown no better than the fixed 60/40's), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "fed-policy-stance-equity"
+reasons = ["no-holdout"]
+why = "SPY while the latest change in the FOMC federal funds target was a cut, else IEF or BIL, pre-registered 2026-10-24 after this roster (research queue row 40, strategy fed_stance in lab/strategies/ls.py). It failed its pre-registered develop bar on 2026-10-24 (dev Sharpe 0.57 and max drawdown -55.5% against buy-and-hold SPY's 0.65 and -55.2%), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "factor-etf-momentum"
+reasons = ["no-holdout"]
+why = "Five iShares factor ETFs (MTUM, QUAL, USMV, VLUE, SIZE), each held in its fifth while its trailing return beats BIL's, else SPY, monthly, pre-registered 2026-10-24 after this roster (research queue row 43, strategy factor_momentum in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.74 at 38 trials with the equity-basket momentum family), so its 2020-2026 holdout is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "consumer-sentiment-contrarian"
+reasons = ["no-holdout"]
+why = "All SPY while the University of Michigan consumer sentiment index is below its trailing median, else 60/40 SPY/IEF, monthly, pre-registered 2026-10-24 after this roster (research queue row 44, strategy sentiment_contrarian in lab/strategies/ls.py). It failed its pre-registered develop bar on 2026-10-24 (dev Sharpe 0.67 and max drawdown -55.2% against the fixed 60/40's 0.83 and -31.4%), so its pinned forward holdout (2026-10-26..2027-10-29) is never looked at; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "bitcoin-hash-ribbons"
+reasons = ["no-holdout"]
+why = "BTC timed by miner capitulation (the hash ribbon: 30- against 60-day average hash rate, Coin Metrics), pre-registered 2026-10-24 after this roster (research queue row 42, strategy hash_ribbons in lab/strategies/ls.py). It met its develop bar; its holdout is a pinned forward window (2026-10-26..2027-10-31), so no look yet; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "cot-hedging-pressure-commodities"
+reasons = ["no-holdout"]
+why = "Five commodity ETFs (USO, UNG, GLD, SLV, CPER), each held in its fifth while the CFTC producer/merchant net short share is above its 156-report median, else BIL, weekly, pre-registered 2026-10-24 after this roster (research queue row 41, strategy cot_hedging_pressure in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.35 at 11 trials with the commodity family; 1.0%/yr against a 1.4% T-bill), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "fed-net-liquidity-equity"
+reasons = ["no-holdout"]
+why = "SPY while Fed net liquidity (WALCL - WTREGEN - RRPONTSYD) rose over 13 or 26 weeks, else BIL, weekly, pre-registered 2026-10-24 after this roster (research queue row 48, strategy net_liquidity in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.82 at 11 trials with the macro equity-timing family; Sharpe 0.46 vs SPY 0.67), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "bitcoin-mvrv-valuation"
+reasons = ["no-holdout"]
+why = "BTC except from an MVRV reading above the 80th or 90th percentile of its trailing 4 years until it falls below their median (Coin Metrics CapMVRVCur), pre-registered 2026-10-24 after this roster (research queue row 45, strategy mvrv_valuation in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.73 at 32 trials with the crypto timing family; Sharpe 0.81 vs BTC 0.98), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "bitcoin-network-growth"
+reasons = ["no-holdout"]
+why = "BTC while its 7-day average of active addresses (Coin Metrics AdrActCnt) is above its 182- or 365-day average, else cash, pre-registered 2026-10-24 after this roster (research queue row 47, strategy network_growth in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.79 at 36 trials with the crypto timing family; Sharpe 0.88 vs BTC 0.98), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "stablecoin-supply-bitcoin"
+reasons = ["no-holdout"]
+why = "BTC while combined USDT and USDC supply (Coin Metrics SplyCur) grew over 28 or 91 days, else cash, pre-registered 2026-10-24 after this roster (research queue row 46, strategy stablecoin_supply in lab/strategies/ls.py). It met its develop bar; its holdout is a pinned forward window (2026-10-26..2027-10-31), so no look yet; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "us-m2-bitcoin"
+reasons = ["no-holdout"]
+why = "BTC while US M2 (FRED M2SL, each month used from the 25th of the month after) is above its level 3 months earlier, else cash, pre-registered 2026-10-24 after this roster (research queue row 49, strategy us_m2 in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.82 at 37 trials with the crypto timing family; Sharpe 0.92 vs BTC 0.98), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "stablecoin-supply-ether"
+reasons = ["no-holdout"]
+why = "ETH while combined USDT and USDC supply grew over 28 days, else cash: row 46's selected rule frozen and applied to ETH, pre-registered 2026-10-24 after this roster (research queue row 50, strategy stablecoin_supply in lab/strategies/ls.py). It met its develop bar; its holdout is a pinned forward window (2026-10-26..2027-10-31), so no look yet; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "coinbase-premium-bitcoin"
+reasons = ["no-holdout"]
+why = "BTC while the 7-day average of Coinbase's BTC-USD close over Binance's BTC-USDT close is above zero, else cash, pre-registered 2026-10-24 after this roster (research queue row 51, strategy coinbase_premium in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.74 at 38 trials with the crypto timing family; Sharpe 0.87 vs BTC 0.83), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "eth-btc-ratio-rotation"
+reasons = ["no-holdout"]
+why = "ETH while the ETH/BTC ratio is above its 50-day average, else BTC, pre-registered 2026-10-24 after this roster (research queue row 53, strategy eth_btc_rotation in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.68 at 39 trials with the crypto timing family; Sharpe 0.82 vs BTC 0.83), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "bitcoin-leads-nasdaq"
+reasons = ["no-holdout"]
+why = "QQQ while BTC is above its 50-session average, else BIL, pre-registered 2026-10-24 after this roster (research queue row 54, strategy crypto_signal_equity in lab/strategies/ls.py). It met its develop bar; its holdout is a pinned forward window (2026-10-26..2027-10-29), so no look yet; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "bitcoin-leads-nasdaq-presample"
+reasons = ["no-holdout"]
+why = "QQQ while BTC (Yahoo BTC-USD) is above its 50-session average, else BIL, on 2014-2017: a frozen replication of bitcoin-leads-nasdaq, pre-registered 2026-10-24 after this roster (research queue row 55, strategy crypto_signal_equity_yahoo in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.57 at 1 trial; Sharpe 0.14 vs QQQ 0.25), so its holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "bitcoin-leads-small-caps"
+reasons = ["no-holdout"]
+why = "IWM while BTC is above its 50-session average, else BIL: a frozen replication of bitcoin-leads-nasdaq, pre-registered 2026-10-24 after this roster (research queue row 56, strategy crypto_signal_equity in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.80 at 1 trial; Sharpe 0.28 vs IWM 0.46), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "crypto-fear-greed-bitcoin-carry"
+reasons = ["no-holdout"]
+why = "BTC, except cash from the day after the Crypto Fear & Greed Index closes above 75 until the day after it falls below 50, pre-registered 2026-10-24 after this roster (research queue row 57, strategy fear_greed_exit in lab/strategies/ls.py). It failed the develop bar on 2026-10-24 (dev DSR 0.16 at 40 trials with the crypto timing family; Sharpe 0.36 vs BTC 0.71), so its forward holdout is never looked at. It is not evidence."
+
+[[excluded]]
+experiment = "spy-putwrite-vrp"
+reasons = ["legs", "unroutable"]
+why = "Index evidence (CBOE PUT) held as legs. It needs an options execution path; nothing can trade it."
+
+[[excluded]]
+experiment = "crypto-weekend-reversal"
+reasons = ["no-holdout", "perps"]
+why = "Developed only: dev DSR 0.16, holdout untouched, perps. Out on both counts; a forward-only member later only if the owner allows perps in explore."
+
+[[excluded]]
+experiment = "rsi-divergence-etf"
+reasons = ["no-holdout"]
+why = "RSI divergence on 18 equity ETFs, pre-registered 2026-10-07 after this roster (#605). It failed the develop bar (dev DSR 0.84 vs 0.90 at 8 trials), so its holdout was never run. It is not a member of this cohort; only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "rsi-divergence-crypto"
+reasons = ["no-holdout", "perps"]
+why = "RSI divergence on 8 crypto majors as USDT perps, pre-registered 2026-10-07 after this roster (#606). It failed the develop bar (dev DSR 0.39 vs 0.90 at 8 trials), so its holdout was never run, and it trades perps. Out on both counts."
+
+[[excluded]]
+experiment = "crypto-trend-ls-perp"
+reasons = ["perps"]
+why = "Directional perps, which must pass the gate first (AGENTS.md). It stays out unless the owner amends that rule for explore."
+
+[[excluded]]
+experiment = "cpcv-gate-check"
+reasons = ["study"]
+why = "A robustness diagnostic of the gate (CPCV), not a strategy."
+
+[[excluded]]
+experiment = "cpcv-gate-check-2026-11"
+reasons = ["study"]
+why = "The same CPCV diagnostic of the gate on the experiments that reached PASS/INCUBATE after 2026-09-26, not a strategy."
+
+[[excluded]]
+experiment = "discovery-null-calibration"
+reasons = ["study"]
+why = "A calibration of the discovery survivor rule on synthetic data, not a strategy."
+
+[[excluded]]
+experiment = "desk-reality-check"
+reasons = ["study"]
+why = "A report-only reality check of the recorded holdout looks (E2, #2797), not a strategy."
+
+[[excluded]]
+experiment = "combined-book"
+reasons = ["study"]
+why = "A report-only backtest of the live book, its sleeve correlations and independent effects (E3, #2798), not a strategy."
+
+[[excluded]]
+experiment = "cross-venue-dislocation"
+reasons = ["study"]
+why = "A crypto study with zero selected-rule trades; no daily-engine rule to hold."
+
+[[excluded]]
+experiment = "cross-venue-funding-spread"
+reasons = ["study"]
+why = "A cross-venue perps study with no edge; it needs two venues and perps."
+
+[[excluded]]
+experiment = "hrp-allocator"
+reasons = ["study"]
+why = "An allocation study (no edge), not a strategy."
+
+[[excluded]]
+experiment = "etf-pairs-statarb"
+reasons = ["no-holdout"]
+why = "Distance-method ETF pairs trading, pre-registered 2026-10-07 after this roster (#610). It failed the develop bar (dev DSR 0.06 vs 0.90 at 4 trials), so its holdout was never run. It is not a member of this cohort; only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "kalshi-crypto-vol-fair"
+reasons = ["study"]
+why = "A Kalshi study. Kalshi is \"keep scoring, stop building\" and its scanner is shadow-only."
+
+[[excluded]]
+experiment = "kalshi-long-horizon-favourite"
+reasons = ["study"]
+why = "A Kalshi study under the Kalshi freeze; its holdout is unrun."
+
+[[excluded]]
+experiment = "consensus-etf-vote"
+reasons = ["no-holdout"]
+why = "Four-vote consensus on the 11 ETFs, long/flat, pre-registered 2026-10-07 after this roster (#613). Its holdout has not run; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "consensus-etf-vote-ls"
+reasons = ["no-holdout"]
+why = "The same consensus with a short side, pre-registered 2026-10-07 after this roster (#613). Its holdout has not run; it is not a member of this cohort, and only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "kalshi-weather-nws-pfm"
+reasons = ["study"]
+why = "A Kalshi study with no edge; Kalshi is out of explore scope."
+
+[[excluded]]
+experiment = "perp-funding-carry"
+reasons = ["study"]
+why = "A delta-neutral carry study. It needs a spot and perp execution leg, and #29 watches funding decay: a later-cohort candidate if the owner allows perps in explore."
+
+[[excluded]]
+experiment = "perp-funding-carry-hl1"
+reasons = ["study"]
+why = "A forward-only paper shadow of one-venue funding carry on Hyperliquid mainnet, pre-registered 2026-10-14 after this roster (#971). Public data only, no account and no order; it needs a spot and a perp leg on a venue the desk does not trade."
+
+[[excluded]]
+experiment = "crypto-funding-carry-xs"
+reasons = ["study"]
+why = "Cross-sectional delta-neutral funding carry on Bybit/OKX, pre-registered 2026-10-14 after this roster (#908). A study that needs a spot and a perp leg on the same venue; not an explore member."
+
+[[excluded]]
+experiment = "okx-futures-basis-carry"
+reasons = ["study"]
+why = "Cash-and-carry on OKX coin-margined BTC/ETH quarterly futures held to expiry, pre-registered 2026-10-21 after this roster (research queue item 12). A study that needs a spot and a dated-futures leg on the same venue; not an explore member."
+
+[[excluded]]
+experiment = "binance-quarterly-basis-carry"
+reasons = ["study"]
+why = "Row 12's cash-and-carry on Binance coin-margined BTC/ETH quarterlies held to expiry, pre-registered 2026-10-23 after this roster (research queue item 14). A study that needs a spot and a dated-futures leg on the same venue; not an explore member."
+
+[[excluded]]
+experiment = "crypto-intraday-momentum"
+reasons = ["study"]
+why = "BTC long or short 23:30-00:00 UTC in the sign of the day's early return, pre-registered 2026-10-23 after this roster (research queue row 27). An intraday study on 30-minute bars with its own cost and calendar stops; the explore engine trades daily bars, so not an explore member."
+
+[[excluded]]
+experiment = "kalshi-maker-longshot"
+reasons = ["study"]
+why = "A Kalshi study (the maker side against longshot takers), pre-registered 2026-10-23 after this roster; FAIL on its holdout and under the Kalshi freeze. Not an explore member."
+
+[[excluded]]
+experiment = "kalshi-weather-settlement-lag"
+reasons = ["study"]
+why = "A Kalshi study (evening favourites on daily-high weather markets), pre-registered 2026-10-23 after this roster; FAIL on dev, holdout unread. Not an explore member."
+
+[[excluded]]
+experiment = "kalshi-polymarket-gap-fade"
+reasons = ["study"]
+why = "A Kalshi study (the maker side of fills away from Polymarket), pre-registered 2026-10-23 after this roster; FAIL on its holdout. Not an explore member."
+
+[[excluded]]
+experiment = "kalshi-maker-categories-forward"
+reasons = ["study"]
+why = "A forward-only Kalshi maker shadow on the public tape (ADR 0023), pre-registered 2026-10-23 after this roster; no orders. Not an explore member."
+
+[[excluded]]
+experiment = "crypto-funding-contrarian"
+reasons = ["no-holdout", "perps"]
+why = "Fading extreme perp funding on 11 major coins, pre-registered 2026-10-07 after this roster (#604). It failed the develop bar (dev DSR 0.09 vs 0.90 at 8 trials), so its holdout was never run, and it trades perps. Out on both counts."
+
+[[excluded]]
+experiment = "ai-intraday-news"
+reasons = ["study"]
+why = "The AI same-day news sleeve's forward study (W6a, pre-registered 2026-10-05, after this roster). Not a member: it trades its own 5% of this account by the owner's decision and is judged by its own scorecard."
+
+[[excluded]]
+experiment = "lowvol-sectors"
+reasons = ["no-holdout"]
+why = "Betting against beta on the SPDR sectors, pre-registered 2026-10-07 after this roster (#607). It failed the develop bar (dev DSR 0.83 vs 0.90 at 8 trials), so its holdout was never run. It is not a member of this cohort; only a later cohort's own roster PR could add it."
+
+[[excluded]]
+experiment = "spy-vrp-timing"
+reasons = ["no-holdout"]
+why = "Variance-risk-premium timing of SPY (#628, pre-registered 2026-10-07, after this roster). Developed only: dev DSR 0.78 vs 0.90 at 8 trials, so its holdout is never run."
+
+[[excluded]]
+experiment = "spy-vol-regime"
+reasons = ["no-holdout"]
+why = "SPY sized by VIX term-structure slopes, the variance risk premium and SKEW (#2454, pre-registered 2026-11-13, after this roster). Developed only: dev DSR 0.68 vs 0.90 at 38 trials, so its holdout is never run."
+
+[[planned]]
+source = "crypto: wider universe on point-in-time listings"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "backtest-first"
+readiness = "partial"
+data = "Binance USDT daily bars for the 32 Alpaca coins exist (lab/data/loaders.py). Point-in-time listing and delisting dates do not, so today's universe is survivorship-biased (LUNA and FTT are absent)."
+gate = "A new toml on a point-in-time universe through develop and holdout. It trades only after the venue census (W7a) and the crypto-move prerequisites (Correction 3)."
+
+[[planned]]
+source = "movers: Alpaca top gainers, losers and most-actives (day-2 fade or follow)"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "forward-only"
+readiness = "recorder-needed"
+data = "lab/desk/intel.py reads the Alpaca screener every run but keeps no history. W8a (lab/alt_record.py) must record it point-in-time. A fixed-universe daily-bar version with Benzinga news is backtestable."
+gate = "At least 20 recorded sessions from the W8a recorder before the rule is frozen, or a new toml for the backtestable version."
+
+[[planned]]
+source = "meme and attention: ApeWisdom and Tradestie WSB mention spikes"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "forward-only"
+readiness = "recorder-needed"
+data = "No loader. The free APIs have little history, and their terms and limits are unconfirmed. W8a would record them daily."
+gate = "Terms confirmed, then at least 20 recorded sessions before freezing. Liquid names only, long-only (meme names are often hard to borrow)."
+
+[[planned]]
+source = "insider: SEC Form 4 cluster buys"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "backtest-first"
+readiness = "loader-needed"
+data = "Free SEC insider data sets (quarterly, from 2006) and the EDGAR submissions API. No loader yet (W8c, lab/data_insider.py, keyed by filing date, next_open only)."
+gate = "A new toml (insider-cluster-buys) through develop and holdout; its shadow scanner can start earlier."
+
+[[planned]]
+source = "congress: House PTR purchases, and the NANC/KRUZ ETFs"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "forward-only"
+readiness = "loader-needed"
+data = "House Clerk disclosures are free (PDF/XML index), House-only (D13), and lag up to 45 days. NANC and KRUZ have traded since February 2023 (W8b studies them). No loader in the repo."
+gate = "W8b study first. A PTR-copy member is expected-null and forward-only, frozen after a loader exists."
+
+[[planned]]
+source = "candles: daily candlestick reversals at 20-day extremes"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "backtest-first"
+readiness = "ready"
+data = "Daily OHLC for the ETF universes exists (lab/data/loaders.py). It needs a W9a toml and a W9b strategy function (lab/candles.py, a money path)."
+gate = "W9a pre-registration red-teamed in #122, then develop and holdout (a hosted run after the Actions reset)."
+
+[[planned]]
+source = "VWAP: anchored-VWAP trend and reversion, and VWAP as an execution benchmark"
+cohort = "2026-11"
+roster_by = "2026-11-02"
+kind = "backtest-first"
+readiness = "loader-needed"
+data = "Needs minute bars. Loaders exist only inside lab/research/studies/execution_timing.py (W9c moves them to lab/data_intraday.py), and lab.data.loaders keeps no daily VWAP."
+gate = "W9c minute data, then a toml. As an execution benchmark it needs no gate: it measures our fills."
+
+[[excluded]]
+experiment = "polymarket-smart-money-follow"
+reasons = ["study"]
+why = "A Polymarket data-only study (following wallets with a significant past profit), pre-registered 2026-10-23 after this roster. Polymarket is never a venue here. Not an explore member."
+
+[[excluded]]
+experiment = "polymarket-maker-rebate"
+reasons = ["study"]
+why = "A Polymarket data-only study (the maker side with the 2026 fee rebate, ADR 0026), pre-registered 2026-10-24 after this roster. Polymarket is data only until the owner confirms eligibility. Not an explore member."
+
+[[excluded]]
+experiment = "polymarket-favourite-taker"
+reasons = ["study"]
+why = "A Polymarket data-only study (buying late favourites, ADR 0026), pre-registered 2026-10-24 after this roster. Polymarket is data only until the owner confirms eligibility. Not an explore member."
+
+
+[[excluded]]
+experiment = "pm-macro-regime-tilt"
+reasons = ["study"]
+why = "A macro study timing the ETF trend sleeves from Kalshi/Polymarket consensus odds, pre-registered 2026-10-27 after this roster. Not an explore member."
+
+[[excluded]]
+experiment = "polymarket-swing-maker"
+reasons = ["study"]
+why = "A Polymarket data-only market-making study on discrete events, pre-registered 2026-10-27 after this roster. Polymarket is data only until the owner confirms eligibility. Not an explore member."
+
+[[excluded]]
+experiment = "tokenized-equity-weekend-lead"
+reasons = ["study"]
+why = "A study of weekend crypto and off-hours tokenized equity leads predicting the Monday TradFi cash open, pre-registered 2026-10-27 after this roster. Not an explore member."
+
+[[excluded]]
+experiment = "etf-sma-trend-volmanaged-presample-replication"
+reasons = ["no-holdout"]
+why = "Frozen out-of-era replication of etf-sma-trend-volmanaged, pre-registered 2026-10-30 after this roster. Not looked at yet; never an explore member."
+
+[[excluded]]
+experiment = "crypto-trend-basket-forward-demo-costs"
+reasons = ["no-holdout"]
+why = "Frozen crypto-trend-basket with a pinned forward holdout (2026-11-02..2027-03-31), pre-registered 2026-10-30 after this roster. Not an explore member."
+
+[[excluded]]
+experiment = "fed-implied-etf"
+reasons = ["study"]
+why = "A prediction-market signal study with its own results file, not a backtest with a holdout look; it trades nothing."
+
+[[excluded]]
+experiment = "earnings-drift-large-caps"
+reasons = ["study"]
+why = "An event study of S&P 500 earnings with its own results file, pre-registered 2026-11-04 after this roster; it trades nothing."
+
+[[excluded]]
+experiment = "gemini-8k-earnings-surprise"
+reasons = ["study"]
+why = "An LLM event study of Form 8-K earnings releases with an anti-leakage cutoff fence, pre-registered 2026-11-05 after this roster; it trades nothing."
+
+[[excluded]]
+experiment = "fed-implied-etf-timing"
+reasons = ["study"]
+why = "A prediction-market signal study on KXFEDDECISION rate moves predicting ETF drift, pre-registered 2026-11-06 (#1847) to test entry at decision session close; it trades nothing."
+
+[[excluded]]
+experiment = "llm-news-tone"
+reasons = ["no-holdout"]
+why = "Local-LLM (qwen3:14b) news-tone long-only on news-drift-big-names' universe, pre-registered 2026-11-09 after this roster. Unrun; never an explore member."
+
+[[excluded]]
+experiment = "vol-managed-spy"
+reasons = ["no-holdout"]
+why = "Volatility-managed SPY (Moreira & Muir 2017; QUEUE row 70), pre-registered 2026-11-09 after this roster. Developed only, with a pinned forward holdout not yet looked at; never an explore member."
+
+[[excluded]]
+experiment = "vol-managed-efa-replication"
+reasons = ["no-holdout"]
+why = "Frozen EFA replication of vol-managed-spy (QUEUE row 71), pre-registered 2026-11-09 after this roster. It failed develop, so its pinned forward holdout is never a basis for membership; never an explore member."
+
+[[excluded]]
+experiment = "stock-ml-gbrt-rank"
+reasons = ["no-holdout"]
+why = "Walk-forward gradient-boosted ranking of 91 large caps on price/volume characteristics (Gu, Kelly & Xiu 2020; strategy ml_rank in lab/strategies/ml.py), pre-registered 2026-11-11 after this roster (#2207). It failed develop (Sharpe 0.68 below the equal-weight universe's 0.77, DSR 0.04), so its pinned forward holdout (2026-11-12..2027-11-19) is never looked at; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "etf-sma-trend-forecast-volmanaged"
+reasons = ["no-holdout"]
+why = "HAR-RV or gradient-boosted variance forecasts scaling the frozen Faber sleeve (Corsi 2009; Christensen, Siggaard & Veliyev 2023; strategy forecast_vol_managed in lab/strategies/ml.py), pre-registered 2026-11-11 after this roster (#2208). It failed develop (HAR Sharpe 0.73 vs the trailing control's 0.72, DSR 0.55), so its pinned forward holdout (2026-11-12..2027-11-19) is never looked at; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "kalshi-range-density"
+reasons = ["study"]
+why = "A Kalshi scoring study (ladder-implied vs GARCH-t density by log score and RPS; scoring stage only, no trade rule), pre-registered 2026-11-11 after this roster (#2258). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "etf-sma-trend-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (ADR 0036), pre-registered and developed 2026-11-12 after this roster (#2305). Invalid spec: SLB and PFE are single stocks, not the commodities ETFs its hypothesis names, and its citation is unverified. It failed its dev bar (DSR 0.70 < 0.9), so its holdout is never looked at; never an explore member."
+
+[[excluded]]
+experiment = "gold-real-rate-timing-replication-2"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (ADR 0036), pre-registered and developed 2026-11-12 after this roster (#2305). Invalid spec: gold_real_rate trades its fixed risky GLD / safe BIL whatever the universe, so it re-ran its template over a one-day dev window. It failed its dev bar (DSR 0.0 < 0.9), so its holdout is never looked at; never an explore member."
+
+[[excluded]]
+experiment = "sector-momentum-replication-commodities"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-13 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "overnight-perp-lead"
+reasons = ["study"]
+why = "A study of whether Hyperliquid trade.xyz overnight equity-perp moves lead the next session after the open, pre-registered 2026-11-13 after this roster (research queue row 76); FAIL at the develop bar, holdout not looked at. Not an explore member."
+
+[[excluded]]
+experiment = "overnight-perp-session"
+reasons = ["study"]
+why = "A study of trading 24/7 equity perps through the night on their after-hours move, pre-registered 2026-11-13 after this roster (research queue row 77); FAIL at the develop bar, holdout not looked at. Not an explore member (no directional perps in this tier)."
+
+[[excluded]]
+experiment = "perp-premarket-lead"
+reasons = ["study"]
+why = "A study of whether 24/7 equity perps lead the stock's own pre-market into the open, pre-registered 2026-11-13 after this roster (research queue row 78); FAIL at the develop bar, holdout not looked at. Not an explore member."
+
+[[excluded]]
+experiment = "tokenized-gap-live-rule"
+reasons = ["study"]
+why = "A study of the live tokenized-gap sleeve's own rule (09:29 gap, 10:00 entry and exit, 3% stop), pre-registered 2026-11-14 after this roster (research queue row 83, #2723); FAIL at the develop bar, holdout not looked at. A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "sector-momentum-commodities"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-13 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "kalshi-hourly-spot-lag"
+reasons = ["study"]
+why = "A Kalshi tape study (hourly quotes lagging a one-minute spot move), pre-registered 2026-11-13 after this roster (#2630, research queue row 79). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "kalshi-inplay-scoring-response"
+reasons = ["study"]
+why = "A Kalshi tape study (in-play game prices after scoring), pre-registered 2026-11-13 after this roster (#2630, research queue row 80). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "kalshi-event-news-drift"
+reasons = ["study"]
+why = "A Kalshi tape study (event-market drift after news), pre-registered 2026-11-13 after this roster (#2630, research queue row 81). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "commodity-momentum-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-14 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "emerging-markets-momentum-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-14 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "crypto-momentum-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-14 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "gold-momentum-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-14 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "bond-momentum-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-14 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "factor-etf-momentum-volmanaged-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-15 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "sector-momentum-replication-bonds"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-15 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "kalshi-polymarket-parity-scorecard"
+reasons = ["study"]
+why = "A forward-only Kalshi-Polymarket parity scorecard on public quotes (QUEUE row 72, #2944), pre-registered 2026-11-15 after this roster; no orders on either venue (ADR 0026). Not an explore member."
+
+[[excluded]]
+experiment = "equity-perp-funding-carry"
+reasons = ["study"]
+why = "A study of delta-neutral carry on 24/7 equity perps (long the stock, short the perp), pre-registered 2026-11-15 after this roster (#2945, research queue row 86). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "earnings-night-reaction"
+reasons = ["study"]
+why = "A study of the first night after an after-hours earnings 8-K (minute 31 to the next open), pre-registered 2026-11-15 after this roster (#2945, research queue row 87). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "btc-shock-alt-lag"
+reasons = ["study"]
+why = "A study of alt perps lagging a k-sigma five-minute BTC move, pre-registered 2026-11-15 after this roster (#2945, research queue row 88). A study kind never trades. Not an explore member (no directional perps in this tier)."
+
+[[excluded]]
+experiment = "tokenized-stock-gap-scorecard"
+reasons = ["study"]
+why = "A scorecard of tokenized-stock prices against the share in US hours, pre-registered 2026-11-15 after this roster (#2945, research queue row 89). A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "polymarket-negrisk-sum-arb"
+reasons = ["study"]
+why = "A Polymarket data-only study (full-set arbitrage in negRisk events, QUEUE row 73, ADR 0026), pre-registered 2026-11-15 after this roster. Polymarket has no demo, so it is never an explore member."
+
+[[excluded]]
+experiment = "polymarket-ladder-monotonicity-arb"
+reasons = ["study"]
+why = "A Polymarket data-only study (monotonicity arbitrage on date and threshold ladders, QUEUE row 74, ADR 0026), pre-registered 2026-11-15 after this roster. Polymarket has no demo, so it is never an explore member."
+
+[[excluded]]
+experiment = "stock-trend-247-price"
+reasons = ["study"]
+why = "A study of the moving-average trend rule on the tokenized-ticker stocks decided on the pre-open 24/7 mark against the prior close (research queue row 91, #2926), pre-registered 2026-11-15 after this roster with a forward holdout 2026-12-01..2027-12-02. A study kind never trades. Not an explore member of this cohort; forward trading in the explore tier would need its own PR under PROTOCOL.md."
+
+[[excluded]]
+experiment = "bond-momentum-volmanaged-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-16 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "crypto-momentum-volmanaged-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-19 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "sector-momentum-replication-emerging-markets"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-19 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "emerging-markets-momentum-volmanaged-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-19 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "sector-momentum-volmanaged-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-19 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "commodity-momentum-volmanaged-replication-2"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-21 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "sector-momentum-volmanaged-bonds-replication"
+reasons = ["no-holdout"]
+why = "Proposed by the local idea loop (qwen3:14b, ADR 0036), pre-registered 2026-11-21 after this roster and registered by lab/local_ideas.py (#2310). Its one holdout look, if it meets its development bar, belongs to the weekly research loop after the research-review; never an explore member of this cohort."
+
+[[excluded]]
+experiment = "perp-crowding-funding-oi"
+reasons = ["study"]
+why = "A study of fading crowded perp leverage (extreme funding with rising open interest), pre-registered 2026-11-22 after this roster (#3254, research queue row 94). A study kind never trades. Not an explore member (no directional perps in this tier)."
+
+[[excluded]]
+experiment = "perp-liquidation-reversion"
+reasons = ["study"]
+why = "A forward-only study of taking the other side of a liquidation burst on a coin perp, pre-registered 2026-11-22 after this roster (#3255, research queue row 95). A study kind never trades. Not an explore member (no directional perps in this tier)."
+
+[[excluded]]
+experiment = "kalshi-hourly-spot-lag-post-cutoff"
+reasons = ["study"]
+why = "A Kalshi tape study, row 79 re-registered on a window after Kalshi's 2026-09-16 historical cutoff (owner decision 2026-11-21, #2958), after this roster. A study kind never trades. Not an explore member."
+
+[[excluded]]
+experiment = "kalshi-maker-queue-forward"
+reasons = ["study"]
+why = "A forward-only Kalshi maker study on recorded order books and the public tape, pre-registered 2026-11-24 after this roster (#3499, research queue row 96). No orders; a study kind never trades. Not an explore member."

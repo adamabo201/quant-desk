@@ -1,0 +1,89 @@
+{
+ "experiment": "lowvol-sectors",
+ "hypothesis": "The low-risk anomaly (Frazzini & Pedersen 2014, 'Betting against beta'; Baker, Bradley & Wurgler 2011, 'Benchmarks as limits to arbitrage'): leverage-constrained and benchmarked investors overpay for high-beta, high-volatility assets, so the lowest-beta or lowest-volatility US SPDR sectors earn more per unit of risk than the market, and holding them long-only, or long them and short the riskiest sectors with each side scaled to zero ex-ante beta, rebalanced monthly, earns a positive alpha to SPY after stressed costs and borrow.",
+ "strategy": "low_risk",
+ "universe": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-07T15:40:46+00:00",
+ "trials": 8,
+ "selected": {
+  "window": 252,
+  "shrink": 0.6,
+  "rebalance": 21,
+  "market": "SPY",
+  "min_beta": 0.1,
+  "measure": "vol",
+  "mode": "long",
+  "weighting": "rank"
+ },
+ "dev_stats": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.078554,
+  "vol": 0.143664,
+  "sharpe": 0.598279,
+  "sortino": 0.794449,
+  "max_dd": -0.392036,
+  "t_stat": 2.832086,
+  "psr": 0.994319,
+  "hit_rate": 0.544611,
+  "sr_per_period": 0.037688,
+  "calmar": 0.200375,
+  "turnover_per_year": 1.291166,
+  "cost_drag_per_year": 0.001033,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.088265,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.8297,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.193641,
+  "sharpe": 0.365285,
+  "sortino": 0.473149,
+  "max_dd": -0.551894,
+  "t_stat": 1.817443,
+  "psr": 0.939467,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.598,
+  0.589,
+  0.569,
+  0.542,
+  0.167,
+  0.105,
+  0.075,
+  0.057
+ ]
+}

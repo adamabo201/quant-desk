@@ -1,0 +1,69 @@
+{
+ "experiment": "bitcoin-leads-small-caps",
+ "hypothesis": "Bitcoin's trend times US small caps as well as tech: row 54's rule, unchanged except IWM in place of QQQ (IWM while BTC is above its 50-session average, else BIL), beats buy-and-hold IWM and IWM's own 50-session trend rule on stressed Sharpe.",
+ "strategy": "crypto_signal_equity",
+ "universe": [
+  "IWM",
+  "BIL"
+ ],
+ "benchmark": "IWM",
+ "dev": [
+  "2017-10-30",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 10,
+ "developed_at": "2026-10-24T05:00:17+00:00",
+ "trials": 1,
+ "selected": {
+  "window": 50,
+  "risky": "IWM"
+ },
+ "dev_stats": {
+  "start": "2017-10-30",
+  "end": "2026-10-23",
+  "days": 2258,
+  "cagr": 0.032024,
+  "vol": 0.156832,
+  "sharpe": 0.279677,
+  "sortino": 0.297705,
+  "max_dd": -0.330912,
+  "t_stat": 0.907385,
+  "psr": 0.797561,
+  "hit_rate": 0.621728,
+  "sr_per_period": 0.017618,
+  "calmar": 0.096774,
+  "turnover_per_year": 29.909655,
+  "cost_drag_per_year": 0.02991,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.074214,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.7976,
+ "dev_benchmark": {
+  "start": "2017-10-30",
+  "end": "2026-10-23",
+  "days": 2258,
+  "cagr": 0.083875,
+  "vol": 0.238811,
+  "sharpe": 0.457327,
+  "sortino": 0.619535,
+  "max_dd": -0.411333,
+  "t_stat": 1.422667,
+  "psr": 0.91278,
+  "hit_rate": 0.529933,
+  "sr_per_period": 0.028809,
+  "calmar": 0.203911
+ },
+ "grid_sharpes": [
+  0.28
+ ]
+}

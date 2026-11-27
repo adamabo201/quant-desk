@@ -1,0 +1,56 @@
+# Research queue row 46 (lab/experiments/QUEUE.md, #1326), pre-registered 2026-10-24 and committed alone, before any
+# code, data snapshot, trial row or result for this file exists. No stablecoin supply value has been read: the step 0
+# study (#1327, run 40058075297, lab/results/coinmetrics_coverage.json) recorded only date spans and gap counts.
+#
+# Why: stablecoin issuance is a staple of crypto X dashboards and a non-price signal (Griffin & Shams 2020 'Is Bitcoin
+# really untethered?', JF 75(4), tie Tether issuance to BTC prices; Kristoufek 2021, Finance Research Letters 43, finds
+# issuance follows prices). It sits in the on-chain family beside bitcoin-hash-ribbons and bitcoin-mvrv-valuation.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read). BTC's daily path over 2014-2026 was seen by the crypto
+# trend rules and the on-chain rows, so the holdout is a pinned forward window nobody has seen. USDT supply starts
+# 2014-10-06 and USDC 2018-08-03; dev runs from 2015-01-06 (after the 91-day trial's warm-up) to 2026-10-23. Before USDC
+# exists its supply counts as 0.
+#
+# Signal data: Coin Metrics community API, metric SplyCur (current supply, units) for usdt and usdc, daily. The runner
+# fetches both (this container cannot) with lab/studies/coinmetrics_fetch.py into lab/results; the files are then
+# copied, unchanged, into lab/data_snapshots/coinmetrics/ in a data-only commit before develop.
+#
+# Grid, 2 trials (window 28 or 91 days). Deflated with the crypto timing rules through trial_family (crypto-trend,
+# crypto-risk-regime, bitcoin-hash-ribbons, bitcoin-mvrv-valuation).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows BTC's price path, that Tether's supply grew fast in
+# late 2017, 2020-2021 and 2024-2025 and shrank in 2022 after the Terra collapse and FTX, and that USDC's supply fell
+# in 2022-2023. That is why the rule is frozen to two windows, the dev bar requires beating buy-and-hold BTC on both
+# Sharpe and drawdown, and the only test is the forward holdout.
+hypothesis = "New stablecoin issuance is dollars arriving to buy crypto (Griffin & Shams 2020): holding BTC while the combined USDT and USDC supply is above its level 28 (or 91) days earlier, else cash, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown."
+strategy = "stablecoin_supply"
+universe = ["BTC/USD"]
+proxies = {"BTC/USD" = "BTC-USD"}
+benchmark = "BTC/USD"
+dev = ["2015-01-06", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days (crypto trades every day; >= the 250-day
+# bar). The one look is on or after 2027-11-01, after one research-review. A look before then needs --force, is
+# recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+trial_family = ["crypto-trend", "crypto-risk-regime", "bitcoin-hash-ribbons", "bitcoin-mvrv-valuation"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Signal: Coin Metrics community SplyCur for usdt and usdc, daily. Combined supply on day d = usdt's value on d plus usdc's (0 before usdc's first value; a day where usdt has no value has none, and a missing usdc day after its start carries its last value). Point in time: the combined value dated d is used from day d+2 (lag_days = 2), last value carried. Rule: BTC at weight 1.0 while the latest usable combined supply is strictly above the combined supply dated `window` days before it (both must exist; else cash), else cash (weight 0); cash before the first comparison. Checked every day; executed at the next open (the engine's convention; before 2017-08-17 the proxy's open equals its close, so fills land a day late). Long-only, no leverage. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial beats buy-and-hold BTC (the results json's dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold BTC's over the same days; (2) holdout stressed Sharpe above crypto-trend's frozen configuration's (lookback 112, rebalance 14, target_vol 0.4) on BTC/USD alone over the same days. A registry PASS that misses either is recorded in QUEUE.md as FAIL-BTC or FAIL-trend and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: supply has grown in most months since 2017, so the rule is near buy-and-hold with exits in 2018 and 2022; Kristoufek finds issuance lags prices: expected FAIL at the Sharpe bar. Capacity is not a constraint at paper size."
+
+[fixed]
+lag_days = 2
+
+[grid]
+window = [28, 91]
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# lab/data_snapshots/coinmetrics/usdt_SplyCur.csv and usdc_SplyCur.csv is refreshed once, in a data-only commit before the look, to cover the holdout. Fetch: python -m lab.studies.coinmetrics_fetch usdt SplyCur usdc SplyCur on the research runner.
+# Rows dated on or before the old snapshot end are diffed and any change is listed in that commit. The current
+# vintage is used, as dev did (no ALFRED vintages), and DATA_VERSION is not bumped.
+# Before the look, check that every input's last date reaches the holdout end plus the lag; if one does not, do not
+# look. The signal code carries the last value forward, so a stale file would score one frozen October-2026 state.
+# The look runs on or after 2027-11-08: Coin Metrics posts supply 3-4 days late, more than the 2-day lag, so the
+# forward record slightly overstates what a live rule could have known (disclosed, not changed). USDT supply in the
+# snapshot shows almost no daily change since 2026-05; before the look, compare it with Tether's own published supply.

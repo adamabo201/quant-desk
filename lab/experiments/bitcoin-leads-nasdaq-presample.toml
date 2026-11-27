@@ -1,0 +1,33 @@
+# Research queue row 55 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code,
+# trial row or result for this file exists.
+#
+# Why: bitcoin-leads-nasdaq (row 54, #1338) met its develop bar on 2017-10..2026-10 and waits on a forward holdout. A
+# frozen rule that also works on years it never saw is the cheapest real evidence before that look (as
+# crypto-trend-presample-replication and etf-sma-trend-presample-replication did for the live sleeves).
+#
+# Data: QQQ and BIL from the desk's ETF bars. BTC is Yahoo's BTC-USD daily history (first close 2014-09-17), loaded by
+# the strategy and aligned to the ETF sessions (the bar dated d, UTC day, closes at 00:00 UTC on d+1, before the next
+# New York open); it is not a panel symbol, so weekends never become flat ETF days. Yahoo's BTC-USD before 2017 is an
+# aggregate of exchange prices, not one venue's tape; it is a signal only here, never traded.
+#
+# Windows (decided here before any data is read). Dev 2014-11-25 (BTC's 50th ETF session) to 2016-06-30, holdout
+# 2016-07-01 to 2017-10-27, one look; both end before row 54's dev starts (2017-10-30). No rule here has used BTC as a
+# signal for an ETF before 2017-10-30.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows row 54's result and the outline of both paths: BTC's
+# 2014-15 bear market and its 2016-17 rise, QQQ's August 2015 and early-2016 drops and its steady 2016-17 rise. That
+# is why the configuration is frozen (1 trial, nothing selected) and a PASS is read as corroboration only.
+hypothesis = "Bitcoin's trend carried tech-stock risk appetite before 2017 too: row 54's rule, unchanged (QQQ while BTC is above its 50-session average, else BIL), clears the gate on 2014-2017 after stressed costs, with a higher Sharpe than buy-and-hold QQQ and than QQQ's own 50-session trend rule on the 2016-07..2017-10 holdout."
+strategy = "crypto_signal_equity_yahoo"
+universe = ["QQQ", "BIL"]
+benchmark = "QQQ"
+dev = ["2014-11-25", "2016-06-30"]
+holdout = ["2016-07-01", "2017-10-27"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Out-of-era replication of bitcoin-leads-nasdaq: its configuration (window 50 sessions, chosen with no grid) is frozen; 1 trial, no trial_family (as crypto-trend-presample-replication). Rule exactly as row 54's notes, with the BTC close taken from Yahoo BTC-USD (the bar dated on the session's date; a session without one carries the last earlier bar). Costs 5 bp/side, stressed 10. Gate: registry.verdict at DEFAULT_PROMOTION (no [promotion] table: dev DSR >= 0.90 at 1 trial, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs QQQ, max DD better than -35%, >= 250 days). The single look runs only if dev clears the develop bar: dev DSR >= 0.90 AND, on the dev window after stressed costs, a Sharpe above buy-and-hold QQQ's (dev_benchmark) and above QQQ's own trend rule's (lab/studies/qqq_own_trend.py run for this experiment); otherwise the result is 'develop bar', the holdout stays unrun and the windows are not widened. Report bars: holdout stressed Sharpe above buy-and-hold QQQ's and above QQQ's own trend rule's over the same days. Reading: PASS and both bars -> 'out-of-era support for row 54'. Develop-bar stop, FAIL or a missed bar -> 'row 54's evidence is one era only', reported beside row 54's forward look; nothing changes by itself. A short dev (about 400 sessions) may stop at the develop bar; that is a legitimate pre-registered outcome."
+
+[fixed]
+window = 50
+signal = "BTC-USD"

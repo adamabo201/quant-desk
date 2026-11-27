@@ -1,0 +1,136 @@
+# Pre-registered 2026-11-15 (#2945), QUEUE row 86, before the study module exists and before any funding print of an
+# equity perp was read by this desk. ADR 0040 (proposed in #2938) is followed as if merged: this is a study (outside
+# its rule), and the holdout is forward anyway. registered = 2026-11-15; the top-level `registered` key is added when
+# #2938's registry field merges (develop's Experiment refuses unknown keys today).
+# Seen data, disclosed: rows 76-78 (overnight-perp-lead, overnight-perp-session, perp-premarket-lead) read the
+# Hyperliquid trade.xyz 4h price candles of these names through 2026-11-12; no funding of any equity perp was read.
+# Study module built 2026-11-25 (#3647), before any funding print, price or outcome of this rule was read: the
+# registry field exists, so `registered` is added as the header said (its date unchanged); [fixed] gains the two pins
+# the module's frozen check reads (recorder_commit: the last develop commit to the readers it calls,
+# xvenue_data.py and tokenized_stock_gap.py, #3518; study_commit to be filled by a follow-up PR after the review).
+# Ruled 2026-11-25 by the blind research review of PR #3651 (the study module), before any funding print, price or
+# outcome of this rule was read: what the notes left open, as lab/research/studies/equity_perp_funding_carry.py
+# implements it. (P1) Funding is read through xvenue_data.FUNDING["hyperliquid"] (lab/marketdata/rest.py cannot address
+# a trade.xyz name and does not page). (P2) fixed.recorder_commit pins the reader functions by source, not whole
+# files; both pins must be dated before the run (develop: now; the look: the develop run). (P3, changed) A print belongs
+# to the UTC day of the hour it pays for (the day of floor-to-hour(t) - 1 ms, as funding_carry's day D holds (D-1, D]);
+# s is the mean of the prints present over the L days, and there is no signal unless at least half of the L x 24
+# hours are present (as funding_carry); a held pair with no signal exits. (P4) A name trades once its L lookback days
+# all fall on or after its first day with 24 hourly prints. (P5) Pairs are re-sized to 1/max(n, 4) of equity over 1.5
+# only when the active set changes. (P6) Exits before entries; no re-entry at the mark of a margin close. (P7) The
+# margin check reads every 4h open in (previous mark, mark] against the perp price at entry; the stock closes at its
+# next 1-minute bar in any session; costs on both legs plus 50 bp of the perp notional. (P8) A print is earned in
+# (previous mark, mark] on units x the latest 4h open; sizing at a mark leaves out the mark hour's print. (P9) Stock
+# at the 19:59 bar, else a bar starting 19:55-19:58; the perp at the 20:00 open, no fallback; a held pair missing a
+# price is carried (closed at its last prices at the window's last mark), a flat one not entered; counted. (P10) Flat
+# across a stock split's ex-date. (P11) Sessions from lab.calendars.nyse, early closes skipped. (P12) One return per
+# mark; excess = r - ^IRX x calendar days / 365; the T-bill bar reads the lower of sum r / days x 365 and the compounded
+# return. (P13) Pairs open at the window's last mark are closed and charged. (P14) An active session held a pair from
+# the previous mark. (P15) The funding share sums fractions of each period's starting capital. (P16) The DSR family's
+# rows without sr_per_period use sharpe / sqrt(365); raw PSR. (P17, changed) OKX instIds are <TICKER>-USDT-SWAP, the
+# pull checks SPY's and QQQ's against OKX's instrument list and its first pull starts at the dev start; it runs
+# weekly from ops/pc/pc_loop.sh (its own issue). Fixes applied in the module: develop runs once (A1); the frozen check
+# compares the whole toml but fixed.study_commit (A2); a truncated funding or candle fetch is never cached (A3); the
+# reader pin covers _ms and _okx_month_files (A4); the OKX archive read is in the manifest (A5); a pair unpriced at
+# the last mark is closed and charged (A6). Disclosed in every result: the universe is the names OKX demo listed at
+# the dev end (A7, flatters dev; the forward holdout is clean); the DSR mixes per-session and per-calendar-day
+# Sharpes (A8). One point stayed open: fixed.study_commit, filled by a follow-up PR. No window, cost, threshold or
+# bar value changed.
+# Pinned 2026-11-25: fixed.study_commit is 17587a16, the last develop commit to the study module (#3651, merged as
+# eae5df2b), so no pre-registration point is open. No other value changed; no data or outcome was read.
+registered = "2026-11-15"
+hypothesis = "Perpetual-futures funding is the price leveraged longs pay for exposure the spot market does not offer (He, Manela, Ross & von Wachter 2022, 'Fundamentals of Perpetual Futures'; Schmeling, Schrimpf & Todorov 2023, 'Crypto Carry', BIS WP 1087), and on 24/7 equity perps that exposure is round-the-clock single-stock leverage, so holding the stock long on Alpaca and its equity perp short, delta-neutral, while the perp's trailing funding is rich earns at least 2%/yr more than the 13-week T-bill on the capital both legs tie up, net of stressed costs and stressed funding."
+kind = "alpha_study"
+study = "equity_perp_funding_carry"
+strategy = "equity_perp_funding_carry"
+universe = ["SPY", "QQQ", "NVDA", "TSLA", "AAPL", "MSFT", "GOOGL", "AMD", "MU", "ORCL", "PLTR", "HOOD", "CRCL", "TSM", "LLY", "CRWV"]
+benchmark = "SPY"
+instrument = "perp"
+dev = ["2025-10-14", "2026-11-13"]
+holdout = ["2026-11-16", "2027-11-12"]
+live = false
+notes = """QUEUE row 86, issue #2945, one of seven ideas the owner asked for in a desk session on 2026-11-15 (recorded in
+issue #2945; no ledger line). Study (python -m
+lab.research.studies.equity_perp_funding_carry, a later PR with unit tests of the funding lag and the marks), run with
+ops/pc/research_local.sh. A PASS makes the pair eligible for the gate's normal path and a risk-reviewed order PR;
+nothing here trades. AGENTS.md: a new perps strategy passes the gate first; this one is delta-neutral, not directional.
+
+How it differs from the carry family. perp-funding-carry (PASS) is BTC/ETH/SOL spot against the coin's own perp;
+crypto-funding-carry-xs (FAIL) found alt funding low or negative and eaten by fees; cross-venue-funding-spread (FAIL)
+paired the same coin's perp across venues. This is the same carry effect on a new asset class with a different payer
+(leveraged demand for 24/7 single-stock exposure) and a different hedge leg (a cash stock on Alpaca with no borrow and
+no venue risk). It is not a new effect: it is deflated with the whole carry family (fixed.deflation_family) and a
+FAIL here closes equity-perp carry under this name.
+
+Universe: the 16 names of overnight-perp-session (the ones OKX demo lists as USDT perps on 2026-11-13, where a
+PASS would trade the short leg); xyz:XYZ100 stands for QQQ and xyz:SP500 for SPY. A name enters on its first day with
+24 complete hours of funding.
+Data: Hyperliquid trade.xyz funding (public info endpoint, type fundingHistory, hourly prints, the reader in
+lab/marketdata/rest.py) and the 4h candles of rows 76-78 for the perp marks; Alpaca SIP 1-minute bars (feed sip,
+adjustment split) for the stock marks. Hyperliquid is the price and funding proxy for the OKX demo perp, whose own
+funding history is too short; the forward OKX demo record is the check on that basis. OKX's public funding-rate
+history serves only the last three months (OKX API v5 docs, "Get funding rate history": "can return data up to three
+months", read 2026-11-15), so the OKX comparison has no history of its own: the study-module PR adds a pull at least
+monthly from its merge, any span not pulled within three months is lost and reported as missing, and the comparison
+is secondary, never a bar. Before any trial, the study reports per name the count of hourly prints and hours missing
+(counts only, no rate), the base being every hour from the name's first print (or 2025-10-14 if later) to the dev end;
+a name with more than 5% of those hours missing is dropped then.
+Clock: one decision a session day at 20:00 UTC (16:00 ET in EDT, 15:00 ET in EST). Both legs are marked and traded at
+that instant: the perp at the open of its 20:00 UTC 4h candle, the stock at the close of the Alpaca 1-minute bar
+starting 19:59 UTC. Calendar: SPY's session days; non-session days are not marked, their funding accrues to the next
+mark. An early-close day (13:00 ET, e.g. 2026-11-27 and 2026-12-24, with no regular-session bar at 19:59 UTC) is
+treated as a non-session day: no decision, no trade and no mark; its funding accrues to the next mark.
+Signal per name: s = the mean hourly funding over the L complete UTC days ending the day before the decision day,
+annualised x 24 x 365 (positive: longs pay). Rule: enter (long stock, short perp, equal notional) when s >= entry_apr;
+exit when s < fixed.exit_apr; no short-stock reverse leg. Book: each active name gets 1 / max(active names, 4) of
+capital; capital per unit notional = 1.5 (the stock at 1.0, the perp margin at 0.5); idle capital earns nothing, so the
+T-bill hurdle is the whole cash return.
+Margin check: if the perp has moved more than 40% against the short since entry at any 4h mark, the pair is closed at
+that mark (stock at its next 1-minute close in regular or extended hours) with a 50 bp penalty; counted in the report.
+Costs (stressed, every unit traded on either leg, entry and exit): stock 5 bp/side x 2 = 10 bp/side; perp taker 5 bp
+plus 2 bp half-spread = 7 bp/side x 2 = 14 bp/side. Funding stress: backtest.FUNDING_STRESS (short_receive 0.5,
+short_pay 1.5), so rich funding is booked at half. Dividends are not credited to the stock leg (split-adjusted
+prices; a stated understatement).
+Grid and trials: L x entry_apr = 4 trials, all appended at develop. Selection: the highest dev HAC t.
+Series and t: every t below is the Newey-West HAC t (lab.research.metrics.newey_west_t, default lags) of the daily
+return on capital in excess of that day's 13-week T-bill (cash_hurdle), on session-day marks; the DSR uses the same
+daily series (sr_per_period on its trial rows), and family rows that store none use their annualised Sharpe over the
+root of 365 (daily crypto carry series).
+Funding share: stressed funding received minus stressed funding paid, over stressed net P&L before the T-bill, both
+summed over the window; the share bar fails when that net P&L <= 0.
+Develop bar (all, else FAIL and the holdout is refused): stressed annual return on capital minus the mean 13-week
+T-bill over dev (cash_hurdle.cash_rate) >= +2%/yr; HAC t >= 2.0; >= 60 active sessions; DSR >=
+registry.DEFAULT_PROMOTION min_dsr deflated with the carry family.
+Holdout bar (forward, fixed now; one look on or after fixed.look_after, HOLDOUT_REVIEW required, earlier only with
+--force as early_look, which fails): excess over the mean T-bill >= +2%/yr; HAC t >= 1.5; max drawdown better than
+-10%; >= 126 active sessions; funding share > 50% (the return must be carry, not hedge error).
+Worth trading only at >= T-bill + 2%/yr on 1.5x-notional capital, the carry family's bar.
+Secondary, not trials: unstressed funding; the OKX X-perp funding over the overlapping months; the hedge-error
+(basis) P&L apart; per-name tables; weekend vs weekday funding."""
+
+[fixed]
+family = "carry"
+deflation_family = ["perp-funding-carry", "perp-funding-carry-hl1", "crypto-funding-carry-xs", "cross-venue-funding-spread", "okx-futures-basis-carry", "binance-quarterly-basis-carry"]
+exit_apr = 0.05
+capital_per_notional = 1.5
+min_names_divisor = 4
+stock_cost_bps = 5
+perp_cost_bps = 7
+cost_stress = 2.0
+funding_stress = "backtest.FUNDING_STRESS"
+margin_close_move = 0.40
+margin_close_penalty_bps = 50
+decision_clock_utc = "20:00"
+min_excess_over_cash = 0.02
+develop_t = 2.0
+holdout_t = 1.5
+min_active_sessions_dev = 60
+min_active_sessions_holdout = 126
+holdout_max_dd = -0.10
+look_after = "2027-11-15"
+recorder_commit = "5a73f71176cb4de984b29f3c7c2b21c7d23a5eb2"
+study_commit = "17587a16ab04358a76867138e906e82f3c0a8b7f"  # pinned 2026-11-25: the last commit to the study module (#3651)
+
+[grid]
+lookback_days = [3, 7]
+entry_apr = [0.10, 0.20]

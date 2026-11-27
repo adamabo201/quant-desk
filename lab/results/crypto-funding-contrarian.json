@@ -1,0 +1,90 @@
+{
+ "experiment": "crypto-funding-contrarian",
+ "hypothesis": "Crowded-leverage reversal in crypto perpetuals (funding as the price of leveraged trend-chasing demand: Schmeling, Schrimpf & Todorov 2023, 'Crypto carry', BIS WP 1087; funding mechanics: He, Manela, Ross & von Wachter 2022, 'Fundamentals of Perpetual Futures'): when a major coin's daily perpetual funding is extreme against its own trailing history and the crowded side is the one paying (positive funding: longs; negative: shorts), taking the other side of the perp for a few days earns the unwind of that leverage plus the funding it pays, net of stressed taker fees, spread and actual funding.",
+ "strategy": "funding_contrarian",
+ "universe": [
+  "BTC/USD",
+  "ETH/USD",
+  "SOL/USD",
+  "XRP/USD",
+  "DOGE/USD",
+  "ADA/USD",
+  "LINK/USD",
+  "LTC/USD",
+  "BCH/USD",
+  "DOT/USD",
+  "AVAX/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2020-01-01",
+  "2022-12-31"
+ ],
+ "holdout_window": [
+  "2023-01-01",
+  null
+ ],
+ "cost_bps": 8,
+ "stress_cost_bps": 15,
+ "developed_at": "2026-10-07T16:24:09+00:00",
+ "trials": 8,
+ "selected": {
+  "vol_window": 30,
+  "sigma_floor": 0.0003,
+  "hold": 3,
+  "lookback": 90,
+  "z_entry": 2.5
+ },
+ "dev_stats": {
+  "start": "2020-01-20",
+  "end": "2022-12-31",
+  "days": 1077,
+  "cagr": -0.145428,
+  "vol": 0.244369,
+  "sharpe": -0.521309,
+  "sortino": -0.393684,
+  "max_dd": -0.524226,
+  "t_stat": -1.061008,
+  "psr": 0.188428,
+  "hit_rate": 0.391534,
+  "sr_per_period": -0.027287,
+  "calmar": -0.277414,
+  "turnover_per_year": 14.011782,
+  "cost_drag_per_year": 0.021018,
+  "avg_long": 0.02708,
+  "avg_short": 0.070026,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": -0.063973,
+  "long_gross_per_year": 0.032425,
+  "short_gross_per_year": -0.202776,
+  "avg_exposure": 0.097107,
+  "funding_source": "binance",
+  "funding_from": "2020-09-22"
+ },
+ "dev_dsr": 0.0886,
+ "dev_benchmark": {
+  "start": "2020-01-01",
+  "end": "2022-12-31",
+  "days": 1096,
+  "cagr": 0.319496,
+  "vol": 0.739291,
+  "sharpe": 0.75674,
+  "sortino": 0.982103,
+  "max_dd": -0.766293,
+  "t_stat": 1.351218,
+  "psr": 0.900955,
+  "hit_rate": 0.512774,
+  "sr_per_period": 0.03961,
+  "calmar": 0.416937
+ },
+ "grid_sharpes": [
+  -0.521,
+  -0.626,
+  -0.682,
+  -0.713,
+  -0.724,
+  -0.748,
+  -1.027,
+  -1.064
+ ]
+}

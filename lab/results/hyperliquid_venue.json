@@ -1,0 +1,163 @@
+{
+ "run_at": "2026-10-14T17:03:18+00:00",
+ "snapshots": 5,
+ "notionals": [
+  5000,
+  50000
+ ],
+ "nets": {
+  "mainnet": {
+   "spot": {
+    "BTC": {
+     "pair": "@142",
+     "token": "UBTC",
+     "vol": 48506985.32723997,
+     "spread_bp": 0.12198469092128938,
+     "depth_usd": 1090750.95482,
+     "sweep_5000": 0.074696082157721,
+     "sweep_50000": 0.5017306879020811,
+     "snapshots": 5
+    },
+    "ETH": {
+     "pair": "@151",
+     "token": "UETH",
+     "vol": 12184429.02055,
+     "spread_bp": 0.40853845368343905,
+     "depth_usd": 855299.45625,
+     "sweep_5000": 0.3143454274708974,
+     "sweep_50000": 1.4331752085513396,
+     "snapshots": 5
+    },
+    "SOL": {
+     "pair": "@156",
+     "token": "USOL",
+     "vol": 3795551.9283200004,
+     "spread_bp": 0.9513390096565775,
+     "depth_usd": 537271.51224,
+     "sweep_5000": 1.7012444237252102,
+     "sweep_50000": 4.423900295613164,
+     "snapshots": 5
+    }
+   },
+   "perp": {
+    "BTC": {
+     "vol": 2825350009.300987,
+     "oi_usd": 3236118395.367752,
+     "funding_h": 1.25e-05,
+     "spread_bp": 0.12191033494864528,
+     "depth_usd": 10562746.82774,
+     "sweep_5000": 0.06095516747461893,
+     "sweep_50000": 0.06507478443125632,
+     "snapshots": 5
+    },
+    "ETH": {
+     "vol": 1126705990.9932933,
+     "oi_usd": 2600762288.7749987,
+     "funding_h": 1.25e-05,
+     "spread_bp": 0.40793848287641116,
+     "depth_usd": 22125910.76134,
+     "sweep_5000": 0.20406081012280808,
+     "sweep_50000": 0.3726046054635209,
+     "snapshots": 5
+    },
+    "SOL": {
+     "vol": 348361371.29440004,
+     "oi_usd": 612738712.7876,
+     "funding_h": 5.271e-07,
+     "spread_bp": 0.9507058991292394,
+     "depth_usd": 10647101.0723,
+     "sweep_5000": 0.47535294956491114,
+     "sweep_50000": 0.6425660535197827,
+     "snapshots": 5
+    }
+   },
+   "errors": []
+  },
+  "testnet": {
+   "spot": {
+    "ETH": {
+     "pair": "@1137",
+     "token": "UETH",
+     "vol": 91.940265,
+     "spread_bp": 3764.3440198746002,
+     "depth_usd": 408680.8342845,
+     "sweep_5000": 5558.443143000166,
+     "sweep_50000": 51323.04628168925,
+     "snapshots": 5
+    },
+    "SOL": {
+     "pair": "@1165",
+     "token": "USOL",
+     "vol": 0.0,
+     "spread_bp": null,
+     "sweep_5000": null,
+     "sweep_50000": null,
+     "depth_usd": 0.0,
+     "snapshots": 5
+    }
+   },
+   "perp": {
+    "SOL": {
+     "vol": 436047.9865,
+     "oi_usd": 622719.895,
+     "funding_h": -0.0001150086,
+     "spread_bp": 9.551098376312732,
+     "depth_usd": 13729.2934,
+     "sweep_5000": 33.44346771728759,
+     "sweep_50000": null,
+     "snapshots": 5
+    },
+    "BTC": {
+     "vol": 2831393.520200001,
+     "oi_usd": 4035032.72164,
+     "funding_h": -0.0002781312,
+     "spread_bp": 0.12231144162380671,
+     "depth_usd": 58228.14729,
+     "sweep_5000": 1.6446236416450333,
+     "sweep_50000": null,
+     "snapshots": 5
+    },
+    "ETH": {
+     "vol": 1115664.57366,
+     "oi_usd": 1296639.3444599998,
+     "funding_h": -0.00029312,
+     "spread_bp": 1.2284760754273136,
+     "depth_usd": 35973.62236,
+     "sweep_5000": 1.638269986894425,
+     "sweep_50000": null,
+     "snapshots": 5
+    }
+   },
+   "errors": []
+  }
+ },
+ "funding": {
+  "BTC": {
+   "mainnet_forward_apr": 0.07794050508860759,
+   "mainnet_forward_hours": 474,
+   "mainnet_negative_share": 0.09915611814345991,
+   "mainnet_30d_apr": 0.07794050508860759,
+   "testnet_30d_apr": 1.3822371928666668,
+   "testnet_vs_mainnet_corr": 0.23547135564175664,
+   "overlap_hours": 474
+  },
+  "ETH": {
+   "mainnet_forward_apr": 0.08629967410126584,
+   "mainnet_forward_hours": 474,
+   "mainnet_negative_share": 0.08016877637130802,
+   "mainnet_30d_apr": 0.08629967410126584,
+   "testnet_30d_apr": -2.3488321565666666,
+   "testnet_vs_mainnet_corr": 0.45980411380164693,
+   "overlap_hours": 474
+  },
+  "SOL": {
+   "mainnet_forward_apr": 0.0804417401265823,
+   "mainnet_forward_hours": 474,
+   "mainnet_negative_share": 0.08649789029535865,
+   "mainnet_30d_apr": 0.0804417401265823,
+   "testnet_30d_apr": 0.40028290019999996,
+   "testnet_vs_mainnet_corr": -0.08132248364429939,
+   "overlap_hours": 474
+  }
+ }
+}

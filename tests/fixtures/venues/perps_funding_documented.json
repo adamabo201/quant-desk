@@ -1,0 +1,32 @@
+{
+  "_source": "NOT RECORDED. Documented shapes only (2026-11-14): OKX v5 GET /api/v5/account/bills-archive with type 8 (funding fee; subType 173 expense, 174 income; the row shape ccxt 4.5.91 okx.fetch_funding_history documents) and Bybit v5 GET /v5/execution/list with execType Funding (the row shape ccxt 4.5.91 bybit.parse_income documents). No OKX or Bybit demo key was on the PC that wrote it; replace with a recording from the owner's PC (docs/operations/local-pc.md) before PERPS_FUNDING_READ=1. The Bybit sign (execFee positive = paid) is the venue's fee convention, unconfirmed by a recording.",
+  "okx_bills_archive": {
+    "code": "0",
+    "msg": "",
+    "data": [
+      {"bal": "5001.2", "balChg": "0.4125", "billId": "900000000000000002", "ccy": "USDT", "execType": "", "fee": "0",
+       "from": "", "instId": "BTC-USDT-SWAP", "instType": "SWAP", "mgnMode": "cross", "notes": "", "ordId": "",
+       "pnl": "0.4125", "posBal": "0", "posBalChg": "0", "subType": "174", "sz": "4", "to": "", "ts": "1790294400000", "type": "8"},
+      {"bal": "5000.7875", "balChg": "-0.2100", "billId": "900000000000000001", "ccy": "USDT", "execType": "", "fee": "0",
+       "from": "", "instId": "ETH-USDT-SWAP", "instType": "SWAP", "mgnMode": "cross", "notes": "", "ordId": "",
+       "pnl": "-0.21", "posBal": "0", "posBalChg": "0", "subType": "173", "sz": "3", "to": "", "ts": "1790265600000", "type": "8"}
+    ]
+  },
+  "bybit_execution_list": {
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+      "category": "linear",
+      "nextPageCursor": "",
+      "list": [
+        {"symbol": "BTCUSDT", "orderType": "UNKNOWN", "orderLinkId": "", "orderId": "", "execTime": "1790294400000",
+         "feeCurrency": "", "feeRate": "0.0001", "markPrice": "84000", "execPrice": "84000", "execValue": "420",
+         "execType": "Funding", "side": "Buy", "isMaker": false, "execFee": "0.042", "execId": "b-funding-2", "execQty": "0.005"},
+        {"symbol": "ETHUSDT", "orderType": "UNKNOWN", "orderLinkId": "", "orderId": "", "execTime": "1790265600000",
+         "feeCurrency": "", "feeRate": "-0.0001", "markPrice": "4000", "execPrice": "4000", "execValue": "1200",
+         "execType": "Funding", "side": "Buy", "isMaker": false, "execFee": "-0.12", "execId": "b-funding-1", "execQty": "0.3"}
+      ]
+    },
+    "time": 1790294401000
+  }
+}

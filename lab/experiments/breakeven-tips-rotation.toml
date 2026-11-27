@@ -1,0 +1,58 @@
+# Research queue row 31 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any data, code,
+# trial row or result for this file exists and before any breakeven value was read for it. From the queue refill of
+# 2026-10-23 (PR #1294): the lab has timed IEF against bills (treasury-curve-duration, macro-momentum-duration,
+# copper-gold-duration) but never TIPS against nominal Treasuries.
+#
+# Windows (ADR 0019 OD2, decided here before any result). TIP (listed 2003-12-05) and IEF were seen as legs of
+# multi-asset-trend-ls and the duration rules, and no unseen pre-sample exists (FRED T10YIE starts 2003-01-02). As
+# dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen. Dev runs from 2004-01-02 (the
+# first month with TIP prices and at least 126 sessions of breakeven history) to the last close before registration
+# (2026-10-22).
+#
+# Signal data: FRED T10YIE (the 10-year breakeven inflation rate, daily, percent: the 10-year nominal constant-maturity
+# yield minus the 10-year TIPS constant-maturity yield, both H.15, not revised in practice), committed as a snapshot
+# lab/data_snapshots/fred/T10YIE.csv in the next commit, before any code or result: data only, the fredgraph.csv body as
+# fetched.
+#
+# Grid, 2 trials: lookback = 63 or 126 observations for the breakeven's change. The monthly check, the publication lag
+# and the staleness limit are frozen. Deflated together with treasury-curve-duration's 3 trials, macro-momentum-duration's
+# 2 and copper-gold-duration's 2 (trial_family, 9 in all): the same monthly bond-timing form on IEF.
+#
+# Overlap kill-check, run before develop (study lab/studies/breakeven_tips_overlap.py, dev window only, no returns of this
+# rule): at each monthly check inside dev, each trial's state (TIP held or IEF held) is compared with the price-momentum
+# state "TIP's trailing 126-session return is above IEF's" on the same panel. If every trial agrees with it on more than
+# 80% of dev checks, the row stops as a re-run of price momentum and develop is not run. The study also records the mean
+# 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): TIP's and IEF's returns over dev are known (TIPS' 2008 crash on deflation fears
+# and liquidity, the 2013 taper tantrum, 2021's TIPS outperformance and 2022's losses in both); breakevens' collapse in
+# late 2008 and 2020 and their 2021-22 rise are known to the researcher. Fleckenstein, Longstaff & Lustig (2014) and
+# D'Amico, Kim & Wei (2018) study TIPS over periods that overlap this dev. Dev is a check that the rule is not dead on
+# arrival; the forward holdout is the only test.
+hypothesis = "TIPS beat nominal Treasuries when inflation expectations rise, and breakeven moves persist because inflation surprises are autocorrelated (Fleckenstein, Longstaff & Lustig 2014 'The TIPS-Treasury bond puzzle', Journal of Finance 69(5); D'Amico, Kim & Wei 2018 'Tips from TIPS: the informational content of Treasury Inflation-Protected Security prices', Journal of Financial and Quantitative Analysis 53(1)), so holding TIP while the FRED 10-year breakeven (T10YIE) is above its value 63 or 126 observations earlier, else IEF, checked monthly, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than a 50/50 TIP/IEF portfolio."
+strategy = "breakeven_rotation"
+universe = ["TIP", "IEF"]
+# EW: the equal-weight universe, a daily-rebalanced 50/50 TIP/IEF portfolio, the hold-both alternative to timing.
+benchmark = "EW"
+report_benchmarks = ["TIP", "IEF"]
+dev = ["2004-01-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["treasury-curve-duration", "macro-momentum-duration", "copper-gold-duration"]
+cost_bps = 3
+# Stressed: TIP and IEF trade hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the desk's stress
+# for liquid ETFs (treasury-curve-duration, copper-gold-duration). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal, point in time: FRED T10YIE (percent; keyless fredgraph.csv, the committed snapshot). An observation dated d is used only from the second NYSE session after d (FRED posts the H.15 values of day d on the next business day, at a time not guaranteed to be before that day's close), as treasury-curve-duration does; blank holiday rows are dropped. Change: the latest usable observation minus the valid observation lookback places earlier (both in the series' own valid observations). Rule: TIP at weight 1.0 when the change is strictly positive, else IEF at weight 1.0; a missing change (not warm) or a latest usable observation more than 10 sessions old: IEF; a fund without a price that day gets 0 (cash). Checked every 21 sessions, held in between; executed at the next open (the engine's convention). Grid: lookback = 63 or 126 (2 trials). DSR deflation: trial_family = treasury-curve-duration (3), macro-momentum-duration (2) and copper-gold-duration (2), 9 in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs the 50/50 portfolio, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.01; stressed Sharpe above the 50/50 TIP/IEF portfolio's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.01; (2) holdout stressed Sharpe above the 50/50 TIP/IEF portfolio's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-5050 and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the TIP-IEF return gap is small (about 1-3%/yr either way), both legs carry the same duration so the rule never leaves rate risk, and each switch costs 16 bp at stress: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "T10YIE"
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+
+[grid]
+lookback = [63, 126]

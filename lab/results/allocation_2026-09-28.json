@@ -1,0 +1,230 @@
+{
+ "issue": 100,
+ "computed_at": "2026-09-26",
+ "trials_appended": 0,
+ "method": {
+  "trend_comparison": "stored holdout equity curves (weekly) from each experiment state; overlay scale and target weights from signals on cached prices through 2026-09-25; no backtest scored, no holdout re-run",
+  "monday_plan": "production preview /api/detail?kind=plan computed 2026-09-26T11:36Z (before), re-sized with this branch allocations on the same weights, closes, equity and positions (after); the re-sizing reproduces production orders exactly with the old allocations"
+ },
+ "trend_comparison": {
+  "holdout_points": 440,
+  "sampling": "weekly (stored holdout equity curve)",
+  "weekly_return_corr": 0.9998,
+  "tracking_error_ann": 0.00156,
+  "final_equity": {
+   "etf-sma-trend": 1.81154,
+   "etf-sma-trend-volmanaged": 1.80147
+  },
+  "stress": {
+   "etf-sma-trend": {
+    "sharpe": 0.968833,
+    "t_stat": 3.06047,
+    "max_dd": -0.084559,
+    "cagr": 0.070629,
+    "vol": 0.073224,
+    "avg_exposure": 0.668718,
+    "turnover_per_year": 1.799453
+   },
+   "etf-sma-trend-volmanaged": {
+    "sharpe": 0.962041,
+    "t_stat": 3.046056,
+    "max_dd": -0.084559,
+    "cagr": 0.069944,
+    "vol": 0.073063,
+    "avg_exposure": 0.667362,
+    "turnover_per_year": 1.833904
+   }
+  },
+  "scale_dev": {
+   "days": 2896,
+   "share_below_1": 0.0915,
+   "mean": 0.9712,
+   "min": 0.4304,
+   "mean_abs_weight_gap": 0.02574
+  },
+  "scale_holdout": {
+   "days": 2089,
+   "share_below_1": 0.0263,
+   "mean": 0.9984,
+   "min": 0.8767,
+   "mean_abs_weight_gap": 0.00136
+  },
+  "latest": {
+   "date": "2026-09-25",
+   "scale": 1.0,
+   "etf-sma-trend": {
+    "SPY": 0.1667,
+    "EFA": 0.1667,
+    "DBC": 0.1667,
+    "VNQ": 0.1667
+   },
+   "etf-sma-trend-volmanaged": {
+    "SPY": 0.1667,
+    "EFA": 0.1667,
+    "DBC": 0.1667,
+    "VNQ": 0.1667
+   },
+   "realized_vol_63d": 0.0414
+  }
+ },
+ "monday_plan": {
+  "equity": 100049.96,
+  "allocation_before": {
+   "etf-sma-trend": 0.558610037830876,
+   "etf-tsmom-ls": 0.24138996216912398
+  },
+  "allocation_after": {
+   "etf-sma-trend": 0.5599999999999999,
+   "etf-tsmom-ls": 0.1
+  },
+  "cash_after": 0.14,
+  "sleeves_before": {
+   "etf-sma-trend": {
+    "capital": 55888.91,
+    "shares": {
+     "SPY": 12,
+     "EFA": 88,
+     "DBC": 285,
+     "VNQ": 102
+    }
+   },
+   "etf-tsmom-ls": {
+    "capital": 24151.06,
+    "shares": {
+     "SPY": 2,
+     "QQQ": 1,
+     "IWM": 6,
+     "EFA": 18,
+     "EEM": 14,
+     "TLT": -31,
+     "IEF": -54,
+     "GLD": -2,
+     "DBC": 36,
+     "VNQ": 20
+    }
+   }
+  },
+  "sleeves_after": {
+   "etf-sma-trend": {
+    "capital": 56027.98,
+    "shares": {
+     "SPY": 12,
+     "EFA": 88,
+     "DBC": 286,
+     "VNQ": 102
+    }
+   },
+   "etf-tsmom-ls": {
+    "capital": 10005.0,
+    "shares": {
+     "SPY": 1,
+     "IWM": 2,
+     "EFA": 7,
+     "EEM": 6,
+     "TLT": -13,
+     "IEF": -22,
+     "GLD": -1,
+     "DBC": 15,
+     "VNQ": 8
+    }
+   }
+  },
+  "orders": [
+   {
+    "symbol": "DBC",
+    "held": 401.0,
+    "before": -80,
+    "after": -100,
+    "change": -20,
+    "before_usd": -2610,
+    "after_usd": -3262
+   },
+   {
+    "symbol": "EEM",
+    "held": 0,
+    "before": 14,
+    "after": 6,
+    "change": -8,
+    "before_usd": 952,
+    "after_usd": 408
+   },
+   {
+    "symbol": "EFA",
+    "held": 127.0,
+    "before": -21,
+    "after": -32,
+    "change": -11,
+    "before_usd": -2217,
+    "after_usd": -3378
+   },
+   {
+    "symbol": "GLD",
+    "held": 0,
+    "before": -2,
+    "after": -1,
+    "change": 1,
+    "before_usd": -787,
+    "after_usd": -393
+   },
+   {
+    "symbol": "IEF",
+    "held": 0,
+    "before": -54,
+    "after": -22,
+    "change": 32,
+    "before_usd": -4860,
+    "after_usd": -1980
+   },
+   {
+    "symbol": "IWM",
+    "held": 0,
+    "before": 6,
+    "after": 2,
+    "change": -4,
+    "before_usd": 1692,
+    "after_usd": 564
+   },
+   {
+    "symbol": "QQQ",
+    "held": 0,
+    "before": 1,
+    "after": 0,
+    "change": -1,
+    "before_usd": 744,
+    "after_usd": 0
+   },
+   {
+    "symbol": "SPY",
+    "held": 17.0,
+    "before": -3,
+    "after": -4,
+    "change": -1,
+    "before_usd": -2314,
+    "after_usd": -3085
+   },
+   {
+    "symbol": "TLT",
+    "held": 0,
+    "before": -31,
+    "after": -13,
+    "change": 18,
+    "before_usd": -2459,
+    "after_usd": -1031
+   },
+   {
+    "symbol": "VNQ",
+    "held": 146.0,
+    "before": -24,
+    "after": -36,
+    "change": -12,
+    "before_usd": -2184,
+    "after_usd": -3276
+   }
+  ],
+  "gross_order_usd": {
+   "before": 20819,
+   "after": 17377
+  },
+  "reproduces_production_before": true
+ }
+}

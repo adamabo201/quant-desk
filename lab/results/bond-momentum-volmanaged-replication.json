@@ -1,0 +1,118 @@
+{
+ "experiment": "bond-momentum-volmanaged-replication",
+ "hypothesis": "Volatility-managed bond momentum strategies replicate published effects, as demonstrated by Makarov & Schoar (2020); bonds offer low volatility and high liquidity for such replication.",
+ "strategy": "vol_managed",
+ "universe": [
+  "LQD",
+  "HYG"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-16T00:32:11+00:00",
+ "trials": 14,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.2
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.038279,
+  "vol": 0.043833,
+  "sharpe": 0.878995,
+  "sortino": 0.99501,
+  "max_dd": -0.099732,
+  "t_stat": 2.989548,
+  "psr": 0.998139,
+  "hit_rate": 0.550455,
+  "sr_per_period": 0.055371,
+  "calmar": 0.383817,
+  "turnover_per_year": 1.555022,
+  "cost_drag_per_year": 0.001244,
+  "avg_long": 0.704834,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.040102,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.704834
+ },
+ "dev_dsr": 0.9902,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.53034,
+  "sortino": 0.645643,
+  "max_dd": -0.551894,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.879,
+  0.867
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 1.0,
+  "median_sharpe": 0.8674,
+  "sharpe": 0.879
+ },
+ "dev_drawdown": {
+  "historical": -0.099732,
+  "median": -0.083477,
+  "p95": -0.132691,
+  "share_deeper": 0.2685,
+  "returns": 2917,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.008844,
+  "rf_days": 2917,
+  "sharpe": 0.676636,
+  "t_stat": 2.285295,
+  "alpha_ann": 0.024113,
+  "beta": 0.058651,
+  "alpha_t": 1.970465
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend-volmanaged"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 14,
+  "n_trials": 14,
+  "var_floor": 2.671804999999967e-07
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "research-review (pull/3087#issuecomment-7066016382): the cited paper, Makarov & Schoar (2020, JFE, crypto arbitrage), does not document volatility-managed bond momentum, so under ADR 0036 the holdout may not be looked at",
+  "design failure: FAIL 2026-11-23, closed by its research-review, holdout never looked at; recorded from lab/experiments/QUEUE.md row 92 (ADR 0042 B, #3587)"
+ ]
+}

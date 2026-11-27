@@ -1,0 +1,6 @@
+{"schema": 1, "type": "shadow_idea", "id": "sh-2026-11-02-AAPL-long", "decided_at": "2026-11-02T14:45:00+00:00", "symbol": "AAPL", "side": "long", "verdict": "approve"}
+{"schema": 1, "type": "shadow_idea", "id": "sh-2026-11-04-MSFT-long", "decided_at": "2026-11-04T14:45:00+00:00", "symbol": "MSFT", "side": "long", "verdict": "approve", "run_id": "r1", "prompt_version": "aaaa111111", "prompt_hash": "h1"}
+{"schema": 1, "type": "shadow_idea", "id": "sh-2026-11-05-XLE-short", "decided_at": "2026-11-05T14:45:00+00:00", "symbol": "XLE", "side": "short", "verdict": "approve", "run_id": "r2", "prompt_version": "aaaa111111", "prompt_hash": "h2"}
+{"schema": 1, "type": "shadow_idea", "id": "sh-2026-11-06-NVDA-long", "decided_at": "2026-11-06T14:45:00+00:00", "symbol": "NVDA", "side": "long", "verdict": "veto", "run_id": "r3", "prompt_version": "aaaa111111", "prompt_hash": "h3"}
+{"schema": 1, "type": "shadow_idea", "id": "sh-2026-11-10-QQQ-long", "decided_at": "2026-11-10T14:45:00+00:00", "symbol": "QQQ", "side": "long", "verdict": "approve", "run_id": "r4", "prompt_version": "bbbb222222", "prompt_hash": "h4"}
+{"schema": 1, "type": "shadow_idea", "id": "sh-2026-11-12-IWM-long", "decided_at": "2026-11-12T14:45:00+00:00", "symbol": "IWM", "side": "long", "verdict": "approve", "run_id": "r5", "prompt_version": "bbbb222222", "prompt_hash": "h5"}

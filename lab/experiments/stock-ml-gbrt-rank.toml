@@ -1,0 +1,84 @@
+# Pre-registered 2026-11-11, committed alone before any code, trial row or result for this file exists.
+#
+# Why: the desk has no machine-learning strategy; the owner asked for more ML. Gu, Kelly & Xiu (2020, 'Empirical Asset
+# Pricing via Machine Learning', Review of Financial Studies 33(5)) find that regression trees and neural nets on
+# stock characteristics double the out-of-sample Sharpe of linear models, mostly through interactions of
+# price-based signals (momentum, reversal, volatility, liquidity). Each signal alone already failed here as a
+# long/short sort on this universe (stock-momentum-ls, stock-reversal-ls, stock-52w-high-ls); three-pillar-score's
+# linear rank combination failed its holdout. This tests the one thing those did not: a nonlinear model of the
+# signals' joint effect, long-only (single-stock long-short is a closed family in QUEUE.md).
+#
+# Features (lab/strategies_ml.py stock_features; all from closes, highs and volumes up to the decision close, each
+# a cross-sectional rank in [-0.5, 0.5]): 12-1 momentum (Jegadeesh & Titman 1993), 1-month reversal (Jegadeesh
+# 1990), 52-week-high nearness (George & Hwang 2004), 63-day volatility (Ang, Hodrick, Xing & Zhang 2006), MAX
+# (Bali, Cakici & Whitelaw 2011), log dollar volume (size/liquidity proxy; Brennan, Chordia & Subrahmanyam 1998),
+# Amihud (2002) illiquidity. No fundamentals: the repo has no free point-in-time source for them. Label: the
+# cross-sectional rank of the next 21-session return.
+#
+# Walk-forward (lab/ml.py): refit every 12 monthly decisions on the last 120 monthly cross-sections whose label had
+# fully realised by the decision close (purge: j + 21 <= t), first fit after 36; trades at the next open. Model
+# hyperparameters are fixed a priori inside Gu, Kelly & Xiu's searched ranges (depth 1-6, learning rate 0.01-0.1,
+# up to 1,000 trees), not tuned here: depth 3, 200 trees, learning rate 0.05, min 100 rows per leaf, L2 1.0,
+# no early stopping or subsampling (deterministic). Grid: the linear control (OLS on the same ranked features)
+# and the tree model, 2 trials, deflated with the 27 trials of the four stock experiments that used these signals on
+# this universe (trial_family).
+#
+# Survivorship: the universe is stock-momentum-ls's (about the early-2016 S&P 100 still listed with Yahoo history in
+# 2026, 91 names; not a vendor constituent file). Before 2016 every name is a known future mega-cap; acquired or
+# delisted names are missing. How the test stresses it: (1) the gate benchmark is the equal-weight universe, which
+# carries the same bias, so a model that only learns "these names went up" earns no alpha; SPY is reported
+# alongside; (2) the label is a cross-sectional rank, so the level of the universe's drift is not learnable; (3)
+# training is a rolling 10-year window, which keeps the most survivorship-heavy decades out of every fit; (4) the
+# holdout is forward (below), where the universe was fixed before the window starts and no survivorship remains.
+# Known residual risk, stated before the run: in 2006-2016 losers among future survivors recovered, which can teach a
+# model a reversal tilt that would not survive without the bias; dev reports the selected model's dev Sharpe before
+# and after 2016 so that split is visible.
+#
+# Windows (ADR 0019 OD2): every in-sample window of this universe has been seen (2006-2017 dev and 2018+ holdout of
+# the three single-signal sorts; 2022+ holdout of three-pillar-score) and no pre-sample is clean (pre-2006 adds a far
+# heavier survivorship bias), so dev = 2006-06-01..2026-11-10 (the last close before pre-registration; training
+# warm-up from 1996 via the rolling window) and the holdout is pinned forward 2026-11-12..2027-11-19 (about 255
+# sessions), one look on or after 2027-11-22, after one research-review. Nothing trades before.
+#
+# Costs: 5 bp/side base, 10 bp/side stressed (stock-momentum-ls's levels for S&P 100 names, commission-free on
+# Alpaca: about twice their quoted half-spread). Monthly rebalance, next-open execution: not close-executed, so the
+# 15-minute-early check does not apply.
+#
+# Decision rule (pre-registered):
+# - Develop stops (FAIL at develop, the forward holdout is never looked at) unless ALL of: the registry dev bar
+#   (DSR >= 0.90, deflated over own + family trials); the selected model is "gbrt" (if the linear control wins, the
+#   nonlinear hypothesis is rejected); the selected dev Sharpe beats the equal-weight universe's dev Sharpe; and the
+#   selected rule earns >= +2%/yr over the 13-week T-bill on dev.
+# - Holdout: passes only with the registry verdict PASS (alpha t >= 1 vs the equal-weight universe, ADR 0027 over
+#   T-bills) plus >= +2%/yr over the T-bill and a Sharpe above SPY's on the same window.
+# - live = false (required with a trial_family). A forward holdout is unseen, so OD1's 10% seen-holdout cap would not
+#   apply; switching it live is still a separate risk-reviewed PR and the owner's decision.
+hypothesis = "Gradient-boosted regression trees fitted walk-forward to documented price and volume characteristics (12-1 momentum, 1-month reversal, 52-week-high nearness, volatility, MAX, dollar volume, Amihud illiquidity) capture their nonlinear interactions (Gu, Kelly & Xiu 2020, 'Empirical Asset Pricing via Machine Learning', RFS), so the long-only top quintile of US large caps by predicted next-month return beats the equal-weight universe and a linear model on the same features after stressed costs."
+strategy = "ml_rank"
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+benchmark = "EW"
+report_benchmarks = ["SPY"]
+dev = ["2006-06-01", "2026-11-10"]
+holdout = ["2026-11-12", "2027-11-19"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+trial_family = ["stock-momentum-ls", "stock-reversal-ls", "stock-52w-high-ls", "three-pillar-score"]
+notes = "First ML strategy. Universe and survivorship as stock-momentum-ls; gate benchmark EW (same bias), SPY reported. Walk-forward annual refits on a rolling 10-year window of monthly cross-sections, purged by the 21-session label. Long-only top quintile (about 18 names), equal weight, monthly. Forward OD2 holdout; research only."
+
+[fixed]
+max_depth = 3
+max_iter = 200
+learning_rate = 0.05
+min_samples_leaf = 100
+l2_regularization = 1.0
+quantile = 0.2
+rebalance = 21
+horizon = 21
+refit_months = 12
+train_months = 120
+min_train_months = 36
+min_history = 252
+
+[grid]
+model = ["linear", "gbrt"]

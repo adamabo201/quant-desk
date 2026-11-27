@@ -1,0 +1,93 @@
+{
+ "experiment": "stock-bond-correlation-hedge",
+ "hypothesis": "Treasuries hedge stocks only while the stock-bond correlation is negative; when inflation risk dominates, the correlation turns positive and bonds fall with stocks (Campbell, Pflueger & Viceira 2020 'Macroeconomic drivers of bond and equity risks', Journal of Political Economy 128(8); Ilmanen 2003 'Stock-bond correlations', Journal of Fixed Income 13(2)), so a book of 60% SPY and 40% IEF that holds the 40% in BIL instead while the trailing correlation of daily SPY and IEF returns is above 0, checked every 21 sessions, earns a higher stressed Sharpe than the fixed 60/40 with a shallower max drawdown and at least 2%/yr over the 13-week T-bill.",
+ "strategy": "correlation_hedge",
+ "universe": [
+  "SPY",
+  "IEF",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-24T01:26:22+00:00",
+ "trials": 11,
+ "selected": {
+  "equity": "SPY",
+  "bond": "IEF",
+  "safe": "BIL",
+  "equity_weight": 0.6,
+  "rebalance": 21,
+  "lookback": 252
+ },
+ "dev_stats": {
+  "start": "1992-01-02",
+  "end": "2026-10-22",
+  "days": 8764,
+  "cagr": 0.086253,
+  "vol": 0.105865,
+  "sharpe": 0.834554,
+  "sortino": 1.088703,
+  "max_dd": -0.314372,
+  "t_stat": 5.632978,
+  "psr": 1.0,
+  "hit_rate": 0.550673,
+  "sr_per_period": 0.052572,
+  "calmar": 0.274368,
+  "turnover_per_year": 0.391054,
+  "cost_drag_per_year": 0.000313,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.088668,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9996,
+ "dev_benchmark": {
+  "start": "1992-01-02",
+  "end": "2026-10-22",
+  "days": 8764,
+  "cagr": 0.10709,
+  "vol": 0.183028,
+  "sharpe": 0.64751,
+  "sortino": 0.826545,
+  "max_dd": -0.551894,
+  "t_stat": 4.45154,
+  "psr": 0.99993,
+  "hit_rate": 0.544136,
+  "sr_per_period": 0.040789,
+  "calmar": 0.19404
+ },
+ "grid_sharpes": [
+  0.835,
+  0.825
+ ],
+ "deflation": {
+  "trial_family": [
+   "treasury-curve-duration",
+   "macro-momentum-duration",
+   "copper-gold-duration",
+   "breakeven-tips-rotation",
+   "treasury-auction-cycle"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 11,
+  "n_trials": 11,
+  "var_floor": 1.7880200000000078e-07
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "selected lookback 252: dev stressed Sharpe 0.8346 vs the fixed 60/40's 0.8349, max DD -31.4% vs -31.4%: not above it on Sharpe and not shallower on drawdown",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-24, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 38 (ADR 0042 B, #3587)"
+ ]
+}

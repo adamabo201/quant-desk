@@ -1,0 +1,63 @@
+# Forward study (program W6a, docs/state/2026-09-28-program.md; AGENTS.md user decision 2026-09-28 on same-day AI
+# ideas). Pre-registered before the first same-day idea is booked. There is no development window, no backtest and no
+# holdout look: the sample is the sleeve's own forward record. Nothing goes into lab/results/trials.jsonl (this is one
+# pre-registered rule, and registry.develop refuses a non-backtest kind).
+hypothesis = "Intraday post-news continuation (Jiang, Li & Wang 2021, 'Pervasive underreaction: Evidence from high-frequency data', JFE; Chan 2003 for the drift after headlines over days): liquid US stocks and ETFs under-react within the session to material news, so the desk analyst's same-day long or short ideas on that day's news, entered before the session's entry cutoff and flat by its flatten deadline, earn a positive mean net return per idea after stressed costs and beat a chase-the-tape and an SPY-open-momentum baseline taken over the same minutes."
+kind = "forward_study"
+study = "ai_intraday_news"
+strategy = "ai_intraday_news"
+# The analyst's whitelist at pre-registration (lab.analyst.allowed_alpaca(): lab.intel BIG_NAMES plus the OVERVIEW
+# ETFs, develop 9a8d9b9). Same-day ideas in names added to the whitelist later are reported beside the scorecard, never
+# in its sample.
+universe = ["AAPL", "ABBV", "ABT", "ADBE", "AMAT", "AMD", "AMGN", "AMT", "AMZN", "ANET", "ARM", "AVGO", "AXP", "BA", "BAC", "BKNG", "BLK", "BMY", "C", "CAT", "CI", "CMCSA", "COIN", "COST", "CPER", "CRM", "CRWD", "CSCO", "CVS", "CVX", "DBA", "DE", "DELL", "DHR", "DIA", "DIS", "DUK", "EEM", "EFA", "EWG", "EWJ", "EWU", "EWZ", "FXB", "FXE", "FXI", "FXY", "GE", "GILD", "GLD", "GOOGL", "GS", "HD", "HON", "HOOD", "HYG", "IBM", "IEF", "INDA", "INTC", "ISRG", "IWM", "JNJ", "JPM", "KO", "LIN", "LLY", "LMT", "LOW", "LQD", "LRCX", "MA", "MCD", "META", "MRK", "MS", "MSFT", "MSTR", "MU", "NEE", "NFLX", "NKE", "NOW", "NVDA", "ORCL", "PANW", "PEP", "PFE", "PG", "PLD", "PLTR", "PYPL", "QCOM", "QQQ", "RTX", "SBUX", "SCHW", "SHOP", "SHY", "SLV", "SMCI", "SNOW", "SO", "SPGI", "SPY", "T", "TIP", "TJX", "TLT", "TMO", "TMUS", "TSLA", "TXN", "UBER", "UNG", "UNH", "UNP", "UPS", "USO", "UUP", "V", "VIXY", "VZ", "WFC", "WMT", "XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "XLP", "XLRE", "XLU", "XLV", "XLY", "XOM"]
+benchmark = "chase-the-tape"
+report_benchmarks = ["spy-open-momentum"]
+dev = ["none", "none"]
+holdout = ["2026-10-05"]   # the forward record opens at pre-registration; only ideas booked after this toml merges count
+cost_bps = 10.0            # the single-stock per-side stress floor (ETFs 8); [fixed].cost_model is the binding model
+stress_cost_bps = 10.0
+live = false
+notes = "Forward study, no backtest: the scorecard is the sleeve's own record on the Alpaca explore paper account, from the W6c trader's first booking. live = false: the sleeve trades under the user's 2026-09-28 decision (5% of the explore account, long and short, flat by 15:50 ET on a normal day, a -15% latched kill), never through the gate, and nothing here makes it eligible for lab.live.passing. The scorecard reads 'insufficient' until 400 ideas are scored (about 400 are needed to show +20 bp per idea at t = 2, docs/state/2026-09-28-program.md W6). Its states (insufficient, promising, stop) are deliberately not registry.STUDY_VERDICT words, so the leaderboard can never read this record as PASS. Universe: the analyst's whitelist, chosen in September 2026 (survivorship- and hindsight-biased like news-drift-big-names; the baselines share the universe and the bias)."
+
+[fixed]
+venue = "alpaca"
+account = "the Alpaca explore paper account (ALPACA_EXPLORE_KEY), through the W6c trader; never the strategy account"
+sleeve = "ai-same-day: 5% of the explore account (lab.explore.RESERVED), with a -15% latched kill; sizing inside it is W6c's and does not enter the per-idea verdict"
+contract = "desk analyst ideas with horizon 'intraday' (lab/analyst.py, W6b): venue alpaca, whitelist names only, long or short, a mandatory stop of 0.5-5% from the entry fill, at most 3 per post, each bound to the post's New York date"
+session = "lab/nyse_calendar.py: no entry on a weekend, a holiday or a date the calendar does not cover (an unknown session books no entry)"
+entry_cutoff_before_close_min = 90   # 14:30 ET on a 16:00 close (program 6c), 11:30 ET on a 13:00 early close
+flatten_before_close_min = 10        # 15:50 ET on a normal day, 12:50 ET on a 13:00 early close
+latest_flatten_et = "15:50"          # never later, whatever the close (AGENTS.md)
+entry_cutoff = "the session close from lab/nyse_calendar.py minus 90 minutes: the program's 14:30 ET (6c) made session-aware by its correction 2. A post at or after it is refused; the idea is booked only on its own New York date"
+flatten = "the session close minus 10 minutes, never after 15:50 ET, with regular-hours orders (not a closing auction order), retried and alerted; never carried overnight"
+exits = "the first of: the stop (from the entry fill), the optional target, the analyst's exit review of that idea, the flatten deadline"
+unit = "one scored idea: a same-day idea whose entry filled, from its entry fill to its exit fill, in bp of entry notional, equal weight per idea"
+sample = "every scored idea of the desk analyst routine under docs/ANALYST_PLAYBOOK.md whose symbol is in the universe. Left out and reported beside it: ideas that never filled (fill rate), vetoed ideas (scored by the same-day veto slice), ideas refused by the inbox (they do not exist). An idea still open after the flatten deadline is scored at its actual exit fill and flagged; it counts. Another agent or model is a new experiment"
+cost_model = "priced from the bot's own paper fills, which cross the quoted spread; on top, per side, the larger of the stress floor (lab.live.AI_COST_BPS: 10 bp single stocks, 8 bp ETFs, the backtests' stressed equity costs, covering the SEC and FINRA sell fees) and the quoted NBBO half-spread recorded at booking, so a wide spread is paid twice. Shorts also pay one full day of stressed borrow (registry.BORROW: 3%/yr stocks, 1%/yr ETFs), though Alpaca charges none intraday. A round trip costs at least 16-20 bp beyond the spread already in the fills"
+cost_floor_bps_per_side = { stock = 10.0, etf = 8.0 }
+data = "the bot's own fills on the explore account; the booking record W6c writes (symbol, side, post and booking times, the symbol's move since the previous close, SPY's move since the 09:30 open, the quoted half-spread); Alpaca 1-minute bars for the baselines (SIP after the free plan's 15-minute delay, IEX labelled where SIP is missing). No paid data"
+
+[fixed.baselines]
+chase-the-tape = "the idea's own symbol, on the side of its move from the previous session's close to the idea's entry minute (the day's tape so far); no move, no trade (0)"
+spy-open-momentum = "SPY, on the side of its move from that session's 09:30 opening print to the idea's entry minute (market intraday momentum, Gao, Han, Li & Zhou 2018, JFE); no move, no trade (0)"
+pricing = "each baseline holds over the idea's own entry and exit minutes, at the same notional, priced at those minutes' 1-minute bar closes; it pays the recorded half-spread per side (what a fill would have crossed) plus the same per-side stress as the idea, and borrow when short"
+comparison = "paired per idea: the idea's net return minus each baseline's net return, with date-clustered t"
+
+[fixed.scorecard]
+states = ["insufficient", "promising", "stop"]
+statistic = "mean net return per scored idea (bp of entry notional), t with standard errors clustered by New York session date"
+min_ideas = 400
+min_sessions = 50
+assumed_sd_bp = 200.0
+promising_mean_bp = 20.0
+promising_t = 2.0
+baseline_paired_t = 1.0
+early_stop_min_ideas = 100
+early_stop_t = -2.0
+kill_drawdown = -0.15
+power = "n = (t x sd / mean)^2 = (2 x 200 / 20)^2 = 400 ideas, assuming a 200 bp per-idea standard deviation (same-day single-name moves under 0.5-5% stops). The observed sd is reported beside it and never lowers the 400"
+insufficient = "the reading until 400 ideas over at least 50 sessions are scored, unless a stop rule fires first"
+promising = "at the look (the first scoring with at least 400 ideas over at least 50 sessions): mean net >= +20 bp per idea with date-clustered t >= 2.0, and against each baseline a paired mean (idea net - baseline net) > 0 with date-clustered t >= 1.0"
+stop = "any of: the -15% sleeve kill latched; at least 100 scored ideas with a negative mean net and date-clustered t <= -2.0 (an early look that can only stop); or the look at 400 is not promising"
+look = "one look: the reading at the look is final. The sample is never extended to rescue it, and no bar, cost, window or baseline changes once scoring starts"
+after = "promising changes nothing by itself: the sleeve keeps its 5% and its kill, and any size or venue change is the user's decision with a risk review. stop: the sleeve books no new same-day idea; it returns only through a new pre-registered experiment or the user's decision. The pass and incubation bars and the live allocation rules are untouched either way"

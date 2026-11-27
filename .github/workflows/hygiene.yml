@@ -1,0 +1,152 @@
+# Hygiene checks (2026-11-01, tools review; ADR 0032): secrets, known-vulnerable dependencies and terraform, on the
+# owner's PC (label `pc`, no GitHub minutes; 2026-11-24, #3478). Advisory: not in the rulesets' required checks, so a red
+# job here blocks nothing by itself; it shows on the PR and the owner or the PR's role fixes it. Make a job required
+# only once it has run quiet for a few weeks.
+# - secrets: gitleaks over the PR's own commits, over each push to develop or main (the commits it brought, #3168:
+#   a PR whose hygiene run was cancelled or never ran still gets its merged commits scanned), and the whole history on
+#   the weekly run. Reviewed false positives are fingerprints in .gitleaksignore. It also names what the PR changed,
+#   so the two jobs below start only when their inputs did (#3170): a skipped job holds no runner.
+# - pip-audit: the pinned requirements against the PyPI advisory database, when a requirements file changes and weekly.
+# - terraform: `terraform fmt -check`, then `validate` and tflint (terraform/.tflint.hcl, the google ruleset pinned
+#   there) in every directory with a versions.tf, when terraform/ changes, so a broken plan is caught before the
+#   release that would apply it (infra.yml).
+# Every job holds the read-only GITHUB_TOKEN only. The weekly scheduled run takes GitHub's ARM runner, so it runs while
+# the PC is off (a few billed minutes a week); every other run waits for the PC.
+# gitleaks, terraform and tflint are release binaries checked against their published SHA-256 (as in infra.yml);
+# pip-audit is pinned by version. The zips are opened with Python's zipfile: the PC has no unzip.
+name: hygiene
+
+on:
+  push:
+    branches: [develop, main]   # the secrets job only
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays 05:23 UTC: full-history secrets scan and pip-audit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hygiene-${{ github.event.pull_request.number || format('{0}-{1}', github.sha, github.run_id) }}   # a push run is never cancelled
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256_X64: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  GITLEAKS_SHA256_ARM64: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+  TF_VERSION: 1.16.7
+  TF_SHA256_AMD64: 5454efcf7fc87f0c2113111b9a5c7182f0ca1c6f0f23a1e110a50770a8fe473b
+  TF_SHA256_ARM64: 2d6a3f1098de94f1672aaa4e6873ef91ade9eac38851d3a403e2009193208de4
+  TFLINT_VERSION: 0.66.0
+  TFLINT_SHA256_AMD64: 22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e
+  TFLINT_SHA256_ARM64: 1105a0a5ddee7cdac7957a3475571a946b839192ea1bc0c722c6c4686001067e
+  PIP_AUDIT_VERSION: 2.9.0
+
+jobs:
+  secrets:
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ${{ github.event_name == 'schedule' && 'ubuntu-24.04-arm' || 'pc' }}
+    timeout-minutes: 10
+    outputs:
+      requirements: ${{ steps.diff.outputs.requirements }}
+      terraform: ${{ steps.diff.outputs.terraform }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: What did the pull request change?
+        id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Not a PR (a push, the weekly run, a dispatch): pip-audit audits everything; terraform runs on PRs only.
+          if [ -z "$BASE" ]; then echo "requirements=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(git diff --name-only "$BASE...$HEAD")
+          if grep -qE '^requirements[^/]*\.txt$' <<< "$files"; then echo "requirements=true" >> "$GITHUB_OUTPUT"
+          else echo "requirements=false" >> "$GITHUB_OUTPUT"; echo "no requirements file changed: pip-audit skips"; fi
+          if grep -q '^terraform/' <<< "$files"; then echo "terraform=true" >> "$GITHUB_OUTPUT"
+          else echo "terraform=false" >> "$GITHUB_OUTPUT"; echo "terraform/ unchanged: the terraform job skips"; fi
+      - name: gitleaks
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          case "$BASE" in *[!0]*) ;; *) BASE= ;; esac   # a new branch's push has an all-zero `before`: scan everything
+          case "$(uname -m)" in
+            x86_64) arch=x64; sum=$GITLEAKS_SHA256_X64 ;;
+            aarch64) arch=arm64; sum=$GITLEAKS_SHA256_ARM64 ;;
+            *) echo "::error::no gitleaks build pinned for $(uname -m)"; exit 1 ;;
+          esac
+          tgz="$RUNNER_TEMP/gitleaks.tgz"
+          curl -fsSL -o "$tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${arch}.tar.gz"
+          echo "$sum  $tgz" | sha256sum -c -
+          tar -xzf "$tgz" -C "$RUNNER_TEMP" gitleaks
+          if [ -n "$BASE" ]; then range=(--log-opts="$BASE..$HEAD"); else range=(); fi
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner "${range[@]}" .
+
+  pip-audit:
+    needs: secrets
+    # always(): a leak found by gitleaks must not hide a vulnerable pin; the outputs are set before gitleaks runs.
+    if: ${{ always() && github.event_name != 'push' && (github.event_name != 'pull_request' || !github.event.pull_request.draft) && needs.secrets.outputs.requirements == 'true' }}
+    runs-on: ${{ github.event_name == 'schedule' && 'ubuntu-24.04-arm' || 'pc' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: pip-audit
+        run: |
+          python -m pip install --quiet "pip-audit==${PIP_AUDIT_VERSION}"
+          args=()
+          for f in requirements*.txt; do args+=(-r "$f"); done
+          python -m pip_audit --progress-spinner off --strict "${args[@]}"
+
+  terraform:
+    needs: secrets
+    if: ${{ always() && github.event_name == 'pull_request' && !github.event.pull_request.draft && needs.secrets.outputs.terraform == 'true' }}
+    runs-on: pc
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: terraform fmt, validate and tflint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # tflint --init reads the ruleset release through the GitHub API
+        run: |
+          case "$(uname -m)" in
+            x86_64) arch=amd64; sum=$TF_SHA256_AMD64; lsum=$TFLINT_SHA256_AMD64 ;;
+            aarch64) arch=arm64; sum=$TF_SHA256_ARM64; lsum=$TFLINT_SHA256_ARM64 ;;
+            *) echo "::error::no terraform or tflint build pinned for $(uname -m)"; exit 1 ;;
+          esac
+          zip="$RUNNER_TEMP/terraform.zip"
+          curl -fsSL -o "$zip" "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_${arch}.zip"
+          echo "$sum  $zip" | sha256sum -c -
+          python3 -m zipfile -e "$zip" "$RUNNER_TEMP/tf-zip" && mv "$RUNNER_TEMP/tf-zip/terraform" "$RUNNER_TEMP/"
+          lzip="$RUNNER_TEMP/tflint.zip"
+          curl -fsSL -o "$lzip" "https://github.com/terraform-linters/tflint/releases/download/v${TFLINT_VERSION}/tflint_linux_${arch}.zip"
+          echo "$lsum  $lzip" | sha256sum -c -
+          python3 -m zipfile -e "$lzip" "$RUNNER_TEMP/tflint-zip" && mv "$RUNNER_TEMP/tflint-zip/tflint" "$RUNNER_TEMP/"
+          tf="$RUNNER_TEMP/terraform"
+          lint="$RUNNER_TEMP/tflint"
+          chmod 0755 "$tf" "$lint"   # zipfile keeps no mode bits
+          conf="$PWD/terraform/.tflint.hcl"
+          export TFLINT_PLUGIN_DIR="$RUNNER_TEMP/tflint-plugins"
+          "$tf" fmt -check -diff -recursive terraform
+          "$lint" --init --config="$conf" >/dev/null
+          roots=$(find terraform -name versions.tf -not -path '*/.terraform/*' -exec dirname {} \; | sort)
+          [ -n "$roots" ] || { echo "::error::no terraform/**/versions.tf found"; exit 1; }
+          for root in $roots; do
+            echo "== $root"
+            "$tf" -chdir="$root" init -backend=false -input=false -no-color >/dev/null
+            "$tf" -chdir="$root" validate -no-color
+            "$lint" --chdir="$root" --config="$conf" --format=compact
+          done

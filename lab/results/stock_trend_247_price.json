@@ -1,0 +1,360 @@
+{
+ "experiment": "stock-trend-247-price",
+ "study": "stock_trend_247_price",
+ "developed_at": "2026-11-23T12:29:20+00:00",
+ "sample": {
+  "dev": {
+   "pair_by_window": {
+    "50": {
+     "mean_bp": 0.4948,
+     "hac_t": 1.766,
+     "sessions": 2262,
+     "nonzero_sessions": 1457
+    },
+    "100": {
+     "mean_bp": 0.2625,
+     "hac_t": 1.003,
+     "sessions": 2262,
+     "nonzero_sessions": 1199
+    },
+    "200": {
+     "mean_bp": 0.0166,
+     "hac_t": 0.093,
+     "sessions": 2262,
+     "nonzero_sessions": 787
+    }
+   },
+   "pair_without_hindsight_names": {
+    "50": {
+     "mean_bp": 0.2424,
+     "hac_t": 0.85,
+     "sessions": 2262,
+     "nonzero_sessions": 1338
+    },
+    "100": {
+     "mean_bp": 0.1249,
+     "hac_t": 0.526,
+     "sessions": 2262,
+     "nonzero_sessions": 1070
+    },
+    "200": {
+     "mean_bp": 0.0627,
+     "hac_t": 0.331,
+     "sessions": 2262,
+     "nonzero_sessions": 734
+    }
+   },
+   "base_cost": {
+    "sessions": 2262,
+    "active_sessions": 2262,
+    "mean_bps": 9.67,
+    "sharpe": 1.39,
+    "t_stat": 4.165,
+    "hit_rate": 0.571,
+    "cagr": 0.2564,
+    "max_dd": -0.2309
+   },
+   "vs_spy": {
+    "alpha_ann": 0.13006515689881398,
+    "beta": 0.7143685701634772,
+    "alpha_t": 3.219769060101282,
+    "corr": 0.6965720038736424
+   },
+   "spy_cagr": 0.1498,
+   "vs_equal_weight_hold": {
+    "alpha_ann": 0.05596979142363439,
+    "beta": 0.5211000014491912,
+    "alpha_t": 1.7988380392636725,
+    "corr": 0.8238889152000028
+   },
+   "equal_weight_hold_cagr": 0.3702,
+   "missing": {
+    "by_window": {
+     "50": {
+      "2017": {
+       "eligible_name_days": 4518,
+       "no_mark_share": 0.1047,
+       "disagree_share": 0.0266
+      },
+      "2018": {
+       "eligible_name_days": 4518,
+       "no_mark_share": 0.0779,
+       "disagree_share": 0.0312
+      },
+      "2019": {
+       "eligible_name_days": 4536,
+       "no_mark_share": 0.0692,
+       "disagree_share": 0.0375
+      },
+      "2020": {
+       "eligible_name_days": 4569,
+       "no_mark_share": 0.0488,
+       "disagree_share": 0.0407
+      },
+      "2021": {
+       "eligible_name_days": 4980,
+       "no_mark_share": 0.0068,
+       "disagree_share": 0.0373
+      },
+      "2022": {
+       "eligible_name_days": 5271,
+       "no_mark_share": 0.007,
+       "disagree_share": 0.0292
+      },
+      "2023": {
+       "eligible_name_days": 5250,
+       "no_mark_share": 0.0015,
+       "disagree_share": 0.0358
+      },
+      "2024": {
+       "eligible_name_days": 5292,
+       "no_mark_share": 0.0,
+       "disagree_share": 0.0372
+      },
+      "2025": {
+       "eligible_name_days": 5659,
+       "no_mark_share": 0.0016,
+       "disagree_share": 0.0414
+      }
+     },
+     "100": {
+      "2017": {
+       "eligible_name_days": 4518,
+       "no_mark_share": 0.1047,
+       "disagree_share": 0.0135
+      },
+      "2018": {
+       "eligible_name_days": 4518,
+       "no_mark_share": 0.0779,
+       "disagree_share": 0.0332
+      },
+      "2019": {
+       "eligible_name_days": 4536,
+       "no_mark_share": 0.0692,
+       "disagree_share": 0.0311
+      },
+      "2020": {
+       "eligible_name_days": 4554,
+       "no_mark_share": 0.049,
+       "disagree_share": 0.0283
+      },
+      "2021": {
+       "eligible_name_days": 4845,
+       "no_mark_share": 0.007,
+       "disagree_share": 0.026
+      },
+      "2022": {
+       "eligible_name_days": 5271,
+       "no_mark_share": 0.007,
+       "disagree_share": 0.0197
+      },
+      "2023": {
+       "eligible_name_days": 5250,
+       "no_mark_share": 0.0015,
+       "disagree_share": 0.0253
+      },
+      "2024": {
+       "eligible_name_days": 5292,
+       "no_mark_share": 0.0,
+       "disagree_share": 0.0246
+      },
+      "2025": {
+       "eligible_name_days": 5509,
+       "no_mark_share": 0.0005,
+       "disagree_share": 0.0229
+      }
+     },
+     "200": {
+      "2017": {
+       "eligible_name_days": 4518,
+       "no_mark_share": 0.1047,
+       "disagree_share": 0.004
+      },
+      "2018": {
+       "eligible_name_days": 4518,
+       "no_mark_share": 0.0779,
+       "disagree_share": 0.0164
+      },
+      "2019": {
+       "eligible_name_days": 4536,
+       "no_mark_share": 0.0692,
+       "disagree_share": 0.0218
+      },
+      "2020": {
+       "eligible_name_days": 4554,
+       "no_mark_share": 0.049,
+       "disagree_share": 0.0211
+      },
+      "2021": {
+       "eligible_name_days": 4653,
+       "no_mark_share": 0.0071,
+       "disagree_share": 0.0161
+      },
+      "2022": {
+       "eligible_name_days": 5163,
+       "no_mark_share": 0.0072,
+       "disagree_share": 0.0103
+      },
+      "2023": {
+       "eligible_name_days": 5250,
+       "no_mark_share": 0.0015,
+       "disagree_share": 0.0164
+      },
+      "2024": {
+       "eligible_name_days": 5292,
+       "no_mark_share": 0.0,
+       "disagree_share": 0.011
+      },
+      "2025": {
+       "eligible_name_days": 5272,
+       "no_mark_share": 0.0,
+       "disagree_share": 0.0154
+      }
+     }
+    },
+    "mark_age_median_by_year": {
+     "2017": 1.0,
+     "2018": 1.0,
+     "2019": 1.0,
+     "2020": 1.0,
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "no_vwap_share": 0.0043
+   }
+  }
+ },
+ "trials": [
+  {
+   "window": 50,
+   "decision_price": "close",
+   "sessions": 2262,
+   "active_sessions": 2249,
+   "mean_bps": 7.25,
+   "sharpe": 1.168,
+   "t_stat": 3.498,
+   "hit_rate": 0.564,
+   "cagr": 0.1846,
+   "max_dd": -0.2646,
+   "turnover_per_year": 16.92,
+   "mean_names_held": 12.39
+  },
+  {
+   "window": 50,
+   "decision_price": "pre_open",
+   "sessions": 2262,
+   "active_sessions": 2243,
+   "mean_bps": 7.77,
+   "sharpe": 1.246,
+   "t_stat": 3.732,
+   "hit_rate": 0.566,
+   "cagr": 0.1994,
+   "max_dd": -0.263,
+   "turnover_per_year": 16.84,
+   "mean_names_held": 12.41
+  },
+  {
+   "window": 100,
+   "decision_price": "close",
+   "sessions": 2262,
+   "active_sessions": 2262,
+   "mean_bps": 7.66,
+   "sharpe": 1.177,
+   "t_stat": 3.528,
+   "hit_rate": 0.557,
+   "cagr": 0.1967,
+   "max_dd": -0.2462,
+   "turnover_per_year": 11.77,
+   "mean_names_held": 13.07
+  },
+  {
+   "window": 100,
+   "decision_price": "pre_open",
+   "sessions": 2262,
+   "active_sessions": 2262,
+   "mean_bps": 7.93,
+   "sharpe": 1.216,
+   "t_stat": 3.642,
+   "hit_rate": 0.56,
+   "cagr": 0.2046,
+   "max_dd": -0.2437,
+   "turnover_per_year": 11.8,
+   "mean_names_held": 13.1
+  },
+  {
+   "window": 200,
+   "decision_price": "close",
+   "sessions": 2262,
+   "active_sessions": 2262,
+   "mean_bps": 9.52,
+   "sharpe": 1.361,
+   "t_stat": 4.077,
+   "hit_rate": 0.571,
+   "cagr": 0.2513,
+   "max_dd": -0.2443,
+   "turnover_per_year": 6.89,
+   "mean_names_held": 14.0
+  },
+  {
+   "window": 200,
+   "decision_price": "pre_open",
+   "sessions": 2262,
+   "active_sessions": 2262,
+   "mean_bps": 9.53,
+   "sharpe": 1.37,
+   "t_stat": 4.105,
+   "hit_rate": 0.57,
+   "cagr": 0.252,
+   "max_dd": -0.2349,
+   "turnover_per_year": 7.06,
+   "mean_names_held": 14.0
+  }
+ ],
+ "hindsight_names": [
+  "PLTR",
+  "MSTR",
+  "COIN",
+  "HOOD",
+  "NVDA"
+ ],
+ "rules": {
+  "selected": {
+   "window": 200,
+   "decision_price": "pre_open",
+   "sessions": 2262,
+   "active_sessions": 2262,
+   "mean_bps": 9.53,
+   "sharpe": 1.37,
+   "t_stat": 4.105,
+   "hit_rate": 0.57,
+   "cagr": 0.252,
+   "max_dd": -0.2349,
+   "dev_dsr": 0.9494,
+   "pair": {
+    "mean_bp": 0.0166,
+    "hac_t": 0.093,
+    "sessions": 2262,
+    "nonzero_sessions": 787
+   },
+   "pair_t_bar": 3.0
+  },
+  "cleared_develop_bar": false,
+  "checks": {
+   "dsr": true,
+   "excess": true,
+   "pair": false,
+   "pair_every_window": true
+  },
+  "tbill": 0.0236,
+  "family_trials": 152
+ },
+ "summary": {
+  "verdict_reason": "Dev window (2017-01-03..2025-12-31), 6 trials, N* = 200: the 24/7 arm Sharpe 1.37, CAGR 25.20% vs T-bill 2.36%, max DD -23.49%; minus the close arm 0.0166 bp per session, HAC t 0.093 vs 3.00; dev DSR 0.949 vs 0.9 over 152 book-family trials. Develop bar NOT MET (pair); holdout refused."
+ },
+ "verdict": "no edge",
+ "holdout_look_from": "2027-12-06",
+ "holdout": null
+}

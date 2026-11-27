@@ -1,0 +1,40 @@
+# Research queue row 43 (lab/experiments/QUEUE.md, PR #1310), pre-registered 2026-10-24 and committed alone, before any
+# code, trial row or result for this file exists. No price of these factor ETFs has been read for this row.
+#
+# Why: factor timing is a family the lab has never tested; no rule here has traded MTUM, QUAL, USMV, VLUE or SIZE.
+#
+# Windows (decided here before any data is read). The five iShares MSCI USA factor ETFs list between 2011-10 (USMV)
+# and 2013-07 (QUAL); with a 252-session lookback the last of them is warm by 2014-07. Dev 2014-07-01..2019-12-31,
+# holdout 2020-01-02..2026-10-23 (the last close before registration), one look. No proxies: the funds' own history
+# only.
+#
+# Grid, 2 trials: lookback = 126 or 252 sessions. Everything else is frozen. Deflated with the equity-basket momentum
+# rules through trial_family (sector-momentum, sector-rs-ls, sector-52w-high-rotation, sector-residual-momentum):
+# momentum across baskets of US stocks.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): no rule here has read these funds, but the researcher knows the factor
+# cycles in outline: low volatility and quality led in 2014-2016, momentum and growth in 2017 and 2020, value's rebound
+# in late 2020-2022, momentum's 2021 and 2024-25 swings, and the narrow 2023-24 mega-cap rally that most factor ETFs
+# lagged. That knowledge is why the rule is frozen at two trials and why the prior is FAIL.
+hypothesis = "Factor returns are persistent: a factor that earned more than T-bills over the past year keeps earning a premium (Ehsani & Linnainmaa 2022 'Factor momentum and the momentum factor', Journal of Finance 77(3); Gupta & Kelly 2019 'Factor momentum everywhere', Journal of Portfolio Management 45(3)), so holding each of the five iShares MSCI USA factor ETFs (MTUM, QUAL, USMV, VLUE, SIZE) at one fifth while its trailing total return beats BIL's, and SPY in that slot otherwise, checked monthly, beats buy-and-hold SPY with alpha t >= 1 after stressed costs."
+strategy = "factor_momentum"
+universe = ["MTUM", "QUAL", "USMV", "VLUE", "SIZE", "SPY", "BIL"]
+benchmark = "SPY"
+dev = ["2014-07-01", "2019-12-31"]
+holdout = ["2020-01-02", "2026-10-23"]
+trial_family = ["sector-momentum", "sector-rs-ls", "sector-52w-high-rotation", "sector-residual-momentum"]
+cost_bps = 3
+# Stressed: the five funds trade tens to hundreds of millions of dollars a day at 1-3 bp spreads (SIZE is the thinnest);
+# 10 bp/side covers SIZE's wider quotes. Long-only: no borrow.
+stress_cost_bps = 10
+live = false
+notes = "Rule: every 21 sessions (monthly), for each factor fund f, its total return over the latest `lookback` sessions (close to close, from the engine's adjusted closes) is compared with BIL's over the same sessions; f's slot (weight 0.2) holds f when f's return is strictly above BIL's, else SPY. A slot whose fund is not yet warm or has no price holds SPY. BIL is never held; it is the hurdle only. Executed at the next open (the engine's convention); held in between. Grid: lookback = 126 or 252 (2 trials). DSR deflation: trial_family = the equity-basket momentum rules above. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). The holdout is looked at only if the dev DSR is >= 0.90; otherwise the verdict is FAIL at develop. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold SPY's over the same sessions; (2) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (cash_hurdle.cash_rate, Yahoo ^IRX) >= +0.02. A registry PASS that misses either is recorded in QUEUE.md as FAIL-SPY or FAIL-cash and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the five funds are long-only tilts of the same large-cap market (betas near 1, correlations with SPY near 0.9), so the rule mostly holds SPY in another wrapper; alpha t >= 1 is a high bar: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+factors = ["MTUM", "QUAL", "USMV", "VLUE", "SIZE"]
+market = "SPY"
+hurdle = "BIL"
+rebalance = 21
+
+[grid]
+lookback = [126, 252]

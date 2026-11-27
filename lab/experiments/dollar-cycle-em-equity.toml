@@ -1,0 +1,60 @@
+# Research queue row 15 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. A new use of the dollar: it was tested only as a traded asset (UUP in
+# multi-asset-trend-ls and donchian-breakout-ls, both FAIL), never as a signal for another asset.
+#
+# Windows (ADR 0019 OD2, decided here before any result). EEM 2006+ was seen in the development windows and holdouts of
+# the ETF trend family (etf-tsmom-ls and its variants) and VEIEX 1997-2006 by etf-tsmom-ls-presample-replication; no
+# unseen pre-sample is long enough for a 126/252-session rule. As treasury-curve-duration (#1049) and
+# gold-real-rate-timing (#1163) did, the holdout is a pinned forward window nobody has seen, and dev takes every seen
+# session from 1995 (the first full year of the VEIEX proxy) to the last close before registration.
+#
+# Proxies, spliced by registry.splice_proxies (decided here, before any result):
+#   EEM <- VEIEX (Vanguard Emerging Markets Stock Index Investor, Yahoo first close 1994-05-04; adjusted closes include
+#          dividends, a total-return series of an MSCI/FTSE emerging-markets index, the proxy the presample
+#          replication used). EEM lists 2003-04-14.
+#   BIL <- VFISX (Vanguard Short-Term Treasury Investor, 1-3 year Treasuries, Yahoo first close 1991-10-28) as
+#          credit-spread-equity-filter (#1145) did. Not a bill fund: over 1992-2006 it compounded about 1.3%/yr above
+#          the mean ^IRX, so the safe leg is biased UP while it is held in 1995-01..2007-05. BIL lists 2007-05-30.
+#
+# Signal (Yahoo DX-Y.NYB, the ICE US Dollar Index, keyless, daily since 1971-01-04; feasibility read before this file:
+# first/last dates and gaps only, no price level or return looked at: after 1993 the only gaps over 4 days are
+# 2001-09-11..17 and 2012-10-29..30). The index settles at 17:00 ET, after the 16:00 equity close, so a close dated d
+# is used only from the second NYSE session after d (publication_lag_sessions = 2, as the FRED timing rules), and the
+# rule is read by the strategy from data.bars, not put in the traded panel, so ICE-only days never become flat EEM days.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): no experiment has used the dollar index as a signal. Buy-and-hold EEM and
+# its proxy over dev are known. The researcher knows the textbook pattern the papers describe (the strong dollar of
+# 1995-2001 with the 1997-98 Asian and Russian crises, the weak dollar of 2002-2007 with the EM boom, the 2008 dollar
+# spike, the 2011-15 and 2021-22 dollar rallies with EM drawdowns) and that EM and the dollar trend together, which is
+# why the overlap kill-check below exists. Dev is a check that the rule is not dead on arrival and not a re-run of the
+# trend family; the forward holdout is the only test.
+hypothesis = "The dollar is the price of global risk-taking: a falling dollar loosens cross-border credit and lifts emerging-market assets, a rising one tightens it (Bruno & Shin 2015 'Cross-border banking and global liquidity', Review of Economic Studies; Avdjiev, Du, Koch & Shin 2019 'The dollar, bank leverage, and deviations from covered interest parity', AER: Insights; Lustig, Roussanov & Verdelhan 2014 'Countercyclical currency risk premia', Journal of Financial Economics): holding emerging-market equities (EEM) while the ICE US Dollar Index (Yahoo DX-Y.NYB) is below its trailing 126- or 252-session average, and Treasury bills (BIL) otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold EEM."
+strategy = "dollar_em"
+universe = ["EEM", "BIL"]
+proxies = {EEM = "VEIEX", BIL = "VFISX"}
+benchmark = "EEM"
+# The 252-session dollar average is warm by 1972; VEIEX's first full year is 1995. Dev ends the session before
+# registration.
+dev = ["1995-01-03", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01. A look before then needs
+# --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+cost_bps = 3
+# Stressed: EEM trades over $1bn a day at a 1-cent spread on a ~$45 share (about 2 bp) and BIL several hundred million;
+# 8 bp/side is the desk's stress for liquid ETFs (dual-momentum, treasury-curve-duration). Proxy rows fill at the next
+# close (open = close), a full day late. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: Yahoo DX-Y.NYB daily close (ICE US Dollar Index; an index, not revised). Point in time: a close dated d is used only from the second NYSE session after d, so a decision at close t sees dollar closes dated t-2 sessions or earlier. Rule, frozen, 2 trials (the grid's window, 126 or 252): on each dollar observation, risk-on if the dollar close is strictly below the arithmetic mean of the trailing `window` valid observations (itself included); EEM at weight 1.0 while risk-on, else BIL at weight 1.0; BIL too when the mean is not warm or the latest usable observation is more than 10 sessions old. Checked every 21 sessions (monthly, the cadence of the sibling timing rules), executed at the next open. Develop selects the higher dev Sharpe of the two (registry.develop); the DSR deflates by 2 trials. Overlap kill-check, run first (lab/studies/dollar_em_overlap.py, dev window only, writes lab/results/dollar_em_overlap.json): for each window, the share of dev sessions on which the daily dollar state (the strategy's own state, before the monthly check) equals EEM's own 150-session SMA state (the proxied EEM close strictly above the mean of its trailing 150 closes, itself included, as sma_trend with band 0), counting sessions where both are defined. If both windows agree on more than 80% of those sessions the row stops as a re-run of the trend family (FAIL-overlap) and develop is not run; otherwise develop runs, and if the configuration it selects agrees on more than 80% the verdict is FAIL-overlap. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs EEM, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the selected configuration passes the overlap check, the dev DSR is >= 0.90 AND dev already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates >= +0.02, the study reporting that mean; stressed Sharpe above buy-and-hold EEM's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis, Yahoo ^IRX) >= +0.02; (2) holdout stressed Sharpe above buy-and-hold EEM's Sharpe over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EEM and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the dollar and EM equities trend together, so the dollar state may largely repeat EEM's own trend (the overlap check), and the max drawdown bar of -35% is hard for a rule that holds EM equities half the time (EM fell over 60% in 2008 and the dollar spiked only after the fall began): expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "DX-Y.NYB"
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+risky = "EEM"
+safe = "BIL"
+
+[grid]
+window = [126, 252]

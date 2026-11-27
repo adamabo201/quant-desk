@@ -1,0 +1,55 @@
+# Research queue row 38 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code, trial
+# row or result for this file exists. From the queue refill of 2026-10-24 (PR #1304): the lab has timed IEF on its own
+# eleven times but never asked when it hedges stocks.
+#
+# Windows (ADR 0019 OD2, decided here before any result). SPY/VFINX, IEF/VFITX and BIL/VFISX over 1992-2026 were seen by
+# many rules here, and month-end-rebalancing-flow's study (lab/results/month_end_flow_check.json) booked the fixed 60/40
+# SPY/IEF over 1992-01-02..2026-10-22 (stressed Sharpe 0.83, max DD -31.4%), which the researcher has read. No unseen
+# pre-sample with these funds exists, so, as dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window
+# nobody has seen. Dev runs from 1992-01-02 (the first 252 sessions are warm-up for the longer trial) to the last close
+# before registration (2026-10-22).
+#
+# Signal data: none beyond the price panel (daily close-to-close returns of SPY and IEF).
+#
+# Grid, 2 trials: lookback = 126 or 252 sessions for the correlation. Everything else is frozen. Deflated with the bond
+# timing family (treasury-curve-duration, macro-momentum-duration, copper-gold-duration, breakeven-tips-rotation,
+# treasury-auction-cycle) through trial_family: the same IEF-or-BIL choice, here inside a 60/40.
+#
+# State kill-check, run before develop (study lab/studies/stock_bond_correlation_state.py, dev window only, no returns of
+# this rule): for each trial, the share of its warm dev checks (every 21 sessions) in the positive-correlation state. If
+# that share is under 10% or over 90% for every trial, the row stops (the rule is a fixed mix) and develop is not run.
+# The study also books the fixed 60/40 SPY/IEF (reset every 21 sessions, next-open execution, stressed cost) over dev
+# for the develop bar and records the mean 13-week T-bill over the dev dates.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the stock-bond correlation's regimes are known in outline (positive in the
+# 1990s and since 2022, negative from about 2000 to 2021), as are 2022's joint loss (SPY -18%, IEF -15%) and the
+# 2000-02 and 2008 bear markets in which Treasuries rallied. Dev is a check that the rule is not dead on arrival; the
+# forward holdout is the only test, and it will likely sit in one state throughout, so it tests that state's mix, not
+# the switching.
+hypothesis = "Treasuries hedge stocks only while the stock-bond correlation is negative; when inflation risk dominates, the correlation turns positive and bonds fall with stocks (Campbell, Pflueger & Viceira 2020 'Macroeconomic drivers of bond and equity risks', Journal of Political Economy 128(8); Ilmanen 2003 'Stock-bond correlations', Journal of Fixed Income 13(2)), so a book of 60% SPY and 40% IEF that holds the 40% in BIL instead while the trailing correlation of daily SPY and IEF returns is above 0, checked every 21 sessions, earns a higher stressed Sharpe than the fixed 60/40 with a shallower max drawdown and at least 2%/yr over the 13-week T-bill."
+strategy = "correlation_hedge"
+universe = ["SPY", "IEF", "BIL"]
+proxies = {SPY = "VFINX", IEF = "VFITX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1992-01-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["treasury-curve-duration", "macro-momentum-duration", "copper-gold-duration", "breakeven-tips-rotation", "treasury-auction-cycle"]
+cost_bps = 3
+# Stressed: SPY, IEF and BIL trade hundreds of millions of dollars a day or more at 1-cent spreads; 8 bp/side is the
+# desk's stress for liquid ETFs (month-end-rebalancing-flow, treasury-auction-cycle). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal, from the price panel only: at each check, the Pearson correlation of SPY's and IEF's daily close-to-close returns over the latest `lookback` sessions up to and including the check's close (all needed; a missing return makes the window not warm). Rule: SPY at 0.6 always; the other 0.4 in IEF when the correlation is at or below 0, in BIL when it is strictly above 0; before the signal is warm: IEF (the fixed 60/40). Checked every 21 sessions, held in between (the engine holds the target weights fixed between checks and ignores drift, lab/backtest.py); executed at the next open (the engine's convention); a fund without a price that day gets 0 (cash). Grid: lookback = 126 or 252 (2 trials). DSR deflation: trial_family = the bond timing family above, 9 trials before this row (treasury-auction-cycle stopped before develop and has none). Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the state check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already beats the study's fixed 60/40 on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above the fixed 60/40's over the same sessions; (2) holdout stressed max drawdown shallower than the fixed 60/40's; (3) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (cash_hurdle.cash_rate, Yahoo ^IRX) >= +0.02. A registry PASS that misses any of them is recorded in QUEUE.md as FAIL-6040 or FAIL-cash and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: alpha t >= 1 against SPY is a high bar for a book that is 60% SPY; switches are rare, so dev holds few independent decisions; and 2022, when BIL beat IEF by about 17%, carries most of the edge: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+equity = "SPY"
+bond = "IEF"
+safe = "BIL"
+equity_weight = 0.6
+rebalance = 21
+
+[grid]
+lookback = [126, 252]

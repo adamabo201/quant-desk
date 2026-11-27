@@ -1,0 +1,55 @@
+# Research queue row 24 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. From the public-ideas scan (docs/research/2026-10-23-public-ideas-scan.md): the lab
+# has tested each asset's own trend, never one asset's past return as the signal for another.
+#
+# Windows (ADR 0019 OD2, decided here before any result). SPY/VFINX 1992+ and IEF/VFITX 1997+ were seen
+# (credit-spread-equity-filter, treasury-curve-duration, etf-tsmom-ls and the pre-sample replications), and no unseen
+# pre-sample with both legs is long enough (VFITX lists 1991-10). As dollar-cycle-em-equity (#1198) did, the holdout is
+# a pinned forward window nobody has seen, and dev runs from 1992-11-02 (after 12 months of VFITX and VFISX warm-up) to
+# the last close before registration (2026-10-22).
+#
+# Grid, 2 trials: arm = "equity" (the paper's equity leg alone) or "both" (its equity and bond legs, 50/50). The
+# 12-month lookback and 1-month hold are the paper's, frozen. Deflated together with etf-tsmom's 12 and etf-sma-trend's
+# 54 trials (trial_family, 68 in all): the same funds, a monthly in-or-out trend form.
+#
+# Overlap kill-check, run before develop (study lab/studies/bond_equity_overlap.py, dev window only, no returns): at each
+# monthly check inside dev, arm "equity"'s state (SPY held or not) is compared with SPY's own 12-month time-series
+# momentum state (SPY's trailing 252-session return above BIL's). If they agree on more than 80% of dev checks, the row
+# stops as a re-run of the trend family and develop is not run. The study also records the mean 13-week T-bill over the
+# dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): SPY's and IEF's own trend states over 1992-2026 were seen through etf-tsmom,
+# etf-tsmom-ls and treasury-curve-duration; buy-and-hold returns over dev are known (2000-02, 2008, 2020, the 2022
+# stock-bond sell-off). Pitkajarvi, Suominen & Vaittinen (2020) report the effect on 20 countries 1980-2016, which
+# overlaps this dev; on one country the diversification behind their Sharpe gain is absent. Dev is a check that the
+# rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "Bond markets lead stocks because cross-market capital rebalances slowly: past bond returns predict equity returns with a positive sign and past equity returns predict bond returns with a negative sign (Pitkajarvi, Suominen & Vaittinen 2020 'Cross-asset signals and time series momentum', Journal of Financial Economics 136(1)), so holding SPY only when both SPY's and IEF's trailing 12-month returns beat T-bills (else BIL), alone or 50/50 with a bond leg that holds IEF when IEF's 12-month return beats T-bills and SPY's does not (else BIL), checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY."
+strategy = "bond_equity_xmom"
+universe = ["SPY", "IEF", "BIL"]
+proxies = {SPY = "VFINX", IEF = "VFITX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1992-11-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["etf-tsmom", "etf-sma-trend"]
+cost_bps = 3
+# Stressed: SPY, IEF and BIL trade billions to hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is
+# the desk's stress for liquid ETFs (dollar-cycle-em-equity, treasury-curve-duration). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: excess return = a fund's trailing 252-session total return (Yahoo adjusted closes, the proxies before each fund lists) minus BIL's over the same sessions (BIL <- VFISX is the desk's T-bill fund; its return stands in for the T-bill so the rule needs no other series). A decision at close t uses closes up to t and executes at the next open (the engine's convention). Equity leg: SPY at 1.0 when SPY's and IEF's excess returns are both strictly positive, else BIL at 1.0. Bond leg: IEF at 1.0 when IEF's excess return is strictly positive and SPY's is not, else BIL at 1.0. Arm equity holds the equity leg; arm both holds 0.5 of each leg (so 0.5 BIL + 0.5 BIL = 1.0 BIL when neither is on). Before every fund in the panel has 252 closes, or when any is missing that day, the target is all BIL; a fund without a price that day gets 0 (cash). Checked every 21 sessions, held in between. Grid: arm = equity or both (2 trials). DSR deflation: trial_family = etf-tsmom (12) and etf-sma-trend (54), 68 trials in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above buy-and-hold SPY's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (lab/results/cash_hurdle.json basis) >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-SPY and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: on one country the paper's diversification is gone, the equity leg is SPY's own trend with an extra condition, and a 68-trial deflation is a high bar: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+lookback = 252
+rebalance = 21
+
+[grid]
+arm = ["equity", "both"]
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# The look also reports, for information only, the Sharpe of the rule's daily return minus BIL's (lab/metrics.py has no
+# risk-free rate, so a rule sitting in BIL gets a large raw Sharpe and alpha); the QUEUE row cites the report bars first.
+# The window starts with both legs off (IEF's 12-month return is below bills), so the rule opens 100% in BIL.

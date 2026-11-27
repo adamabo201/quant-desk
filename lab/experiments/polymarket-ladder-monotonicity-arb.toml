@@ -1,0 +1,43 @@
+# Pre-registered 2026-11-15 (QUEUE row 74, after row 73's polymarket-negrisk-sum-arb), before any ladder pair was priced
+# from a tape. Data only (ADR 0026): Polymarket has no demo, so no order or signing code exists for it and a study kind
+# never trades. Read before this file: three gamma event pages (titles and dates only, no prices used) to see how
+# ladders are labelled; gamma endDate is not the ladder date (XRP "January 31" ends 2025-06-30), so the matcher parses
+# groupItemTitle. ADR 0040 (proposed, PR #2938) puts studies outside the spent-window rule (decision 4); the holdout
+# below is pinned and no look has used it for this hypothesis.
+hypothesis = "Date-ladder and threshold-ladder markets of one Polymarket event must price monotonically (YES on 'X by June' at most YES on 'X by December'; 'above 110k' at most 'above 100k'), and when the nested market's YES bid exceeds the wider market's YES ask, buying the wider YES and the nested NO at tape-confirmed prices after each leg's stressed taker fee and 1c slippage locks at least $1 at resolution for less: the combinatorial arbitrage Saguillo, Ghafouri, Kiffer & Suarez-Tangil 2025 (arXiv 2508.03474) report on Polymarket as distinct from row 73's single-event rebalancing."
+kind = "kalshi_study"   # the registry's prediction-market study kind; this one reads Polymarket data only
+study = "polymarket_ladder"
+strategy = "ladder_pair"
+universe = ["Polymarket closed, non-negRisk gamma events (events/keyset, endDate 2025-01-01..2026-11-14), event volume $10k..$20M, every market resolved, whose markets form a date or threshold ladder by the matcher below; adjacent ladder pairs; every such event, no draw (data-api v2 event taker tapes)"]
+benchmark = "polymarket_trade_price"
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-31"]
+live = false
+notes = "Study (python -m lab.research.studies.polymarket_ladder), reusing row 73's reads, quotes, fees, confirmation and bar (lab/research/studies/polymarket_negrisk.py). Windows split on the decision minute; a dev run cuts every tape at the dev end plus one fill window. The matcher is a heuristic over titles, so a mis-matched pair is priced at its true resolution (a loss, never hidden); the share of pairs whose resolution itself broke monotonicity is reported as the matcher's error rate. Bar (fixed in advance, as row 73): the dev-selected rule's holdout net > 0 per pair after the stressed fees and 1c per leg, event-clustered t >= 2, >= 30 independent events, >= $5,000/yr of profit at the confirmed print sizes, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. Develop bar: the dev-selected rule needs net > 0 per pair and event-clustered t >= 2 on dev, else it stops at develop (FAIL) and the holdout is never looked at."
+
+[fixed]
+min_volume = 10000
+max_volume = 20000000
+date_ladder = "every market's question contains ' by ' (case-insensitive) and its groupItemTitle parses as a date ('June 30', 'June 30, 2025', 'Dec 31'); markets in display order (groupItemThreshold); a title with no year takes the year of the previous one, rolling forward when the date does not increase; the earlier date is the nested market"
+threshold_ladder = "every market's groupItemTitle holds exactly one number (commas, $, %, and k/m/b suffixes read), no range ('-', 'to', 'between'), and the same text once the number is removed; the direction is up for '+', an up arrow or above/over/more than/at least/or more/higher/reach/hit in the title or question, and down for a down arrow or below/under/less than/lower/dip/fall; markets split by direction, a ladder with no direction or both is dropped; up: the higher threshold is nested; down: the lower"
+pairs = "adjacent markets of each ladder with distinct dates or thresholds (wide W, nested N); a pair is live at minute m when both legs were created at or before m and neither has closed"
+quotes = "as row 73: each taker print is a YES ask or bid of its leg"
+decision = "at each minute end m with a print on either leg: W's last YES ask and N's last YES bid in [m - lookback, m); cost = ask_W + slippage + fee(ask_W) + (1 - bid_N) + slippage + fee(1 - bid_N); flag when 1 - cost >= min_edge"
+fee = "as row 73: rate x P x (1 - P) per share at the bought price, rate = max(the market's own feeSchedule rate when feesEnabled, its event category's Fee Structure V2 rate), geopolitics stressed to 0.04, no known category 0.07"
+slippage = 0.01
+fill_minutes = 15
+executability = "as row 73: a flag is a trade only when W's YES ask and N's YES bid each print again in [m, m + fill_minutes); fills at those prints + 1c + the stressed fee; otherwise unconfirmed and not traded. The decision prints are never fills. Pair size = the smaller confirming print; one trade per pair per fill window"
+pnl = "per pair: yes_W + (1 - yes_N) at resolution (1, or 2 when W resolves YES and N NO) less the confirmed cost"
+capital = "the confirmed cost x size, locked from the decision to the later of the two closes (at least 1 hour)"
+capacity = "sum of net per pair x size over the window's trades, per year of window"
+clusters = "the gamma event id (t_event, the bar); the decision's UTC date (t_date, reported)"
+min_trades = 30
+min_events = 30
+min_capacity_usd_year = 5000
+selection = "highest dev event-clustered t among rules with >= min_trades confirmed pairs and >= min_events events; one holdout look for that rule only, after its research-review"
+diagnostics = "the same rules with each market's own recorded fee, with no slippage, and at the decision quotes with no confirmation (an upper bound); the matcher's error rate (pairs whose resolution broke monotonicity); not trials"
+
+[grid]
+ladder = ["date", "threshold"]
+lookback_minutes = [15, 60]
+min_edge = [0.005, 0.02]

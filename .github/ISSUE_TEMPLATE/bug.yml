@@ -1,0 +1,47 @@
+name: Bug
+description: Something is wrong in production, the bot, the terminal or a job.
+labels: ["type:bug"]
+body:
+  - type: dropdown
+    id: prio
+    attributes:
+      label: Priority
+      description: P0 = live trading bug (hotfix, may ship alone and with release.sh --force); P1 = wrong numbers or a broken page; P2 = cosmetic.
+      options: [P0, P1, P2]
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Owning role
+      options: [backend-engineer, frontend-engineer, devops-engineer, quant-researcher]
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: Observed behaviour with evidence (payload excerpt, log line, screenshot, commit / deploy id).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Money impact
+      description: Does it place, size or stop orders wrongly, or show simulated money as an account? Which account (paper, Kalshi demo, OKX demo)?
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Include a regression test that fails before the fix and passes after.
+      value: |
+        - [ ] regression test fails on the current code and passes with the fix
+        - [ ]
+    validations:
+      required: true

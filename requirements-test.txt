@@ -1,0 +1,8 @@
+# Bounded generated invariants and schema checks; never installed in the production image.
+# With the Dockerfile's Python: pip install --require-hashes --no-deps -r requirements-test.lock (python3 ops/deps_lock.py refreshes it after an edit here)
+# Focused run: python -m unittest tests.research.test_registry_properties -q
+hypothesis==6.170.17
+# tests/research/test_local_ideas.py validates the local ideas answer schema.
+jsonschema==4.26.0
+# lab/warehouse (ADR 0038): the research warehouse; CI runs its tests and the PC venv installs this file (research_local.sh).
+duckdb==2.0.1

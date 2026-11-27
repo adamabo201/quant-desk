@@ -1,0 +1,20 @@
+hypothesis = "Country equity index momentum (Asness, Liew & Stevens 1997; Bhojraj & Swaminathan 2006 'Macromomentum'; Asness, Moskowitz & Pedersen 2013): national stock markets with the strongest trailing 6-12 month returns keep outperforming the weakest because macro news diffuses slowly across borders, so a dollar-neutral book long the strongest and short the weakest liquid country ETFs, monthly, earns a market-neutral premium after stressed costs and borrow."
+strategy = "sector_rs_ls"
+universe = ["SPY", "EWJ", "EWG", "EWU", "EWC", "EWA", "EWH", "EWS", "EWZ", "EWT", "EWY", "EWW", "EWP", "EWI", "EWQ", "EWL", "EWN", "EWD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2001-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 5
+stress_cost_bps = 12
+borrow = {default = 0.02}
+live = false
+notes = "Reuses the generic top-k long/short ranker (sector_rs_ls: 0.5 of capital per side, equal weight within a side) on 18 country ETFs (SPY stands for the US): a different universe and literature from sector-rs-ls. Country ETFs trading under ~$14M/day (EWM, EZA) are left out; EWQ, EWN and EWD are the thinnest (~$15M/day), so costs are stressed to 12 bp/side and borrow to 2%/yr. EWZ, EWT and EWY list in mid-2000 and join after their lookback."
+
+[fixed]
+rebalance = 21
+
+[grid]
+lookback = [126, 252]
+skip = [0, 21]
+top = [3, 4]

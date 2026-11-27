@@ -1,0 +1,40 @@
+hypothesis = "Overnight price discovery on 24/7 equity perpetuals (Hyperliquid trade.xyz) carries information about the next US regular session after the 09:30 open, not only about the open itself (Barclay & Hendershott 2003, 'Price Discovery and Trading After Hours', RFS; Lou, Polk & Skouras 2019, 'A tug of war: Overnight versus intraday expected returns', JFE): trading at the open in (or against) the direction of a name's overnight perp move beats the 13-week T-bill by at least 2%/yr after stressed Alpaca costs."
+kind = "alpha_study"
+study = "overnight_perp_lead"
+strategy = "overnight_perp_lead"
+universe = ["QQQ", "SPY", "NVDA", "TSLA", "AAPL", "MSFT", "META", "GOOGL", "AMZN", "AMD", "MU", "ORCL", "PLTR", "COIN", "HOOD", "MSTR", "INTC", "CRCL", "TSM", "NFLX", "LLY", "SNDK", "CRWV", "BABA"]
+benchmark = "SPY"
+instrument = "spot"
+dev = ["2025-10-14", "2026-07-31"]
+holdout = ["2026-08-01", "2026-11-12"]
+live = false
+notes = """QUEUE row 76. Pre-registered 2026-11-13, before any outcome was computed (only history start dates were read).
+Why: the live tokenized-gap sleeve (owner decision 2026-11-07) trades the overnight move at the open with no gate
+result; its 64-68% "calibrated hit rates" in lab/scanners/tokenized.py were never measured. The weekend-lead study
+(row 62) used BTC/ETH as a proxy and failed the develop bar; this tests the real overnight equity price.
+Data: Hyperliquid trade.xyz perps, public 4h candles (the API serves 5000 candles: about Oct 2025 onward; hourly
+reaches back only to 2026-04). xyz:XYZ100 stands for QQQ and xyz:SP500 for SPY; the rest are the same ticker.
+A name joins when its perp history starts. Daily open/close from lab.data.loaders.
+Signal for session d: the perp's return from 20:00 UTC on the prior session day (16:00 ET in summer, 15:00 ET in
+winter) to 12:00 UTC on d (07:00-08:00 ET), so it is known 1.5-2.5 h before the open; a live rule must use the same
+clock. Trade at the 09:30 open of d in direction x sign(signal) when |signal| >= threshold.
+Exit: "day" at the close of d; "next_open" at the open of the next session (what the live sleeve holds).
+Book: equal weight across active names, gross 1, cash otherwise. Costs 5 bp/side, stressed 2x (10 bp/side).
+Develop bar: t >= 2.0 on the daily series and >= 2%/yr over the 13-week T-bill, at least 30 active sessions.
+Diagnostic, not a trial (dev window only): how well the signal calls the cash open gap (correlation, sign hit by
+size tier); it replaces the hard-coded hit rates the scanner shows.
+"""
+
+[fixed]
+family = "overnight_lead"
+deflation_family = ["tokenized-equity-weekend-lead"]
+min_excess_over_cash = 0.02
+cost_bps = 5
+cost_stress = 2.0
+min_active_sessions = 30
+signal_clock_utc = ["20:00 prior session", "12:00 session day"]
+
+[grid]
+direction = ["follow", "fade"]
+threshold_bp = [50, 100]
+exit = ["day", "next_open"]

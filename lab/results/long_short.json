@@ -1,0 +1,1110 @@
+{
+ "etf-tsmom-ls": {
+  "verdict": "PASS",
+  "trials": 8,
+  "dev_dsr": 0.9615,
+  "dev_sharpe": 0.592016,
+  "selected": {
+   "target_vol": 0.1,
+   "max_gross": 1.0,
+   "lookback": 126,
+   "rebalance": 5
+  },
+  "holdout": {
+   "sharpe": 0.418658,
+   "cagr": 0.026809,
+   "vol": 0.068856,
+   "max_dd": -0.113634,
+   "t_stat": 1.363577,
+   "alpha_ann": 0.033925,
+   "alpha_t": 1.60233,
+   "beta": -0.032959,
+   "turnover_per_year": 9.49585,
+   "cost_drag_per_year": 0.007597,
+   "avg_long": 0.625448,
+   "avg_short": 0.338688,
+   "long_gross_per_year": 0.046531,
+   "short_gross_per_year": -0.006673,
+   "borrow_drag_per_year": 0.0034,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2018-01-01",
+  "long_only": {
+   "experiment": "etf-tsmom",
+   "verdict": "FAIL",
+   "holdout_start": "2018-01-01",
+   "sharpe": 0.496413,
+   "cagr": 0.043404,
+   "max_dd": -0.248296,
+   "t_stat": 1.501603,
+   "alpha_t": 0.225855,
+   "beta": 0.268642
+  },
+  "corr": {
+   "etf-sma-trend": 0.485,
+   "crypto-trend": 0.095,
+   "crypto-trend-basket": 0.042,
+   "live_book": 0.39
+  },
+  "corr_window": [
+   "2018-01-02",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.531,
+   "with_10pct_new": 1.51,
+   "new_alone": 0.423
+  },
+  "classes": {
+   "dev": {
+    "label": "development window",
+    "window": [
+     "2006-06-01",
+     "2017-12-29"
+    ],
+    "days": 2917,
+    "cost_bps": 8,
+    "classes": {
+     "equity": {
+      "long": {
+       "gross": 0.022735,
+       "cost": 0.001158,
+       "borrow": 0.0,
+       "net": 0.021576,
+       "avg_exposure": 0.235801
+      },
+      "short": {
+       "gross": -0.007164,
+       "cost": 0.000972,
+       "borrow": 0.000753,
+       "net": -0.00889,
+       "avg_exposure": 0.075233
+      },
+      "symbols": [
+       "SPY",
+       "QQQ",
+       "IWM",
+       "EFA",
+       "EEM"
+      ]
+     },
+     "treasury": {
+      "long": {
+       "gross": 0.012815,
+       "cost": 0.000937,
+       "borrow": 0.0,
+       "net": 0.011878,
+       "avg_exposure": 0.185987
+      },
+      "short": {
+       "gross": -0.004126,
+       "cost": 0.000832,
+       "borrow": 0.000739,
+       "net": -0.005697,
+       "avg_exposure": 0.07368
+      },
+      "symbols": [
+       "TLT",
+       "IEF"
+      ]
+     },
+     "credit": {
+      "long": {
+       "gross": 0.010676,
+       "cost": 0.000481,
+       "borrow": 0.0,
+       "net": 0.010194,
+       "avg_exposure": 0.151388
+      },
+      "short": {
+       "gross": -0.000412,
+       "cost": 0.000349,
+       "borrow": 0.000423,
+       "net": -0.001184,
+       "avg_exposure": 0.042172
+      },
+      "symbols": [
+       "LQD"
+      ]
+     },
+     "real assets": {
+      "long": {
+       "gross": 0.013658,
+       "cost": 0.000688,
+       "borrow": 0.0,
+       "net": 0.01297,
+       "avg_exposure": 0.117167
+      },
+      "short": {
+       "gross": 0.001152,
+       "cost": 0.000633,
+       "borrow": 0.000693,
+       "net": -0.000174,
+       "avg_exposure": 0.069232
+      },
+      "symbols": [
+       "GLD",
+       "DBC",
+       "VNQ"
+      ]
+     }
+    },
+    "book": {
+     "long": {
+      "gross": 0.059883,
+      "cost": 0.003265,
+      "borrow": 0.0,
+      "net": 0.056618,
+      "avg_exposure": 0.690343
+     },
+     "short": {
+      "gross": -0.01055,
+      "cost": 0.002786,
+      "borrow": 0.002609,
+      "net": -0.015945,
+      "avg_exposure": 0.260317
+     }
+    },
+    "short_book_pays": false
+   },
+   "holdout": {
+    "label": "seen, not for design",
+    "window": [
+     "2018-01-02",
+     "2026-10-07"
+    ],
+    "days": 2203,
+    "cost_bps": 8,
+    "classes": {
+     "equity": {
+      "long": {
+       "gross": 0.024708,
+       "cost": 0.001199,
+       "borrow": 0.0,
+       "net": 0.023508,
+       "avg_exposure": 0.240468
+      },
+      "short": {
+       "gross": -0.008595,
+       "cost": 0.000989,
+       "borrow": 0.000791,
+       "net": -0.010375,
+       "avg_exposure": 0.078846
+      },
+      "symbols": [
+       "SPY",
+       "QQQ",
+       "IWM",
+       "EFA",
+       "EEM"
+      ]
+     },
+     "treasury": {
+      "long": {
+       "gross": 0.002769,
+       "cost": 0.001082,
+       "borrow": 0.0,
+       "net": 0.001686,
+       "avg_exposure": 0.137711
+      },
+      "short": {
+       "gross": 0.003803,
+       "cost": 0.001054,
+       "borrow": 0.001334,
+       "net": 0.001415,
+       "avg_exposure": 0.132741
+      },
+      "symbols": [
+       "TLT",
+       "IEF"
+      ]
+     },
+     "credit": {
+      "long": {
+       "gross": 0.00415,
+       "cost": 0.000833,
+       "borrow": 0.0,
+       "net": 0.003317,
+       "avg_exposure": 0.103554
+      },
+      "short": {
+       "gross": 0.003134,
+       "cost": 0.000775,
+       "borrow": 0.000629,
+       "net": 0.00173,
+       "avg_exposure": 0.062636
+      },
+      "symbols": [
+       "LQD"
+      ]
+     },
+     "real assets": {
+      "long": {
+       "gross": 0.014538,
+       "cost": 0.000888,
+       "borrow": 0.0,
+       "net": 0.01365,
+       "avg_exposure": 0.143099
+      },
+      "short": {
+       "gross": -0.004379,
+       "cost": 0.000751,
+       "borrow": 0.000654,
+       "net": -0.005784,
+       "avg_exposure": 0.065226
+      },
+      "symbols": [
+       "GLD",
+       "DBC",
+       "VNQ"
+      ]
+     }
+    },
+    "book": {
+     "long": {
+      "gross": 0.046165,
+      "cost": 0.004003,
+      "borrow": 0.0,
+      "net": 0.042162,
+      "avg_exposure": 0.624832
+     },
+     "short": {
+      "gross": -0.006037,
+      "cost": 0.003569,
+      "borrow": 0.003407,
+      "net": -0.013014,
+      "avg_exposure": 0.33945
+     }
+    },
+    "short_book_pays": false
+   }
+  }
+ },
+ "etf-sma-trend-ls": {
+  "verdict": "FAIL",
+  "trials": 12,
+  "dev_dsr": 0.7424,
+  "dev_sharpe": 0.321238,
+  "selected": {
+   "band": 0.02,
+   "rebalance": 21,
+   "window": 150
+  },
+  "holdout": {
+   "sharpe": 0.417163,
+   "cagr": 0.037042,
+   "vol": 0.098887,
+   "max_dd": -0.203136,
+   "t_stat": 1.3465,
+   "alpha_ann": 0.053337,
+   "alpha_t": 1.759657,
+   "beta": -0.078127,
+   "turnover_per_year": 3.598906,
+   "cost_drag_per_year": 0.002879,
+   "avg_long": 0.668718,
+   "avg_short": 0.331282,
+   "long_gross_per_year": 0.07235,
+   "short_gross_per_year": -0.025248,
+   "borrow_drag_per_year": 0.003316,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2018-01-01",
+  "long_only": {
+   "experiment": "etf-sma-trend",
+   "verdict": "PASS",
+   "holdout_start": "2018-01-01",
+   "sharpe": 0.968833,
+   "cagr": 0.070629,
+   "max_dd": -0.084559,
+   "t_stat": 3.06047,
+   "alpha_t": 2.056742,
+   "beta": 0.211053
+  },
+  "corr": {
+   "etf-sma-trend": 0.63,
+   "crypto-trend": 0.066,
+   "crypto-trend-basket": 0.022,
+   "live_book": 0.475
+  },
+  "corr_window": [
+   "2018-01-02",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.531,
+   "with_10pct_new": 1.484,
+   "new_alone": 0.417
+  },
+  "classes": {
+   "dev": {
+    "label": "development window",
+    "window": [
+     "2006-06-01",
+     "2017-12-29"
+    ],
+    "days": 2917,
+    "cost_bps": 8,
+    "classes": {
+     "equity": {
+      "long": {
+       "gross": 0.022825,
+       "cost": 0.00053,
+       "borrow": 0.0,
+       "net": 0.022295,
+       "avg_exposure": 0.239744
+      },
+      "short": {
+       "gross": -0.004726,
+       "cost": 0.00053,
+       "borrow": 0.000938,
+       "net": -0.006193,
+       "avg_exposure": 0.093589
+      },
+      "symbols": [
+       "SPY",
+       "EFA"
+      ]
+     },
+     "treasury": {
+      "long": {
+       "gross": 0.005206,
+       "cost": 0.00015,
+       "borrow": 0.0,
+       "net": 0.005056,
+       "avg_exposure": 0.129414
+      },
+      "short": {
+       "gross": -0.003733,
+       "cost": 0.00015,
+       "borrow": 0.000371,
+       "net": -0.004254,
+       "avg_exposure": 0.037253
+      },
+      "symbols": [
+       "IEF"
+      ]
+     },
+     "real assets": {
+      "long": {
+       "gross": 0.030481,
+       "cost": 0.000749,
+       "borrow": 0.0,
+       "net": 0.029732,
+       "avg_exposure": 0.309165
+      },
+      "short": {
+       "gross": -0.001355,
+       "cost": 0.00076,
+       "borrow": 0.001864,
+       "net": -0.003979,
+       "avg_exposure": 0.185979
+      },
+      "symbols": [
+       "DBC",
+       "VNQ",
+       "GLD"
+      ]
+     }
+    },
+    "book": {
+     "long": {
+      "gross": 0.058511,
+      "cost": 0.001428,
+      "borrow": 0.0,
+      "net": 0.057083,
+      "avg_exposure": 0.678322
+     },
+     "short": {
+      "gross": -0.009813,
+      "cost": 0.00144,
+      "borrow": 0.003172,
+      "net": -0.014426,
+      "avg_exposure": 0.316821
+     }
+    },
+    "short_book_pays": false
+   },
+   "holdout": {
+    "label": "seen, not for design",
+    "window": [
+     "2018-01-02",
+     "2026-10-07"
+    ],
+    "days": 2203,
+    "cost_bps": 8,
+    "classes": {
+     "equity": {
+      "long": {
+       "gross": 0.030862,
+       "cost": 0.000488,
+       "borrow": 0.0,
+       "net": 0.030374,
+       "avg_exposure": 0.247541
+      },
+      "short": {
+       "gross": -0.01,
+       "cost": 0.000488,
+       "borrow": 0.000858,
+       "net": -0.011345,
+       "avg_exposure": 0.085792
+      },
+      "symbols": [
+       "SPY",
+       "EFA"
+      ]
+     },
+     "treasury": {
+      "long": {
+       "gross": 0.001949,
+       "cost": 0.000168,
+       "borrow": 0.0,
+       "net": 0.001781,
+       "avg_exposure": 0.09714
+      },
+      "short": {
+       "gross": 0.000688,
+       "cost": 0.000168,
+       "borrow": 0.000696,
+       "net": -0.000175,
+       "avg_exposure": 0.069526
+      },
+      "symbols": [
+       "IEF"
+      ]
+     },
+     "real assets": {
+      "long": {
+       "gross": 0.038609,
+       "cost": 0.000778,
+       "borrow": 0.0,
+       "net": 0.037831,
+       "avg_exposure": 0.324028
+      },
+      "short": {
+       "gross": -0.015117,
+       "cost": 0.000778,
+       "borrow": 0.001763,
+       "net": -0.017658,
+       "avg_exposure": 0.175972
+      },
+      "symbols": [
+       "DBC",
+       "VNQ",
+       "GLD"
+      ]
+     }
+    },
+    "book": {
+     "long": {
+      "gross": 0.07142,
+      "cost": 0.001434,
+      "borrow": 0.0,
+      "net": 0.069986,
+      "avg_exposure": 0.668709
+     },
+     "short": {
+      "gross": -0.024428,
+      "cost": 0.001434,
+      "borrow": 0.003316,
+      "net": -0.029178,
+      "avg_exposure": 0.331291
+     }
+    },
+    "short_book_pays": false
+   }
+  }
+ },
+ "stock-momentum-ls": {
+  "verdict": "FAIL",
+  "trials": 6,
+  "dev_dsr": 0.5233,
+  "dev_sharpe": 0.161007,
+  "selected": {
+   "lookback": 252,
+   "skip": 21,
+   "rebalance": 21,
+   "vol_window": 126,
+   "max_gross": 1.0,
+   "min_history": 252,
+   "quantile": 0.1,
+   "target_vol": 0.05
+  },
+  "holdout": {
+   "sharpe": 0.330414,
+   "cagr": 0.016366,
+   "vol": 0.053452,
+   "max_dd": -0.099383,
+   "t_stat": 0.958039,
+   "alpha_ann": 0.020216,
+   "alpha_t": 1.107977,
+   "beta": -0.016517,
+   "turnover_per_year": 3.203018,
+   "cost_drag_per_year": 0.003203,
+   "avg_long": 0.214772,
+   "avg_short": 0.214772,
+   "long_gross_per_year": 0.033515,
+   "short_gross_per_year": -0.00628,
+   "borrow_drag_per_year": 0.006478,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2018-01-01",
+  "corr": {
+   "etf-sma-trend": 0.069,
+   "crypto-trend": -0.024,
+   "crypto-trend-basket": -0.054,
+   "live_book": 0.022
+  },
+  "corr_window": [
+   "2018-01-02",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.531,
+   "with_10pct_new": 1.548,
+   "new_alone": 0.331
+  },
+  "classes": null
+ },
+ "stock-52w-high-ls": {
+  "verdict": "FAIL",
+  "trials": 3,
+  "dev_dsr": 0.0287,
+  "dev_sharpe": -0.507514,
+  "selected": {
+   "rebalance": 21,
+   "window": 252,
+   "min_history": 252,
+   "max_gross": 1.0,
+   "quantile": 0.1
+  },
+  "holdout": {
+   "sharpe": -0.388579,
+   "cagr": -0.063438,
+   "vol": 0.142453,
+   "max_dd": -0.605916,
+   "t_stat": -1.150479,
+   "alpha_ann": -0.013536,
+   "alpha_t": -0.315143,
+   "beta": -0.270339,
+   "turnover_per_year": 11.881495,
+   "cost_drag_per_year": 0.011881,
+   "avg_long": 0.5,
+   "avg_short": 0.5,
+   "long_gross_per_year": 0.055978,
+   "short_gross_per_year": -0.085095,
+   "borrow_drag_per_year": 0.015062,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2018-01-01",
+  "corr": {
+   "etf-sma-trend": -0.121,
+   "crypto-trend": -0.046,
+   "crypto-trend-basket": -0.098,
+   "live_book": -0.135
+  },
+  "corr_window": [
+   "2018-01-02",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.531,
+   "with_10pct_new": 1.468,
+   "new_alone": -0.391
+  },
+  "classes": null
+ },
+ "stock-reversal-ls": {
+  "verdict": "FAIL",
+  "trials": 4,
+  "dev_dsr": 0.021,
+  "dev_sharpe": -0.480357,
+  "selected": {
+   "rebalance": 5,
+   "min_history": 252,
+   "max_gross": 1.0,
+   "lookback": 21,
+   "quantile": 0.1
+  },
+  "holdout": {
+   "sharpe": -0.588704,
+   "cagr": -0.081811,
+   "vol": 0.130486,
+   "max_dd": -0.577811,
+   "t_stat": -1.751841,
+   "alpha_ann": -0.10483,
+   "alpha_t": -2.487921,
+   "beta": 0.18109,
+   "turnover_per_year": 46.977211,
+   "cost_drag_per_year": 0.070466,
+   "avg_long": 0.5,
+   "avg_short": 0.5,
+   "long_gross_per_year": 0.079587,
+   "short_gross_per_year": -0.071121,
+   "borrow_drag_per_year": 0.015062,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2018-01-01",
+  "corr": {
+   "etf-sma-trend": 0.058,
+   "crypto-trend": -0.021,
+   "crypto-trend-basket": -0.044,
+   "live_book": 0.018
+  },
+  "corr_window": [
+   "2018-01-02",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.531,
+   "with_10pct_new": 1.405,
+   "new_alone": -0.576
+  },
+  "classes": null
+ },
+ "sector-rs-ls": {
+  "verdict": "FAIL",
+  "trials": 8,
+  "dev_dsr": 0.208,
+  "dev_sharpe": -0.084381,
+  "selected": {
+   "lookback": 252,
+   "skip": 21,
+   "top": 3
+  },
+  "holdout": {
+   "sharpe": -0.044175,
+   "cagr": -0.007024,
+   "vol": 0.082483,
+   "max_dd": -0.243457,
+   "t_stat": -0.140231,
+   "alpha_ann": -0.003081,
+   "alpha_t": -0.118685,
+   "beta": -0.003639,
+   "turnover_per_year": 5.474932,
+   "cost_drag_per_year": 0.00438,
+   "avg_long": 0.5,
+   "avg_short": 0.5,
+   "long_gross_per_year": 0.080222,
+   "short_gross_per_year": -0.074526,
+   "borrow_drag_per_year": 0.005021,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2018-01-01",
+  "long_only": {
+   "experiment": "sector-momentum",
+   "verdict": "FAIL",
+   "holdout_start": "2018-01-01",
+   "sharpe": 0.60889,
+   "cagr": 0.076558,
+   "max_dd": -0.215447,
+   "t_stat": 1.970834,
+   "alpha_t": 0.397148,
+   "beta": 0.455072
+  },
+  "corr": {
+   "etf-sma-trend": 0.096,
+   "crypto-trend": 0.02,
+   "crypto-trend-basket": -0.044,
+   "live_book": 0.06
+  },
+  "corr_window": [
+   "2018-01-02",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.531,
+   "with_10pct_new": 1.507,
+   "new_alone": -0.044
+  },
+  "classes": null
+ },
+ "crypto-trend-ls-etf": {
+  "verdict": "FAIL",
+  "trials": 6,
+  "dev_dsr": 0.9651,
+  "dev_sharpe": 1.290581,
+  "selected": {
+   "signals": {
+    "IBIT": "BTC/USD",
+    "ETHA": "ETH/USD"
+   },
+   "target_vol": 0.4,
+   "vol_window": 20,
+   "periods": 252,
+   "lookback": 20,
+   "rebalance": 5
+  },
+  "holdout": {
+   "sharpe": 0.178481,
+   "cagr": -0.009944,
+   "vol": 0.40629,
+   "max_dd": -0.533705,
+   "t_stat": 0.378895,
+   "alpha_ann": 0.09164,
+   "alpha_t": 0.4806,
+   "beta": -0.072998,
+   "turnover_per_year": 24.839327,
+   "cost_drag_per_year": 0.024839,
+   "avg_long": 0.440319,
+   "avg_short": 0.374474,
+   "long_gross_per_year": 0.15094,
+   "short_gross_per_year": -0.037962,
+   "borrow_drag_per_year": 0.01884,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2022-01-01",
+  "long_only": {
+   "experiment": "crypto-trend",
+   "verdict": "INCUBATE",
+   "holdout_start": "2022-01-01",
+   "sharpe": 0.595101,
+   "cagr": 0.153764,
+   "max_dd": -0.349846,
+   "t_stat": 1.310943,
+   "alpha_t": 0.78742,
+   "beta": 0.43233
+  },
+  "corr": {
+   "etf-sma-trend": -0.112,
+   "crypto-trend": 0.24,
+   "crypto-trend-basket": 0.303,
+   "live_book": 0.094
+  },
+  "corr_window": [
+   "2022-01-03",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.235,
+   "with_10pct_new": 1.102,
+   "new_alone": 0.161
+  },
+  "classes": null
+ },
+ "crypto-trend-ls-perp": {
+  "verdict": "FAIL",
+  "trials": 6,
+  "dev_dsr": 0.9626,
+  "dev_sharpe": 0.97111,
+  "selected": {
+   "target_vol": 0.4,
+   "vol_window": 30,
+   "periods": 365,
+   "lookback": 112,
+   "rebalance": 14
+  },
+  "holdout": {
+   "sharpe": 0.239812,
+   "cagr": 0.016498,
+   "vol": 0.397374,
+   "max_dd": -0.446932,
+   "t_stat": 0.51733,
+   "alpha_ann": 0.115514,
+   "alpha_t": 0.633043,
+   "beta": -0.079358,
+   "turnover_per_year": 8.411587,
+   "cost_drag_per_year": 0.010094,
+   "avg_long": 0.403058,
+   "avg_short": 0.405192,
+   "long_gross_per_year": 0.156521,
+   "short_gross_per_year": -0.029654,
+   "borrow_drag_per_year": 0.0,
+   "funding_drag_per_year": 0.02148
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2022-01-01",
+  "long_only": {
+   "experiment": "crypto-trend",
+   "verdict": "INCUBATE",
+   "holdout_start": "2022-01-01",
+   "sharpe": 0.595101,
+   "cagr": 0.153764,
+   "max_dd": -0.349846,
+   "t_stat": 1.310943,
+   "alpha_t": 0.78742,
+   "beta": 0.43233
+  },
+  "corr": {
+   "etf-sma-trend": -0.021,
+   "crypto-trend": 0.483,
+   "crypto-trend-basket": 0.061,
+   "live_book": 0.168
+  },
+  "corr_window": [
+   "2022-01-03",
+   "2026-10-07"
+  ],
+  "book_sharpe": {
+   "live_book": 1.235,
+   "with_10pct_new": 1.103,
+   "new_alone": 0.225
+  },
+  "classes": null
+ },
+ "etf-tsmom-ls-presample-replication": {
+  "verdict": "PASS",
+  "trials": 1,
+  "dev_dsr": 0.9994,
+  "dev_sharpe": 1.473224,
+  "selected": {
+   "lookback": 126,
+   "rebalance": 5,
+   "target_vol": 0.1,
+   "max_gross": 1.0
+  },
+  "holdout": {
+   "sharpe": 0.5407,
+   "cagr": 0.035096,
+   "vol": 0.068088,
+   "max_dd": -0.117027,
+   "t_stat": 1.109234,
+   "alpha_ann": 0.038538,
+   "alpha_t": 1.166021,
+   "beta": -0.031124,
+   "turnover_per_year": 10.334233,
+   "cost_drag_per_year": 0.008267,
+   "avg_long": 0.760927,
+   "avg_short": 0.236596,
+   "long_gross_per_year": 0.080859,
+   "short_gross_per_year": -0.033702,
+   "borrow_drag_per_year": 0.002371,
+   "funding_drag_per_year": 0.0
+  },
+  "holdout_label": "seen, not for design",
+  "holdout_start": "2002-01-02",
+  "corr": null,
+  "corr_window": null,
+  "book_sharpe": null,
+  "classes": {
+   "dev": {
+    "label": "development window",
+    "window": [
+     "1997-01-02",
+     "2001-12-31"
+    ],
+    "days": 1258,
+    "cost_bps": 8,
+    "classes": {
+     "equity": {
+      "long": {
+       "gross": 0.02777,
+       "cost": 0.00098,
+       "borrow": 0.0,
+       "net": 0.026789,
+       "avg_exposure": 0.188239
+      },
+      "short": {
+       "gross": 0.003866,
+       "cost": 0.000908,
+       "borrow": 0.001071,
+       "net": 0.001888,
+       "avg_exposure": 0.106105
+      },
+      "symbols": [
+       "SPY",
+       "QQQ",
+       "IWM",
+       "EFA",
+       "EEM"
+      ]
+     },
+     "treasury": {
+      "long": {
+       "gross": 0.028638,
+       "cost": 0.000797,
+       "borrow": 0.0,
+       "net": 0.027841,
+       "avg_exposure": 0.300624
+      },
+      "short": {
+       "gross": -0.001631,
+       "cost": 0.000547,
+       "borrow": 0.000607,
+       "net": -0.002784,
+       "avg_exposure": 0.06105
+      },
+      "symbols": [
+       "TLT",
+       "IEF"
+      ]
+     },
+     "credit": {
+      "long": {
+       "gross": 0.009351,
+       "cost": 0.000413,
+       "borrow": 0.0,
+       "net": 0.008938,
+       "avg_exposure": 0.124777
+      },
+      "short": {
+       "gross": -0.002218,
+       "cost": 0.000307,
+       "borrow": 0.000252,
+       "net": -0.002778,
+       "avg_exposure": 0.025252
+      },
+      "symbols": [
+       "LQD"
+      ]
+     },
+     "real assets": {
+      "long": {
+       "gross": 0.016635,
+       "cost": 0.000616,
+       "borrow": 0.0,
+       "net": 0.016019,
+       "avg_exposure": 0.123493
+      },
+      "short": {
+       "gross": 0.00828,
+       "cost": 0.00053,
+       "borrow": 0.000707,
+       "net": 0.007043,
+       "avg_exposure": 0.070459
+      },
+      "symbols": [
+       "GLD",
+       "DBC",
+       "VNQ"
+      ]
+     }
+    },
+    "book": {
+     "long": {
+      "gross": 0.082394,
+      "cost": 0.002806,
+      "borrow": 0.0,
+      "net": 0.079588,
+      "avg_exposure": 0.737133
+     },
+     "short": {
+      "gross": 0.008297,
+      "cost": 0.002292,
+      "borrow": 0.002637,
+      "net": 0.003369,
+      "avg_exposure": 0.262867
+     }
+    },
+    "short_book_pays": true
+   },
+   "holdout": {
+    "label": "seen, not for design",
+    "window": [
+     "2002-01-02",
+     "2006-05-31"
+    ],
+    "days": 1111,
+    "cost_bps": 8,
+    "classes": {
+     "equity": {
+      "long": {
+       "gross": 0.0385,
+       "cost": 0.001165,
+       "borrow": 0.0,
+       "net": 0.037335,
+       "avg_exposure": 0.245021
+      },
+      "short": {
+       "gross": -0.002577,
+       "cost": 0.001008,
+       "borrow": 0.000791,
+       "net": -0.004376,
+       "avg_exposure": 0.079208
+      },
+      "symbols": [
+       "SPY",
+       "QQQ",
+       "IWM",
+       "EFA",
+       "EEM"
+      ]
+     },
+     "treasury": {
+      "long": {
+       "gross": 0.006012,
+       "cost": 0.001506,
+       "borrow": 0.0,
+       "net": 0.004505,
+       "avg_exposure": 0.203131
+      },
+      "short": {
+       "gross": -0.011711,
+       "cost": 0.001395,
+       "borrow": 0.000858,
+       "net": -0.013964,
+       "avg_exposure": 0.085043
+      },
+      "symbols": [
+       "TLT",
+       "IEF"
+      ]
+     },
+     "credit": {
+      "long": {
+       "gross": 0.005971,
+       "cost": 0.000944,
+       "borrow": 0.0,
+       "net": 0.005027,
+       "avg_exposure": 0.138432
+      },
+      "short": {
+       "gross": -0.004043,
+       "cost": 0.000832,
+       "borrow": 0.000366,
+       "net": -0.005241,
+       "avg_exposure": 0.036913
+      },
+      "symbols": [
+       "LQD"
+      ]
+     },
+     "real assets": {
+      "long": {
+       "gross": 0.030376,
+       "cost": 0.000814,
+       "borrow": 0.0,
+       "net": 0.029561,
+       "avg_exposure": 0.174343
+      },
+      "short": {
+       "gross": -0.015371,
+       "cost": 0.000602,
+       "borrow": 0.000356,
+       "net": -0.01633,
+       "avg_exposure": 0.035432
+      },
+      "symbols": [
+       "GLD",
+       "DBC",
+       "VNQ"
+      ]
+     }
+    },
+    "book": {
+     "long": {
+      "gross": 0.080859,
+      "cost": 0.00443,
+      "borrow": 0.0,
+      "net": 0.076429,
+      "avg_exposure": 0.760927
+     },
+     "short": {
+      "gross": -0.033702,
+      "cost": 0.003838,
+      "borrow": 0.002371,
+      "net": -0.039911,
+      "avg_exposure": 0.236596
+     }
+    },
+    "short_book_pays": false
+   }
+  }
+ }
+}

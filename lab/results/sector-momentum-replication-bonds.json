@@ -1,0 +1,118 @@
+{
+ "experiment": "sector-momentum-replication-bonds",
+ "hypothesis": "Sector momentum persists in bonds, replicating Jiang, Li & Wang 2021's findings for equities; applying it to bond ETFs should yield similar performance after costs.",
+ "strategy": "sector_momentum",
+ "universe": [
+  "LQD",
+  "HYG"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-15T00:32:07+00:00",
+ "trials": 30,
+ "selected": {
+  "skip": 21,
+  "lookback": 63,
+  "rebalance": 7
+ },
+ "dev_stats": {
+  "start": "2002-10-30",
+  "end": "2017-12-29",
+  "days": 3819,
+  "cagr": 0.058485,
+  "vol": 0.079884,
+  "sharpe": 0.751549,
+  "sortino": 0.877945,
+  "max_dd": -0.254621,
+  "t_stat": 3.08292,
+  "psr": 0.997948,
+  "hit_rate": 0.547031,
+  "sr_per_period": 0.047343,
+  "calmar": 0.229696,
+  "turnover_per_year": 0.131972,
+  "cost_drag_per_year": 0.000106,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.060506,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.974,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.193641,
+  "sharpe": 0.365285,
+  "sortino": 0.473148,
+  "max_dd": -0.551895,
+  "t_stat": 1.817444,
+  "psr": 0.939466,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.752,
+  0.747,
+  0.736,
+  0.733
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "lookback",
+   "rebalance"
+  ],
+  "n": 2,
+  "share_positive": 1.0,
+  "median_sharpe": 0.7397,
+  "sharpe": 0.7515
+ },
+ "dev_drawdown": {
+  "historical": -0.254621,
+  "median": -0.203063,
+  "p95": -0.330154,
+  "share_deeper": 0.2005,
+  "returns": 3819,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.011735,
+  "rf_days": 3819,
+  "sharpe": 0.604493,
+  "t_stat": 2.473533,
+  "alpha_ann": 0.030639,
+  "beta": 0.180662,
+  "alpha_t": 1.790431
+ },
+ "deflation": {
+  "trial_family": [
+   "sector-momentum",
+   "sector-momentum-replication-commodities"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 30,
+  "n_trials": 30,
+  "var_floor": 3.1400033333333327e-07
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "research-review (pull/2862#issuecomment-6890896108): sector_momentum at its default top 3 on two symbols held LQD and HYG 50/50 on every invested dev day, so the dev DSR 0.97 measures credit beta behind the SPY 200-day filter, not bond sector momentum; its citation (Jiang, Li & Wang 2021) is about intraday stock under-reaction",
+  "design failure: FAIL 2026-11-15, closed by its research-review, holdout never looked at; recorded from lab/experiments/QUEUE.md row 84 (ADR 0042 B, #3587)"
+ ]
+}

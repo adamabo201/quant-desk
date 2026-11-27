@@ -1,0 +1,53 @@
+# Research queue row 41 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code, data
+# snapshot, trial row or result for this file exists. Step 0 (#1316, run 40054961651, lab/results/source_reachability.json)
+# showed the research runner downloads CFTC's disaggregated futures archive from 2006-06-13; only its first and last
+# report dates were read, no positions.
+#
+# One change from the queue row, made here before any data is read: DBA is dropped. It holds a basket of ten farm
+# futures with no single Commitments of Traders market, and picking one or weighting several would be a choice made for
+# this test. The universe is the five single-commodity ETFs, each mapped to one CFTC market by its contract market code:
+# USO <- 067651 (WTI crude oil, NYMEX), UNG <- 023651 (Henry Hub natural gas, NYMEX), GLD <- 088691 (gold, COMEX),
+# SLV <- 084691 (silver, COMEX), CPER <- 085692 (copper, COMEX). The fetch study extracts these five codes from the
+# annual zips into lab/results; if any code has fewer than 90% of the weekly reports between 2006-06-13 and 2026-10-20,
+# the row stops as blocked and no other market is substituted.
+#
+# Windows (ADR 0019 OD2, decided here before any result). Every ETF's history has been seen by earlier rows
+# (commodity-trend-carry-ls, multi-asset-trend-ls, copper-gold-duration), so the holdout is a pinned forward window
+# nobody has seen. Dev runs from 2009-07-01 (after 156 weekly reports, the signal's warm-up) to the last close before
+# registration (2026-10-22). CPER lists 2011-11-15; before that its slot is in BIL (no proxy). BIL lists 2007-05-30, so
+# VFISX stands in before then (unused after the dev start, kept for the warm-up panel).
+#
+# Overlap kill-check, run before develop (a study on the dev window only, no returns of this rule): each week, for each
+# ETF with a price, the rule's on/off state is compared with the ETF's own trend state (its 252-session total return
+# above BIL's). If they agree on more than 80% of dev ETF-weeks, the row stops as a re-run of commodity trend and develop
+# is not run. Producers hedge more after prices rise, so hedging pressure may be trend in disguise; this checks that.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the ETFs' dev returns are known in outline (USO's and UNG's contango losses,
+# gold's 2011 top and 2024-26 rally, copper's 2020-21 run). The researcher has never looked at COT positions for these
+# markets. de Roon, Nijman & Veld (2000) report the effect on 1986-1994, before this dev; later work (e.g. Basu &
+# Miffre 2013, 'Capturing the risk premium of commodity futures: the role of hedging pressure', JBF 37(7)) finds it in
+# cross-sections of 20+ futures, not in five ETFs. Dev is a check that the rule is not dead on arrival; the forward
+# holdout is the only test.
+hypothesis = "Commodity futures pay a premium to speculators who take the other side of producers' hedging (Keynes 1930; de Roon, Nijman & Veld 2000 'Hedging pressure effects in futures markets', JF 55(3); Bessembinder 1992), so holding each of five commodity ETFs (USO, UNG, GLD, SLV, CPER) in its fifth of the book while its CFTC producer/merchant net short share is above its trailing 156-report median, else that fifth in BIL, rebalanced weekly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold DBC."
+strategy = "cot_hedging_pressure"
+universe = ["USO", "UNG", "GLD", "SLV", "CPER", "BIL"]
+proxies = {BIL = "VFISX"}
+benchmark = "DBC"
+dev = ["2009-07-01", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["commodity-trend-carry-ls", "inflation-momentum-commodities"]
+cost_bps = 5
+# Stressed: 12 bp/side, the desk's stress for commodity ETFs (commodity-trend-carry-ls). CPER and UNG trade thinner than
+# GLD or USO, so this is the reading, not the base. Long-only: no borrow.
+stress_cost_bps = 12
+live = false
+notes = "Signal, point in time. For each market, net short share = (producer/merchant/processor/user short - long) / (short + long), futures only, all months (CFTC disaggregated columns Prod_Merc_Positions_Short_All and Prod_Merc_Positions_Long_All); a report with short + long = 0 has no value. A report dated Tuesday T (its as-of date) is used from the first NYSE session strictly after Friday T+3, its normal release day (the Friday release at 15:30 ET is before that day's close, so this costs one session to stay safe). The archive carries no release date: in the 2013 and 2018-19 government shutdowns reports came weeks late, so this rule reads them early; that lead is known, disclosed and not corrected after seeing results. On: the latest usable net short share is strictly above the median of the latest 156 usable reports including itself (all 156 needed; before that the slot is off). Rule: each of the five ETFs has a fixed 0.2 slot; the slot holds the ETF when it is on and the ETF has a price that day, else BIL; BIL without a price gets 0 (cash). Checked every 5 sessions, held in between; executed at the next open (the engine's convention). 1 trial (no grid). DSR deflation: trial_family = commodity-trend-carry-ls and inflation-momentum-commodities. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs DBC, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the fetch study did not stop the row AND the overlap check did not stop it AND the dev DSR is >= 0.90 AND the trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above buy-and-hold DBC's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above buy-and-hold DBC's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-DBC and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the published premium is a cross-sectional long-short effect on futures, weak since index investing grew after 2004; here it is long-only on five ETFs that bleed roll costs (USO, UNG), and half the book is often in bills: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+codes = {USO = "067651", UNG = "023651", GLD = "088691", SLV = "084691", CPER = "085692"}
+window = 156
+release_lag_days = 3
+rebalance = 5

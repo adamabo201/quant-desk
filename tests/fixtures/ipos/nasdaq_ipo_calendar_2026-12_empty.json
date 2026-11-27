@@ -1,0 +1,53 @@
+{
+ "data": {
+  "priced": {
+   "asOf": null,
+   "headers": null,
+   "rows": null
+  },
+  "upcoming": {
+   "upcomingTable": {
+    "asOf": null,
+    "headers": null,
+    "rows": null
+   },
+   "lastUpdatedTime": "LAST UPDATED: 11/19/2026* - Source: EDGAR\u00ae Online"
+  },
+  "filed": {
+   "asOf": null,
+   "headers": null,
+   "rows": null
+  },
+  "withdrawn": {
+   "asOf": null,
+   "headers": null,
+   "rows": null
+  },
+  "month": 12,
+  "year": 2026,
+  "totalResults": 0
+ },
+ "message": null,
+ "status": {
+  "rCode": 200,
+  "bCodeMessage": [
+   {
+    "code": 1002,
+    "errorMessage": "Priced:No record found."
+   },
+   {
+    "code": 1002,
+    "errorMessage": "Upcoming:No record found."
+   },
+   {
+    "code": 1002,
+    "errorMessage": "Filed:No record found."
+   },
+   {
+    "code": 1002,
+    "errorMessage": "Withdrawn:No record found."
+   }
+  ],
+  "developerMessage": null
+ }
+}

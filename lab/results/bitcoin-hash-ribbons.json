@@ -1,0 +1,83 @@
+{
+ "experiment": "bitcoin-hash-ribbons",
+ "hypothesis": "Miner capitulation marks Bitcoin bottoms (Edwards 2019 'Hash Ribbons'): holding BTC except while its 30-day average hash rate is below its 60-day average, or holding it only from the hash ribbon's recovery cross (confirmed by BTC's 10-day price average above its 20-day) to the next capitulation, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "hash_ribbons",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2014-09-17",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T03:00:11+00:00",
+ "trials": 30,
+ "selected": {
+  "fast": 30,
+  "slow": 60,
+  "price_fast": 10,
+  "price_slow": 20,
+  "lag_days": 2,
+  "variant": "edwards"
+ },
+ "dev_stats": {
+  "start": "2015-01-28",
+  "end": "2026-10-23",
+  "days": 4286,
+  "cagr": 0.605407,
+  "vol": 0.593575,
+  "sharpe": 1.097852,
+  "sortino": 1.283339,
+  "max_dd": -0.710843,
+  "t_stat": 3.740641,
+  "psr": 0.999901,
+  "hit_rate": 0.528245,
+  "sr_per_period": 0.057464,
+  "calmar": 0.851675,
+  "turnover_per_year": 4.002566,
+  "cost_drag_per_year": 0.01601,
+  "avg_long": 0.771349,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.667666,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.771349
+ },
+ "dev_dsr": 0.9537,
+ "dev_benchmark": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.530126,
+  "vol": 0.665053,
+  "sharpe": 0.975945,
+  "sortino": 1.28742,
+  "max_dd": -0.831871,
+  "t_stat": 3.396893,
+  "psr": 0.999619,
+  "hit_rate": 0.522861,
+  "sr_per_period": 0.051083,
+  "calmar": 0.63727
+ },
+ "grid_sharpes": [
+  1.098,
+  0.976
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 30,
+  "n_trials": 30,
+  "var_floor": 2.0505608e-05
+ }
+}

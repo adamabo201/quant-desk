@@ -1,0 +1,53 @@
+# Research queue row 36 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any data, code,
+# trial row or result for this file exists. From the queue refill of 2026-10-24 (PR #1300): the lab has timed IEF by the
+# curve, macro data, copper-to-gold and breakevens, but never by Treasury supply.
+#
+# Windows (ADR 0019 OD2, decided here before any result). IEF/VFITX 1992+ was seen by the duration rules; the auction
+# calendar was never read here (its fields and yearly counts were checked for reachability: 4 nominal 10-year auctions a
+# year before 2004, 8 in 2004-07, 12 since 2008). No unseen pre-sample with a T-bill fund exists (VFISX lists
+# 1991-10-28), so, as dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen. Dev runs
+# from 1992-01-02 to the last close before registration (2026-10-22).
+#
+# Signal data: the nominal 10-year note auction days (new issues and reopenings; TIPS excluded) from Treasury Fiscal
+# Data `v1/accounting/od/auctions_query` (keyless, original_security_term = 10-Year, security_type = Note,
+# inflation_index_security = No), committed as a snapshot lab/data_snapshots/treasury_10y_auctions.json in the next
+# commit, before any code or result: data only, as fetched. Auction dates are set by Treasury's published tentative
+# auction schedule months ahead, so they are known in advance. The holdout's auction days are added by one data-only
+# refresh of the snapshot before the look (dates only, no code or rule change).
+#
+# Grid, 2 trials: window = 5 or 3 sessions (out of IEF over the window sessions up to and including each auction day).
+# Deflated together with the bond timing family (treasury-curve-duration 3, macro-momentum-duration 2,
+# copper-gold-duration 2, breakeven-tips-rotation 2) through trial_family.
+#
+# Kill-check, run before develop (study lab/studies/treasury_auction_costs.py, dev window only). The queue row named an
+# overlap check against month-end-rebalancing-flow's out-of-IEF days; that comparator does not fit (it holds IEF on
+# about a tenth of sessions, so agreement says nothing about whether this rule is new), so a costs check replaces it,
+# decided here before any data was read: for each trial, the mean over dev auctions of the gross gain from stepping out
+# (BIL's return minus IEF's over the window sessions, compounded) against the stressed cost of one switch out and back
+# (four one-way trades at stress_cost_bps: 32 bp). If the mean gain is below that cost for every trial, the row stops on
+# costs and develop is not run. The study also records the mean 13-week T-bill over the dev dates (the develop bar).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): IEF's returns over dev are known (the 1994 sell-off, the 2000-2020 bull
+# market, 2022's -15%); Lou, Yan & Zhang (2013) report the pre-auction yield rise on 1980-2008, which overlaps this dev.
+# The researcher has not seen the pattern computed on IEF. Dev is a check that the rule is not dead on arrival; the
+# forward holdout is the only test.
+hypothesis = "Treasury yields rise in the days before a coupon auction and fall back after it, because dealers who must absorb new supply sell or short in advance (Lou, Yan & Zhang 2013 'Anticipated and repeated shocks in liquid markets', Review of Financial Studies 26(8)), so holding IEF except over the 5 or 3 sessions up to and including each 10-year note auction day, when BIL is held, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold IEF."
+strategy = "auction_cycle"
+universe = ["IEF", "BIL"]
+proxies = {IEF = "VFITX", BIL = "VFISX"}
+benchmark = "IEF"
+dev = ["1992-01-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["treasury-curve-duration", "macro-momentum-duration", "copper-gold-duration", "breakeven-tips-rotation"]
+cost_bps = 3
+# Stressed: IEF and BIL trade hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the desk's stress
+# for liquid ETFs (treasury-curve-duration, breakeven-tips-rotation). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal, known in advance: the snapshot's auction days. For each auction day a that is a session of the price panel, the window is the `window` sessions ending at a (a and the window-1 sessions before it); an auction day that is not a session of the panel (none expected) is skipped. Rule: BIL at 1.0 on window sessions, else IEF at 1.0; the target for a session is set at the prior close, as pre_fomc does, so the rule holds BIL over the window sessions' close-to-close returns; overlapping windows merge; a fund without a price that day gets 0 (cash). Grid: window = 5 or 3 (2 trials). DSR deflation: trial_family = the bond timing family above, 9 trials before this row. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs IEF, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the costs check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.01; stressed Sharpe above buy-and-hold IEF's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.01; (2) holdout stressed Sharpe above buy-and-hold IEF's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-IEF and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the published effect is a few basis points of yield, roughly 15-30 bp of IEF price per auction, against 32 bp of stressed cost for each step out and back, and dealers may have arbitraged it since 2013: expected FAIL on costs. Capacity is not a constraint at paper size."
+
+[grid]
+window = [5, 3]

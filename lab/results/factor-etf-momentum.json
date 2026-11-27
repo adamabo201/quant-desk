@@ -1,0 +1,96 @@
+{
+ "experiment": "factor-etf-momentum",
+ "hypothesis": "Factor returns are persistent: a factor that earned more than T-bills over the past year keeps earning a premium (Ehsani & Linnainmaa 2022 'Factor momentum and the momentum factor', Journal of Finance 77(3); Gupta & Kelly 2019 'Factor momentum everywhere', Journal of Portfolio Management 45(3)), so holding each of the five iShares MSCI USA factor ETFs (MTUM, QUAL, USMV, VLUE, SIZE) at one fifth while its trailing total return beats BIL's, and SPY in that slot otherwise, checked monthly, beats buy-and-hold SPY with alpha t >= 1 after stressed costs.",
+ "strategy": "factor_momentum",
+ "universe": [
+  "MTUM",
+  "QUAL",
+  "USMV",
+  "VLUE",
+  "SIZE",
+  "SPY",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2014-07-01",
+  "2019-12-31"
+ ],
+ "holdout_window": [
+  "2020-01-02",
+  "2026-10-23"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 10,
+ "developed_at": "2026-10-24T02:39:49+00:00",
+ "trials": 38,
+ "selected": {
+  "factors": [
+   "MTUM",
+   "QUAL",
+   "USMV",
+   "VLUE",
+   "SIZE"
+  ],
+  "market": "SPY",
+  "hurdle": "BIL",
+  "rebalance": 21,
+  "lookback": 126
+ },
+ "dev_stats": {
+  "start": "2014-07-01",
+  "end": "2019-12-31",
+  "days": 1386,
+  "cagr": 0.122182,
+  "vol": 0.12371,
+  "sharpe": 0.993976,
+  "sortino": 1.237038,
+  "max_dd": -0.188063,
+  "t_stat": 2.491727,
+  "psr": 0.988964,
+  "hit_rate": 0.549784,
+  "sr_per_period": 0.062615,
+  "calmar": 0.649687,
+  "turnover_per_year": 3.345455,
+  "cost_drag_per_year": 0.003345,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.126005,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.7421,
+ "dev_benchmark": {
+  "start": "2014-07-01",
+  "end": "2019-12-31",
+  "days": 1386,
+  "cagr": 0.116502,
+  "vol": 0.132848,
+  "sharpe": 0.896225,
+  "sortino": 1.117163,
+  "max_dd": -0.193489,
+  "t_stat": 2.260501,
+  "psr": 0.980793,
+  "hit_rate": 0.547033,
+  "sr_per_period": 0.056457,
+  "calmar": 0.602109
+ },
+ "grid_sharpes": [
+  0.994,
+  0.977
+ ],
+ "deflation": {
+  "trial_family": [
+   "sector-momentum",
+   "sector-rs-ls",
+   "sector-52w-high-rotation",
+   "sector-residual-momentum"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 38,
+  "n_trials": 38,
+  "var_floor": 5.724500000000016e-07
+ }
+}

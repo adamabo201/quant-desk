@@ -1,0 +1,88 @@
+{
+ "experiment": "fed-policy-stance-equity",
+ "hypothesis": "Stocks earn more while the Fed is easing than while it is tightening (Jensen, Mercer & Johnson 1996 'Business conditions, monetary policy, and expected security returns', Journal of Financial Economics 40(2); Thorbecke 1997 'On stock market returns and monetary policy', Journal of Finance 52(2)), so holding SPY while the latest change in the FOMC's federal funds target was a cut, and Treasuries (IEF or BIL) while it was a hike, earns a higher stressed Sharpe than buy-and-hold SPY with a shallower max drawdown and at least 2%/yr over the 13-week T-bill.",
+ "strategy": "fed_stance",
+ "universe": [
+  "SPY",
+  "IEF",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1992-01-02",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-24T02:32:16+00:00",
+ "trials": 7,
+ "selected": {
+  "risky": "SPY",
+  "lag_sessions": 2,
+  "safe": "IEF"
+ },
+ "dev_stats": {
+  "start": "1992-01-02",
+  "end": "2026-10-23",
+  "days": 8765,
+  "cagr": 0.081108,
+  "vol": 0.158425,
+  "sharpe": 0.571541,
+  "sortino": 0.689053,
+  "max_dd": -0.555086,
+  "t_stat": 3.892282,
+  "psr": 0.999617,
+  "hit_rate": 0.533872,
+  "sr_per_period": 0.036004,
+  "calmar": 0.146117,
+  "turnover_per_year": 0.747519,
+  "cost_drag_per_year": 0.000598,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.091042,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9778,
+ "dev_benchmark": {
+  "start": "1992-01-02",
+  "end": "2026-10-23",
+  "days": 8765,
+  "cagr": 0.10691,
+  "vol": 0.18302,
+  "sharpe": 0.646643,
+  "sortino": 0.825498,
+  "max_dd": -0.551894,
+  "t_stat": 4.445464,
+  "psr": 0.999928,
+  "hit_rate": 0.544074,
+  "sr_per_period": 0.040735,
+  "calmar": 0.193715
+ },
+ "grid_sharpes": [
+  0.572,
+  0.558
+ ],
+ "deflation": {
+  "trial_family": [
+   "credit-spread-equity-filter",
+   "growth-trend-equity-timing",
+   "oil-shock-equity-timing"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 7,
+  "n_trials": 7,
+  "var_floor": 3.528000000000004e-07
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "selected safe = IEF: dev stressed Sharpe 0.57 vs buy-and-hold SPY 0.65, max DD -55.5% vs -55.2%: below SPY on Sharpe and no shallower on drawdown",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-24, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 40 (ADR 0042 B, #3587)"
+ ]
+}

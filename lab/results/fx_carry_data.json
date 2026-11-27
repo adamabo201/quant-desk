@@ -1,0 +1,62 @@
+{
+ "fred": {
+  "IR3TIB01AUM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  },
+  "IR3TIB01CAM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  },
+  "IR3TIB01CHM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  },
+  "IR3TIB01EZM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  },
+  "IR3TIB01GBM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  },
+  "IR3TIB01JPM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  },
+  "IR3TIB01USM156N": {
+   "error": "TimeoutError: The read operation timed out"
+  }
+ },
+ "yahoo": {
+  "FXA": {
+   "first": "2006-06-26",
+   "last": "2026-10-14",
+   "n": 5108
+  },
+  "FXB": {
+   "first": "2006-06-26",
+   "last": "2026-10-14",
+   "n": 5108
+  },
+  "FXC": {
+   "first": "2006-06-26",
+   "last": "2026-10-14",
+   "n": 5108
+  },
+  "FXE": {
+   "first": "2005-12-12",
+   "last": "2026-10-14",
+   "n": 5242
+  },
+  "FXF": {
+   "first": "2006-06-26",
+   "last": "2026-10-14",
+   "n": 5108
+  },
+  "FXY": {
+   "first": "2007-02-13",
+   "last": "2026-10-14",
+   "n": 4949
+  },
+  "SPY": {
+   "first": "1993-01-29",
+   "last": "2026-10-14",
+   "n": 8485
+  }
+ }
+}

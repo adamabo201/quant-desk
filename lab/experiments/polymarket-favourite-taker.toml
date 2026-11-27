@@ -1,0 +1,31 @@
+# Pre-registered 2026-10-24 (ADR 0026), before any favourite P&L on Polymarket was computed. Data only: Polymarket stays
+# a data source until the owner confirms in writing that he may trade it, and a study kind never trades.
+# 2026-10-24 22:42 UTC: the owner confirmed eligibility; ADR 0026 still keeps orders behind a pass and a forward shadow.
+hypothesis = "The favourite-longshot bias (Snowberg & Wolfers 2010; on Kalshi, Burgi, Deng & Whelan 2025 and this desk's kalshi_longshot) makes late favourites underpriced. Polymarket's taker fee rate x P x (1 - P) is smallest at the extremes (0.3c at 95c even at the 0.07 crypto rate), so buying the leading outcome of a Polymarket market at a fixed lead before its scheduled end, at the next public print plus 1c slippage and a stressed 0.07 fee, earns a positive return per $1 contract at resolution."
+kind = "kalshi_study"   # the registry's prediction-market study kind; this one reads Polymarket data only
+study = "polymarket_favourite"
+strategy = "favourite_taker"
+universe = ["Polymarket closed binary markets with volume >= $10k resolved 2025-01-01..2026-10-15, drawn per resolution month with a fixed seed (gamma-api keyset, data-api taker trades)"]
+benchmark = "polymarket_trade_price"
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-15"]
+live = false
+notes = "Study (python -m lab.studies.polymarket_favourite). Windows split on the entry time. Entry is fixed in advance from the scheduled end (gamma endDate), never the resolution time: at endDate - lead, if the market is still open (closedTime later than the entry), the first taker print in the next 6 hours sets the price; the favourite is the outcome priced >= min_price at that print. Seen-data caveat: kalshi_longshot found Kalshi longshots overpriced 24 hours before expiry (2025-04..2026-09), and polymarket_smart_money read 2025-26 Polymarket tapes for copy-trading; this is a cross-venue test of a seen pattern, and QUEUE's closed family is Kalshi taker scanners, which lost to Kalshi's fee at mid prices. The fee is stressed at the 0.07 crypto rate on every market, at or above what any market charged. Bar (fixed in advance): the dev-selected rule's holdout net > 0 per $1 contract, >= 50 independent events, event- and date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. 2026-11-23 (#2949): data-api v1 /trades was retired on 2026-11-15; a tape not cached by then is read from /v2/trades (condition cursor walk, same fields), cached tapes unchanged. No rule, window, cost or bar changes."
+
+[fixed]
+markets_per_month = 300
+seed = 20261024
+markets = "closed binary markets (two outcomes, one resolved to 1 and one to 0), volume >= $10,000, endDate known, endDate - startDate > lead; drawn per resolution month (closedTime) by numpy.random.default_rng(seed + month index) over markets sorted by gamma id, before any trade is read"
+entry = "the first data-api taker print (takerOnly=true) at or after endDate - lead and before min(endDate - lead + 6 hours, closedTime); the outcome priced >= min_price at that print (its price, or 1 - the other outcome's price) is bought at that price + 1c; skip the market if no print or no outcome >= min_price, or the price + 1c > 0.99"
+fee = "stressed taker fee 0.07 x P x (1 - P) per $1 contract on every market"
+pnl = "per $1 contract: 1 if the bought outcome resolved yes else 0, minus the entry price, slippage and fee; one trade per market and rule"
+capital = "entry price + slippage, locked from entry to closedTime (at least 1 hour)"
+clusters = "the market's gamma event id and the entry's UTC date"
+min_trades = 200
+min_events = 50
+selection = "highest dev event-clustered t among rules with >= min_trades trades and >= min_events events; one holdout look for that rule only"
+diagnostics = "the same rules with each market's own recorded fee, and with no slippage; per feeType and per year; not trials"
+
+[grid]
+min_price = [0.80, 0.90, 0.95]
+lead_days = [1, 7]

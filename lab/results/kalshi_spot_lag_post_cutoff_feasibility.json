@@ -1,0 +1,169 @@
+{
+ "experiment": "kalshi-hourly-spot-lag-post-cutoff",
+ "at": "2026-11-23T14:43:39+00:00",
+ "note": "feasibility counts on the development window; no settlement was read",
+ "sample": {
+  "window": [
+   "2026-09-17",
+   "2026-11-12"
+  ],
+  "skipped": {},
+  "events": 3239,
+  "markets": {
+   "KXBTCD": 244062,
+   "KXETHD": 384860,
+   "KXINXU": 19230,
+   "KXNASDAQ100U": 115128
+  },
+  "events_by_series": {
+   "KXBTCD": 1333,
+   "KXETHD": 1332,
+   "KXINXU": 287,
+   "KXNASDAQ100U": 287
+  },
+  "decision_minutes": 132799
+ },
+ "series": {
+  "KXBTCD": {
+   "events": 1333,
+   "decision_minutes": 54653,
+   "minutes_with_sigma": 54569,
+   "minutes_with_strike": 54610,
+   "days_with_decisions": 57,
+   "signal_minutes_k2_m1": 3256,
+   "signals_k2_m1": 1126,
+   "signals_per_day": 19.75,
+   "signal_minutes_per_day": 57.12,
+   "entry_quote_age_s": {
+    "median": 0.0,
+    "p90": 0.0,
+    "fresh_share": 1.0
+   },
+   "by_rule": {
+    "k2_m1": {
+     "signal_minutes": 3256,
+     "events": 1126
+    },
+    "k2_m3": {
+     "signal_minutes": 3287,
+     "events": 972
+    },
+    "k3_m1": {
+     "signal_minutes": 883,
+     "events": 544
+    },
+    "k3_m3": {
+     "signal_minutes": 889,
+     "events": 410
+    }
+   },
+   "dropped": false
+  },
+  "KXETHD": {
+   "events": 1332,
+   "decision_minutes": 54612,
+   "minutes_with_sigma": 54487,
+   "minutes_with_strike": 54094,
+   "days_with_decisions": 57,
+   "signal_minutes_k2_m1": 3008,
+   "signals_k2_m1": 1074,
+   "signals_per_day": 18.84,
+   "signal_minutes_per_day": 52.77,
+   "entry_quote_age_s": {
+    "median": 0.0,
+    "p90": 0.0,
+    "fresh_share": 1.0
+   },
+   "by_rule": {
+    "k2_m1": {
+     "signal_minutes": 3008,
+     "events": 1074
+    },
+    "k2_m3": {
+     "signal_minutes": 3030,
+     "events": 936
+    },
+    "k3_m1": {
+     "signal_minutes": 786,
+     "events": 506
+    },
+    "k3_m3": {
+     "signal_minutes": 784,
+     "events": 367
+    }
+   },
+   "dropped": false
+  },
+  "KXINXU": {
+   "events": 287,
+   "decision_minutes": 11767,
+   "minutes_with_sigma": 8660,
+   "minutes_with_strike": 11636,
+   "days_with_decisions": 41,
+   "signal_minutes_k2_m1": 316,
+   "signals_k2_m1": 154,
+   "signals_per_day": 3.76,
+   "signal_minutes_per_day": 7.71,
+   "entry_quote_age_s": {
+    "median": 0.0,
+    "p90": 0.0,
+    "fresh_share": 1.0
+   },
+   "by_rule": {
+    "k2_m1": {
+     "signal_minutes": 316,
+     "events": 154
+    },
+    "k2_m3": {
+     "signal_minutes": 340,
+     "events": 140
+    },
+    "k3_m1": {
+     "signal_minutes": 57,
+     "events": 44
+    },
+    "k3_m3": {
+     "signal_minutes": 77,
+     "events": 40
+    }
+   },
+   "dropped": false
+  },
+  "KXNASDAQ100U": {
+   "events": 287,
+   "decision_minutes": 11767,
+   "minutes_with_sigma": 4642,
+   "minutes_with_strike": 10824,
+   "days_with_decisions": 39,
+   "signal_minutes_k2_m1": 129,
+   "signals_k2_m1": 73,
+   "signals_per_day": 1.87,
+   "signal_minutes_per_day": 3.31,
+   "entry_quote_age_s": {
+    "median": 0.0,
+    "p90": 0.0,
+    "fresh_share": 1.0
+   },
+   "by_rule": {
+    "k2_m1": {
+     "signal_minutes": 129,
+     "events": 73
+    },
+    "k2_m3": {
+     "signal_minutes": 152,
+     "events": 74
+    },
+    "k3_m1": {
+     "signal_minutes": 22,
+     "events": 20
+    },
+    "k3_m3": {
+     "signal_minutes": 20,
+     "events": 16
+    }
+   },
+   "dropped": true
+  }
+ },
+ "min_signals": 100
+}

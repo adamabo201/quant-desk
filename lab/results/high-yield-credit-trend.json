@@ -1,0 +1,86 @@
+{
+ "experiment": "high-yield-credit-trend",
+ "hypothesis": "High-yield bonds earn their premium in calm credit and lose it in widening spells, and spread widening persists because credit cycles are slow (Gilchrist & Zakrajsek 2012 'Credit spreads and business cycle fluctuations', American Economic Review 102(4); Lopez-Salido, Stein & Zakrajsek 2017 'Credit-market sentiment and the business cycle', Quarterly Journal of Economics 132(3)), so holding HYG while the FRED Moody's Baa-Treasury spread (BAA10Y) is at or below its trailing 63- or 126-observation mean, else IEF, checked monthly, earns at least 1.5%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold HYG.",
+ "strategy": "credit_trend",
+ "universe": [
+  "HYG",
+  "IEF"
+ ],
+ "benchmark": "HYG",
+ "dev": [
+  "1992-11-02",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-24T00:00:15+00:00",
+ "trials": 12,
+ "selected": {
+  "series": "BAA10Y",
+  "publication_lag_sessions": 2,
+  "max_stale_sessions": 10,
+  "rebalance": 21,
+  "mean": 63
+ },
+ "dev_stats": {
+  "start": "1992-11-02",
+  "end": "2026-10-22",
+  "days": 8552,
+  "cagr": 0.050805,
+  "vol": 0.064564,
+  "sharpe": 0.799918,
+  "sortino": 1.036838,
+  "max_dd": -0.224545,
+  "t_stat": 4.684237,
+  "psr": 0.999998,
+  "hit_rate": 0.535844,
+  "sr_per_period": 0.05039,
+  "calmar": 0.226259,
+  "turnover_per_year": 7.602432,
+  "cost_drag_per_year": 0.006082,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.057798,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.999,
+ "dev_benchmark": {
+  "start": "1992-11-02",
+  "end": "2026-10-22",
+  "days": 8552,
+  "cagr": 0.059072,
+  "vol": 0.085821,
+  "sharpe": 0.711641,
+  "sortino": 0.751908,
+  "max_dd": -0.342465,
+  "t_stat": 4.078893,
+  "psr": 0.999983,
+  "hit_rate": 0.546991,
+  "sr_per_period": 0.044829,
+  "calmar": 0.172491
+ },
+ "grid_sharpes": [
+  0.8,
+  0.792
+ ],
+ "deflation": {
+  "trial_family": [
+   "credit-spread-equity-filter",
+   "treasury-curve-duration",
+   "macro-momentum-duration",
+   "copper-gold-duration",
+   "breakeven-tips-rotation"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 12,
+  "n_trials": 12,
+  "var_floor": 1.320980000000003e-07
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "experiment": "emerging-markets-momentum-volmanaged-replication",
+ "hypothesis": "Momentum effects in emerging markets should hold after volatility management, as documented by Liu & Tsyvinski (2021) for equities. Emerging market ETFs may exhibit similar patterns due to their high volatility and growth potential.",
+ "strategy": "vol_managed",
+ "universe": [
+  "EEM",
+  "EWZ"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-19T00:32:04+00:00",
+ "trials": 16,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.2
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.026826,
+  "vol": 0.139107,
+  "sharpe": 0.260256,
+  "sortino": 0.269531,
+  "max_dd": -0.36412,
+  "t_stat": 1.01899,
+  "psr": 0.810052,
+  "hit_rate": 0.531203,
+  "sr_per_period": 0.016395,
+  "calmar": 0.073673,
+  "turnover_per_year": 3.602315,
+  "cost_drag_per_year": 0.002882,
+  "avg_long": 0.453197,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.038207,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.453197
+ },
+ "dev_dsr": 0.4194,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.53034,
+  "sortino": 0.645643,
+  "max_dd": -0.551895,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.26,
+  0.159
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 1.0,
+  "median_sharpe": 0.1591,
+  "sharpe": 0.2603
+ },
+ "dev_drawdown": {
+  "historical": -0.36412,
+  "median": -0.291695,
+  "p95": -0.474728,
+  "share_deeper": 0.237,
+  "returns": 2917,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.008844,
+  "rf_days": 2917,
+  "sharpe": 0.19671,
+  "t_stat": 0.771432,
+  "alpha_ann": 0.001814,
+  "beta": 0.268879,
+  "alpha_t": 0.054288
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend-volmanaged",
+   "bond-momentum-volmanaged-replication"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 16,
+  "n_trials": 16,
+  "var_floor": 2.03075645e-05
+ }
+}

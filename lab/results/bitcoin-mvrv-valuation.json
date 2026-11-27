@@ -1,0 +1,81 @@
+{
+ "experiment": "bitcoin-mvrv-valuation",
+ "hypothesis": "Bitcoin is expensive when its market value is far above what holders paid (Mahmudov & Puell 2018, MVRV): holding BTC except from the day MVRV rises above the 80th (or 90th) percentile of its trailing 4-year values until it falls below their median beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "mvrv_valuation",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2014-09-17",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T03:34:09+00:00",
+ "trials": 32,
+ "selected": {
+  "window": 1461,
+  "lag_days": 2,
+  "exit_quantile": 0.9
+ },
+ "dev_stats": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.342167,
+  "vol": 0.560438,
+  "sharpe": 0.810381,
+  "sortino": 0.944992,
+  "max_dd": -0.766293,
+  "t_stat": 2.854575,
+  "psr": 0.99727,
+  "hit_rate": 0.521811,
+  "sr_per_period": 0.042417,
+  "calmar": 0.446523,
+  "turnover_per_year": 0.743381,
+  "cost_drag_per_year": 0.002974,
+  "avg_long": 0.824168,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.457126,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.824168
+ },
+ "dev_dsr": 0.7294,
+ "dev_benchmark": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.530126,
+  "vol": 0.665053,
+  "sharpe": 0.975945,
+  "sortino": 1.28742,
+  "max_dd": -0.831871,
+  "t_stat": 3.396893,
+  "psr": 0.999619,
+  "hit_rate": 0.522861,
+  "sr_per_period": 0.051083,
+  "calmar": 0.63727
+ },
+ "grid_sharpes": [
+  0.81,
+  0.788
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 32,
+  "n_trials": 32,
+  "var_floor": 6.589520000000037e-07
+ }
+}

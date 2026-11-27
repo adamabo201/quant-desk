@@ -1,0 +1,21 @@
+hypothesis = "Kaminski & Lo (2014): stop-losses add value when returns have momentum, so an ATR stop (fixed or chandelier trailing, optional ATR take-profit) checked daily on the Faber SMA sleeve, whose own exit only moves on its monthly rebalance, cuts tail losses and raises risk-adjusted return after stressed costs."
+strategy = "sma_trend"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Exit overlay (lab/exits.py) on the live etf-sma-trend sleeve; base config fixed at its selected values, only overlay parameters gridded. exit_tp = 0 means no take-profit; exit_cooloff = 0 means re-enter only on a fresh strategy signal. Validation only: the live trader adopts lab/exits.py for the base sleeve only if this beats the base on the same windows."
+[fixed]
+window = 150
+rebalance = 21
+band = 0.02
+exit_atr = 20
+[grid]
+exit_k = [2, 3, 4]
+exit_trailing = [false, true]
+exit_tp = [0, 4, 6]
+exit_trigger = ["close", "intraday"]
+exit_cooloff = [0, 5]

@@ -1,0 +1,1 @@
+"""Prediction markets: the Kalshi reads, account wire, names, demo trader and perps unwind, the labelled paper book, the event matcher, the Polymarket macro and tilt reads (data only), the weather model, the AI forecast feed, its review and the calibration."""

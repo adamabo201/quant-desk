@@ -1,0 +1,14 @@
+hypothesis = "Industry momentum (Moskowitz & Grinblatt 1999): the US sectors with the strongest trailing 6-12 month returns keep outperforming the weakest, so long the strongest and short the weakest SPDR sectors, monthly, earns a market-neutral premium after stressed costs and borrow."
+strategy = "sector_rs_ls"
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Long/short relative of sector-momentum (long-only top-k with an SPY trend filter, FAIL). 0.5 of capital per side, equal weight within a side; the nine original SPDR sectors (XLC and XLRE are too young for the dev window). Shorts pay a stressed 1%/yr borrow."
+[grid]
+lookback = [126, 252]
+skip = [0, 21]
+top = [2, 3]

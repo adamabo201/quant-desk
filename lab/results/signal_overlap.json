@@ -1,0 +1,29 @@
+{
+ "experiments": {
+  "golden-cross-etf": {
+   "avg_exposure": 0.6747,
+   "ref_avg_exposure": 0.6767,
+   "return_corr": 0.8513,
+   "same_state_share": 0.8727
+  },
+  "high-52w-trend-etf": {
+   "avg_exposure": 0.7295,
+   "ref_avg_exposure": 0.6767,
+   "return_corr": 0.8993,
+   "same_state_share": 0.8444
+  },
+  "low-52w-rebound-etf": {
+   "avg_exposure": 0.0888,
+   "ref_avg_exposure": 0.6767,
+   "return_corr": 0.0155,
+   "same_state_share": 0.2363
+  },
+  "macd-trend-etf": {
+   "avg_exposure": 0.5122,
+   "ref_avg_exposure": 0.6767,
+   "return_corr": 0.435,
+   "same_state_share": 0.5194
+  }
+ },
+ "reference": "sma_trend window=200 rebalance=1 band=0 (Faber 2007)"
+}

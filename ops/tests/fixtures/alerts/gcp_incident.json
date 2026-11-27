@@ -1,0 +1,21 @@
+{
+  "incident": {
+    "condition": {"displayName": "desk-prod memory used / size >= 0.9", "name": "projects/p/alertPolicies/1/conditions/2"},
+    "condition_name": "desk-prod memory used / size >= 0.9",
+    "documentation": {"content": "do not copy SECRET-DOC-TEXT", "mime_type": "text/markdown"},
+    "ended_at": null,
+    "incident_id": "0.delivery-test",
+    "metric": {"displayName": "ram used", "labels": {"instance_name": "desk-prod"}, "type": "prometheus"},
+    "observed_value": "0.93",
+    "policy_name": "Desk VM memory at or above 90% for 15 minutes",
+    "resource": {"labels": {"instance_id": "SECRET-RESOURCE-ID"}, "type": "gce_instance"},
+    "resource_name": "desk-prod SECRET-RESOURCE-NAME",
+    "scoping_project_id": "p",
+    "started_at": 1790000000,
+    "state": "open",
+    "summary": "SECRET-SUMMARY memory at 93%",
+    "threshold_value": "0.9",
+    "url": "https://console.cloud.google.com/monitoring/alerting/incidents/SECRET-URL"
+  },
+  "version": "1.2"
+}

@@ -1,0 +1,39 @@
+# Phase D1 of the repository reorganization: the docs taxonomy (#2231 ops/docs plan
+# step 5). Docs only; no module moves. Run: python3 ops/repo_move.py --no-import ops/repo_moves/D1.toml
+# Relative Markdown links (`](OPS.md)`, `](../../docs/OPS.md)`) are not path text to the tool: the phase fixed them in
+# the same commit (see the phase file's Deviations).
+
+[paths]
+# docs/architecture/: how the desk is built
+"docs/ARCHITECTURE.md" = "docs/architecture/overview.md"
+"docs/HOW_THE_DESK_WORKS.md" = "docs/architecture/how-the-desk-works.md"
+"docs/PIPELINE.md" = "docs/architecture/pipeline.md"
+"docs/VENUES.md" = "docs/architecture/venues.md"
+"docs/TOKENIZED_VENUES.md" = "docs/architecture/tokenized-venues.md"
+"docs/venues" = "docs/architecture/venues"
+"docs/infra" = "docs/architecture/infra"
+# docs/operations/: running it
+"docs/OPS.md" = "docs/operations/ops.md"
+"docs/GCP_MIGRATION_AND_ROLLBACK.md" = "docs/operations/gcp.md"
+"docs/LOCAL_PC.md" = "docs/operations/local-pc.md"
+"docs/RECONCILIATION.md" = "docs/operations/reconciliation.md"
+"docs/NOTIFICATIONS.md" = "docs/operations/notifications.md"
+"docs/AUTH.md" = "docs/operations/auth.md"
+"docs/STAGING_QA.md" = "docs/operations/staging-qa.md"
+# docs/process/: how work ships
+"docs/HOW_WE_SHIP.md" = "docs/process/how-we-ship.md"
+"docs/PROCESS.md" = "docs/process/process.md"
+"docs/WORK_AS_CODE.md" = "docs/process/work-as-code.md"
+"docs/AUTONOMY.md" = "docs/process/autonomy.md"
+"docs/DEPLOY_REVIEW_PLAYBOOK.md" = "docs/process/deploy-review-playbook.md"
+# docs/product/: what the terminal and the analyst show
+"docs/UI_SPEC.md" = "docs/product/ui-spec.md"
+"docs/ui_contract.md" = "docs/product/ui-contract.md"
+"docs/ANALYST_PLAYBOOK.md" = "docs/product/analyst-playbook.md"
+"docs/design" = "docs/product/design"
+# docs/strategy/: where the desk is going
+"docs/ENDGAME.md" = "docs/strategy/endgame.md"
+"docs/LIVE_ROADMAP.md" = "docs/strategy/live-roadmap.md"
+"docs/baseline-readiness.md" = "docs/strategy/baseline-readiness.md"
+"docs/RESEARCH_DECISIONS.md" = "docs/strategy/research-decisions.md"
+"docs/costs.md" = "docs/strategy/costs.md"

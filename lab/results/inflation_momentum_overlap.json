@@ -1,0 +1,26 @@
+{
+ "all_over_limit": false,
+ "checks": 236,
+ "dev": [
+  "2007-03-01",
+  "2026-10-22"
+ ],
+ "experiment": "inflation-momentum-commodities",
+ "filter": {
+  "none": {
+   "agreement": 0.589,
+   "dbc_share": 0.4831,
+   "over_limit": false
+  },
+  "trend": {
+   "agreement": 0.7373,
+   "dbc_share": 0.3263,
+   "over_limit": false
+  }
+ },
+ "limit": 0.8,
+ "sma_sessions": 210,
+ "tbill_mean_dev": 0.0152,
+ "tbill_reason": null,
+ "trend_dbc_share": 0.5381
+}

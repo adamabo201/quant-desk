@@ -1,0 +1,68 @@
+# Pre-registered 2026-11-21 (#2958) before any data of its windows was read for this rule: QUEUE row 79 re-registered
+# by the owner's decision of 2026-11-21 (docs/decisions/LEDGER.md, PR #3101) on a development window after Kalshi's
+# historical cutoff (market_settled_ts 2026-09-16). Before the cutoff, candles come only from the per-ticker
+# historical endpoint, a 38-56 hour download for every greater strike (#2958); after it, batch requests take about two
+# hours. Everything but the windows, the look date and the results stem is kalshi-hourly-spot-lag's (pre-registered
+# 2026-11-13, #2630, amended on PR #2631 before any data was read; never run, no trial): hypothesis, data, grid,
+# fixed rules, bars and costs are copied unchanged, so the review of PR #2631 still covers them.
+# Seen data, stated up front: the researcher looked at one live KXBTCD event on 2026-11-13 (inside neither window).
+# The #2958 fetch attempt cached 51 events' candles and the four market lists (2026-11-16) and computed nothing from
+# them (no feasibility count, no trial, no settlement read). The PC research loop's 2026-11-21 attempt stopped at the
+# Alpaca tapes and read nothing.
+# Power, stated before the run: the development window holds about 3,300 events after the cutoff (KXBTCD 1,357,
+# KXETHD 1,356, KXINXU 294, KXNASDAQ100U 294, counted from the market lists on 2026-11-16), so min_dev_trades = 300
+# needs a qualifying signal in about one event in eleven. Fewer trades FAIL the rule at develop, as the first
+# registration fixed; the bar is not lowered for the shorter window. The "about two hours" fetch assumes Kalshi's
+# historical cutoff stays at 2026-09-16 until develop runs; if it moves, the early days fall back to the per-ticker
+# endpoint (slower, same data).
+# The first registration is superseded: lab/research/studies/kalshi_spot_lag.py refuses it (SUPERSEDED), so this
+# hypothesis has one development run and one holdout look.
+# Amended 2026-11-21 after its research review, before any data was read: the superseded rule and the feasibility home.
+# Amended 2026-11-23, before any data of either window was read: the text above reached a PR only on 2026-11-23, the
+# Monday its holdout was to start, so the holdout is now 2026-11-30..2027-01-29 and the look on or after 2027-02-03;
+# the session that carried it read no Kalshi candle, settlement or cached file. The days between the windows
+# (2026-11-13..2026-11-29) are in neither and are not used: development was not extended after the review.
+hypothesis = "Kalshi liquidity providers re-quote hourly 'above' contracts more slowly than the underlying moves, so a quote one minute after a large spot move is stale (stale-quote sniping, Budish, Cramton & Shim 2015 'The High-Frequency Trading Arms Race', QJE 130(4); toxic arbitrage, Foucault, Kozhan & Tham 2017, RFS 30(4)): after a one- or three-minute move of at least k sigma in BTC, ETH, SPY or QQQ, buying the nearest-to-50c contract of that hour's Kalshi ladder on the side of the move at the next minute's quote earns more than the stressed taker fee and 1c."
+kind = "kalshi_study"
+study = "kalshi_spot_lag_post_cutoff"
+strategy = "spot_lag"
+universe = ["KXBTCD", "KXETHD", "KXINXU", "KXNASDAQ100U"]
+benchmark = "kalshi_quote"
+# Split by the event's close time. Development: the first full UTC day after the cutoff to the first registration's
+# development end. The holdout starts on Monday 2026-11-30, a fixed date: this registration merges before it (#3436) or
+# is amended again. It is the same 61 days long as the first registration's, and no session of it exists yet; the live crypto_fair and asset_fair shadows
+# recorded signals on these series through 2026-11-12, so no past window is unseen.
+dev = ["2026-09-17", "2026-11-12"]
+holdout = ["2026-11-30", "2027-01-29"]
+live = false
+registered = "2026-11-21"
+notes = "Study (python -m lab.research.studies.kalshi_spot_lag, this experiment only: the first registration is superseded and the study refuses it), run with ops/pc/research_local.sh study kalshi_spot_lag. Data the desk already reads, no new source or key: Kalshi public settled markets and 1-minute candles (kalshi_assets.settled and event_candles), Coinbase BTC-USD and ETH-USD 1-minute bars (kalshi_crypto_vol), Alpaca SPY and QQQ 1-minute bars in regular hours (kalshi_assets). Four trials (the grid), no other configuration. Selection: the highest dev event-clustered t among rules with >= min_dev_trades; if no rule reaches min_dev_trades the experiment FAILs at develop. The selected rule goes to the holdout only if its dev net per contract > 0 with event-clustered t >= 2 and its mean P&L beats the no-move control's, else FAIL at develop and the holdout is not read. Bar (fixed in advance), the selected rule on the holdout, one look on or after look_after (2027-02-03) after a research-review: net per contract > 0 after the stressed fee and 1c; event-clustered t >= 2 and date-clustered t >= 2; the per-trade P&L minus its matched control's > 0 with event-clustered t >= 2; >= 200 events; the bankroll return (see bankroll) >= the mean 13-week T-bill over the holdout + 2%/yr. Worth trading only above that bar. A pass earns, per ADR 0026, a forward shadow scanner recording these signals, then a risk-reviewed proposal for Kalshi demo orders; never a direct order from this study. Feasibility counts (signals per series per day, quote age at t + 1; no settlement read) are committed and pushed in their own commit on the results branch before the develop commit (python -m lab.research.studies.kalshi_spot_lag --feasibility, lab/results/kalshi_spot_lag_post_cutoff_feasibility.json); a series with fewer than 100 dev signals at k = 2, m = 1 is dropped then, before any P&L is computed. Overlap with the closed taker-scanner family (review item 10): the study reports the share of its dev trades whose market and hour also carried a crypto_fair or asset_fair shadow signal, and their P&L apart; the owner's go on new Kalshi ideas (#2630) is the record that a timing rule with no fair-value model is read as outside that family. ADR 0023's forward window overlaps this holdout in Financials; this study reads quotes only and does not read or change that shadow."
+
+[fixed]
+ladder = "every 'greater' or 'greater_or_equal' market of one event_ticker (one close time)"
+timestamps = "Kalshi candles are labelled by end_period_ts (the minute they end); Coinbase and Alpaca bars by their start. The underlying close 'at t' is the bar that starts at t - 1 minute and ends at t; the move (t - m, t] never includes a bar ending after t; the study module's unit test pins this join"
+decision_times = "every minute end t with 10 <= minutes to the scheduled close <= 50; index series only in regular US hours"
+underlying = "BTC-USD / ETH-USD Coinbase 1-minute close; SPY / QQQ Alpaca 1-minute close (index ladders), the bar ending at t; none, no decision at t"
+sigma = "standard deviation of the 60 one-minute log returns ending at t - m (the move itself excluded); no decision without 60 returns"
+signal = "the m-minute log return r over (t - m, t] with |r| >= k x sigma x sqrt(m)"
+quote = "fields yes_bid.close and yes_ask.close of the 1-minute candles; a market's standing quote at a minute end is the latest candle ending at or before it within 10 minutes (Kalshi writes a candle when the book or a trade changes, so carrying it forward is the standing book, review item 4); older, no quote"
+strike = "the ladder market whose quote at t is two-sided, spread <= 3c, mid closest to 0.50; a tie goes to the lower strike"
+side = "YES if r > 0, NO if r < 0"
+entry = "the standing quote at t + 1 minute (one fast scanner cycle of latency): YES at ask + 1c, NO at 1 - bid + 1c; 0.05 <= price <= 0.95; no volume filter at entry"
+hold = "to settlement"
+fee = "lab.predmarkets.event_match.stressed_fee: ceil(0.07 x P x (1 - P) x 100) / 100 dollars per contract, a 1-contract order rounded up to the whole cent, on every series whatever its fee_type"
+pnl = "per contract: 1 if the bought side settles in the money else 0, minus the entry price (with its 1c) and the fee"
+one_trade = "at most one trade per event per rule: the first qualifying signal"
+control = "for each trade, the same strike rule and side applied at the first minute of the same event with |r| < 0.5 sigma (m = 1) at least 5 minutes from the signal and inside the decision times; each control minute used once; no control, the trade is left out of the control comparison only; event-clustered"
+capacity_size = "min(10% of the market's volume in the 5 minutes after entry, 100) contracts per trade (candles show no depth, so capacity is read from traded volume, review item 5)"
+bankroll = "a $10,000 bankroll: each trade at capacity size, limited by free cash (capital locked from entry to settlement); return = holdout net P&L / $10,000, annualized by calendar days (review item 6)"
+clusters = "event_ticker (event-clustered t) and the event close's UTC date (date-clustered t)"
+pooling = "all four series pooled per trade; per-series results reported beside the verdict, not tested"
+min_dev_trades = 300
+min_holdout_events = 200
+look_after = "2027-02-03"     # holdout end + 5 days: settlements and the T-bill print are in
+secondary = "not trials: entry at t (zero latency, an upper bound) and at t + 2 minutes; entry only where the t + 1 quote is from a candle ending at t + 1; the same rule without the 1c; per-series and per-k tables; overlap with crypto_fair and asset_fair signals"
+
+[grid]
+k = [2.0, 3.0]
+m = [1, 3]

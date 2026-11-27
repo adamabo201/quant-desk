@@ -1,0 +1,72 @@
+# Research queue row 25 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. From the public-ideas scan (docs/research/2026-10-23-public-ideas-scan.md): the
+# growth-trend filter of Philosophical Economics (2016), the most cited macro filter in tactical allocation.
+#
+# Windows (ADR 0019 OD2, decided here before any result). The queue row proposed dev from 1977, but the engine earns
+# nothing on unallocated weight and the desk has no T-bill fund before VFISX lists (1991-10-28), so a 1977-91 dev would
+# book the safe leg at 0% through 8-15% bill rates: a biased dev, not a usable one. Dev therefore starts on 1991-11-01,
+# the first session with a VFISX price, and ends at the last close before registration (2026-10-22). SPY/VFINX 1992+
+# was seen (credit-spread-equity-filter, etf-sma-trend and the pre-sample replications), so, as dollar-cycle-em-equity
+# (#1198) did, the holdout is a pinned forward window nobody has seen. A forward year with no recession may never
+# switch to BIL; the look reports that as such.
+#
+# Signal data: FRED UNRATENSA (monthly, not seasonally adjusted; the NSA series is not revised in practice), committed as
+# a snapshot lab/data_snapshots/fred/UNRATENSA.csv in the next commit, before any code or result: data only, the
+# fredgraph.csv body as fetched on 2026-10-23 (1948-01..2026-09; 2025-10 is blank, never published after the 2025
+# government shutdown).
+#
+# Grid, 2 trials: growth = "level" (the unemployment rate above its 12-month average) or "level_and_change" (also above
+# its value 12 months earlier). The 210-session SMA (about 10 months, Faber 2007) and the monthly check are frozen.
+# Deflated together with etf-sma-trend (36 distinct trials), sma-trend-broad-replication (2) and
+# credit-spread-equity-filter (1): 41 trials in all.
+#
+# Overlap kill-check and comparator, run before develop (study lab/studies/growth_trend_overlap.py, dev window only):
+# at each monthly check inside dev, each trial's state (SPY held or not) is compared with the plain SMA rule's (SPY while
+# its close is at or above its 210-session SMA, else BIL). If they agree on more than 90% of dev checks for every
+# trial, the row stops as a re-run of the trend family and develop is not run. The study also books the plain SMA rule
+# with the same engine, costs and schedule and records its dev stressed Sharpe (the develop bar below), and the mean
+# 13-week T-bill over the dev dates.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): SPY's trend states over 1992-2026 were seen through etf-sma-trend and
+# credit-spread-equity-filter; the US recessions of 2001, 2008-09 and 2020 and the unemployment path around them are
+# known to the researcher, as is Philosophical Economics' finding that the filter helped most in 2001-02 and 2008 and
+# cost little in expansions. Dev is a check that the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "A price trend rule is worth its whipsaw only near recessions, and the unemployment trend flags recessions months ahead (Philosophical Economics 2016 'Growth and trend: a simple, powerful technique for timing the stock market'; Faber 2007 'A quantitative approach to tactical asset allocation', Journal of Wealth Management), so holding SPY unless SPY is below its 210-session average AND the unemployment rate is above its 12-month average (optionally also above its level 12 months earlier), then BIL, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than both buy-and-hold SPY and the plain trend rule."
+strategy = "growth_trend"
+universe = ["SPY", "BIL"]
+proxies = {SPY = "VFINX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1991-11-01", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after refreshing the
+# UNRATENSA snapshot once to cover the window (data only) and one research-review. A look before then needs --force, is
+# recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["etf-sma-trend", "sma-trend-broad-replication", "credit-spread-equity-filter"]
+cost_bps = 3
+# Stressed: SPY and BIL trade billions and hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the
+# desk's stress for liquid ETFs (credit-spread-equity-filter, dollar-cycle-em-equity). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal, point in time: the UNRATENSA observation dated the 1st of month M is used only from the first NYSE session on or after the 12th of month M+1 (BLS publishes the Employment Situation on the first or second Friday of M+1; the 12th clears both, except in a disrupted release such as 2025-09's, published 2025-11-20, which this rule treats as usable from 2025-11-12, a known 6-session lead in one month). Blank observations are dropped. On decision day t the latest usable observation u is compared with the mean of the latest 12 usable observations (u included): growth weak when u is strictly above that mean; trial level_and_change also requires u strictly above the usable observation dated 12 months before u's (if that month is blank: not weak). Trend weak when SPY's close is strictly below the mean of its trailing 210 closes (today included; not warm: not weak). Rule: BIL at 1.0 when trend and growth are both weak, else SPY at 1.0; a fund without a price that day gets 0 (cash). Checked every 21 sessions, held in between; executed at the next open (the engine's convention). Grid: growth = level or level_and_change (2 trials). DSR deflation: trial_family = etf-sma-trend, sma-trend-broad-replication and credit-spread-equity-filter, 41 trials in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets all three report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above buy-and-hold SPY's, registry dev_benchmark; stressed Sharpe above the plain SMA rule's, from the overlap study); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's; (3) above the plain SMA rule's over the same sessions. A registry PASS that misses any is recorded in QUEUE.md as FAIL-cash, FAIL-SPY or FAIL-SMA and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: dev holds only three recessions; the rule is out of SPY rarely, so its edge over buy-and-hold rests on 2001-02 and 2008, which the researcher knows; a 41-trial deflation and a forward year that may hold no recession make a PASS unlikely: expected FAIL or an uninformative holdout. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "UNRATENSA"
+release_day = 12
+average_months = 12
+sma = 210
+rebalance = 21
+
+[grid]
+growth = ["level", "level_and_change"]
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# The UNRATENSA refresh above is fetched as fredgraph.csv from the Mac or the service (FRED times out from the research runner).
+# Before the look, list any BLS release in the window published after the 12th: on those months the day-12 rule would
+# use a number before it was public, and the affected sessions are reported.
+# Before the look, check that every input's last date reaches the holdout end plus the lag; if one does not, do not
+# look. The signal code carries the last value forward, so a stale file would score one frozen October-2026 state.
+# The look also reports, for information only, the Sharpe of the rule's daily return minus BIL's (lab/metrics.py has no
+# risk-free rate, so a rule sitting in BIL gets a large raw Sharpe and alpha); the QUEUE row cites the report bars first.
+# A year in which the rule never leaves SPY is reported as 'no switch, uninformative', not as evidence against it.

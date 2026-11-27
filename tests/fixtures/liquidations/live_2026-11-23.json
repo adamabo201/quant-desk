@@ -1,0 +1,95 @@
+{
+ "_note": "Recorded 2026-11-23 from the venues' mainnet public websockets (keyless market data, no account), for tests/test_liquidation_recorder.py. rx: receipt time (ms); text: the frame as received. Bybit wss://stream.bybit.com/v5/public/linear allLiquidation.<COIN>USDT; OKX wss://ws.okx.com:8443/ws/v5/public liquidation-orders SWAP. In this window BTC rose (Bybit bankruptcy prices 61856 -> 61944) and OKX reported posSide short / side buy: shorts liquidated, which Bybit sent as S = Sell.",
+ "bybit": [
+  {
+   "rx": 1795412479066,
+   "text": "{\"success\":true,\"ret_msg\":\"\",\"conn_id\":\"dbqqljtnot67nils74bg-4b4nw\",\"req_id\":\"a\",\"op\":\"subscribe\"}"
+  },
+  {
+   "rx": 1795412479066,
+   "text": "{\"success\":true,\"ret_msg\":\"\",\"conn_id\":\"dbqqljtnot67nils74bg-4b4nw\",\"req_id\":\"b\",\"op\":\"subscribe\"}"
+  },
+  {
+   "rx": 1795412479336,
+   "text": "{\"success\":true,\"ret_msg\":\"pong\",\"conn_id\":\"dbqqljtnot67nils74bg-4b4nw\",\"req_id\":\"\",\"op\":\"ping\"}"
+  },
+  {
+   "rx": 1795412607896,
+   "text": "{\"topic\":\"allLiquidation.BTCUSDT\",\"type\":\"snapshot\",\"ts\":1795412607757,\"data\":[{\"T\":1795412607478,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.163\",\"p\":\"61856.20\"},{\"T\":1795412607569,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.007\",\"p\":\"61855.80\"}]}"
+  },
+  {
+   "rx": 1795412619418,
+   "text": "{\"topic\":\"allLiquidation.BTCUSDT\",\"type\":\"snapshot\",\"ts\":1795412619257,\"data\":[{\"T\":1795412619120,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.013\",\"p\":\"61908.40\"}]}"
+  },
+  {
+   "rx": 1795412621845,
+   "text": "{\"topic\":\"allLiquidation.BTCUSDT\",\"type\":\"snapshot\",\"ts\":1795412621757,\"data\":[{\"T\":1795412621508,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.024\",\"p\":\"61913.00\"}]}"
+  },
+  {
+   "rx": 1795412636775,
+   "text": "{\"topic\":\"allLiquidation.BTCUSDT\",\"type\":\"snapshot\",\"ts\":1795412636257,\"data\":[{\"T\":1795412636055,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.002\",\"p\":\"61923.00\"}]}"
+  },
+  {
+   "rx": 1795412646845,
+   "text": "{\"topic\":\"allLiquidation.BTCUSDT\",\"type\":\"snapshot\",\"ts\":1795412646757,\"data\":[{\"T\":1795412646351,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.023\",\"p\":\"61933.50\"}]}"
+  },
+  {
+   "rx": 1795412647344,
+   "text": "{\"topic\":\"allLiquidation.ETHUSDT\",\"type\":\"snapshot\",\"ts\":1795412646827,\"data\":[{\"T\":1795412646716,\"s\":\"ETHUSDT\",\"S\":\"Sell\",\"v\":\"0.04\",\"p\":\"1740.82\"}]}"
+  },
+  {
+   "rx": 1795412659440,
+   "text": "{\"topic\":\"allLiquidation.ETHUSDT\",\"type\":\"snapshot\",\"ts\":1795412659326,\"data\":[{\"T\":1795412658997,\"s\":\"ETHUSDT\",\"S\":\"Sell\",\"v\":\"1.00\",\"p\":\"1741.38\"}]}"
+  },
+  {
+   "rx": 1795412659845,
+   "text": "{\"topic\":\"allLiquidation.BTCUSDT\",\"type\":\"snapshot\",\"ts\":1795412659757,\"data\":[{\"T\":1795412659530,\"s\":\"BTCUSDT\",\"S\":\"Sell\",\"v\":\"0.024\",\"p\":\"61944.50\"}]}"
+  }
+ ],
+ "okx": [
+  {
+   "rx": 1795412479066,
+   "text": "{\"event\":\"notice\",\"msg\":\"WebSocket port 8443 will be retired soon. Please migrate to port 443.\",\"code\":\"64010\",\"connId\":\"c9596794\"}"
+  },
+  {
+   "rx": 1795412479336,
+   "text": "{\"event\":\"subscribe\",\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"connId\":\"c9596794\"}"
+  },
+  {
+   "rx": 1795412479336,
+   "text": "pong"
+  },
+  {
+   "rx": 1795412486330,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"91.43\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"23.082\",\"ts\":\"1795412484763\"}],\"instFamily\":\"ANTHROPIC-USDT\",\"instId\":\"ANTHROPIC-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"ANTHROPIC-USDT\"}]}"
+  },
+  {
+   "rx": 1795412566146,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"0.2221\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"2145\",\"ts\":\"1795334117668\"}],\"instFamily\":\"MMT-USDT\",\"instId\":\"MMT-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"MMT-USDT\"}]}"
+  },
+  {
+   "rx": 1795412595627,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"61634.6\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"1000\",\"ts\":\"1795412591950\"}],\"instFamily\":\"BTC-USDT\",\"instId\":\"BTC-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"BTC-USDT\"}]}"
+  },
+  {
+   "rx": 1795412598803,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"61635.1\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"0.11\",\"ts\":\"1795412592516\"}],\"instFamily\":\"BTC-USDT\",\"instId\":\"BTC-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"BTC-USDT\"}]}"
+  },
+  {
+   "rx": 1795412607896,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"61644.9\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"1.55\",\"ts\":\"1795412607033\"}],\"instFamily\":\"BTC-USDT\",\"instId\":\"BTC-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"BTC-USDT\"}]}"
+  },
+  {
+   "rx": 1795412608369,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"61635.7\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"1\",\"ts\":\"1795412606626\"}],\"instFamily\":\"BTC-USDT\",\"instId\":\"BTC-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"BTC-USDT\"}]}"
+  },
+  {
+   "rx": 1795412610371,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"61673\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"0.06\",\"ts\":\"1795412609276\"}],\"instFamily\":\"BTC-USDT\",\"instId\":\"BTC-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"BTC-USDT\"}]}"
+  },
+  {
+   "rx": 1795412611268,
+   "text": "{\"arg\":{\"channel\":\"liquidation-orders\",\"instType\":\"SWAP\"},\"data\":[{\"details\":[{\"bkLoss\":\"0\",\"bkPx\":\"1734.05\",\"ccy\":\"\",\"posSide\":\"short\",\"side\":\"buy\",\"sz\":\"237.66\",\"ts\":\"1795412609210\"}],\"instFamily\":\"ETH-USDT\",\"instId\":\"ETH-USDT-SWAP\",\"instType\":\"SWAP\",\"uly\":\"ETH-USDT\"}]}"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "experiment": "perp-premarket-lead",
+ "study": "perp_premarket_lead",
+ "developed_at": "2026-11-13T13:45:31+00:00",
+ "sample": {
+  "dev": {
+   "names": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "BABA",
+    "COIN",
+    "CRCL",
+    "CRWV",
+    "GOOGL",
+    "HOOD",
+    "INTC",
+    "LLY",
+    "META",
+    "MSFT",
+    "MSTR",
+    "MU",
+    "NFLX",
+    "NVDA",
+    "ORCL",
+    "PLTR",
+    "QQQ",
+    "SNDK",
+    "SPY",
+    "TSLA",
+    "TSM"
+   ],
+   "name_sessions": 3760,
+   "residual_vs_ret_correlation": 0.049,
+   "median_abs_residual_bp": 5.8
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "threshold_bp": 25,
+    "sessions": 200,
+    "active_sessions": 117,
+    "mean_bps": -13.73,
+    "sharpe": -2.11,
+    "t_stat": -1.88,
+    "hit_rate": 0.385,
+    "cagr": -0.1871,
+    "max_dd": -0.1699
+   },
+   {
+    "threshold_bp": 50,
+    "sessions": 200,
+    "active_sessions": 32,
+    "mean_bps": -10.82,
+    "sharpe": -0.692,
+    "t_stat": -0.617,
+    "hit_rate": 0.406,
+    "cagr": -0.0446,
+    "max_dd": -0.0592
+   }
+  ],
+  "selected": {
+   "threshold_bp": 50,
+   "sessions": 200,
+   "active_sessions": 32,
+   "mean_bps": -10.82,
+   "sharpe": -0.692,
+   "t_stat": -0.617,
+   "hit_rate": 0.406,
+   "cagr": -0.0446,
+   "max_dd": -0.0592
+  },
+  "cleared_develop_bar": false,
+  "tbill": 0.0364
+ },
+ "summary": {
+  "verdict_reason": "Dev window (2025-10-14..2026-07-31, 24 names): best of 2 rules is residual >= 50 bp: Sharpe -0.692, t -0.617, 32 active sessions, -10.82 bp net per active session, CAGR -4.46% vs T-bill 3.64%. Develop bar NOT MET (t < 2.0, under 2%/yr over cash or too few sessions); holdout refused."
+ },
+ "verdict": "develop bar",
+ "holdout": null
+}

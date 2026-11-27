@@ -1,0 +1,112 @@
+{
+ "experiment": "etf-sma-trend-forecast-volmanaged",
+ "hypothesis": "Forecast-based volatility management: scaling the live Faber trend sleeve (etf-sma-trend's frozen rule) by a walk-forward forecast of its next-month variance from HAR-RV (Corsi 2009) or gradient-boosted trees on the HAR terms, VIX and the leverage effect (Christensen, Siggaard & Veliyev 2023), instead of trailing realized variance (Moreira & Muir 2017, as etf-sma-trend-volmanaged does), raises its Sharpe and cuts its drawdowns after stressed costs, because realized variance mean-reverts and a forecast de-risks before the volatility it predicts rather than after.",
+ "strategy": "forecast_vol_managed",
+ "universe": [
+  "SPY",
+  "EFA",
+  "IEF",
+  "DBC",
+  "VNQ",
+  "GLD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2026-11-10"
+ ],
+ "holdout_window": [
+  "2026-11-12",
+  "2027-11-19"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-11T16:45:08+00:00",
+ "trials": 141,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "horizon": 21,
+  "refit": 252,
+  "min_train": 756,
+  "corr_window": 63,
+  "scale_rebalance": 5,
+  "power": 2,
+  "forecaster": "har",
+  "target_vol": 0.08
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2026-11-10",
+  "days": 5144,
+  "cagr": 0.041466,
+  "vol": 0.058263,
+  "sharpe": 0.726551,
+  "sortino": 0.937125,
+  "max_dd": -0.096206,
+  "t_stat": 3.535859,
+  "psr": 0.999399,
+  "hit_rate": 0.551882,
+  "sr_per_period": 0.045768,
+  "calmar": 0.431012,
+  "turnover_per_year": 3.389698,
+  "cost_drag_per_year": 0.002712,
+  "avg_long": 0.568955,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.045012,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.568955
+ },
+ "dev_dsr": 0.5495,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2026-11-10",
+  "days": 5144,
+  "cagr": 0.110866,
+  "vol": 0.193281,
+  "sharpe": 0.64079,
+  "sortino": 0.782636,
+  "max_dd": -0.551895,
+  "t_stat": 3.38282,
+  "psr": 0.998039,
+  "hit_rate": 0.551744,
+  "sr_per_period": 0.040366,
+  "calmar": 0.200882
+ },
+ "grid_sharpes": [
+  0.727,
+  0.719,
+  0.718,
+  0.695,
+  0.677,
+  0.674
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.016515,
+  "rf_days": 5144,
+  "sharpe": 0.443131,
+  "t_stat": 2.158774,
+  "alpha_ann": 0.011003,
+  "beta": 0.138005,
+  "alpha_t": 1.050923
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend",
+   "etf-sma-trend-volmanaged",
+   "etf-sma-trend-presample-replication",
+   "etf-sma-trend-atr-stop",
+   "etf-sma-trend-ls",
+   "sma-trend-broad-replication"
+  ],
+  "experiment_trials": 6,
+  "family_trials": 141,
+  "n_trials": 141,
+  "var_floor": 2.0353864000000007e-06
+ }
+}

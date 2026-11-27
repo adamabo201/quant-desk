@@ -1,0 +1,40 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.pid
+__pycache__/
+*.pyc
+node_modules/
+work/
+.openai/
+outputs/trading-desk/data/
+outputs/scan-results/
+outputs/paper-lab/discovery/
+outputs/paper-lab/run-*/
+outputs/paper-lab/perps-*/
+outputs/paper-lab/config.json
+outputs/STATUS.json
+outputs/STATUS.md
+# no slash: a .venv symlink to ~/.venvs/desk (WSL) is ignored too (#2923)
+.venv
+# the runtime data dir at the root only: lab/data/ and tests/data/ are packages
+/data/
+
+# agent worktrees
+.claude/worktrees/
+
+# a developer's own Claude Code settings (MCP servers, local permissions); .claude/settings.json is the shared one
+.claude/settings.local.json
+
+# Render smoke screenshots and failure output (qa/staging/render.config.js)
+qa/staging/render-results/
+
+# A preview of ops/diagrams/architecture.py run alone; the committed renders are docs/architecture/diagrams/*.svg
+ops/diagrams/out/
+
+# Playwright MCP browser snapshots and console logs from agent UI checks
+.playwright-mcp/

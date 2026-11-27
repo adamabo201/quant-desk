@@ -1,0 +1,20 @@
+hypothesis = "Crypto time-series momentum both ways (Liu & Tsyvinski 2021; Moskowitz, Ooi & Pedersen 2012) traded 24/7 as BTC/ETH perpetual futures: long in uptrends and short in downtrends, vol-targeted, beats the long-or-cash spot sleeve after taker fees, spread and historical funding."
+strategy = "crypto_trend_ls"
+universe = ["BTC/USD", "ETH/USD"]
+instrument = "perp"
+benchmark = "BTC/USD"
+dev = ["2018-01-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 7
+stress_cost_bps = 12
+live = false
+notes = "Vehicle: Kalshi perps (KXBTCPERP/KXETHPERP; demo KXBTCPERP1/KXETHPERP1), listed only since June 2026, so prices are Binance spot daily bars and funding is Binance USDT-perp history (from Sept 2019; the 0.01%/8h base rate before). Positive funding is paid by longs and earned by shorts. Costs: 5 bp taker plus ~2 bp spread, stressed to 12 bp/side. Not traded by lab/live.py (Alpaca has no perps); a PASS needs the Kalshi perps trader."
+[fixed]
+target_vol = 0.4
+vol_window = 30
+periods = 365
+[grid]
+lookback = [28, 56, 112]
+rebalance = [7, 14]
+[promotion]
+max_holdout_dd = -0.45

@@ -1,0 +1,30 @@
+{
+"data": {
+"active_cryptocurrencies": 22643,
+"upcoming_icos": 0,
+"ongoing_icos": 49,
+"ended_icos": 3376,
+"markets": 1520,
+"total_market_cap": {
+"btc": 33988351.56640789,
+"usd": 2625356713770.87
+},
+"total_volume": {
+"btc": 1986126.4801085824,
+"usd": 153414044772.46478
+},
+"market_cap_percentage": {
+"btc": 59.222090032699825,
+"eth": 10.379066054636,
+"usdt": 6.855341140396161,
+"bnb": 3.5036412035246816
+},
+"market_cap_change_percentage_24h_usd": -7.166219730469137,
+"volume_change_percentage_24h_usd": 85.65431255105169,
+"updated_at": 1793378571,
+"fear_and_greed_index": {
+"value": 41,
+"sentiment": "fear"
+}
+}
+}

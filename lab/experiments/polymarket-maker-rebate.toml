@@ -1,0 +1,38 @@
+# Pre-registered 2026-10-24 (ADR 0026), before any maker P&L on Polymarket was computed. Data only: Polymarket stays a
+# data source until the owner confirms in writing that he may trade it, and a study kind never trades. A pass earns
+# a forward shadow ADR, never an order.
+# 2026-10-24 22:42 UTC: the owner confirmed eligibility; ADR 0026 still keeps orders behind a pass and a forward shadow.
+hypothesis = "Liquidity providers in prediction markets earn what takers lose (Snowberg & Wolfers 2010; Burgi, Deng & Whelan 2025 on Kalshi makers and takers; the concentration of Polymarket profits in limit-order accounts, docs/LIVE_ROADMAP.md section 8.1). Since Polymarket's Fee Structure V2 (2026-03-30) makers pay no fee and receive a share of the taker fee, so on Polymarket the resting side of taker fills in the final 7 days before a market's scheduled end earns a positive return per $1 contract after a 1c queue haircut, counting only half the published rebate."
+kind = "kalshi_study"   # the registry's prediction-market study kind; this one reads Polymarket data only
+study = "polymarket_maker"
+strategy = "maker_rebate"
+universe = ["Polymarket closed binary markets with volume >= $10k resolved 2026-04-01..2026-10-15, drawn per resolution month and fee segment with a fixed seed (gamma-api keyset, data-api taker trades)"]
+benchmark = "polymarket_trade_price"
+dev = ["2026-04-01", "2026-07-31"]
+holdout = ["2026-08-01", "2026-10-15"]
+live = false
+notes = "Study (python -m lab.studies.polymarket_maker). Windows split on the fill's time; both windows lie after the 2026-03-30 fee change, so every fill was made under the fee schedule its market records in gamma (feesEnabled, feeType, feeSchedule.rate, feeSchedule.rebateRate, feeSchedule.takerOnly). Only fills with 0 < scheduled end (gamma endDate) - fill time <= 7 days and before the market's closedTime count, so the filter uses only what was known at the fill. Seen-data caveat: polymarket_smart_money (2026-10-23) read 2026 wallet-level tapes of 300 drawn markets a month and scored copy-trading takers, never the maker side; kalshi_maker scored the same idea on Kalshi (holdout -0.01c, +0.99c before its haircut). Liquidity rewards (rewardsMaxSpread) are not counted. Bar (fixed in advance): the dev-selected rule's holdout net > 0 per $1 contract, >= 50 independent events, event- and date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. 2026-11-23 (#2949): data-api v1 /trades was retired on 2026-11-15; a tape not cached by then is read from /v2/trades (condition cursor walk, same fields), cached tapes unchanged. No rule, window, cost or bar changes."
+
+[fixed]
+markets_per_stratum = 100
+seed = 20261024
+strata = "per resolution month (closedTime) and segment: crypto (feeType starts with crypto), sports (feeType starts with sports), other (every other market, fee-free ones included); markets sorted by gamma id, drawn with numpy.random.default_rng(seed + month index); all of a stratum when it holds fewer"
+markets = "closed binary markets (two outcomes, one resolved to 1 and one to 0), volume >= $10,000, endDate known; drawn before any trade is read"
+fills = "data-api /trades?market=<conditionId>&takerOnly=true over [endDate - 7 days, min(endDate, closedTime)], read in start/end windows halved until each fits the offset cap"
+maker_side = "the side opposite the taker: a taker who bought an outcome at p left the maker short it, i.e. long the other outcome at 1 - p; a taker who sold an outcome at p left the maker long it at p"
+taker_fee = "per share: feeSchedule.rate x p x (1 - p) when feesEnabled, else 0"
+rebate = "per maker share: 0.5 x feeSchedule.rebateRate x taker_fee (half the published share, stressed)"
+maker_fee = "0 when feeSchedule.takerOnly is true, else the taker fee formula"
+haircut = 0.01
+pnl = "per $1 contract: 1 if the maker side wins else 0, minus the maker side price, minus the maker fee and the haircut, plus the rebate"
+weight = "min(size, 100) shares per fill"
+capital = "maker side price x shares, locked from the fill to closedTime (at least 1 hour)"
+clusters = "the market's gamma event id (event-clustered t) and the fill's UTC date (date-clustered t)"
+min_fills = 1000
+min_events = 100
+selection = "highest dev event-clustered t among rules with >= min_fills fills and >= min_events events; one holdout look for that rule only"
+diagnostics = "the same rules with no haircut, with the full rebate and with no rebate; per feeType; not trials"
+
+[grid]
+max_taker_price = [0.10, 0.20, 0.35, 1.00]
+segment = ["crypto", "sports", "other"]

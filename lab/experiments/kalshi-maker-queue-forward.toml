@@ -1,0 +1,346 @@
+# Pre-registered 2026-11-24 (QUEUE row 96, #3499), before any order-book snapshot exists: the desk's Kalshi
+# order-book recorder is being built on branch claude/kalshi-book-recorder and has recorded nothing, and no study module
+# exists. Forward only, like ADR 0023's maker shadow: Kalshi publishes no order-book history, so there is no development
+# window and no trial before the one look. No account, no key, no order of any kind: recorded public books and Kalshi's
+# public trade tape. live = false, and a study kind never trades (registry: only kind = "backtest" reaches live.passing).
+# Why a new experiment, not a tweak of rows 19 and 22: row 19 (kalshi-maker-longshot) priced the queue as a fixed 1c
+# haircut and FAILed on its holdout (-0.01c, t -0.01; +0.99c, t 1.35, without the haircut), learning that "a new maker
+# at the back of the queue keeps none of" the premium. Row 22 (kalshi-maker-categories-forward, ADR 0023) scores every
+# public fill's resting side with the same haircut. Neither knows where a new order would sit in the queue or whether
+# it would fill at all. This one simulates a new maker's own order from the recorded book: its place in the queue at
+# placement, and a fill only once the volume ahead of it has traded. It tests whether the premium survives the queue,
+# which is the question row 19 left open, on a window no study has read.
+hypothesis = "Liquidity providers earn the favourite-longshot premium that uninformed takers pay (Snowberg & Wolfers 2010, 'Explaining the favorite-longshot bias: is it risk-love or misperceptions?', JPE 118(4); Burgi, Deng & Whelan 2025 on Kalshi makers and takers), but a resting order earns it only after the orders ahead of it in the queue have traded, and fills that come by the price moving through it are the adversely selected ones (Glosten 1994, 'Is the electronic open limit order book inevitable?', JF 49(4); Moallemi & Yuan 2017, 'A model for queue position valuation in a limit order book', working paper): in Kalshi's Mentions, Economics and Financials markets that traded at least 500 contracts in the prior 24 hours, within 7 days of scheduled expiry (a Mentions market while it is open, its scheduled expiry being a backstop), a new 10-contract bid that joins the favourite side's best bid at 80c or more, filled only when taker volume at its price after placement exceeds the size recorded ahead of it, or when a trade prints through its price, earns a positive net return per filled contract after the stressed Kalshi maker fee, over a forward window."
+kind = "kalshi_study"
+study = "kalshi_maker_queue_forward"
+strategy = "maker_queue_position"
+universe = ["Open Kalshi binary markets whose /series category, as recorded when the recorder (lab/marketdata/kalshi_books.py, PR #3504) first saw the market, is Mentions, Economics or Financials (KXMVE combos excluded); at a decision time t0: at least fixed.min_volume_24h contracts printed on the public tape in [t0 - 24 h, t0), and, for Economics and Financials, 0 < scheduled expiry - t0 <= 7 days (Mentions: no horizon, see notes); the Fed decision series count only through that same rule. The recorder must cover this universe; it never defines it"]
+benchmark = "kalshi_trade_price"
+registered = "2026-11-24"
+# No development window: no recorded book exists before the recorder starts, and any pre-window recording is a
+# mechanics check only (counts, no P&L, no trial), never evidence.
+dev = ["none", "none"]
+# The forward window, by quote placement time (UTC): 2026-12-14 00:00 through 2027-03-12 23:59 (13 weeks). Economics
+# and Financials positions settle by their scheduled expiry, at most 7 days after placement (2027-03-19). Mentions
+# positions have no such bound. Results are read as of fixed.results_as_of whenever the look runs. One look on or after
+# 2027-03-22; a look before then is refused without --force and is recorded as early_look, which fails the verdict.
+holdout = ["2026-12-14", "2027-03-12"]
+live = false
+# Amended 2026-11-24 in the same PR, before any book is recorded and before the window opens, answering its
+# research-review (#3500): code and recorder frozen before the window, resting collateral in the return on capital, the
+# size ahead capped by the displayed size, the open implementation choices pinned, a feasibility gate, row 22's overlap.
+# Amended again 2026-11-24 in the same PR, still before any book is recorded and before the window opens, to reconcile
+# the rule with the recorder that now exists (PR #3504, issue #3498; it keeps at most 300 of about 9,200 candidates).
+# Measured from Kalshi's public listing only (no book, no trade of this window): the markets of the three categories
+# that settled 2026-11-03..11-24 and traded were Mentions 2,073 (131 events), Economics 8,376 (1,238 events) and
+# Financials 42,762 (11,941 events); the old rule's concurrent markets peaked near 3,900 (median 2,100), so a 300-market
+# recorder would have failed the 0.90 universe check by construction. Changes: (1) a liquidity filter fixed now and
+# recomputed by the study from the public tape alone, at least 500 contracts traded in the 24 hours before the decision
+# time; at most about 87% of traded events can ever qualify (11,388 of 13,310 have lifetime volume >= 500; Economics
+# 75%), and at any one hour far fewer do (179 of 860 traded candidates in one live snapshot); it fits a recorder of at
+# most 1,500 books at 15 batch requests a minute (0.25 a second). Only counts and volumes were tabulated from
+# 2026-11-03..11-24, which lies inside row 22's unseen window: no result and no price was read. (2) Mentions markets have no 7-day horizon, because their expected_expiration_time is
+# a backstop (median 13.6 days after the actual close, median life 11.4 days), so the old rule kept 100 of 2,073 traded
+# Mentions markets and 3 of 131 events; (3) coverage counts the recorder's own sweep beats (>= 95% of its universe
+# read) and needs 50 of them an hour, so a restart or a VM reset of a few minutes costs no hour; (4) the universe check
+# is computed on a fixed hash sample from the public tape, not from the recorder's list. Coverage thresholds of bar (1)
+# loosened (min_polls_per_hour 54 to 50, min_cycle_market_share 0.99 to 0.95; both restored by the next amendment); no
+# cost, window or other bar changed.
+# Amended a third time 2026-11-24 in the same PR, still before any book is recorded and before the window opens,
+# answering the review of that amendment (#3500, comment 7120687053): results read as of 2027-03-22 with unsettled
+# positions left out up to a 10% share (FAIL as untestable above it), so the look date is no longer a free choice; the
+# decision time and the universe check pinned per (market, hour); a pre-window measurement of the universe check in
+# Frozen (b); the known selection and the selections relative to rows 19 and 22 stated; min_polls_per_hour 54 and
+# min_cycle_market_share 0.99 restored (the recorder measured 0 errors in 764 requests and an 8.4 s restart, so the
+# originals can be met); a third clustering in bar (4), by the UTC date of the market's result (tightens only);
+# recorder_commit and study_commit pinned before the window; smaller terms pinned. No cost or window changed, no bar
+# loosened.
+# Amended a fourth time 2026-11-24, still before any book of the window exists, answering the study PR's research
+# review (#3579, comment 7128323303): a crossing fill added to the queue model and fixed.fill (an ask resting at or
+# below our bid, or a favourite-taker print at b, fills us at b whatever the queue), and block trades kept off the
+# book. No bar, window or cost changed. Header corrected 2026-11-24 (#3579 review note), changing no rule: the
+# crossing fill only adds adverse fills (harder); keeping block trades off the book is harder where a block print no
+# longer advances the queue or fills at b, and slightly easier where a block print below b no longer through-fills us
+# and a block print at b drops out of V(t0, t1].
+notes = """QUEUE row 96, #3499. Study (python -m lab.research.studies.kalshi_maker_queue_forward, a later PR with unit tests on
+synthetic books, merged by fixed.study_merged_by, before the window opens; see Frozen), run once at the look with
+ops/pc/research_local.sh study. One rule, one trial, no grid. At most it leads to a separate, risk-reviewed proposal
+for Kalshi demo maker orders through the gate (ADR 0023, ADR 0026); never a real-money order (ADR 0001). Kalshi demo's
+book is synthetic with no real taker flow, so demo orders would measure the order path only, never this premium.
+
+Data, and what is pinned now. Books: the desk's Kalshi order-book recorder, lab/marketdata/kalshi_books.py (PR #3504,
+issue #3498; its merge commit is named in the study PR): Kalshi's keyless /markets/orderbooks batch endpoint, 100
+tickers a request, every market of its universe polled every 60 s, 10 price levels per side (Kalshi books are YES bids and NO bids; an ask on one side is 1
+minus the best bid on the other), a snapshot written when the book changed, and a heartbeat per poll cycle. The file
+schema is not pinned here because it does not exist yet; what is pinned is the economic rule below and the fields the
+study needs: per market poll, the ticker, its own UTC receive time, whether a book was returned and parsed, and the
+price and size of each recorded level on each side (a poll whose book did not change may write only the heartbeat entry
+for that market); per poll cycle, its start and end time and the markets polled and failed; per market, as first seen,
+its event_ticker, series, /series category, expected_expiration_time, close_time, price_level_structure, fee_type and
+fee_multiplier; the /series list with categories, fee_type and fee_multiplier each time it is read; and, per
+re-list, every candidate with its listed volume_24h, kept or dropped. Any hour in which the recorder does not deliver these
+fields counts as not covered. Trades: Kalshi's public trade tape (/markets/trades and /historical/trades by ticker, as
+lab.research.studies.kalshi_poly_gap.kalshi_fills reads it: created_time, yes price, count, taker_side), fetched at the
+look; each tape row is one print, taken as Kalshi prints it (a sweep across several levels is several rows). Outcomes:
+each market's result (yes or no) at the look. Market metadata is the copy recorded at first sight, never re-fetched, so
+nothing known after placement can enter eligibility.
+
+Quoting rule (fixed now). Decision times: for each market and each covered UTC hour H, the market's first successful
+poll with receive time in [H:00:00, H+1:00:00); a market the recorder first polls later in the hour has its decision
+time then; an hour with no successful poll of the market has none. t0 is that poll's own receive time. A successful
+poll of a market: its batch is ok, the market is not in the sweep line's failed tickers, and the sweep line carries no
+disk-floor reason. At t0 a market is eligible when it is open (the poll returned a parsed book with a bid on the
+favourite side), in the universe (above: category; a tape 24-hour volume, the sum of count over every tape row of the
+market in [t0 - 24 h, t0) whatever its taker_side, including none, of at least fixed.min_volume_24h contracts; and for
+Economics and Financials 0 < its recorded expected_expiration_time - t0 <= 7 days), and the favourite side's best bid b
+in the t0 snapshot is between 0.80 and 0.99 (the longshot's ask, 1 - b, is
+1c to 20c: the takers row 19 and row 22 score). Only one side can qualify. For each eligible market with no live quote
+of ours, place one simulated buy of fixed.quote_contracts favourite contracts at price b: it joins the best bid, it
+never improves it. One live quote per market at a time; at most fixed.max_contracts_per_market contracts held per
+market; when a quote fills or is cancelled the market is eligible again at the next decision time. A quote is
+cancelled at the earliest of 24 hours after placement and the market's recorded close_time; it is never re-priced. A
+partial fill is held to settlement. Mentions markets carry no horizon: their expected_expiration_time and
+close_time are backstops (measured on 2026-11-03..11-24: expected_expiration_time a median 13.6 days after the actual
+close; a median 11.4 days from open to close), so a 7-day horizon on either would drop nearly all of them; every open
+Mentions market that meets the volume filter is eligible, and one with no result by fixed.results_as_of is treated
+as below. Prices are
+compared at the market's own tick (its recorded price_level_structure:
+each price is rounded to the nearest tick before any comparison), never by float equality.
+
+Queue model (fixed now). Price-time priority; our order changes nobody's behaviour and is never in the recorded book.
+S(t) is the displayed size at price b on the favourite side in this market's poll at t; t1 is this market's next
+successful poll (a poll whose book did not change counts as unchanged only when the heartbeat shows it succeeded), and
+it must come within fixed.max_t1_gap_seconds of t0. V(u, v] is the taker volume printed at our price in (u, v] by rows
+whose taker_side is the longshot side (a taker bought the longshot at 1 - b); a row with no taker_side never counts
+toward V. Size ahead at placement: ahead = S(t0) + max(0, S(t1) - S(t0) + V(t0, t1]): every contract that arrived at
+our level between the two polls is assumed to be ahead of us (snapshot granularity is resolved against us). If t1 is
+missing, too late, or our price is beyond the recorded depth at t1, ahead is unbounded: only a through-trade can fill
+the quote. After that, at each later successful poll t of this market, ahead = min(ahead, S(t)): the orders counted
+ahead of us must still be resting at b, so a fall in the displayed size below what we count ahead advances us to it;
+cancellations advance us only that way, never pro rata. Fill volume counts V rows with created_time > t0 +
+fixed.clock_buffer_seconds (receive-time and exchange-clock skew resolved against us), each reducing ahead first, then
+filling us at b up to fixed.quote_contracts. Through-trade: any tape row, whatever its taker_side, whose favourite-side
+price is below b, after t0 + buffer, means every bid at b was exhausted, and fills the remaining size at b at that
+row's time; these are the adverse fills and are always counted. The future poll t1 and the later polls only lengthen
+or cap the queue, never choose which quotes are placed, so they cannot select on the outcome. Crossing fill (amended
+2026-11-24, #3579 review): after t0 + clock buffer and before the cancel, (i) any tape row at favourite-side price b
+whose taker_side is the favourite side, and (ii) any later successful poll of the market whose book shows the other
+side's best bid at or above 1 - b, fills the remaining size at b at that row's or poll's time, whatever the queue: an
+ask can rest at or below b only when no real bid is left at b, so our bid would have been hit first. Counted and
+reported with the through-trades. A tape row with is_block_trade true is off the book: it counts toward the 24-hour
+volume and never fills, crosses or advances the queue.
+
+Fees and P&L (fixed now). Per simulated fill (each tape row that fills part of a quote is one fill): the maker fee from
+the desk's helper lab.predmarkets.kalshi.maker_fee(b, filled contracts, multiplier = max(recorded fee_multiplier, 1),
+fee_type = 'quadratic_with_maker_fees'), that is ceil_4dp(0.0175 x m x C x b(1-b)), charged on every series whether or
+not the series charges makers (stressed; Kalshi's schedule as read in lab.venues.kalshi.FEES_AS_OF). If Kalshi
+publishes a higher maker rate or multiplier before the look, the higher one applies; a lower one never does. No 1c
+haircut: the queue model above replaces row 19's haircut and is the only queue cost charged; it is unmeasured, which is
+why the front-of-queue and 1c-haircut scores are reported beside it. P&L per contract: 1 if the favourite side wins,
+else 0, minus b, minus the fee per contract. A market settled other than yes or no scores -fee (stake returned).
+Results are read as of fixed.results_as_of (2027-03-22 00:00 UTC), whenever the look is run. A position in a market
+with no yes or no result by then is left out of the verdict's P&L and capital, and is reported (contracts, events,
+category). If such positions are more than fixed.max_unsettled_share (0.10) of all filled contracts, FAIL as
+untestable. The same positions scored as a total loss are reported as a diagnostic. Committed capital, as Kalshi collateralises
+it: a resting quote locks b x quote_contracts from placement until it fills or is cancelled; a filled position locks b
+x its contracts plus its fee from the fill to the market's settlement. Return on capital = total net P&L over the
+window divided by the mean committed capital per calendar day of the window (UTC days from the window start to the
+last settlement), times 365 divided by that number of days.
+
+Bar (fixed now; one look on or after fixed.look_after, HOLDOUT_REVIEW required; earlier only with --force as
+early_look, which fails), on contract-weighted net P&L per filled contract: (1) coverage: at least fixed.min_coverage
+of the window's hours covered, fixed.min_universe_share of the rule's sampled (market, hour) pairs recorded
+(Coverage, below), trades fetched for at least fixed.min_tape_share of the markets with a placed quote, and unsettled
+positions at most fixed.max_unsettled_share of filled contracts (Fees and P&L), else FAIL as untestable (not extended,
+not re-run); (2) at least fixed.min_events independent events (event_ticker) and fixed.min_dates UTC dates with at
+least one filled contract; (3) net > 0 cents per filled contract; (4) event-clustered t >= fixed.holdout_t and
+date-clustered t >= fixed.holdout_t, and t >= fixed.holdout_t clustered by the UTC date of the market's result,
+all three, never by fill; (5) net still > 0 with the
+single event of largest net P&L removed; (6) return on committed capital (above) >= the mean 13-week T-bill over the
+window (the series lab.research.cash_hurdle reads) + fixed.min_excess_over_cash. All six, or FAIL. Against rows 19
+and 22 (net > 0, >= 50 events, event- and date-clustered t >= 2, T-bill + 2%/yr on locked capital) it keeps every
+condition, adds the 20-date floor, the top-event drop, the result-date clustering and the resting collateral, and swaps
+the 1c haircut for the queue model.
+
+Coverage: a poll cycle is successful when its sweep line read a parsed book for at least
+fixed.min_cycle_market_share of the markets in its universe and carries no disk-floor reason; an hour is covered when
+it holds at least fixed.min_polls_per_hour successful cycles, whatever the recorder sessions (a restart does not void
+an hour by itself; seven missed minutes do). No quote is placed in an uncovered hour, nor on a market whose own poll at t0
+failed; the window never moves or extends for gaps. The recorder's market list must also cover the rule, not define
+it, and the check reads the public listing and tape, not the recorder's choices: take the markets whose /series
+category, in the last /series line the recorder wrote at or before the market's first tape print in the window, is one
+of the three, that settled
+by the window end + 7 days with a listed lifetime volume of at least fixed.min_volume_24h contracts (a necessary
+condition of the filter), and keep the fixed sample of them with int(sha256(ticker as listed, UTF-8).hexdigest(), 16) mod
+fixed.universe_sample_mod == 0. From each sampled market's tape and its listed open, close and expected expiry,
+compute every UTC hour H in the window at which the universe rule above holds (the book condition aside). Over
+covered hours only, at least fixed.min_universe_share of those (market, hour) pairs must have a decision time for that
+market in that hour as defined above, else FAIL as untestable. For this check the volume and horizon conditions are
+evaluated at H:00:00.
+
+Known selection, stated before any data: a market has no quote in the hours between becoming eligible and the
+recorder's next re-list. Those are the hours right after trading arrives, so leaving them out is assumed to flatter a
+resting bid. The result holds only for markets the recorder already held. Reported beside the verdict: the share of
+sampled pairs missed, by category, split into a market's first eligible hour and later hours, and the share of sampled
+events with no recorded pair. Selections relative to rows 19 and 22, also stated before any data: rows 19 and 22 score
+fills within 7 days of expected_expiration_time, a rule that keeps 3 of 131 measured Mentions events, so the Mentions
+leg here sits almost wholly outside the subset where ADR 0023's +2c was seen; it is new ground, not a favourable pick.
+The 500-contract filter goes the other way: row 19 sampled fills by minute, so large-volume series dominated it, and
+the filter keeps that kind of market. A recorded market uses its first-sight category throughout.
+
+Trials: one, appended to trials.jsonl at the look. Deflation, for the record: the prediction-market maker family
+(fixed.deflation_family: kalshi-maker-longshot's 8 trials, kalshi-maker-categories-forward's 1 at its look,
+polymarket-maker-rebate's 13 and kalshi-polymarket-gap-fade's 3, per lab/results/leaderboard.json at registration); the
+bar above is the verdict, as for row 22. Any change to the rule, fields, costs, window or bar after the window opens is
+a new experiment under a new name with its own forward window starting after the change; a re-run after the look is
+contaminated (--force) and cannot change the verdict.
+
+Frozen, against after-the-fact choices. (a) Before the window opens, by fixed.study_merged_by: the study module merges
+with its unit tests and holds no parameter that is not in this toml, and the recorder merges and runs with its commit,
+universe filter, cadence and depth named in its PR. If either misses that date, this toml is amended before the new
+start by a PR that moves the window start, its end and the look by the same whole number of weeks and changes nothing
+else; no recorded day before the new start is evidence. So no code is written, and no recorder setting chosen, after
+any book in the window exists. Before 2026-12-14 a dated commit fills fixed.recorder_commit and fixed.study_commit;
+the look refuses without --force when the study module or the recorder's frozen block (its constants) differs from
+them. (b) Feasibility, before the window opens: the recorder PR reports the universe's market count, a measured cycle
+time and the failed tickers per sweep over at least a day. If it cannot hold fixed.min_polls_per_hour successful cycles
+an hour on this universe, this toml is amended under (a) before the window opens, while no window data exists. The
+recorder PR also reports, from at least three full pre-window UTC days of the frozen recorder, the universe check of
+Coverage (counts only: sampled pairs, recorded pairs, by category, and how many missed pairs are a market's first
+eligible hour; no book, fill or P&L), the listed volume_24h against the tape's 24-hour sum for the sampled markets, and
+the Economics and Financials candidates whose expected_expiration_time is within 7 days while close_time is not. If the
+share is under fixed.min_universe_share, the recorder's margin (MIN_VOLUME_24H, RELIST_S, the close window) is changed
+and measured again before the window opens, or the window moves under (a). The rule in this toml does not change. (c) During
+the window the recorder may change only to restore coverage (a crash, a rate-limit back-off, an endpoint move); its
+universe filter, cadence and depth never change; each change is listed in the results with its time; an hour it leaves
+without the pinned fields is uncovered, never back-filled from another source. (d) Status runs before the look report
+counts only (polls, covered hours, eligible markets, quotes placed), never fills, outcomes or P&L. (e) Row 22
+(kalshi-maker-categories-forward, ADR 0023) looks on or after 2027-02-01 at fills that overlap this window from
+2026-12-14 to 2027-01-22. Its result cancels nothing here: this look runs whatever row 22 shows (ADR 0023's "Kalshi
+research stops" applies to new ideas after it, and this one is registered before it; the owner may decide otherwise
+before 2026-12-14, recorded in docs/decisions/LEDGER.md). If both pass, they are one family, not two independent
+confirmations. A look not taken by fixed.must_look_by is recorded as FAIL (not run), never withdrawn. (f) Categories
+are the recorded /series category at first sight; no market is re-categorised after the fact. (g) The diagnostics
+below are reported beside the verdict, are not trials, and cannot pass it.
+
+Diagnostics, not trials: per category; Fed decision series alone; the same quotes scored as front of the queue
+(ahead = 0), and with row 19's fixed 1c haircut on the simulated fills, to show what the queue costs; a pro-rata
+cancellation-advance queue; fill rate; through-trade fills against at-price fills; net by hours to expiry; the
+zero-fee gross; unsettled positions at fixed.results_as_of scored as a total loss; the universe check's missed
+pairs split as in Known selection.
+Expected outcome, stated before any data: likely FAIL. Row 19's 2026 holdout earned +0.99c before its haircut, and a
+new order at the back of the queue fills last and most often on adverse moves."""
+
+[fixed]
+categories = ["Mentions", "Economics", "Financials"]
+recorder = "lab/marketdata/kalshi_books.py (PR #3504, issue #3498; merge commit named in the study PR): 10 levels per side, 60 s sweeps of /markets/orderbooks in batches of 100, written on change, a beat line per sweep; it must keep every candidate with listed volume_24h >= min_volume_24h / 5 up to a cap of 1,500 books; universe filter, cadence and depth frozen for the window"
+quote_side = "favourite: the side whose best bid b is in [min_favourite_bid, max_favourite_bid]; join the best bid, never improve"
+min_favourite_bid = 0.80
+max_favourite_bid = 0.99
+max_days_to_expiry = 7
+mentions_horizon = "none: expected_expiration_time and close_time are backstops for Mentions"
+min_volume_24h = 500
+quote_contracts = 10
+max_contracts_per_market = 100
+decision_times = "per market and covered UTC hour H, its first successful poll received in [H:00:00, H+1:00:00); none if no successful poll in H; t0 is that poll's receive time"
+quote_lifetime_hours = 24
+clock_buffer_seconds = 2
+max_t1_gap_seconds = 120
+queue_ahead = "S(t0) + max(0, S(t1) - S(t0) + V(t0, t1]), then min(ahead, S(t)) at each later poll; unbounded when t1 is missing, later than max_t1_gap_seconds, or b is beyond the recorded depth at t1"
+fill = "at-price rows with taker_side = the longshot side consume ahead, then fill at b; any row with a favourite-side price below b fills the rest at b; crossing (amended 2026-11-24): a row at b whose taker_side is the favourite side, or a later successful poll whose other side's best bid is >= 1 - b, fills the rest at b; block trades (is_block_trade) never fill or advance"
+maker_fee = "lab.predmarkets.kalshi.maker_fee(b, contracts, multiplier = max(fee_multiplier, 1), fee_type = 'quadratic_with_maker_fees') per simulated fill, every series; a higher published rate applies, a lower never"
+haircut = 0.0
+capital = "a resting quote locks b x quote_contracts from placement to fill or cancel; a fill locks b x contracts + fee to settlement; RoC = total net P&L / mean daily committed capital x 365 / days"
+clusters = "event_ticker, the fill's UTC date, and the UTC date of the market's result: t >= holdout_t on each; never the fill"
+min_coverage = 0.80
+min_polls_per_hour = 54
+min_cycle_market_share = 0.99
+min_tape_share = 0.95
+min_universe_share = 0.90
+max_unsettled_share = 0.10
+results_as_of = "2027-03-22"
+universe_sample_mod = 20
+min_events = 50
+min_dates = 20
+holdout_t = 2.0
+min_excess_over_cash = 0.02
+drop_top_event = true
+deflation_family = ["kalshi-maker-longshot", "kalshi-maker-categories-forward", "polymarket-maker-rebate", "kalshi-polymarket-gap-fade"]
+study_merged_by = "2026-12-13"
+recorder_commit = "db8fad972dc9fd720e8e41dd1776c1f54ef6d3cb"
+study_commit = "69bfc4465d8a634c3a86d92a2d88f63e1598d8a7"
+look_after = "2027-03-22"
+must_look_by = "2027-04-30"
+diagnostics = "per category, Fed decision series alone, front-of-queue, 1c haircut on the simulated fills, pro-rata cancellation advance, fill rate, through vs at-price fills, hours to expiry, zero-fee gross; reported beside the verdict, not trials"
+
+# Readings 2026-11-24 (#3573): where the notes above leave a choice open, the study module reads them as below, fixed
+# before any book of the window exists (the recorder has written none in the window; no recorded book, fill, result
+# or price was read for them) and before the module was run on anything but synthetic test files. No bar, window,
+# cost, rule or [fixed] value changes; a reading only tightens or pins. The study PR's research review asked for 1-3.
+# 1. Successful cycle (Coverage): polled / universe >= min_cycle_market_share (0.99), from the sweep line's own
+#    polled and universe counts, and no disk-floor reason. The line's event (the recorder's beat or miss, at its own
+#    OK_SHARE 0.95) is not read. A cycle belongs to the UTC hour of its line's t (its end), as the recorder counts
+#    beats per hour.
+# 2. "The UTC date of the market's result" is the UTC date of settlement_ts in Kalshi's market object, read at the
+#    look (/markets/{ticker}, else /historical/markets/{ticker}): when Kalshi settled the market and posted its
+#    result. The same field decides "a result by results_as_of" (settlement_ts before 2027-03-22 00:00 UTC); a market
+#    without settlement_ts is unsettled whatever its result field says. close_time and the expiration times say when
+#    trading stops, not when the result is known.
+# 3. Frozen (b): "the Economics and Financials candidates whose expected_expiration_time is within 7 days while
+#    close_time is not" are counted on the open Economics and Financials markets in the public listing
+#    (/markets?status=open, category from /series), not on the recorder's candidates, which are listed by close
+#    window and so cannot hold such a market. Frozen (b) runs on pre-window days only; the module refuses a window day.
+# 4. A market's poll: the received ms of its batch in the sweep line (t0, t1 and every later poll are received
+#    times); its tickers are kept[lo:hi] of the relist line named by the sweep's relist_t; its book is the market's
+#    books row of that sweep, else its last row before (written on change). A poll is not successful when the relist
+#    line is missing, its kept list is not the sweep's universe size, the sweep failed more tickers than fails/ and
+#    the line name, or no book of the market has been read yet. Day files are read from the first on disk through the
+#    last poll a window quote can use.
+# 5. Eligibility at t0 also needs t0 before the market's recorded close_time (a quote is cancelled at close_time, so
+#    it would never rest). Metadata is the first_seen line; a market without one is never eligible. The 24-hour
+#    volume is over prints with created_time in [t0 - 24 h, t0). Both sides in range (a crossed book): no quote.
+# 6. max_contracts_per_market: a quote is placed only when filled contracts held in the market + quote_contracts
+#    <= 100 (so held + resting never exceed it).
+# 7. The queue: V(t0, t1] uses the received times and no clock buffer (it only lengthens the queue). Caps start at
+#    the first successful poll after t1 and apply only when b is within the recorded depth there ("beyond the
+#    depth": the side holds kalshi_books.DEPTH levels and b is below the worst); before a later poll's cap, the
+#    prints up to its received time + clock_buffer_seconds are read first (the larger queue: skew against us). An
+#    unbounded queue stays unbounded for the quote's life (caps do not bound it): only a through-trade fills it.
+# 8. A quote's state at a decision time reads prints up to that time only (never its clock buffer), so a fill just
+#    after a decision cannot free the market for it. Every decision time after t0 is a successful poll at or after
+#    t1, so the queue of a live quote is always known by then.
+# 9. Prints at a shared created_time are read in Kalshi's order as fetched; a print at or after the cancel time
+#    fills nothing. Prices are integers of $0.0001 rounded to the market's tick (linear_cent 1c; deci_cent 0.1c;
+#    tapered_deci_cent 0.1c below 10c and above 90c, 1c between; any other: $0.0001).
+# 10. Fees: fee_multiplier from the market's first_seen line (missing: 1), max(m, 1); the rate is
+#    max(lab.predmarkets.kalshi.MAKER_RATE at the look, 0.0175), so a lower rate there never applies (a higher
+#    published rate is put there before the look and listed as a deviation).
+# 18. (#3579 review) A market-object fetch that fails at the look stops the look; it never turns a position into
+#    an unsettled one (a failed tape fetch counts against min_tape_share, as the notes say). Field names checked 2026-11-24 on one settled pre-window market (KXFEDDECISION-26OCT-H26,
+#    metadata and field names only, no price or result tabulated): settlement_ts, result, price_level_structure on
+#    /markets/{ticker} and the settled listing (present on every settled market of four series listed); trade_id,
+#    created_time, yes_price_dollars, count_fp, taker_side, is_block_trade on both trade endpoints.
+# 11. A market settled other than yes or no by results_as_of (settlement_ts in, result not yes or no) scores -fee; a
+#    market with no settlement_ts by then is unsettled. Unsettled positions leave the verdict's P&L and capital, but
+#    their quotes' resting collateral stays in the capital (more capital, lower return).
+# 12. Capital: a resting quote locks b x its unfilled contracts (it falls at each partial fill) until its full fill or
+#    cancel. The mean is the time integral over [window start, last lock] divided by the UTC days from the window
+#    start's day to the day of the last settlement or quote end, inclusive.
+# 13. min_tape_share: the denominator is every market with a decision time that meets every condition but the
+#    24-hour volume (the tape decides that condition, so a market with no tape can never get a quote).
+# 14. min_events and min_dates count the scored fills (yes, no or other result in by results_as_of); the dates are
+#    the fills' UTC dates. The top event is the one with the largest total net P&L. Every t is the CR1 cluster t of
+#    the contract-weighted mean: se^2 = G/(G-1) sum_g (sum_i w_i (x_i - m))^2 / W^2.
+# 15. Universe check: the listing is the settled markets of every series that a recorder series line written in the
+#    window (or within 6 hours before it) gives one of the three categories, closing from the window start to the
+#    window end + 8 days; settled by the window end + 7 days means settlement_ts before 2027-03-20 00:00 UTC;
+#    lifetime volume is the listed volume_fp; "open" at H is listed open_time <= H < listed close_time. A sampled
+#    market with no print in the window has no pair; one with no series line before its first print counts as no
+#    category (reported). "A market's first eligible hour" is the earliest window hour at which the rule holds.
+# 16. The look: a forced second look keeps the first look's verdict (contaminated); a forced look with unfrozen code
+#    (Frozen (a): this module or the recorder's frozen block, its constants and select/_rank, differing from the
+#    pinned commits) fails like an early look. A look on a day after must_look_by with none taken records FAIL (not
+#    run) and reads nothing. Below bar (1) nothing is scored (no P&L figure is written).
+# 17. Diagnostics: pro-rata advance spreads the level's net cancellations since the last poll read (S then, less the
+#    at-price prints since, against S now) over the queue, then caps; the haircut diagnostic is 1c per filled
+#    contract on the verdict's fills; hours to expiry in buckets 0-24, 24-72, 72-168 and over 168 hours.

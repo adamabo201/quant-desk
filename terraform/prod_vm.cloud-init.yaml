@@ -1,0 +1,418 @@
+#cloud-config
+# Container-Optimized OS runs this at every boot (its /etc is rebuilt each time). Five units:
+#   desk        the desk image, data on the persistent disk, secrets from Secret Manager into memory only
+#   caddy       automatic HTTPS for the instance's desk-host, proxying to desk:8080 on a private docker network
+#   desk-liq    the liquidation-feed recorder (#3374): the desk image, no secret, its own folder; a deploy leaves it be
+#   desk-kbooks the Kalshi order-book recorder (#3498): the same shape as desk-liq, its own folder
+#               (both on the desk-rec network, which cannot reach the metadata server: recorder_net, #3539)
+#   desk-watch  restarts the unit whose metadata changed (unit_of below; a deploy = a new desk-image value)
+# Everything it needs comes from instance metadata set by terraform/prod_vm.tf; nothing here is per-environment.
+# A change to this file reaches the VM only at its next boot (docs/operations/gcp.md "Everyday commands").
+
+write_files:
+  - path: /var/lib/desk/lib.sh
+    permissions: "0644"
+    content: |
+      MD=http://metadata.google.internal/computeMetadata/v1
+      md() { curl -fsS -H 'Metadata-Flavor: Google' "$MD/$1"; }
+      attr() { md "instance/attributes/$1"; }
+      # image_ok <image> <project>: only the project's own desk repository, by tag or by digest. Metadata is
+      # writable by more identities than the deploy (desk-deployer, the owner, terraform): a typo or a foreign image
+      # must not start with the production secrets.
+      image_ok() {
+        [[ "$1" =~ ^[a-z0-9-]+-docker\.pkg\.dev/$2/desk/desk(:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}|@sha256:[0-9a-f]{64})$ ]]
+      }
+      # unit_of <attribute>: the unit that reads it, so desk-watch restarts only that one; other keys (user-data,
+      # enable-oslogin, ...) restart nothing. desk-liq-* keys (desk-liq-nonce: the recorder's restart button) belong to
+      # the recorder, desk-kbooks-* keys (desk-kbooks-nonce) to the Kalshi book recorder; every other desk-* key belongs
+      # to the desk, a new one included. desk-image is the desk's alone: the recorders read it only when they start, so
+      # a deploy never restarts them.
+      unit_of() {
+        case "$1" in
+          desk-host|desk-proxies|desk-origin-ca) echo caddy ;;
+          desk-liq-*) echo desk-liq ;;
+          desk-kbooks-*) echo desk-kbooks ;;
+          desk-*) echo desk ;;
+        esac
+      }
+      # sig <unit>: a hash of the attributes that unit reads; fails when the metadata server does.
+      sig() {
+        local k v keys out=
+        keys=$(md instance/attributes/) || return 1
+        for k in $keys; do
+          [ "$(unit_of "$k")" = "$1" ] || continue
+          v=$(attr "$k") || return 1
+          out+="$k=$v"$'\n'
+        done
+        printf '%s' "$out" | md5sum | cut -c1-32
+      }
+      # recorder_net: the keyless recorders' own docker network, desk-rec on bridge desk-rec0 with no traffic between
+      # its containers, and two DOCKER-USER rules that drop every TCP and UDP packet from that bridge to the metadata
+      # server (metadata.google.internal) except DNS (53), so a recorder can never fetch the VM's service-account token
+      # (#3539). The desk and caddy are on the desk network and keep it. Run by each recorder's start script right
+      # before its docker run: idempotent (-C before -I), so a reboot (empty iptables) or a docker restart (which
+      # restarts the recorders) puts it back, and a failure exits before the recorder starts.
+      REC_NET=desk-rec REC_IF=desk-rec0 MD_IP=169.254.169.254
+      recorder_net() {
+        local proto
+        docker network inspect "$REC_NET" >/dev/null 2>&1 || docker network create \
+          -o com.docker.network.bridge.name="$REC_IF" -o com.docker.network.bridge.enable_icc=false "$REC_NET" >/dev/null
+        [ "$(docker network inspect -f '{{index .Options "com.docker.network.bridge.name"}}' "$REC_NET")" = "$REC_IF" ] ||
+          { echo "docker network $REC_NET is not on bridge $REC_IF: docker network rm $REC_NET, then restart" >&2; return 1; }
+        for proto in tcp udp; do
+          iptables -C DOCKER-USER -i "$REC_IF" -d "$MD_IP" -p "$proto" ! --dport 53 -j DROP 2>/dev/null ||
+            iptables -I DOCKER-USER -i "$REC_IF" -d "$MD_IP" -p "$proto" ! --dport 53 -j DROP || return 1
+        done
+      }
+
+  - path: /var/lib/desk/run-desk.sh
+    permissions: "0644"
+    content: |
+      # The desk container. Secret values go from Secret Manager into this process's environment and on to
+      # `docker run -e NAME` (which reads the value from here): never into a file, an argument or a log line.
+      # Fails closed: an unreadable secret (or token) stops this script before the desk starts, because a desk
+      # without its switches and keys must not run; systemd retries every 10 s and the uptime check alerts.
+      set -euo pipefail
+      . /var/lib/desk/lib.sh
+      image=$(attr desk-image)
+      project=$(md project/project-id)
+      image_ok "$image" "$project" || { echo "desk-image is not $project's desk/desk repository: refusing it" >&2; exit 1; }
+      token=$(md instance/service-accounts/default/token | sed -n 's/.*"access_token" *: *"\([^"]*\)".*/\1/p')
+      umask 077
+      mkdir -p /run/desk
+      attr desk-env > /run/desk/plain.env
+      args=()
+      IFS=, read -ra names <<< "$(attr desk-secrets)"
+      for n in "${names[@]}"; do
+        [ -n "$n" ] || continue
+        v=$(curl -fsS -H "Authorization: Bearer $token" \
+              "https://secretmanager.googleapis.com/v1/projects/$project/secrets/$n/versions/latest:access" \
+            | sed -n 's/.*"data" *: *"\([^"]*\)".*/\1/p' | base64 -d)
+        export "$n=$v"
+        args+=(-e "$n")
+      done
+      unset token v
+      docker-credential-gcr configure-docker --registries="${image%%/*}" >/dev/null
+      # The boot disk is 10 GB and every deploy adds an image: make room before the pull, or a full disk stops the desk
+      # at its next restart (incident 2026-11-02). Keeps the image about to run (by id, so a tag and a digest
+      # reference both match); a rollback pulls from the registry.
+      keep=$(docker image inspect -f '{{.Id}}' "$image" 2>/dev/null || true)
+      docker images --no-trunc --format '{{.ID}} {{.Repository}}' | awk -v k="$keep" '$2 ~ /\/desk\/desk$/ && $1 != k {print $1}' \
+        | sort -u | xargs -r docker rmi -f >/dev/null 2>&1 || true
+      docker image prune -f >/dev/null 2>&1 || true
+      # A registry or network fault must not keep a cached image from starting (a reboot, a settings change).
+      docker pull -q "$image" >/dev/null || { echo "pull failed: starting the cached $image" >&2; docker image inspect "$image" >/dev/null; }
+      docker rm -f desk >/dev/null 2>&1 || true
+      # A one-time restore (terraform var prod_restore: a daily's date or "latest"), done before the desk starts:
+      # lab.core.backup restore into a fresh directory, the old volume kept aside, then the read-only fence reconcile
+      # (docs/OPS.md Restore). A failed restore stops here and changes nothing; the marker makes it run once.
+      restore=$(attr desk-restore 2>/dev/null || true)
+      if [ -n "$restore" ] && [ ! -e "/mnt/disks/desk/restored-$restore" ]; then
+        echo "restore: $restore from the backup bucket"
+        rm -rf "/mnt/disks/desk/incoming"
+        dateargs=()
+        [ "$restore" = latest ] || dateargs=(--date "$restore")
+        docker run --rm --env-file /run/desk/plain.env "${args[@]}" -v /mnt/disks/desk:/disk --entrypoint python3 \
+          "$image" -m lab.core.backup restore "${dateargs[@]}" --to /disk/incoming
+        mv /mnt/disks/desk/volume "/mnt/disks/desk/volume.before-restore-$(date +%Y%m%dT%H%M%S)"
+        mv /mnt/disks/desk/incoming /mnt/disks/desk/volume
+        touch "/mnt/disks/desk/restored-$restore"
+        # The recorders' bind mounts still point into the volume set aside: restart them onto the restored one.
+        systemctl --no-block restart desk-liq.service || true
+        systemctl --no-block restart desk-kbooks.service || true
+        echo "restore: $restore in place; fence reconcile (read-only) follows"
+        docker run --rm --env-file /run/desk/plain.env "${args[@]}" \
+          -v /mnt/disks/desk/volume:/app/outputs/trading-desk/data --entrypoint python3 "$image" \
+          -m lab fence reconcile --dir /app/outputs/trading-desk/data/lab-live \
+          && echo "restore: fence reconcile passed; the fence is cleared" \
+          || echo "restore: fence reconcile did not pass; the fence stays (the bot only reduces risk) until the owner clears it"
+      fi
+      # The owner's fence command without SSH (terraform var prod_fence: "status", "reconcile" or
+      # "clear:<owner>:<reason>"), run once per value before the desk starts. Its output goes to the serial console:
+      # gcloud compute instances get-serial-port-output desk-prod --zone <zone> | grep 'fence:'
+      fence=$(attr desk-fence 2>/dev/null || true)
+      mark="/mnt/disks/desk/fence-done-$(printf '%s' "$fence" | md5sum | cut -c1-12)"
+      run_fence() {  # run_fence <lab fence arguments>: output and exit code to the serial console
+        echo "fence: lab fence $*" > /dev/ttyS0
+        set +e
+        docker run --rm --env-file /run/desk/plain.env "${args[@]}" \
+          -v /mnt/disks/desk/volume:/app/outputs/trading-desk/data --entrypoint python3 "$image" \
+          -m lab fence "$@" --dir /app/outputs/trading-desk/data/lab-live 2>&1 | sed 's/^/fence: /' > /dev/ttyS0
+        echo "fence: exit ${PIPESTATUS[0]}" > /dev/ttyS0
+        set -e
+      }
+      if [ -n "$fence" ] && [ ! -e "$mark" ]; then
+        case "$fence" in
+          status) run_fence status ;;
+          reconcile) run_fence status; run_fence reconcile ;;
+          clear:*:*) IFS=: read -r _ owner reason <<< "$fence"; run_fence clear --owner "$owner" --reason "$reason" ;;
+          *) echo "fence: unknown prod_fence value" > /dev/ttyS0 ;;
+        esac
+        touch "$mark"
+      fi
+      # Read-only inspection without SSH (terraform var prod_inspect: "crypto:<label>"), once per value, to the serial
+      # console: the crypto venue's positions and orders against the journal (crypto_check.py).
+      inspect=$(attr desk-inspect 2>/dev/null || true)
+      imark="/mnt/disks/desk/inspect-done-$(printf '%s' "$inspect" | md5sum | cut -c1-12)"
+      if [ "${inspect%%:*}" = crypto ] && [ ! -e "$imark" ]; then
+        echo "inspect: crypto venue check" > /dev/ttyS0
+        set +e
+        docker run --rm --env-file /run/desk/plain.env "${args[@]}" -e LAB_LIVE_DIR=/app/outputs/trading-desk/data/lab-live -e PYTHONPATH=/app \
+          -v /var/lib/desk/crypto_check.py:/check.py:ro \
+          -v /mnt/disks/desk/volume:/app/outputs/trading-desk/data --entrypoint python3 "$image" /check.py \
+          2>&1 | sed 's/^/inspect: /' > /dev/ttyS0
+        echo "inspect: exit ${PIPESTATUS[0]}" > /dev/ttyS0
+        set -e
+        touch "$imark"
+      fi
+      # The desk reports its commit (/healthz `source`) from DESK_COMMIT_SHA: a `:<sha12>` tag is that commit; a
+      # digest reference says nothing about it, so the image's own ENV (the Dockerfile's build arg, ops/gcp/cd.sh) stays.
+      commit=()
+      case "$image" in
+        *@sha256:*) ;;
+        *) export DESK_COMMIT_SHA="${image##*:}"; commit=(-e DESK_COMMIT_SHA) ;;
+      esac
+      # --shm-size: DESK_PROCESS=split keeps the trader's job snapshots in /dev/shm (terminal/split.py); Docker's 64 MB
+      # default is too tight for them, 128 MB is bounded against the VM's memory (#2275).
+      # --memory 1350m (#3449): without a limit a trader spike (1.25 GB on 2026-11-23) thrashed the whole VM, health
+      # check included, until a reset. The e2-small has 1973 MiB: the COS host, kernel, dockerd and caddy hold ~350
+      # (docs/research/2026-11-10-split-process-memory.md), desk-liq is capped at 64 and desk-kbooks at 96 (run-liq.sh,
+      # run-kbooks.sh: 160 together, 32 more than desk-liq alone held before #3498) and the host keeps ~120 of page
+      # cache for its own binaries, which leaves ~1345. The desk's normal peak is ~950 (trader 450-600,
+      # web ~300, supervisor ~30, /dev/shm). Over the limit the kernel OOM-kills inside this container only: the web process
+      # first (oom_score_adj 800, terminal/split.py), which the supervisor restarts alone; a killed trader ends the
+      # supervisor, so the container exits and desk.service restarts it in 10 s. --memory-swap equal: never swap.
+      exec docker run --name desk --network desk --shm-size=128m --memory 1350m --memory-swap 1350m \
+        --env-file /run/desk/plain.env "${args[@]}" "${commit[@]}" \
+        -v /mnt/disks/desk/volume:/app/outputs/trading-desk/data "$image"
+
+  - path: /var/lib/desk/crypto_check.py
+    permissions: "0644"
+    content: |
+      # Read-only: the crypto venue's side of a restore (ADR 0010 venues; the fence reconcile reads Alpaca only).
+      # GET requests only; prints quantities and order ids, never a key. Run by run-desk.sh for prod_inspect.
+      import json, os, sys
+      from lab.trading import live
+      since = sys.argv[1] if len(sys.argv) > 1 else '2026-10-30T06:15:05Z'
+      out = {'crypto_venue': live.CRYPTO_VENUE}
+      journal = json.loads((live.STATE_DIR / 'state.json').read_text())
+      runs = [r for r in journal.get('runs') or [] if r.get('session') == 'crypto'][-2:]
+      out['journal_crypto_runs'] = [{k: r.get(k) for k in ('id', 'at', 'venue', 'executed')} |
+                                    {'orders': [o.get('client_order_id') or o.get('id') for o in r.get('orders') or []]} for r in runs]
+      capi = live.crypto_api(live.Alpaca())
+      out['configured'] = getattr(capi, 'configured', None)
+      def safe(name, fn):
+          try:
+              out[name] = fn()
+          except Exception as e:
+              out[name] = f'error: {type(e).__name__}: {str(e)[:200]}'
+      safe('positions', lambda: [{'symbol': p.get('symbol'), 'qty': p.get('qty')} for p in capi.get('/v2/positions')])
+      safe('open_orders', lambda: [{k: o.get(k) for k in ('client_order_id', 'symbol', 'side', 'status', 'qty', 'filled_qty')}
+                                   for o in capi.get('/v2/orders?status=open')])
+      safe('orders_since', lambda: [{k: o.get(k) for k in ('client_order_id', 'symbol', 'side', 'status', 'filled_qty', 'created_at')}
+                                    for o in capi.get(f'/v2/orders?after={since}') or []])
+      for cid in (out['journal_crypto_runs'][-1]['orders'] if runs else [])[:12]:
+          safe(f'order {cid}', lambda cid=cid: {k: (capi.get(f'/v2/orders:by_client_order_id?client_order_id={cid}') or {}).get(k)
+                                                for k in ('symbol', 'side', 'status', 'filled_qty', 'filled_avg_price')})
+      print(json.dumps(out, indent=1, default=str))
+
+  - path: /var/lib/desk/run-liq.sh
+    permissions: "0644"
+    content: |
+      # The liquidation-feed recorder of perp-liquidation-reversion (lab/marketdata/liquidations.py, #3374) in its own
+      # container, so a deploy never breaks its session (the study drops any hour with a disconnect). Its flock on
+      # liquidations/.recorder.lock keeps it the one writer: the desk's liq_record job starts no thread while this
+      # holds it and only reads the heartbeat (the desk runs LIQ_RECORD=status, #3407). The image is the desk's at this unit's start: a deploy
+      # changes desk-image, which restarts only the desk (unit_of), so the recorder keeps the image it started with
+      # until it exits, the VM reboots or desk-liq-nonce changes (docs/operations/gcp.md "Liquidation recorder").
+      # Public feeds only: no secret, no env file and no token passed in, and on the desk-rec network it cannot reach
+      # the metadata server either (recorder_net, #3539); one variable; it sees only volume/liquidations, publishes no
+      # port, joins no desk network, and runs read-only with no capabilities. --memory 64m: it uses ~27 MiB; the
+      # desk's budget counts it and desk-kbooks at their caps (run-desk.sh, #3449, #3498).
+      set -euo pipefail
+      . /var/lib/desk/lib.sh
+      image=$(attr desk-image)
+      project=$(md project/project-id)
+      image_ok "$image" "$project" || { echo "desk-image is not $project's desk/desk repository: refusing it" >&2; exit 1; }
+      docker-credential-gcr configure-docker --registries="${image%%/*}" >/dev/null
+      # Normally cached (the desk runs it); a pull that fails exits, and systemd tries again in 10 s.
+      docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null
+      mkdir -p /mnt/disks/desk/volume/liquidations
+      recorder_net
+      docker rm -f desk-liq >/dev/null 2>&1 || true
+      exec docker run --name desk-liq --network desk-rec --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+        --memory 64m --log-opt max-size=10m --log-opt max-file=2 \
+        -e DESK_DATA_DIR=/data -v /mnt/disks/desk/volume/liquidations:/data/liquidations \
+        "$image" python3 -m lab.marketdata.liquidations run
+
+  - path: /var/lib/desk/run-kbooks.sh
+    permissions: "0644"
+    content: |
+      # The Kalshi order-book recorder of kalshi-maker-queue-forward (lab/marketdata/kalshi_books.py, #3498) in its own
+      # container, as desk-liq: a deploy never breaks its sweeps (the study drops any hour with a gap). Its flock on
+      # kalshi_books/.recorder.lock keeps it the one writer; the desk only reads its heartbeat (KALSHI_BOOKS=status,
+      # job kbook_record). The image is the desk's at this unit's start, kept until it exits, the VM reboots or
+      # desk-kbooks-nonce changes (docs/operations/gcp.md). Kalshi's public REST API only: no secret, no env file and
+      # no token passed in, and no metadata server on desk-rec (recorder_net, #3539); one variable; it sees only
+      # volume/kalshi_books, publishes no port, joins no desk network, and runs read-only with no capabilities. --memory 96m: it peaked at 64 MiB in a live run of the frozen rule (a
+      # re-list holds ~9,500 candidates and one 2 MB listing page at a time; 1,500 books sweep in 34 MiB, #3504).
+      set -euo pipefail
+      . /var/lib/desk/lib.sh
+      image=$(attr desk-image)
+      project=$(md project/project-id)
+      image_ok "$image" "$project" || { echo "desk-image is not $project's desk/desk repository: refusing it" >&2; exit 1; }
+      docker-credential-gcr configure-docker --registries="${image%%/*}" >/dev/null
+      # Normally cached (the desk runs it); a pull that fails exits, and systemd tries again in 10 s.
+      docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null
+      mkdir -p /mnt/disks/desk/volume/kalshi_books
+      recorder_net
+      docker rm -f desk-kbooks >/dev/null 2>&1 || true
+      exec docker run --name desk-kbooks --network desk-rec --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+        --memory 96m --log-opt max-size=10m --log-opt max-file=2 \
+        -e DESK_DATA_DIR=/data -v /mnt/disks/desk/volume/kalshi_books:/data/kalshi_books \
+        "$image" python3 -m lab.marketdata.kalshi_books run
+
+  - path: /var/lib/desk/run-caddy.sh
+    permissions: "0644"
+    content: |
+      set -euo pipefail
+      . /var/lib/desk/lib.sh
+      host=$(attr desk-host)
+      proxies=$(attr desk-proxies 2>/dev/null || true)
+      # Authenticated Origin Pulls (terraform var prod_origin_pull): with a CA in desk-origin-ca, a TLS client must
+      # present a certificate it signed, so only Cloudflare's proxy completes a handshake on 443. Port 80 (the HTTP-01
+      # certificate challenge, which Cloudflare passes through, and the redirect) is plain HTTP and unaffected.
+      ca=$(attr desk-origin-ca 2>/dev/null || true)
+      conf=/var/lib/desk/caddy-conf
+      mkdir -p "$conf"
+      rm -f "$conf/origin-pull-ca.pem"
+      [ -z "$ca" ] || printf '%s\n' "$ca" > "$conf/origin-pull-ca.pem"
+      {
+        # Behind Cloudflare: trust its X-Forwarded-For so the desk sees each visitor's address, not Cloudflare's.
+        [ -z "$proxies" ] || printf '{\n\tservers {\n\t\ttrusted_proxies static %s\n\t}\n}\n' "$proxies"
+        printf '%s {\n' "$host"
+        [ -z "$ca" ] || printf '\ttls {\n\t\tclient_auth {\n\t\t\tmode require_and_verify\n\t\t\ttrust_pool file /etc/caddy/origin-pull-ca.pem\n\t\t}\n\t}\n'
+        printf '\tencode gzip\n\treverse_proxy desk:8080\n}\n'
+      } > "$conf/Caddyfile"
+      docker rm -f caddy >/dev/null 2>&1 || true
+      # caddy 2.11.9, pinned by its multi-arch index digest (Docker Hub, 2026-11-21, #2519); `caddy adapt` gives the same
+      # JSON as 2.8.4 for both Caddyfiles run-caddy.sh writes (with and without the origin CA).
+      exec docker run --name caddy --network desk -p 80:80 -p 443:443 -v "$conf":/etc/caddy:ro -v /mnt/disks/desk/caddy:/data \
+        docker.io/library/caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+
+  - path: /var/lib/desk/watch.sh
+    permissions: "0644"
+    content: |
+      # Long-poll the instance attributes; on a new ETag restart only the unit whose attributes changed (unit_of in
+      # lib.sh): a deploy (desk-image) or any other desk-* key restarts the desk, desk-host, desk-proxies or
+      # desk-origin-ca restart caddy, desk-liq-* and desk-kbooks-* their recorder, anything else none. A failed read keeps the old ETag
+      # and tries again.
+      . /var/lib/desk/lib.sh
+      etag=NONE
+      while true; do
+        hdr=$(mktemp)
+        if curl -fsS -o /dev/null -D "$hdr" -H 'Metadata-Flavor: Google' \
+             "$MD/instance/attributes/?recursive=true&wait_for_change=true&timeout_sec=3000&last_etag=$etag"; then
+          new=$(sed -n 's/^[Ee][Tt]ag: *\([^[:space:]]*\).*/\1/p' "$hdr")
+          if [ -z "$new" ] || [ "$new" = "$etag" ]; then
+            :
+          elif ! d=$(sig desk) || ! c=$(sig caddy) || ! l=$(sig desk-liq) || ! b=$(sig desk-kbooks); then
+            new=$etag
+            sleep 10
+          elif [ "$etag" = NONE ]; then
+            desk_sig=$d caddy_sig=$c liq_sig=$l kbooks_sig=$b
+          else
+            [ "$d" = "$desk_sig" ] || { echo "desk metadata changed: restarting desk"; systemctl restart desk; }
+            [ "$c" = "$caddy_sig" ] || { echo "proxy metadata changed: restarting caddy"; systemctl restart caddy; }
+            [ "$l" = "$liq_sig" ] || { echo "recorder metadata changed: restarting desk-liq"; systemctl restart desk-liq; }
+            [ "$b" = "$kbooks_sig" ] || { echo "book recorder metadata changed: restarting desk-kbooks"; systemctl restart desk-kbooks; }
+            desk_sig=$d caddy_sig=$c liq_sig=$l kbooks_sig=$b
+          fi
+          etag=${new:-$etag}
+        else
+          sleep 10
+        fi
+        rm -f "$hdr"
+      done
+
+  - path: /etc/systemd/system/desk.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Research desk (terminal/service.py)
+      Requires=docker.service
+      After=docker.service network-online.target
+      [Service]
+      Environment=HOME=/var/lib/desk/home
+      ExecStartPre=/bin/mkdir -p /var/lib/desk/home
+      ExecStartPre=-/usr/bin/docker network create desk
+      ExecStart=/bin/bash /var/lib/desk/run-desk.sh
+      ExecStop=/usr/bin/docker stop -t 60 desk
+      Restart=always
+      RestartSec=10
+      TimeoutStartSec=600
+
+  - path: /etc/systemd/system/caddy.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Caddy: HTTPS in front of the desk
+      Requires=docker.service
+      After=docker.service desk.service
+      [Service]
+      ExecStartPre=-/usr/bin/docker network create desk
+      ExecStart=/bin/bash /var/lib/desk/run-caddy.sh
+      ExecStop=/usr/bin/docker stop -t 20 caddy
+      Restart=always
+      RestartSec=10
+
+  - path: /etc/systemd/system/desk-liq.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Liquidation-feed recorder (public websockets, no key, no orders)
+      Requires=docker.service
+      After=docker.service network-online.target
+      [Service]
+      Environment=HOME=/var/lib/desk/home
+      ExecStartPre=/bin/mkdir -p /var/lib/desk/home
+      ExecStart=/bin/bash /var/lib/desk/run-liq.sh
+      ExecStop=/usr/bin/docker stop -t 10 desk-liq
+      Restart=always
+      RestartSec=10
+      TimeoutStartSec=600
+
+  - path: /etc/systemd/system/desk-kbooks.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Kalshi order-book recorder (public REST, no key, no orders)
+      Requires=docker.service
+      After=docker.service network-online.target
+      [Service]
+      Environment=HOME=/var/lib/desk/home
+      ExecStartPre=/bin/mkdir -p /var/lib/desk/home
+      ExecStart=/bin/bash /var/lib/desk/run-kbooks.sh
+      ExecStop=/usr/bin/docker stop -t 10 desk-kbooks
+      Restart=always
+      RestartSec=10
+      TimeoutStartSec=600
+
+  - path: /etc/systemd/system/desk-watch.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Restart the desk when the instance metadata changes
+      After=desk.service
+      [Service]
+      ExecStart=/bin/bash /var/lib/desk/watch.sh
+      Restart=always
+      RestartSec=10
+
+runcmd:
+  # The data disk: formatted once (only when it holds no filesystem), mounted at every boot.
+  - dev=/dev/disk/by-id/google-desk-data; blkid "$dev" >/dev/null 2>&1 || mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard "$dev"
+  - mkdir -p /mnt/disks/desk && mount -o discard,defaults /dev/disk/by-id/google-desk-data /mnt/disks/desk
+  - mkdir -p /mnt/disks/desk/volume /mnt/disks/desk/caddy
+  - systemctl daemon-reload
+  - systemctl start desk.service caddy.service desk-liq.service desk-kbooks.service desk-watch.service

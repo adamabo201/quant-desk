@@ -1,0 +1,93 @@
+{
+ "experiment": "gold-real-rate-timing-replication-2",
+ "hypothesis": "Gold outperforms during low real interest rate environments (Liu and Teng, 2017); this timing effect should be replicable with other precious metals like silver after costs.",
+ "strategy": "gold_real_rate",
+ "universe": [
+  "SLB",
+  "PFE"
+ ],
+ "benchmark": "GLD",
+ "dev": [
+  "2005-01-03",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-12T00:31:18+00:00",
+ "trials": 2,
+ "selected": {
+  "series": "DFII10",
+  "window": 63,
+  "publication_lag_sessions": 2,
+  "max_stale_sessions": 10,
+  "rebalance": 21,
+  "risky": "GLD",
+  "safe": "BIL"
+ },
+ "dev_stats": {
+  "start": "2026-10-22",
+  "end": "2026-10-22",
+  "days": 1,
+  "cagr": 0.0,
+  "vol": NaN,
+  "sharpe": 0.0,
+  "sortino": null,
+  "max_dd": 0.0,
+  "t_stat": 0.0,
+  "psr": 0.0,
+  "hit_rate": null,
+  "sr_per_period": 0.0,
+  "calmar": null,
+  "turnover_per_year": 0.0,
+  "cost_drag_per_year": 0.0,
+  "avg_long": 0.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.0,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.0
+ },
+ "dev_dsr": 0.0,
+ "dev_benchmark": {
+  "start": "2005-01-03",
+  "end": "2026-10-22",
+  "days": 5486,
+  "cagr": 0.102847,
+  "vol": 0.182907,
+  "sharpe": 0.626986,
+  "sortino": 0.833804,
+  "max_dd": -0.45555,
+  "t_stat": 3.034321,
+  "psr": 0.998151,
+  "hit_rate": 0.533663,
+  "sr_per_period": 0.039496,
+  "calmar": 0.225765
+ },
+ "grid_sharpes": [
+  0.0
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.04022,
+  "rf_days": 1,
+  "sharpe": 0.0,
+  "t_stat": 0.0,
+  "alpha_ann": null,
+  "beta": null,
+  "alpha_t": null
+ },
+ "deflation": {
+  "trial_family": [
+   "gold-real-rate-timing"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 2,
+  "n_trials": 2,
+  "var_floor": null
+ }
+}

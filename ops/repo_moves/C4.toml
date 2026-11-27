@@ -1,0 +1,19 @@
+# Phase C4 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the desk's data layer (the price and series loaders with DATA_VERSION, alternative data, put/call ratios, data
+# receipts, readings, paid feeds, filings, news labels and the committed data snapshots) moves into lab/data/.
+
+[modules]
+"lab.data" = "lab.data.loaders"
+"lab.data_alt" = "lab.data.alt"
+"lab.data_putcall" = "lab.data.putcall"
+"lab.data_receipts" = "lab.data.receipts"
+"lab.readings" = "lab.data.readings"
+"lab.paid_feeds" = "lab.data.paid_feeds"
+"lab.filings" = "lab.data.filings"
+"lab.news_labels" = "lab.data.news_labels"
+
+[paths]
+"lab/data_snapshots" = "lab/data/snapshots"
+
+[packages]
+"lab.data" = "Data: the price and series loaders (DATA_VERSION), alternative data, put/call ratios, data receipts, readings, paid feeds, filings, news labels and the committed data snapshots."

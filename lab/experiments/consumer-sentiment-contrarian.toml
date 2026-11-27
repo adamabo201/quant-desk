@@ -1,0 +1,59 @@
+# Research queue row 44 (lab/experiments/QUEUE.md, PR #1310), pre-registered 2026-10-24 and committed alone, before any
+# code, data snapshot, trial row or result for this file exists.
+#
+# Disclosure: while the FRED file was fetched, before this file was committed, the researcher saw its header and its
+# first and last rows only (1952-11-01 86.2; 2026-09-01 48.1) and its count of blank rows; no other value, median or
+# return. Nothing below was changed after that glimpse: the rule, the grid and the windows are the ones in queue row 44
+# (PR #1310, merged before the fetch).
+#
+# Why: the lab has timed equities by credit, growth, oil, the dollar and Fed policy, but never by household sentiment
+# (options-sentiment-timing used put-call ratios, a different signal).
+#
+# Windows (ADR 0019 OD2, decided before any result). SPY/VFINX and IEF/VFITX over 1992-2026 were seen by many rules
+# here; no unseen pre-sample with these funds exists, so, as stock-bond-correlation-hedge (row 38) did, the holdout is a
+# pinned forward window nobody has seen. Dev runs from 1992-01-02 to the last close before registration (2026-10-23).
+#
+# Signal data: FRED UMCSENT (University of Michigan consumer sentiment; FRED dates each value the first of its reference
+# month and holds the final reading, published on the last Friday of that month; readings are monthly from 1978-01 and
+# sparser before), committed as a data snapshot in its own data-only commit after this file. Blank rows are dropped
+# before any window, so the 120-value window is warm from about 1987-12.
+#
+# Grid, 2 trials: window = 60 or 120 monthly values. Everything else is frozen. Deflated with the equity timing switches
+# through trial_family (credit-spread-equity-filter, growth-trend-equity-timing, oil-shock-equity-timing,
+# fed-policy-stance-equity): the same SPY-or-safer choice, timed by another macro signal.
+#
+# State kill-check, run before develop (study lab/studies/consumer_sentiment_state.py, dev window only, no returns of
+# this rule): for each trial, the share of dev checks (every 21 sessions) in the gloomy (all-SPY) state and the number
+# of state changes. If the share is under 10% or over 90%, or there are fewer than 6 changes, for every trial, the row
+# stops (the rule is a fixed mix) and develop is not run. The study also books the fixed 60/40 SPY/IEF (reset every 21
+# sessions, next-open execution, stressed cost) over dev for the develop bar.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows sentiment's path in outline (lows in 1990-92, 2008-09,
+# 2011 and a record low in June 2022; highs in 1998-2000 and early 2020) and that stocks rallied out of the 2009 and
+# 2022 lows. Dev is a check that the rule is not dead on arrival; the forward holdout will likely sit in one state, so it
+# tests that state's mix, not the switching.
+hypothesis = "Household sentiment is a contrarian signal for stocks (Fisher & Statman 2000 'Investor sentiment and stock returns', Financial Analysts Journal 56(2); Baker & Wurgler 2006 'Investor sentiment and the cross-section of stock returns', Journal of Finance 61(4)): holding SPY while the University of Michigan consumer sentiment index is below its trailing median, and a 60/40 SPY/IEF otherwise, checked monthly, earns a higher stressed Sharpe than the fixed 60/40 with a shallower max drawdown and at least 2%/yr over the 13-week T-bill."
+strategy = "sentiment_contrarian"
+universe = ["SPY", "IEF"]
+proxies = {SPY = "VFINX", IEF = "VFITX"}
+benchmark = "SPY"
+dev = ["1992-01-02", "2026-10-23"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["credit-spread-equity-filter", "growth-trend-equity-timing", "oil-shock-equity-timing", "fed-policy-stance-equity"]
+cost_bps = 3
+# Stressed: SPY and IEF trade hundreds of millions of dollars a day or more at 1-cent spreads; 8 bp/side is the desk's
+# stress for liquid ETFs. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: FRED UMCSENT as fetched (the final monthly reading). Point in time: the value dated the first of month M is used from the first session on or after day 2 of month M+1 (lab.strategies_ls.released with release_day 2), after the final reading's publication on the last Friday of M; the preliminary reading, out mid-month, is never used. Gloomy when that value is strictly below the median of the trailing `window` valid values (itself included); not warm before `window` values exist. Rule: SPY at weight 1.0 while gloomy, else SPY 0.6 and IEF 0.4 (also before the signal is warm). Checked every 21 sessions, held in between (the engine ignores drift between checks, lab/backtest.py); executed at the next open (the engine's convention); a fund without a price that day gets 0 (cash). Grid: window = 60 or 120 (2 trials). DSR deflation: trial_family = the equity timing switches above. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the state check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already beats the study's fixed 60/40 on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above the fixed 60/40's over the same sessions; (2) holdout stressed max drawdown shallower than the fixed 60/40's; (3) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (cash_hurdle.cash_rate, Yahoo ^IRX) >= +0.02. A registry PASS that misses any of them is recorded in QUEUE.md as FAIL-6040 or FAIL-cash and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the gloomy state is all-equity, so it adds risk exactly when markets are falling (sentiment fell through 2008 before stocks bottomed), and the published edge is in small, hard-to-value stocks, not SPY: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "UMCSENT"
+release_day = 2
+rebalance = 21
+
+[grid]
+window = [60, 120]

@@ -1,0 +1,82 @@
+{
+ "experiment": "bitcoin-leads-nasdaq",
+ "hypothesis": "Bitcoin is a 24/7 risk-on gauge for tech stocks (shared on X since 2020): holding QQQ while BTC is above its 50-session average, else BIL, beats buy-and-hold QQQ and QQQ's own 50-session trend rule on stressed Sharpe.",
+ "strategy": "crypto_signal_equity",
+ "universe": [
+  "QQQ",
+  "BIL"
+ ],
+ "benchmark": "QQQ",
+ "dev": [
+  "2017-10-30",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 10,
+ "developed_at": "2026-10-24T04:38:51+00:00",
+ "trials": 12,
+ "selected": {
+  "window": 50
+ },
+ "dev_stats": {
+  "start": "2017-10-30",
+  "end": "2026-10-23",
+  "days": 2258,
+  "cagr": 0.129397,
+  "vol": 0.141586,
+  "sharpe": 0.930657,
+  "sortino": 0.930893,
+  "max_dd": -0.179869,
+  "t_stat": 2.977913,
+  "psr": 0.996785,
+  "hit_rate": 0.643069,
+  "sr_per_period": 0.058626,
+  "calmar": 0.719397,
+  "turnover_per_year": 29.909655,
+  "cost_drag_per_year": 0.02991,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.161644,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9657,
+ "dev_benchmark": {
+  "start": "2017-10-30",
+  "end": "2026-10-23",
+  "days": 2258,
+  "cagr": 0.195005,
+  "vol": 0.235574,
+  "sharpe": 0.87446,
+  "sortino": 1.145999,
+  "max_dd": -0.351187,
+  "t_stat": 2.962121,
+  "psr": 0.995291,
+  "hit_rate": 0.560479,
+  "sr_per_period": 0.055086,
+  "calmar": 0.555273
+ },
+ "grid_sharpes": [
+  0.931
+ ],
+ "deflation": {
+  "trial_family": [
+   "credit-spread-equity-filter",
+   "growth-trend-equity-timing",
+   "oil-shock-equity-timing",
+   "fed-policy-stance-equity",
+   "consumer-sentiment-contrarian",
+   "fed-net-liquidity-equity"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 12,
+  "n_trials": 12,
+  "var_floor": null
+ }
+}

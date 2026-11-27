@@ -1,0 +1,536 @@
+# Drafts run nothing (2026-09-26, "stop triggering CI before the PR is ready"): agents open PRs as drafts while they
+# work and mark them ready on hand-off (`gh pr ready`), which triggers the run. Every job, `ci` included, is skipped
+# on a draft; a draft cannot be merged, so the skipped required check there costs nothing, and the ready_for_review
+# run on the same head replaces it. The concurrency group cancels a PR's stale run when a new push arrives.
+# No run on a push to main (#1636 step 2): the PR's own `ci` tested the tree the rulesets let merge, deploy.yml does
+# not wait on a push run, and it re-gates the merged PR with the parent's ops/review_gates.py before it builds. The
+# main-push CI reuse proof (ops/release_reuse_ci.py, ops/inert_review_ci.py, #122, #476) went with that run.
+# The draft's skipped checks must not let a PR merge right after `gh pr ready`, before this run has results: `ci`
+# (which needs the four jobs) only appears once they finish, so the rulesets and ops/release.sh also require
+# `suites`, `service`, `ops` and `docker`, whose check runs exist, queued, from the moment the run is created, and
+# gates.yml posts `review-gates` success only once a non-skipped `suites` run exists on the head (QA on #128, D1).
+# Runner choice is a cost decision (ADR 0021; owner, 2026-11-24: "move things more locally, especially CI/CD"): every
+# job runs on the owner's PC (label `pc`, ops/pc/pc_runner.sh; docs/operations/local-pc.md "CI runner"), which GitHub
+# does not bill by the minute and Google does not bill at all. No job falls back anywhere: while the PC is off, a run
+# queues until it is back (accepted by the owner). `docker` checks the image without Docker (ops/github/image_check.py).
+# The release path runs here too, so a release waits for the PC (GitHub-hosted use for releases outran the $50 Actions
+# cap on 2026-10-23). Every job here holds the read-only GITHUB_TOKEN only and checks out without keeping it
+# (ops/tests/test_pc_runner.py), because a `pc` job runs PR code next to the other PC runners.
+# Per-area jobs on PRs (#875, cost review 2026-10-13 rank 4): `changes` also emits `service` and `ops` from the paths
+# filter, and those two jobs run only when their area changed (`suites` runs on every code PR); each area filter is a
+# subset of `code`, the release PR keeps all four, and `ci` judges each job from its own flag.
+name: ci
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # The job `ci` below is the status check that the branch rulesets and ops/release.sh require; renaming it breaks
+  # merges. Every job's `if` carries the same back-merge test (a PR from this repo's own `main` into `develop`) and
+  # the same draft test.
+  #
+  changes:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'main' && github.base_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository) && !(github.event_name == 'pull_request' && github.event.pull_request.draft) }}
+    runs-on: pc
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.decide.outputs.code }}
+      docker: ${{ steps.decide.outputs.docker }}
+      service: ${{ steps.decide.outputs.service }}
+      ops: ${{ steps.decide.outputs.ops }}
+      # The ops job runs its whole suite only when ops_full is not 'false'; 'false' means the diff's ops-relevant files
+      # are only fragments, CHANGELOG.md or review records, which two cheap checks cover (owner, 2026-10-30).
+      ops_full: ${{ steps.decide.outputs.ops_full }}
+      # The suites job's two heavy steps (CI minutes, 2026-10-15).
+      lab: ${{ steps.decide.outputs.lab }}
+      ui: ${{ steps.decide.outputs.ui }}
+    steps:
+      # `changelog.d/**` counts as code (#478): the ops suite runs `ops/changelog.py --check` on the merge ref, and a
+      # fragment it refuses would otherwise land green from a docs-only PR and halt the next release's changelog gate.
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        if: github.event_name == 'pull_request'
+        id: filter
+        with:
+          token: ${{ github.token }}
+          # A filter's pattern prefixed with `!` drops the files it names whatever else matched them (#3198); the
+          # filters with none behave exactly as the default `some`. `docs/!(reviews)/**` is an extglob, not an exclude.
+          predicate-quantifier: some-with-excludes
+          # docs/reviews/** (#477): the ops job resolves every record's `reviewed_through`, so a PR that adds or
+          # corrects a record runs it; the next PR that runs the ops suite checks a record pushed straight to main.
+          filters: |
+            code:
+              - 'docs/reviews/**'
+              - 'lab/**'
+              - 'terminal/**'
+              - 'ops/**'
+              - 'tests/**'
+              - 'requirements.txt'
+              - 'requirements-test.txt'
+              - 'requirements.lock'
+              - 'requirements-test.lock'
+              - 'requirements-research.txt'
+              - 'requirements-research.lock'
+              - 'pyproject.toml'
+              - 'Dockerfile'
+              - '.dockerignore'
+              - '.github/**'
+              - 'terraform/**'
+              - 'changelog.d/**'
+              - 'CHANGELOG.md'
+              - 'qa/staging/*.js'
+              - '.claude/**'
+              - 'AGENTS.md'
+              - 'CLAUDE.md'
+              - 'ROADMAP.md'
+              - 'docs/**'
+            docker:
+              - 'Dockerfile'
+              - '.dockerignore'
+              - 'requirements.txt'
+              - 'requirements.lock'
+              - 'ops/github/image_check.py'
+              - '.github/**'
+
+            # What the service suite tests directly: terminal's own Python (ADR 0021, Actions budget 2026-10-20). A lab/
+            # or terminal/static change that breaks it is caught by the release PR, which runs every job.
+            # The service imports lab/: with no CI on the push to main, a lab change runs the service suite here (risk review of #1644).
+            # #3198: the two `!` files are only ever appended to, by lab/research/local_ideas.py on the PC (its tests use
+            # temp copies), so a PR of only them skips this suite and the lab suite. Every other lab/ file stays in: the
+            # suites read the committed board, verdicts, tomls, roster and local_ideas.jsonl (the prompt budget test).
+            service:
+              - 'terminal/*.py'
+              # #3616: it checks that every file a page's HTML loads is served (#3613's favicon broke develop).
+              - 'terminal/static/*.html'
+              - 'tests/terminal/**'
+              - 'lab/**'
+              - 'requirements.txt'
+              - 'requirements-test.txt'
+              - 'requirements.lock'
+              - 'Dockerfile'
+              - '!lab/results/local_ideas_raw.jsonl'
+              - '!lab/experiments/QUEUE.md'
+
+            # #2481: the ops suite also reads the prompts and the docs (the agent registry, the always-loaded size cap,
+            # the docs standard, dead paths), so a PR touching only them runs it here instead of turning the release red.
+            # `docs/*` and `docs/!(reviews)/**` (picomatch extglob) are docs/** without the review records, so ops_full
+            # stays this filter minus the light paths and a records-only PR keeps the light path.
+            # #875: what the ops suite reads: its own files, the workflows (ops/tests/test_action_pins.py, this file),
+            # fragments and CHANGELOG.md (ops/changelog.py --check), the review records (#477), the two lab modules
+            # ops/tests/test_release_windows.py imports, the image and deploy files ops/tests/test_review_gates.py parses, and
+            # tests/parallel.py, which runs the suite. terraform/** (pipelines plan P2): ops/tests/test_prod_vm_start.py,
+            # test_terraform_identity.py and test_tf_guard.py read it.
+            # ops/check.py RULES["ops"] covers this list (ops/tests/test_check.py).
+            ops:
+              - 'ops/**'
+              - 'tests/parallel.py'
+              - '.github/**'
+              - 'changelog.d/**'
+              - 'CHANGELOG.md'
+              - 'docs/reviews/**'
+              - 'lab/trading/live*.py'
+              - 'lab/calendars/nyse.py'
+              - 'Dockerfile'
+              - '.dockerignore'
+              - 'requirements.txt'
+              - 'requirements-test.txt'
+              - 'requirements.lock'
+              - 'requirements-test.lock'
+              - 'requirements-research.txt'
+              - 'requirements-research.lock'
+              - 'terraform/**'
+              - '.claude/**'
+              - 'AGENTS.md'
+              - 'CLAUDE.md'
+              - 'ROADMAP.md'
+              - 'docs/*'
+              - 'docs/!(reviews)/**'
+
+            # The `ops` filter without changelog.d/**, CHANGELOG.md and docs/reviews/**: when it is false, the ops job
+            # runs only `ops/changelog.py --check` and the review-records and repo-size tests instead of the whole suite.
+            ops_full:
+              - 'ops/**'
+              - 'tests/parallel.py'
+              - '.github/**'
+              - 'lab/trading/live*.py'
+              - 'lab/calendars/nyse.py'
+              - 'Dockerfile'
+              - '.dockerignore'
+              - 'requirements.txt'
+              - 'requirements-test.txt'
+              - 'requirements.lock'
+              - 'requirements-test.lock'
+              - 'requirements-research.txt'
+              - 'requirements-research.lock'
+              - 'terraform/**'
+              - '.claude/**'
+              - 'AGENTS.md'
+              - 'CLAUDE.md'
+              - 'ROADMAP.md'
+              - 'docs/*'
+              - 'docs/!(reviews)/**'
+
+            # The lab suite (`python -m tests.parallel`) on a feature PR: lab/, the tests, the requirements and this
+            # file (ADR 0021, Actions budget 2026-10-20). Tests also read terminal/, qa/staging, ops/ and deploy.yml;
+            # a PR touching only those skips the step, and the release PR, which runs every job and step, catches what
+            # it breaks before anything ships. Threads run the suite locally before hand-off (pr-driver skill).
+            # ops/review_gates.py (#2644): tests/test_scheduler_split.py derives its money modules from its lists.
+            # ops/check.py RULES["lab"] is this list (ops/tests/test_check.py). The `!` files: see `service` (#3198).
+            lab:
+              - 'lab/**'
+              - 'terminal/*.py'
+              - 'tests/**'
+              - 'requirements.txt'
+              - 'requirements-test.txt'
+              - 'requirements-test.lock'
+              - '.github/workflows/ci.yml'
+              - 'ops/review_gates.py'
+              - '!lab/results/local_ideas_raw.jsonl'
+              - '!lab/experiments/QUEUE.md'
+
+            # What the UI suite (terminal/static/*-test.mjs) and the syntax check read: terminal/ (one test reads
+            # service.py) and lab/research/decisions/ (the shortfall feasibility record), and this file.
+            ui:
+              - 'terminal/**'
+              - 'lab/research/decisions/**'
+              - '.github/workflows/ci.yml'
+
+      # The release PR (head release/candidate): checks ops (changelog & review gates) always,
+      # and runs heavy backend (lab), docker, or service tests only if their files actually changed.
+      - name: Which jobs this diff needs
+        id: decide
+        if: github.event_name == 'pull_request'
+        env:
+          ALWAYS: ${{ github.head_ref == 'release/candidate' }}
+          FILTER_CODE: ${{ steps.filter.outputs.code }}
+          FILTER_DOCKER: ${{ steps.filter.outputs.docker }}
+          FILTER_SERVICE: ${{ steps.filter.outputs.service }}
+          FILTER_OPS: ${{ steps.filter.outputs.ops }}
+          FILTER_OPS_FULL: ${{ steps.filter.outputs.ops_full }}
+          FILTER_LAB: ${{ steps.filter.outputs.lab }}
+          FILTER_UI: ${{ steps.filter.outputs.ui }}
+        run: |
+          if [ "$ALWAYS" = true ]; then
+            echo "code=$FILTER_CODE" >> "$GITHUB_OUTPUT"
+            echo "docker=$FILTER_DOCKER" >> "$GITHUB_OUTPUT"
+            echo "service=$FILTER_SERVICE" >> "$GITHUB_OUTPUT"
+            echo "ops=true" >> "$GITHUB_OUTPUT"
+            echo "ops_full=true" >> "$GITHUB_OUTPUT"
+            echo "lab=$FILTER_LAB" >> "$GITHUB_OUTPUT"
+            echo "ui=$FILTER_UI" >> "$GITHUB_OUTPUT"
+            echo "the release PR: ops=true (changelog/gates), code=$FILTER_CODE docker=$FILTER_DOCKER service=$FILTER_SERVICE lab=$FILTER_LAB ui=$FILTER_UI"
+          else
+            echo "code=$FILTER_CODE" >> "$GITHUB_OUTPUT"
+            echo "docker=$FILTER_DOCKER" >> "$GITHUB_OUTPUT"
+            echo "service=$FILTER_SERVICE" >> "$GITHUB_OUTPUT"
+            echo "ops=$FILTER_OPS" >> "$GITHUB_OUTPUT"
+            echo "ops_full=$FILTER_OPS_FULL" >> "$GITHUB_OUTPUT"
+            echo "lab=$FILTER_LAB" >> "$GITHUB_OUTPUT"
+            echo "ui=$FILTER_UI" >> "$GITHUB_OUTPUT"
+            echo "code=$FILTER_CODE docker=$FILTER_DOCKER service=$FILTER_SERVICE ops=$FILTER_OPS ops_full=$FILTER_OPS_FULL lab=$FILTER_LAB ui=$FILTER_UI"
+          fi
+
+  suites:
+    needs: [changes]
+    # Failed classification runs each required job so its guard fails explicitly.
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.head_ref == 'main' && github.base_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository) && !(github.event_name == 'pull_request' && github.event.pull_request.draft) && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false') }}
+    runs-on: pc
+    timeout-minutes: 15
+    steps:
+      - name: Classification succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          DOCKER: ${{ needs.changes.outputs.docker }}
+          SERVICE: ${{ needs.changes.outputs.service }}
+          OPS: ${{ needs.changes.outputs.ops }}
+          LAB: ${{ needs.changes.outputs.lab }}
+          UI: ${{ needs.changes.outputs.ui }}
+        run: |
+          [ "$CHANGES" = success ] || exit 1
+          for flag in "$CODE" "$DOCKER" "$SERVICE" "$OPS" "$LAB" "$UI"; do case "$flag" in true|false) ;; *) exit 1 ;; esac; done
+          [ "$CODE" = true ] || [ "$DOCKER:$SERVICE:$OPS:$LAB:$UI" = false:false:false:false:false ] || exit 1
+      # No job step needs git auth after the checkout, so the PR's own test code never holds the token. The full history
+      # (#3594, the #3602 review): the spent-window rule pins a toml's registered date and holdout to the commit that
+      # added it, which a depth-1 clone does not hold; the Python suite sets SPENT_WINDOWS_REQUIRE_HISTORY=1, so a
+      # shallow checkout fails tests/research/test_spent_windows.py instead of skipping the pin (as the ops job does).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # CI tests the Python that production runs: the X.Y of the python image the Dockerfile's final (runtime) stage
+      # builds on, read by ops/python_version.sh (release.sh uses the same script) so the two cannot drift
+      # (Dependabot #47: numpy 2.5.3 needs 3.12; CI on 3.11 failed while the image would have taken it).
+      - name: Python version from the Dockerfile
+        id: py
+        run: |
+          v=$(bash ops/python_version.sh Dockerfile) || v=""
+          if [ -z "$v" ]; then echo "::error::the Dockerfile's final stage is not built on a python:<X.Y> image"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Python $v, as in the Dockerfile"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.py.outputs.version }}
+          cache: pip
+          cache-dependency-path: requirements-test.lock
+
+      # The lab suite and the UI suite run only when the diff touches what they read (the `lab` and `ui` filters
+      # above); a skipped step is skipped, not passed, and lint runs on every code PR.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: needs.changes.outputs.ui == 'true'
+        with:
+          node-version: "22"
+
+      - name: Install
+        if: needs.changes.outputs.lab == 'true'
+        run: pip install --require-hashes --no-deps -r requirements-test.lock
+
+      # Lint (ADR 0013): pyproject.toml `[tool.ruff]` holds the rules; the pin is here so the suites job stays the one
+      # place that installs. Seconds, no network after the install.
+      - name: Lint
+        run: pip install ruff==0.16.8 && ruff check .
+
+      # Type-check money paths (issue #1767): lab/trading/live.py, its parts lab/trading/live_*.py (#2491, nullglob: none
+      # yet is fine) and lab/venues are strictly checked with mypy; the list is printed so a run shows what it checked.
+      - name: Type check money paths
+        run: |
+          shopt -s nullglob
+          files=(lab/trading/live.py lab/trading/live_*.py lab/venues/)
+          echo "mypy files: ${files[*]}"
+          pip install mypy==1.15.0 && mypy --config-file pyproject.toml "${files[@]}"
+
+      # Every module `unittest discover -s tests -t .` finds, one per worker process on all the runner's cores
+      # (tests/parallel.py): the same tests, a fraction of the minutes.
+      - name: Python suite
+        if: needs.changes.outputs.lab == 'true'
+        env:
+          SPENT_WINDOWS_REQUIRE_HISTORY: "1"
+        run: python -m tests.parallel
+
+      - name: UI suite
+        if: needs.changes.outputs.ui == 'true'
+        run: node --test terminal/static/*-test.mjs
+
+      - name: UI syntax
+        if: needs.changes.outputs.ui == 'true'
+        run: for f in terminal/static/*.js; do node --check "$f" || exit 1; done
+
+  # The service suite in its own job, so it runs next to the Python suite (about 35 s each) instead of after it.
+  service:
+    needs: [changes]
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.head_ref == 'main' && github.base_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository) && !(github.event_name == 'pull_request' && github.event.pull_request.draft) && (needs.changes.result != 'success' || (needs.changes.outputs.code != 'false' && needs.changes.outputs.service != 'false')) }}
+    runs-on: pc
+    timeout-minutes: 15
+    steps:
+      - name: Classification succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          DOCKER: ${{ needs.changes.outputs.docker }}
+          SERVICE: ${{ needs.changes.outputs.service }}
+          OPS: ${{ needs.changes.outputs.ops }}
+        run: |
+          [ "$CHANGES" = success ] || exit 1
+          for flag in "$CODE" "$DOCKER" "$SERVICE" "$OPS"; do case "$flag" in true|false) ;; *) exit 1 ;; esac; done
+          [ "$CODE" = true ] || [ "$DOCKER:$SERVICE:$OPS" = false:false:false ] || exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python version from the Dockerfile
+        id: py
+        run: |
+          v=$(bash ops/python_version.sh Dockerfile) || v=""
+          if [ -z "$v" ]; then echo "::error::the Dockerfile's final stage is not built on a python:<X.Y> image"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Python $v, as in the Dockerfile"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.py.outputs.version }}
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install
+        run: pip install --require-hashes --no-deps -r requirements.lock
+
+      - name: Service suite
+        run: python -m unittest tests.terminal.test_service tests.terminal.test_replay -q
+
+  ops:
+    needs: [changes]
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.head_ref == 'main' && github.base_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository) && !(github.event_name == 'pull_request' && github.event.pull_request.draft) && (needs.changes.result != 'success' || (needs.changes.outputs.code != 'false' && needs.changes.outputs.ops != 'false')) }}
+    runs-on: pc
+    timeout-minutes: 15
+    steps:
+      - name: Classification succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          DOCKER: ${{ needs.changes.outputs.docker }}
+          SERVICE: ${{ needs.changes.outputs.service }}
+          OPS: ${{ needs.changes.outputs.ops }}
+        run: |
+          [ "$CHANGES" = success ] || exit 1
+          for flag in "$CODE" "$DOCKER" "$SERVICE" "$OPS"; do case "$flag" in true|false) ;; *) exit 1 ;; esac; done
+          [ "$CODE" = true ] || [ "$DOCKER:$SERVICE:$OPS" = false:false:false ] || exit 1
+      # The full history (#477): ops/tests/test_review_records.py resolves every docs/reviews/*.md `reviewed_through` with
+      # `git cat-file -e`, and a depth-1 clone holds only the checked-out commit, so there it could only skip. The
+      # suite step below sets REVIEW_RECORDS_REQUIRE_HISTORY=1, so a shallow checkout fails it instead of skipping.
+      # It runs on code PRs, record PRs (docs/reviews/** is in the `code` filter) and every release PR.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Python version from the Dockerfile
+        id: py
+        run: |
+          v=$(bash ops/python_version.sh Dockerfile) || v=""
+          if [ -z "$v" ]; then echo "::error::the Dockerfile's final stage is not built on a python:<X.Y> image"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Python $v, as in the Dockerfile"
+
+      # The light path installs nothing, so it skips restoring the pip cache too.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.py.outputs.version }}
+          cache: ${{ needs.changes.outputs.ops_full != 'false' && 'pip' || '' }}
+          cache-dependency-path: requirements.lock
+
+      - name: Install
+        if: needs.changes.outputs.ops_full != 'false'
+        run: pip install --require-hashes --no-deps -r requirements.lock
+
+      # Every core, as the lab suite (tests/parallel.py --start ops): what `discover -s ops/tests -p 'test_*.py'` runs.
+      # Any ops_full value but 'false' runs it, so a missing or odd flag costs minutes, never coverage.
+      - name: Ops suite (review gates, release script)
+        if: needs.changes.outputs.ops_full != 'false'
+        env:
+          REVIEW_RECORDS_REQUIRE_HISTORY: "1"
+        run: python -m tests.parallel --start ops
+
+      # A PR whose ops-relevant files are only fragments, CHANGELOG.md or docs/reviews/** (stdlib, no install): the
+      # fragment check (#478), the review records' reviewed_through (#477) and CHANGELOG.md's size limit. About 30 s
+      # instead of about 4 minutes; the release PR still runs the whole suite.
+      - name: Fragments and review records only
+        if: needs.changes.outputs.ops_full == 'false'
+        env:
+          REVIEW_RECORDS_REQUIRE_HISTORY: "1"
+        run: |
+          python ops/changelog.py --check
+          python -m unittest ops.tests.test_review_records ops.tests.test_repo_budget -q
+
+  docker:
+    needs: [changes]
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.head_ref == 'main' && github.base_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository) && !(github.event_name == 'pull_request' && github.event.pull_request.draft) && (needs.changes.result != 'success' || needs.changes.outputs.docker != 'false') }}
+    # The production image, checked without Docker (Actions budget 2026-10-25: the image build on GitHub's runner was the
+    # last hosted cost of a release). ops/github/image_check.py replays the Dockerfile's final stage: the COPYs through
+    # .dockerignore, pip install into a fresh venv on the Dockerfile's Python, its python3 RUNs, then the service
+    # imports from that tree with no network. Cloud Build's build of main (deploy.yml) proves the base image and apt
+    # lines; a failed build there leaves the running deployment in place. The real Docker build is the manual image-build workflow.
+    runs-on: pc
+    timeout-minutes: 15
+    steps:
+      - name: Classification succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CODE: ${{ needs.changes.outputs.code }}
+          DOCKER: ${{ needs.changes.outputs.docker }}
+          SERVICE: ${{ needs.changes.outputs.service }}
+          OPS: ${{ needs.changes.outputs.ops }}
+        run: |
+          [ "$CHANGES" = success ] || exit 1
+          for flag in "$CODE" "$DOCKER" "$SERVICE" "$OPS"; do case "$flag" in true|false) ;; *) exit 1 ;; esac; done
+          [ "$CODE" = true ] || [ "$DOCKER:$SERVICE:$OPS" = false:false:false ] || exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python version from the Dockerfile
+        id: py
+        run: |
+          v=$(bash ops/python_version.sh Dockerfile) || v=""
+          if [ -z "$v" ]; then echo "::error::the Dockerfile's final stage is not built on a python:<X.Y> image"; exit 1; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ steps.py.outputs.version }}
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      # The image's files, its pip install, its python3 RUNs and the service import, exactly as the Dockerfile says.
+      - name: The service imports inside the image tree
+        run: python ops/github/image_check.py
+
+  # The required check. `always()` makes it run (and fail) when a needed job failed, was skipped or was cancelled,
+  # even when the whole run was cancelled: a skipped required check would count as passing. The four jobs are
+  # skipped on purpose only for a back-merge PR, which passes here, or (suites/service/ops/docker individually) when
+  # `changes` says a feature PR's diff does not touch what they test -- judged below from the same four flags each
+  # job's own `if:` used, not re-derived, so the two can never disagree about what was expected.
+  ci:
+    needs: [changes, suites, service, ops, docker]
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.event.pull_request.draft) }}
+    runs-on: pc
+    timeout-minutes: 2
+    steps:
+      - name: Suites, service suite, ops suite and the production image passed (or were rightly skipped)
+        env:
+          EVENT: ${{ github.event_name }}
+          BACK_MERGE: ${{ github.event_name == 'pull_request' && github.head_ref == 'main' && github.base_ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository }}
+          CHANGES: ${{ needs.changes.result }}
+          EXPECT_CODE: ${{ needs.changes.outputs.code }}
+          EXPECT_DOCKER: ${{ needs.changes.outputs.docker }}
+          EXPECT_SERVICE: ${{ needs.changes.outputs.service }}
+          EXPECT_OPS: ${{ needs.changes.outputs.ops }}
+          SUITES: ${{ needs.suites.result }}
+          SERVICE: ${{ needs.service.result }}
+          OPS: ${{ needs.ops.result }}
+          DOCKER: ${{ needs.docker.result }}
+        run: |
+          echo "event: $EVENT; back-merge: $BACK_MERGE; changes: $CHANGES (code=$EXPECT_CODE docker=$EXPECT_DOCKER service=$EXPECT_SERVICE ops=$EXPECT_OPS); suites: $SUITES; service: $SERVICE; ops: $OPS; docker: $DOCKER"
+          if [ "$BACK_MERGE" = true ]; then
+            echo "back-merge of main into develop: its content passed ci on the release PR"
+            exit 0
+          fi
+          if [ "$CHANGES" != success ]; then
+            echo "::error::ci: changes failed; classification cannot be trusted"
+            exit 1
+          fi
+          for flag in "$EXPECT_CODE" "$EXPECT_DOCKER" "$EXPECT_SERVICE" "$EXPECT_OPS"; do
+            case "$flag" in true|false) ;; *) echo "::error::ci: invalid classification"; exit 1 ;; esac
+          done
+          # #875: an area (or the image) is never needed without the suites; each area filter is a subset of code's.
+          if [ "$EXPECT_CODE" != true ] && [ "$EXPECT_DOCKER:$EXPECT_SERVICE:$EXPECT_OPS" != false:false:false ]; then
+            echo "::error::ci: invalid classification"; exit 1
+          fi
+          needed_code=$EXPECT_CODE; needed_docker=$EXPECT_DOCKER
+          needed_service=$EXPECT_SERVICE; needed_ops=$EXPECT_OPS
+          bad=""
+          check() {  # job label, its result, whether it was needed (true/false)
+            [ "$2" = success ] && return 0
+            [ "$2" = skipped ] && [ "$3" != true ] && return 0
+            bad="$bad $1($2)"
+          }
+          check suites "$SUITES" "$needed_code"
+          check service "$SERVICE" "$needed_service"
+          check ops "$OPS" "$needed_ops"
+          check docker "$DOCKER" "$needed_docker"
+          if [ -n "$bad" ]; then
+            echo "::error::ci: not green:$bad"
+            exit 1
+          fi

@@ -1,0 +1,81 @@
+{
+ "at": "2026-11-18T16:00:00Z",
+ "accounts": {
+  "alpaca_strategy": {
+   "equity": 100000.0,
+   "cash": 40000.0,
+   "positionMarketValue": 61000.0,
+   "shortMarketValue": -1000.0,
+   "dayChangeUSD": -212.5,
+   "asOf": "2026-11-18T16:00:00Z"
+  },
+  "alpaca_positions": [
+   {
+    "symbol": "SPY",
+    "market_value": 45000.0
+   },
+   {
+    "symbol": "QQQ",
+    "market_value": 16000.0
+   },
+   {
+    "symbol": "XLE",
+    "market_value": -1000.0
+   }
+  ]
+ },
+ "alphas": [
+  {
+   "name": "etf-sma-trend",
+   "exposure_usd": 44900.0,
+   "forward": {
+    "pnl": 0.012
+   },
+   "forward_fill": {
+    "pnl": 0.01,
+    "fill_nav": 1.01
+   },
+   "risk": {
+    "kill_level": 0.81,
+    "drawdown": -0.03
+   }
+  },
+  {
+   "name": "ai-ideas",
+   "exposure_usd": 15000.0,
+   "forward": {
+    "pnl": -0.004
+   },
+   "forward_fill": {
+    "pnl": -0.005,
+    "fill_nav": 0.995
+   },
+   "risk": {
+    "kill_level": 0.75,
+    "drawdown": -0.01
+   }
+  }
+ ],
+ "ledger": {
+  "since": "2026-09-25T00:00:00Z",
+  "fills": 755,
+  "fills_by_venue": {
+   "alpaca": 755,
+   "kalshi": 166
+  },
+  "realized_pnl": -1176.31,
+  "closed_total": 412
+ },
+ "venues": [
+  {
+   "id": "alpaca",
+   "fills_n": 646,
+   "quality": {
+    "n": 188,
+    "fills": 200,
+    "since": "2026-10-25T14:00:00Z",
+    "median_slip_bps": 2.3
+   }
+  }
+ ]
+}

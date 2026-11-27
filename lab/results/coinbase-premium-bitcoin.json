@@ -1,0 +1,83 @@
+{
+ "experiment": "coinbase-premium-bitcoin",
+ "hypothesis": "US buyers lead Bitcoin (the 'Coinbase premium' shared on X; Makarov & Schoar 2020 on regional price gaps): holding BTC while the 7-day average of Coinbase's BTC-USD close over Binance's BTC-USDT close, minus 1, is above zero, else cash, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "coinbase_premium",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2017-08-23",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T04:18:46+00:00",
+ "trials": 38,
+ "selected": {
+  "window": 7,
+  "lag_days": 0
+ },
+ "dev_stats": {
+  "start": "2017-08-24",
+  "end": "2026-10-23",
+  "days": 3348,
+  "cagr": 0.384189,
+  "vol": 0.557473,
+  "sharpe": 0.866384,
+  "sortino": 0.94073,
+  "max_dd": -0.672493,
+  "t_stat": 2.711518,
+  "psr": 0.995228,
+  "hit_rate": 0.5,
+  "sr_per_period": 0.045349,
+  "calmar": 0.571291,
+  "turnover_per_year": 14.826762,
+  "cost_drag_per_year": 0.059307,
+  "avg_long": 0.623656,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.542396,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.623656
+ },
+ "dev_dsr": 0.7409,
+ "dev_benchmark": {
+  "start": "2017-08-23",
+  "end": "2026-10-23",
+  "days": 3349,
+  "cagr": 0.386832,
+  "vol": 0.666761,
+  "sharpe": 0.827933,
+  "sortino": 1.114628,
+  "max_dd": -0.831871,
+  "t_stat": 2.491832,
+  "psr": 0.993599,
+  "hit_rate": 0.511496,
+  "sr_per_period": 0.043336,
+  "calmar": 0.465015
+ },
+ "grid_sharpes": [
+  0.866
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons",
+   "bitcoin-mvrv-valuation",
+   "stablecoin-supply-bitcoin",
+   "bitcoin-network-growth",
+   "us-m2-bitcoin"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 38,
+  "n_trials": 38,
+  "var_floor": null
+ }
+}

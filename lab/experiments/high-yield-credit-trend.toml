@@ -1,0 +1,64 @@
+# Research queue row 32 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. From the queue refill of 2026-10-23 (PR #1294): credit-spread-equity-filter used
+# the Baa spread to time SPY (FAIL); timing the credit asset itself with its own spread is untested here.
+#
+# Windows (ADR 0019 OD2, decided here before any result). HYG (listed 2007-04) and its proxy Vanguard High-Yield Corporate
+# (VWEHX) were seen only as a signal input (consensus-etf-vote) and a multi-asset-trend-ls leg; IEF/VFITX 1992+ was seen
+# by the duration rules; BAA10Y 1986-2026 was seen by credit-spread-equity-filter. No unseen pre-sample exists, so, as
+# dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen. Dev runs from 1992-11-02
+# (a year after VFITX lists) to the last close before registration (2026-10-22).
+#
+# Signal data: FRED BAA10Y, the snapshot lab/data_snapshots/fred/BAA10Y.csv committed by credit-spread-equity-filter, used
+# unchanged (1986-01-02..2026-10-19; the last three dev sessions see the 2026-10-19 value, within the staleness limit).
+#
+# Grid, 2 trials: mean = 63 or 126 observations. The monthly check, the publication lag and the staleness limit are
+# frozen. Deflated together with credit-spread-equity-filter and the bond timing family (treasury-curve-duration,
+# macro-momentum-duration, copper-gold-duration, breakeven-tips-rotation) through trial_family.
+#
+# Overlap kill-check, run before develop (study lab/studies/high_yield_credit_overlap.py, dev window only, no returns of
+# this rule): at each monthly check inside dev, each trial's state (HYG held or IEF held) is compared with HYG's own trend
+# state (its close above its 210-session simple moving average) on the same panel. If every trial agrees with it on more
+# than 80% of dev checks, the row stops as a re-run of the trend family and develop is not run. The study also records
+# the mean 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): high-yield and Treasury returns over dev are known (the 1998 LTCM spell, the
+# 2000-02 default wave, 2008's -26% in VWEHX, the 2011, 2015-16 and 2020 widenings, 2022's losses in both); the Baa
+# spread's path over the whole dev was read by credit-spread-equity-filter. Gilchrist & Zakrajsek (2012) and
+# Lopez-Salido, Stein & Zakrajsek (2017) study periods that overlap this dev. The rule mostly sidesteps 2008 and 2020,
+# which the researcher knows. Dev is a check that the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "High-yield bonds earn their premium in calm credit and lose it in widening spells, and spread widening persists because credit cycles are slow (Gilchrist & Zakrajsek 2012 'Credit spreads and business cycle fluctuations', American Economic Review 102(4); Lopez-Salido, Stein & Zakrajsek 2017 'Credit-market sentiment and the business cycle', Quarterly Journal of Economics 132(3)), so holding HYG while the FRED Moody's Baa-Treasury spread (BAA10Y) is at or below its trailing 63- or 126-observation mean, else IEF, checked monthly, earns at least 1.5%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold HYG."
+strategy = "credit_trend"
+universe = ["HYG", "IEF"]
+proxies = {HYG = "VWEHX", IEF = "VFITX"}
+benchmark = "HYG"
+report_benchmarks = ["IEF"]
+dev = ["1992-11-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["credit-spread-equity-filter", "treasury-curve-duration", "macro-momentum-duration", "copper-gold-duration", "breakeven-tips-rotation"]
+cost_bps = 3
+# Stressed: HYG trades over a billion dollars a day at 1-cent spreads (about 1.3 bp) and IEF hundreds of millions; 8
+# bp/side is the desk's stress for liquid ETFs (treasury-curve-duration, breakeven-tips-rotation). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal, point in time: FRED BAA10Y (percent; the committed snapshot). An observation dated d is used only from the second NYSE session after d (FRED posts Moody's and H.15 values of day d on the next business day, at a time not guaranteed to be before that day's close), as credit-spread-equity-filter does; blank holiday rows are dropped. Mean: the mean of the trailing `mean` valid observations including the latest (all needed). Rule: HYG at weight 1.0 when the latest usable spread is at or below that mean, else IEF at weight 1.0; a missing mean (not warm) or a latest usable observation more than 10 sessions old: IEF; a fund without a price that day gets 0 (cash). Before HYG lists (2007-04-11) its proxy VWEHX (a mutual fund, daily NAV with dividends) stands in, as the registry splices proxies. Checked every 21 sessions, held in between; executed at the next open (the engine's convention). Grid: mean = 63 or 126 (2 trials). DSR deflation: trial_family = credit-spread-equity-filter and the bond timing family, as listed. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs HYG, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.015; stressed Sharpe above buy-and-hold HYG's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.015; (2) holdout stressed Sharpe above buy-and-hold HYG's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-HYG and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: dev should look good because the rule steps out of the widening spells the researcher knows about (2008, 2020), so a dev pass is weak evidence; spreads mean-revert within months, so a slow mean may switch back late; expected weak. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "BAA10Y"
+publication_lag_sessions = 2
+max_stale_sessions = 10
+rebalance = 21
+
+[grid]
+mean = [63, 126]
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# lab/data_snapshots/fred/BAA10Y.csv is refreshed once, in a data-only commit before the look, to cover the holdout. Fetch: fredgraph.csv from the Mac or the service (FRED times out from the research runner).
+# Rows dated on or before the old snapshot end are diffed and any change is listed in that commit. The current
+# vintage is used, as dev did (no ALFRED vintages), and DATA_VERSION is not bumped.
+# This replaces "used unchanged" above for the holdout: without it the rule goes stale after 10 sessions and holds IEF.
+# Before the look, check that every input's last date reaches the holdout end plus the lag; if one does not, do not
+# look. The signal code carries the last value forward, so a stale file would score one frozen October-2026 state.

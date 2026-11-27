@@ -1,0 +1,716 @@
+symbol,name,sector,sector_etf,source,market_cap_usd,dollar_volume_20d,as_of
+A,Agilent Technologies Inc. Common Stock,Industrials,XLI,sp500,48784968896,,2026-11-12
+AA,Alcoa Corporation Common Stock,Industrials,XLI,large-us,10680221102,206951629,2026-11-12
+AAPL,Apple Inc. Common Stock,Technology,XLK,sp500,5157180748160,,2026-11-12
+ABBV,AbbVie Inc. Common Stock,Health Care,XLV,sp500,520527649791,,2026-11-12
+ABNB,Airbnb Inc. Class A Common Stock,Consumer Discretionary,XLY,sp500,106421518143,,2026-11-12
+ABT,Abbott Laboratories Common Stock,Health Care,XLV,sp500,185802694955,,2026-11-12
+ACGL,Arch Capital Group Ltd. Common Stock,Finance,XLF,sp500,35560387705,,2026-11-12
+ACN,Accenture plc Class A Ordinary Shares (Ireland),Consumer Discretionary,XLY,sp500,167207452413,,2026-11-12
+ADBE,Adobe Inc. Common Stock,Technology,XLK,sp500,92839768000,,2026-11-12
+ADI,Analog Devices Inc. Common Stock,Technology,XLK,sp500,198327799170,,2026-11-12
+ADM,Archer-Daniels-Midland Company Common Stock,Consumer Staples,XLP,sp500,33780744248,,2026-11-12
+ADP,Automatic Data Processing Inc. Common Stock,Technology,XLK,sp500,121554324301,,2026-11-12
+ADSK,Autodesk Inc. Common Stock,Technology,XLK,sp500,54231320000,,2026-11-12
+AEE,Ameren Corporation Common Stock,Utilities,XLU,sp500,31443482728,,2026-11-12
+AEP,American Electric Power Company Inc. Common Stock,Utilities,XLU,sp500,70194889200,,2026-11-12
+AES,The AES Corporation Common Stock,Industrials,XLI,sp500,10635681227,,2026-11-12
+AFG,American Financial Group Inc. Common Stock,Finance,XLF,large-us,13256938823,74707208,2026-11-12
+AFL,AFLAC Incorporated Common Stock,Finance,XLF,sp500,62602415584,,2026-11-12
+AFRM,Affirm Holdings Inc. Class A Common Stock,Finance,XLF,large-us,22320677678,287596611,2026-11-12
+AGNC,AGNC Investment Corp. Common Stock,Real Estate,XLRE,large-us,10445206264,230668424,2026-11-12
+AHR,American Healthcare REIT Inc. Common Stock,Real Estate,XLRE,large-us,13613134221,181064160,2026-11-12
+AIG,American International Group Inc. New Common Stock,Finance,XLF,sp500,42823051323,,2026-11-12
+AIT,Applied Industrial Technologies Inc. Common Stock,Consumer Discretionary,XLY,large-us,10941714356,100134760,2026-11-12
+AIZ,Assurant Inc. Common Stock,Finance,XLF,sp500,15761744547,,2026-11-12
+AJG,Arthur J. Gallagher & Co. Common Stock,Finance,XLF,sp500,71145872000,,2026-11-12
+AKAM,Akamai Technologies Inc. Common Stock,Consumer Discretionary,XLY,sp500,12484477388,,2026-11-12
+ALAB,Astera Labs Inc. Common Stock,Technology,XLK,large-us,39813608864,1172416977,2026-11-12
+ALB,Albemarle Corporation Common Stock,Industrials,XLI,sp500,11195594375,,2026-11-12
+ALGN,Align Technology Inc. Common Stock,Health Care,XLV,sp500,11769223239,,2026-11-12
+ALL,Allstate Corporation (The) Common Stock,Finance,XLF,sp500,65999729573,,2026-11-12
+ALLE,Allegion plc Ordinary Shares,Consumer Discretionary,XLY,sp500,16027817795,,2026-11-12
+ALLY,Ally Financial Inc. Common Stock,Finance,XLF,large-us,11406672460,166261997,2026-11-12
+ALNY,Alnylam Pharmaceuticals Inc. Common Stock,Health Care,XLV,large-us,20981321280,561671387,2026-11-12
+ALSN,Allison Transmission Holdings Inc. Common Stock,Consumer Discretionary,XLY,large-us,10319718891,93826332,2026-11-12
+AMAT,Applied Materials Inc. Common Stock,Technology,XLK,sp500,302320945911,,2026-11-12
+AMCR,Amcor plc Ordinary Shares,Consumer Discretionary,XLY,sp500,20253052950,,2026-11-12
+AMD,Advanced Micro Devices Inc. Common Stock,Technology,XLK,sp500,959943068010,,2026-11-12
+AME,AMETEK Inc.,Industrials,XLI,sp500,55290862498,,2026-11-12
+AMGN,Amgen Inc. Common Stock,Health Care,XLV,sp500,252638120519,,2026-11-12
+AMH,American Homes 4 Rent Common Shares of Beneficial Interest,Real Estate,XLRE,large-us,11545332771,84394991,2026-11-12
+AMP,Ameriprise Financial Inc. Common Stock,Finance,XLF,sp500,44584279704,,2026-11-12
+AMT,American Tower Corporation (REIT) Common Stock,Real Estate,XLRE,sp500,88064061459,,2026-11-12
+AMZN,Amazon.com Inc. Common Stock,Consumer Discretionary,XLY,sp500,2891865708557,,2026-11-12
+ANET,Arista Networks Inc. Common Stock,Telecommunications,XLC,sp500,261233700808,,2026-11-12
+AON,Aon plc Class A Ordinary Shares (Ireland),Finance,XLF,sp500,70741688765,,2026-11-12
+AOS,A.O. Smith Corporation Common Stock,Consumer Discretionary,XLY,sp500,8593023315,,2026-11-12
+APA,APA Corporation Common Stock,Energy,XLE,sp500,16002131198,,2026-11-12
+APD,Air Products and Chemicals Inc. Common Stock,Basic Materials,XLB,sp500,70413164586,,2026-11-12
+APG,APi Group Corporation Common Stock,Consumer Discretionary,XLY,large-us,18498742706,148744716,2026-11-12
+APH,Amphenol Corporation Common Stock,Technology,XLK,sp500,196750731460,,2026-11-12
+APO,Apollo Global Management Inc. (New) Common Stock,Finance,XLF,sp500,71648994068,,2026-11-12
+APP,Applovin Corporation Class A Common Stock,Technology,XLK,sp500,130434871730,,2026-11-12
+APTV,Aptiv PLC Ordinary Shares,Consumer Discretionary,XLY,sp500,7853274721,,2026-11-12
+AR,Antero Resources Corporation Common Stock,Energy,XLE,large-us,11890770240,184597773,2026-11-12
+ARCC,Ares Capital Corporation Common Stock,Finance,XLF,large-us,13801145934,91036117,2026-11-12
+ARE,Alexandria Real Estate Equities Inc. Common Stock,Real Estate,XLRE,sp500,7714445770,,2026-11-12
+ARES,Ares Management Corporation Class A Common Stock,Finance,XLF,sp500,44031513769,,2026-11-12
+ARMK,Aramark Common Stock,Consumer Discretionary,XLY,large-us,14209389872,183248907,2026-11-12
+ARW,Arrow Electronics Inc. Common Stock,Technology,XLK,large-us,10021509632,102178768,2026-11-12
+ASTS,AST SpaceMobile Inc. Class A Common Stock,Consumer Discretionary,XLY,large-us,13458782891,632790214,2026-11-12
+ATI,ATI Inc. Common Stock,Industrials,XLI,large-us,25822611154,332463533,2026-11-12
+ATO,Atmos Energy Corporation Common Stock,Utilities,XLU,sp500,29730156129,,2026-11-12
+AVGO,Broadcom Inc. Common Stock,Technology,XLK,sp500,1739319777611,,2026-11-12
+AVTR,Avantor Inc. Common Stock,Industrials,XLI,large-us,10591134469,175038503,2026-11-12
+AVY,Avery Dennison Corporation Common Stock,Consumer Discretionary,XLY,sp500,14121393833,,2026-11-12
+AWK,American Water Works Company Inc. Common Stock,Utilities,XLU,sp500,29388843487,,2026-11-12
+AXON,Axon Enterprise Inc. Common Stock,Industrials,XLI,sp500,25008800182,,2026-11-12
+AXP,American Express Company Common Stock,Finance,XLF,sp500,213336124527,,2026-11-12
+AZO,AutoZone Inc. Common Stock,Consumer Discretionary,XLY,sp500,52358592971,,2026-11-12
+BA,Boeing Company (The) Common Stock,Industrials,XLI,sp500,135952711706,,2026-11-12
+BAC,Bank of America Corporation Common Stock,Finance,XLF,sp500,348736563163,,2026-11-12
+BAH,Booz Allen Hamilton Holding Corporation Common Stock,Consumer Discretionary,XLY,large-us,10253198055,188008916,2026-11-12
+BALL,Ball Corporation Common Stock,Industrials,XLI,sp500,16895523991,,2026-11-12
+BAX,Baxter International Inc. Common Stock,Health Care,XLV,sp500,13316542359,,2026-11-12
+BBIO,BridgeBio Pharma Inc. Common Stock,Health Care,XLV,large-us,15227577129,223537443,2026-11-12
+BBY,Best Buy Co. Inc. Common Stock,Consumer Discretionary,XLY,sp500,21687941250,,2026-11-12
+BDX,Becton Dickinson and Company Common Stock,Health Care,XLV,sp500,58762004364,,2026-11-12
+BE,Bloom Energy Corporation Class A Common Stock,Energy,XLE,sp500,59716738044,,2026-11-12
+BEN,Franklin Templeton Inc. Common Stock,Finance,XLF,sp500,18327515626,,2026-11-12
+BEPC,Brookfield Renewable Corporation Brookfield Renewable Corporation Class A Subordinate Voting Shares,Utilities,XLU,large-us,11415565526,72199009,2026-11-12
+BF.B,Brown Forman Corporation,,SPY,sp500,,,2026-11-12
+BG,Bunge Limited Common Shares,Consumer Staples,XLP,sp500,19216299838,,2026-11-12
+BIIB,Biogen Inc. Common Stock,Health Care,XLV,sp500,37026009457,,2026-11-12
+BJ,BJ's Wholesale Club Holdings Inc. Common Stock,Consumer Discretionary,XLY,large-us,14007667769,193572735,2026-11-12
+BKNG,Booking Holdings Inc. Common Stock,Consumer Discretionary,XLY,sp500,119884642628,,2026-11-12
+BKR,Baker Hughes Company Class A Common Stock,Consumer Discretionary,XLY,sp500,48521814191,,2026-11-12
+BLK,BlackRock Inc. Common Stock,Finance,XLF,sp500,187925582186,,2026-11-12
+BMNR,BitMine Immersion Technologies Inc. Common Stock,Finance,XLF,large-us,11564285848,635253699,2026-11-12
+BMRN,BioMarin Pharmaceutical Inc. Common Stock,Health Care,XLV,large-us,10982491418,142492103,2026-11-12
+BMY,Bristol-Myers Squibb Company Common Stock,Health Care,XLV,sp500,127489633279,,2026-11-12
+BNY,The Bank of New York Mellon Corporation Common Stock,Finance,XLF,sp500,102818889272,,2026-11-12
+BR,Broadridge Financial Solutions Inc. Common Stock,Consumer Discretionary,XLY,sp500,21659844194,,2026-11-12
+BRK.B,Berkshire Hathaway Inc.,,SPY,sp500,1302054655596,,2026-11-12
+BRO,Brown & Brown Inc. Common Stock,Finance,XLF,sp500,23400858536,,2026-11-12
+BSX,Boston Scientific Corporation Common Stock,Health Care,XLV,sp500,64110200609,,2026-11-12
+BSY,Bentley Systems Incorporated Class B Common Stock,Technology,XLK,large-us,13364745074,137148654,2026-11-12
+BTSG,BrightSpring Health Services Inc. Common Stock,Health Care,XLV,large-us,14217450527,173891251,2026-11-12
+BURL,Burlington Stores Inc. Common Stock,Consumer Discretionary,XLY,large-us,15821891317,307851210,2026-11-12
+BWA,BorgWarner Inc. Common Stock,Consumer Discretionary,XLY,large-us,10243525201,164909128,2026-11-12
+BWXT,BWX Technologies Inc. Common Stock,Industrials,XLI,large-us,11362898806,163261731,2026-11-12
+BX,Blackstone Inc. Common Stock,Finance,XLF,sp500,89029698524,,2026-11-12
+BXP,BXP Inc. Common Stock,Real Estate,XLRE,sp500,10045964306,,2026-11-12
+C,Citigroup Inc. Common Stock,Finance,XLF,sp500,205426872000,,2026-11-12
+CACI,CACI International Inc. Class A Common Stock,Technology,XLK,large-us,14311751646,162777127,2026-11-12
+CAH,Cardinal Health Inc. Common Stock,Health Care,XLV,sp500,64288349222,,2026-11-12
+CARR,Carrier Global Corporation Common Stock,Industrials,XLI,sp500,44487461201,,2026-11-12
+CART,Maplebear Inc. Common Stock,Consumer Discretionary,XLY,large-us,13838127663,482174482,2026-11-12
+CASY,Casey's General Stores Inc. Common Stock,Consumer Discretionary,XLY,sp500,26117162807,,2026-11-12
+CAT,Caterpillar Inc. Common Stock,Industrials,XLI,sp500,276995481347,,2026-11-12
+CB,Chubb Limited  Common Stock,Finance,XLF,sp500,142076158701,,2026-11-12
+CBOE,Cboe Global Markets Inc. Common Stock,Finance,XLF,sp500,41296900750,,2026-11-12
+CBRE,CBRE Group Inc Common Stock Class A,Finance,XLF,sp500,38206177393,,2026-11-12
+CBRS,Cerebras Systems Inc. Class A Common Stock,Technology,XLK,large-us,23753578831,1178896637,2026-11-12
+CCI,Crown Castle Inc. Common Stock,Real Estate,XLRE,sp500,38165662653,,2026-11-12
+CCK,Crown Holdings Inc.,Industrials,XLI,large-us,13020742754,100444867,2026-11-12
+CCL,Carnival Corporation Ltd. Common Shares,Consumer Discretionary,XLY,sp500,39457584236,,2026-11-12
+CDE,Coeur Mining Inc. Common Stock,Basic Materials,XLB,large-us,14623438727,535239138,2026-11-12
+CDNS,Cadence Design Systems Inc. Common Stock,Technology,XLK,sp500,91456008280,,2026-11-12
+CDW,CDW Corporation Common Stock,Consumer Discretionary,XLY,sp500,21565802921,,2026-11-12
+CEG,Constellation Energy Corporation Common Stock,Utilities,XLU,sp500,99294241530,,2026-11-12
+CF,CF Industries Holdings Inc. Common Stock,Industrials,XLI,sp500,18279762479,,2026-11-12
+CFG,Citizens Financial Group Inc. Common Stock,Finance,XLF,sp500,27201565432,,2026-11-12
+CG,The Carlyle Group Inc. Common Stock,Finance,XLF,large-us,13930084245,130821749,2026-11-12
+CHD,Church & Dwight Company Inc. Common Stock,Consumer Discretionary,XLY,sp500,26371861170,,2026-11-12
+CHRW,C.H. Robinson Worldwide Inc. Common Stock,Industrials,XLI,sp500,15581395521,,2026-11-12
+CHTR,Charter Communications Inc. Class A Common Stock New,Telecommunications,XLC,sp500,15183497091,,2026-11-12
+CHYM,Chime Financial Inc. Class A Common Stock,Finance,XLF,large-us,12676311566,116487136,2026-11-12
+CI,The Cigna Group Common Stock,Health Care,XLV,sp500,78063951209,,2026-11-12
+CIEN,Ciena Corporation Common Stock,Utilities,XLU,sp500,41744175504,,2026-11-12
+CINF,Cincinnati Financial Corporation Common Stock,Finance,XLF,sp500,29214549760,,2026-11-12
+CL,Colgate-Palmolive Company Common Stock,Consumer Discretionary,XLY,sp500,77830667428,,2026-11-12
+CLH,Clean Harbors Inc. Common Stock,Industrials,XLI,large-us,15492554584,194166643,2026-11-12
+CLX,Clorox Company (The) Common Stock,Consumer Discretionary,XLY,sp500,13109359721,,2026-11-12
+CMCSA,Comcast Corporation Class A Common Stock,Telecommunications,XLC,sp500,88064957108,,2026-11-12
+CME,CME Group Inc. Class A Common Stock,Finance,XLF,sp500,112927347551,,2026-11-12
+CMG,Chipotle Mexican Grill Inc. Common Stock,Consumer Discretionary,XLY,sp500,44501820500,,2026-11-12
+CMI,Cummins Inc. Common Stock,Industrials,XLI,sp500,62434866558,,2026-11-12
+CMS,CMS Energy Corporation Common Stock,Utilities,XLU,sp500,21713869662,,2026-11-12
+CNC,Centene Corporation Common Stock,Health Care,XLV,sp500,34793379040,,2026-11-12
+CNP,CenterPoint Energy Inc (Holding Co) Common Stock,Utilities,XLU,sp500,27158177458,,2026-11-12
+COF,Capital One Financial Corporation Common Stock,Finance,XLF,sp500,116486895078,,2026-11-12
+COHR,Coherent Corp. Common Stock,Technology,XLK,sp500,45725924595,,2026-11-12
+COIN,Coinbase Global Inc. Class A Common Stock,Finance,XLF,sp500,34596635830,,2026-11-12
+COKE,Coca-Cola Consolidated Inc. Common Stock,Consumer Staples,XLP,large-us,13778808858,117111928,2026-11-12
+COO,The Cooper Companies Inc. Common Stock,Health Care,XLV,sp500,11825757734,,2026-11-12
+COP,ConocoPhillips Common Stock,Energy,XLE,sp500,165656964836,,2026-11-12
+COR,Cencora Inc. Common Stock,Health Care,XLV,sp500,66671194908,,2026-11-12
+COST,Costco Wholesale Corporation Common Stock,Consumer Discretionary,XLY,sp500,483990306271,,2026-11-12
+CPAY,Corpay Inc. Common Stock,Consumer Discretionary,XLY,sp500,29176910576,,2026-11-12
+CPNG,Coupang Inc. Class A Common Stock,Consumer Discretionary,XLY,large-us,27404230885,223887755,2026-11-12
+CPRT,Copart Inc. (DE) Common Stock,Consumer Discretionary,XLY,sp500,29639464622,,2026-11-12
+CPT,Camden Property Trust Common Stock,Real Estate,XLRE,sp500,9845855914,,2026-11-12
+CR,Crane Company Common Stock,Industrials,XLI,large-us,12114600772,95865697,2026-11-12
+CRBG,Corebridge Financial Inc. Common Stock,Finance,XLF,large-us,15776363278,171699571,2026-11-12
+CRCL,Circle Internet Group Inc. Class A Common Stock,Finance,XLF,large-us,16373219097,759934712,2026-11-12
+CRDO,Credo Technology Group Holding Ltd Ordinary Shares,Technology,XLK,large-us,26277557656,1263123323,2026-11-12
+CRH,CRH PLC Ordinary Shares,Industrials,XLI,sp500,62491776749,,2026-11-12
+CRL,Charles River Laboratories International Inc. Common Stock,Health Care,XLV,sp500,16335783262,,2026-11-12
+CRM,Salesforce Inc. Common Stock,Technology,XLK,sp500,179060110000,,2026-11-12
+CRS,Carpenter Technology Corporation Common Stock,Industrials,XLI,large-us,14848843902,410148820,2026-11-12
+CRWD,CrowdStrike Holdings Inc. Class A Common Stock,Technology,XLK,sp500,235371902131,,2026-11-12
+CRWV,CoreWeave Inc. Class A Common Stock,Technology,XLK,large-us,31476715978,4163783857,2026-11-12
+CSCO,Cisco Systems Inc. Common Stock (DE),Telecommunications,XLC,sp500,402183286915,,2026-11-12
+CSGP,CoStar Group Inc. Common Stock,Finance,XLF,sp500,12110353573,,2026-11-12
+CSL,Carlisle Companies Incorporated Common Stock,Industrials,XLI,large-us,15177321773,148720033,2026-11-12
+CSX,CSX Corporation Common Stock,Industrials,XLI,sp500,96594066204,,2026-11-12
+CTAS,Cintas Corporation Common Stock,Industrials,XLI,sp500,90342525159,,2026-11-12
+CTSH,Cognizant Technology Solutions Corporation Class A Common Stock,Technology,XLK,sp500,28498189594,,2026-11-12
+CUBE,CubeSmart Common Shares,Real Estate,XLRE,large-us,10054237928,91400353,2026-11-12
+CVNA,Carvana Co. Class A Common Stock,Consumer Discretionary,XLY,sp500,78143983713,,2026-11-12
+CVS,CVS Health Corporation Common Stock,Consumer Staples,XLP,sp500,114883987341,,2026-11-12
+CVX,Chevron Corporation Common Stock,Energy,XLE,sp500,425454832368,,2026-11-12
+CW,Curtiss-Wright Corporation Common Stock,Technology,XLK,large-us,17307671582,196317793,2026-11-12
+D,Dominion Energy Inc. Common Stock,Utilities,XLU,sp500,59397097247,,2026-11-12
+DAL,Delta Air Lines Inc. Common Stock,Consumer Discretionary,XLY,sp500,56948895613,,2026-11-12
+DASH,DoorDash Inc. Class A Common Stock,Consumer Discretionary,XLY,sp500,75240795204,,2026-11-12
+DCI,Donaldson Company Inc. Common Stock,Industrials,XLI,large-us,10085340324,50432428,2026-11-12
+DD,DuPont de Nemours Inc. Common Stock,Industrials,XLI,sp500,20504078012,,2026-11-12
+DDOG,Datadog Inc. Class A Common Stock,Technology,XLK,sp500,66597907851,,2026-11-12
+DE,Deere & Company Common Stock,Industrials,XLI,sp500,183037907190,,2026-11-12
+DECK,Deckers Outdoor Corporation Common Stock,Consumer Discretionary,XLY,sp500,11283730701,,2026-11-12
+DELL,Dell Technologies Inc. Class C Common Stock,Technology,XLK,sp500,236077274075,,2026-11-12
+DG,Dollar General Corporation Common Stock,Consumer Discretionary,XLY,sp500,29699432270,,2026-11-12
+DGX,Quest Diagnostics Incorporated Common Stock,Health Care,XLV,sp500,28562601637,,2026-11-12
+DHI,D.R. Horton Inc. Common Stock,Consumer Discretionary,XLY,sp500,40380471917,,2026-11-12
+DHR,Danaher Corporation Common Stock,Industrials,XLI,sp500,163335231664,,2026-11-12
+DINO,HF Sinclair Corporation Common Stock,Energy,XLE,large-us,17506421258,272183004,2026-11-12
+DIS,Walt Disney Company (The) Common Stock,Consumer Discretionary,XLY,sp500,204163459292,,2026-11-12
+DKS,Dick's Sporting Goods Inc Common Stock,Consumer Discretionary,XLY,large-us,12951708249,327445419,2026-11-12
+DLR,Digital Realty Trust Inc. Common Stock,Real Estate,XLRE,sp500,69439811531,,2026-11-12
+DLTR,Dollar Tree Inc. Common Stock,Consumer Discretionary,XLY,sp500,26506532340,,2026-11-12
+DOC,Healthpeak Properties Inc. Common Stock,Real Estate,XLRE,sp500,13880515728,,2026-11-12
+DOCN,DigitalOcean Holdings Inc. Common Stock,Technology,XLK,large-us,10635052936,353347468,2026-11-12
+DOCU,DocuSign Inc. Common Stock,Technology,XLK,large-us,14980231528,192741456,2026-11-12
+DOV,Dover Corporation Common Stock,Industrials,XLI,sp500,27850479581,,2026-11-12
+DOW,Dow Inc. Common Stock,Industrials,XLI,sp500,23996685217,,2026-11-12
+DPZ,Domino's Pizza Inc Common Stock,Consumer Discretionary,XLY,sp500,10961952741,,2026-11-12
+DRI,Darden Restaurants Inc. Common Stock,Consumer Discretionary,XLY,sp500,25769500698,,2026-11-12
+DT,Dynatrace Inc. Common Stock,Technology,XLK,large-us,12886661013,476347138,2026-11-12
+DTE,DTE Energy Company Common Stock,Utilities,XLU,sp500,28972137614,,2026-11-12
+DTM,DT Midstream Inc. Common Stock,Utilities,XLU,large-us,12205110013,133554926,2026-11-12
+DUK,Duke Energy Corporation (Holding Company) Common Stock,Utilities,XLU,sp500,100231501579,,2026-11-12
+DVA,DaVita Inc. Common Stock,Health Care,XLV,sp500,10949632000,,2026-11-12
+DVN,Devon Energy Corporation Common Stock,Energy,XLE,sp500,52688992551,,2026-11-12
+DXCM,DexCom Inc. Common Stock,Health Care,XLV,sp500,30354475542,,2026-11-12
+EBAY,eBay Inc. Common Stock,Consumer Discretionary,XLY,sp500,52741460000,,2026-11-12
+ECHO,EchoStar  Corporation Common Stock,Consumer Discretionary,XLY,sp500,28553686350,,2026-11-12
+ECL,Ecolab Inc. Common Stock,Consumer Discretionary,XLY,sp500,85402440533,,2026-11-12
+ED,Consolidated Edison Inc. Common Stock,Utilities,XLU,sp500,44298525594,,2026-11-12
+EFX,Equifax Inc. Common Stock,Finance,XLF,sp500,21854127416,,2026-11-12
+EG,Everest Group Ltd. Common Stock,Finance,XLF,sp500,15655481399,,2026-11-12
+EGP,EastGroup Properties Inc. Common Stock,Real Estate,XLRE,large-us,10651143935,127291456,2026-11-12
+EHC,Encompass Health Corporation Common Stock,Health Care,XLV,large-us,13816785947,165004741,2026-11-12
+EIX,Edison International Common Stock,Utilities,XLU,sp500,23087233260,,2026-11-12
+EL,Estee Lauder Companies Inc. (The) Common Stock,Consumer Discretionary,XLY,sp500,40041139135,,2026-11-12
+ELAN,Elanco Animal Health Incorporated Common Stock,Health Care,XLV,large-us,13250415546,134426553,2026-11-12
+ELS,Equity Lifestyle Properties Inc. Common Stock,Real Estate,XLRE,large-us,11987106809,138613320,2026-11-12
+ELV,Elevance Health Inc. Common Stock,Health Care,XLV,sp500,92928879557,,2026-11-12
+EME,EMCOR Group Inc. Common Stock,Industrials,XLI,sp500,29017836611,,2026-11-12
+EMR,Emerson Electric Company Common Stock,Technology,XLK,sp500,91588770000,,2026-11-12
+ENSG,The Ensign Group Inc. Common Stock,Health Care,XLV,large-us,10883159539,72755514,2026-11-12
+ENTG,Entegris Inc. Common Stock,Industrials,XLI,large-us,23410488000,538984675,2026-11-12
+EOG,EOG Resources Inc. Common Stock,Energy,XLE,sp500,80722808835,,2026-11-12
+EPD,Enterprise Products Partners L.P. Common Stock,Utilities,XLU,large-us,80635455641,145325612,2026-11-12
+EQH,Equitable Holdings Inc. Common Stock,Finance,XLF,large-us,14837925695,136627874,2026-11-12
+EQIX,Equinix Inc. Common Stock REIT,Real Estate,XLRE,sp500,106191697901,,2026-11-12
+EQT,EQT Corporation Common Stock,Energy,XLE,sp500,32766256620,,2026-11-12
+ERIE,Erie Indemnity Company Class A Common Stock,Finance,XLF,sp500,12471734700,,2026-11-12
+ES,Eversource Energy (D/B/A) Common Stock,Utilities,XLU,sp500,26825510538,,2026-11-12
+ESS,Essex Property Trust Inc. Common Stock,Real Estate,XLRE,sp500,17491761619,,2026-11-12
+ETN,Eaton Corporation PLC Ordinary Shares,Technology,XLK,sp500,139564740000,,2026-11-12
+ETR,Entergy Corporation Common Stock,Utilities,XLU,sp500,53473633111,,2026-11-12
+EVR,Evercore Inc. Class A Common Stock,Finance,XLF,large-us,11220669517,162927309,2026-11-12
+EVRG,Evergy Inc. Common Stock,Utilities,XLU,sp500,20699019913,,2026-11-12
+EW,Edwards Lifesciences Corporation Common Stock,Health Care,XLV,sp500,60840750000,,2026-11-12
+EWBC,East West Bancorp Inc. Common Stock,Finance,XLF,large-us,17972444649,115572499,2026-11-12
+EXC,Exelon Corporation Common Stock,Utilities,XLU,sp500,47222335782,,2026-11-12
+EXE,Expand Energy Corporation Common Stock,Energy,XLE,sp500,20278055154,,2026-11-12
+EXEL,Exelixis Inc. Common Stock,Health Care,XLV,large-us,17041720907,197852221,2026-11-12
+EXPD,Expeditors International of Washington Inc. Common Stock,Industrials,XLI,sp500,25261793497,,2026-11-12
+EXPE,Expedia Group Inc. Common Stock,Consumer Discretionary,XLY,sp500,30953822059,,2026-11-12
+EXR,Extra Space Storage Inc Common Stock,Real Estate,XLRE,sp500,33021564463,,2026-11-12
+F,Ford Motor Company Common Stock,Industrials,XLI,sp500,47599152195,,2026-11-12
+FANG,Diamondback Energy Inc. Common Stock,Energy,XLE,sp500,50864380630,,2026-11-12
+FAST,Fastenal Company Common Stock,Consumer Discretionary,XLY,sp500,63732597658,,2026-11-12
+FCNCA,First Citizens BancShares Inc. Class A Common Stock,Finance,XLF,large-us,25639921627,222487830,2026-11-12
+FCX,Freeport-McMoRan Inc. Common Stock,Basic Materials,XLB,sp500,86770581976,,2026-11-12
+FDS,FactSet Research Systems Inc. Common Stock,Technology,XLK,sp500,11703248263,,2026-11-12
+FDX,FedEx Corporation Common Stock,Consumer Discretionary,XLY,sp500,74796247368,,2026-11-12
+FDXF,FedEx Freight Holding Company Inc. Common Stock,Consumer Discretionary,XLY,sp500,19585790633,,2026-11-12
+FE,FirstEnergy Corp. Common Stock,Utilities,XLU,sp500,26912750912,,2026-11-12
+FERG,Ferguson Enterprises Inc. Common Stock,Miscellaneous,SPY,sp500,49361028650,,2026-11-12
+FFIV,F5 Inc. Common Stock,Telecommunications,XLC,sp500,17987058090,,2026-11-12
+FHN,First Horizon Corporation Common Stock,Finance,XLF,large-us,11027629962,141100072,2026-11-12
+FICO,Fair Isaac Corporation Common Stock,Consumer Discretionary,XLY,sp500,15346375599,,2026-11-12
+FIG,Figma Inc. Class A Common Stock,Technology,XLK,large-us,10134201864,246062825,2026-11-12
+FIS,Fidelity National Information Services Inc. Common Stock,Consumer Discretionary,XLY,sp500,14623890822,,2026-11-12
+FISV,Fiserv Inc. Common Stock,Consumer Discretionary,XLY,sp500,32720934780,,2026-11-12
+FITB,Fifth Third Bancorp Common Stock,Finance,XLF,sp500,48711024962,,2026-11-12
+FIVE,Five Below Inc. Common Stock,Consumer Discretionary,XLY,large-us,13607155291,185276857,2026-11-12
+FIX,Comfort Systems USA Inc. Common Stock,Industrials,XLI,sp500,39452204505,,2026-11-12
+FLEX,Flex Ltd. Ordinary Shares,Technology,XLK,sp500,28862278008,,2026-11-12
+FLS,Flowserve Corporation Common Stock,Industrials,XLI,large-us,10611133444,132024651,2026-11-12
+FNF,Fidelity National Financial Inc. Common Stock,Finance,XLF,large-us,11559110844,122759430,2026-11-12
+FOX,Fox Corporation Class B Common Stock,Industrials,XLI,sp500,33247556016,,2026-11-12
+FOXA,Fox Corporation Class A Common Stock,Industrials,XLI,sp500,37211665914,,2026-11-12
+FROG,JFrog Ltd. Ordinary Shares,Technology,XLK,large-us,13783250159,226064075,2026-11-12
+FRT,Federal Realty Investment Trust Common Stock,Real Estate,XLRE,sp500,9682586681,,2026-11-12
+FSLR,First Solar Inc. Common Stock,Technology,XLK,sp500,18519002317,,2026-11-12
+FTAI,FTAI Aviation Ltd. Common Stock,Industrials,XLI,large-us,18700576232,377913805,2026-11-12
+FTNT,Fortinet Inc. Common Stock,Technology,XLK,sp500,95174299849,,2026-11-12
+FTS,Fortis Inc. Common Shares,Utilities,XLU,large-us,30525044000,66084045,2026-11-12
+FTV,Fortive Corporation Common Stock,Industrials,XLI,sp500,20198152784,,2026-11-12
+FWONK,Liberty Media Corporation Series C Common Stock,Industrials,XLI,large-us,27447525297,299685124,2026-11-12
+GD,General Dynamics Corporation Common Stock,Industrials,XLI,sp500,98112824264,,2026-11-12
+GDDY,GoDaddy Inc. Class A Common Stock,Technology,XLK,sp500,13628850898,,2026-11-12
+GE,GE Aerospace Common Stock,Technology,XLK,sp500,341936150659,,2026-11-12
+GEHC,GE HealthCare Technologies Inc. Common Stock,Health Care,XLV,sp500,37002960089,,2026-11-12
+GEN,Gen Digital Inc. Common Stock,Technology,XLK,sp500,17614366815,,2026-11-12
+GEV,GE Vernova Inc. Common Stock,Technology,XLK,sp500,216622297897,,2026-11-12
+GFS,GlobalFoundries Inc. Ordinary Shares,Technology,XLK,large-us,23757180860,242210679,2026-11-12
+GGG,Graco Inc. Common Stock,Industrials,XLI,large-us,11620782065,148820292,2026-11-12
+GH,Guardant Health Inc. Common Stock,Health Care,XLV,large-us,20950386089,377420655,2026-11-12
+GILD,Gilead Sciences Inc. Common Stock,Health Care,XLV,sp500,208314870221,,2026-11-12
+GIS,General Mills Inc. Common Stock,Consumer Staples,XLP,sp500,17920039631,,2026-11-12
+GKOS,Glaukos Corporation Common Stock,Health Care,XLV,large-us,14579005144,425175399,2026-11-12
+GL,Globe Life Inc. Common Stock,Finance,XLF,sp500,12085445707,,2026-11-12
+GLPI,Gaming and Leisure Properties Inc. Common Stock,Real Estate,XLRE,large-us,11375099505,96047843,2026-11-12
+GLW,Corning Incorporated Common Stock,Industrials,XLI,sp500,102989116233,,2026-11-12
+GM,General Motors Company Common Stock,Industrials,XLI,sp500,72756137734,,2026-11-12
+GME,GameStop Corporation Common Stock,Consumer Discretionary,XLY,large-us,12925315364,175322217,2026-11-12
+GNRC,Generac Holdlings Inc. Common Stock,Consumer Discretionary,XLY,sp500,11375435289,,2026-11-12
+GOOG,Alphabet Inc. Class C Capital Stock,Technology,XLK,sp500,3631032900000,,2026-11-12
+GOOGL,Alphabet Inc. Class A Common Stock,Technology,XLK,sp500,3672217800000,,2026-11-12
+GPC,Genuine Parts Company Common Stock,Consumer Discretionary,XLY,sp500,16940122801,,2026-11-12
+GPN,Global Payments Inc. Common Stock,Consumer Discretionary,XLY,sp500,23330293010,,2026-11-12
+GRMN,Garmin Ltd. Common Stock (Switzerland),Industrials,XLI,sp500,55147467335,,2026-11-12
+GS,Goldman Sachs Group Inc. (The) Common Stock,Finance,XLF,sp500,263603249750,,2026-11-12
+GSAT,Globalstar Inc. Common Stock,Consumer Discretionary,XLY,large-us,11177725423,87127483,2026-11-12
+GWRE,Guidewire Software Inc. Common Stock,Technology,XLK,large-us,13228428008,179462836,2026-11-12
+GWW,W.W. Grainger Inc. Common Stock,Industrials,XLI,sp500,70331703389,,2026-11-12
+H,Hyatt Hotels Corporation Class A Common Stock,Consumer Discretionary,XLY,large-us,17482624474,156192046,2026-11-12
+HAL,Halliburton Company Common Stock,Energy,XLE,sp500,27109065859,,2026-11-12
+HALO,Halozyme Therapeutics Inc. Common Stock,Health Care,XLV,large-us,11477386700,279314422,2026-11-12
+HAS,Hasbro Inc. Common Stock,Consumer Discretionary,XLY,sp500,16990507312,,2026-11-12
+HBAN,Huntington Bancshares Incorporated Common Stock,Finance,XLF,sp500,31702041458,,2026-11-12
+HCA,HCA Healthcare Inc. Common Stock,Health Care,XLV,sp500,104585163513,,2026-11-12
+HD,Home Depot Inc. (The) Common Stock,Consumer Discretionary,XLY,sp500,347470354495,,2026-11-12
+HEI,Heico Corporation Common Stock,Industrials,XLI,large-us,47451831720,149450449,2026-11-12
+HIG,The Hartford Insurance Group Inc. Common Stock,Finance,XLF,sp500,36630287121,,2026-11-12
+HII,Huntington Ingalls Industries Inc. Common Stock,Industrials,XLI,sp500,12146523934,,2026-11-12
+HLT,Hilton Worldwide Holdings Inc. Common Stock,Consumer Discretionary,XLY,sp500,82934048239,,2026-11-12
+HON,Honeywell International Inc. Common Stock,Industrials,XLI,sp500,70913760847,,2026-11-12
+HONA,Honeywell Aerospace Inc. Common Stock,Industrials,XLI,sp500,52700202098,,2026-11-12
+HOOD,Robinhood Markets Inc. Class A Common Stock,Finance,XLF,sp500,73254965384,,2026-11-12
+HPE,Hewlett Packard Enterprise Company Common Stock,Technology,XLK,sp500,66612182610,,2026-11-12
+HPQ,HP Inc. Common Stock,Technology,XLK,sp500,26043723185,,2026-11-12
+HRL,Hormel Foods Corporation Common Stock,Consumer Staples,XLP,sp500,12014157964,,2026-11-12
+HSIC,Henry Schein Inc. Common Stock,Health Care,XLV,sp500,9521790008,,2026-11-12
+HST,Host Hotels & Resorts Inc. Common Stock,Real Estate,XLRE,sp500,17485182728,,2026-11-12
+HSY,The Hershey Company Common Stock,Consumer Staples,XLP,sp500,34819852394,,2026-11-12
+HUBB,Hubbell Inc Common Stock,Technology,XLK,sp500,23141745330,,2026-11-12
+HUBS,HubSpot Inc. Common Stock,Technology,XLK,large-us,10536954825,312163222,2026-11-12
+HUM,Humana Inc. Common Stock,Health Care,XLV,sp500,53289812025,,2026-11-12
+HWM,Howmet Aerospace Inc. Common Stock,Industrials,XLI,sp500,88708113807,,2026-11-12
+IBKR,Interactive Brokers Group Inc. Class A Common Stock,Finance,XLF,sp500,36850931973,,2026-11-12
+IBM,International Business Machines Corporation Common Stock,Technology,XLK,sp500,231365573064,,2026-11-12
+ICE,Intercontinental Exchange Inc. Common Stock,Finance,XLF,sp500,99420911495,,2026-11-12
+IDXX,IDEXX Laboratories Inc. Common Stock,Health Care,XLV,sp500,54994388695,,2026-11-12
+IEX,IDEX Corporation Common Stock,Industrials,XLI,sp500,17484704750,,2026-11-12
+IFF,International Flavors & Fragrances Inc. Common Stock,Industrials,XLI,sp500,20126452131,,2026-11-12
+ILMN,Illumina Inc. Common Stock,Health Care,XLV,sp500,31683960000,,2026-11-12
+INCY,Incyte Corp. Common Stock,Health Care,XLV,sp500,24806414276,,2026-11-12
+INSM,Insmed Incorporated Common Stock,Health Care,XLV,large-us,25902233084,402655734,2026-11-12
+INTC,Intel Corporation Common Stock,Technology,XLK,sp500,325278000000,,2026-11-12
+INTU,Intuit Inc. Common Stock,Technology,XLK,sp500,90905670120,,2026-11-12
+INVH,Invitation Homes Inc. Common Stock,Finance,XLF,sp500,15351638145,,2026-11-12
+IONQ,IonQ Inc. Common Stock,Technology,XLK,large-us,13337148157,687902316,2026-11-12
+IOT,Samsara Inc. Class A Common Stock,Technology,XLK,large-us,24200135262,154364820,2026-11-12
+IP,International Paper Company Common Stock,Basic Materials,XLB,sp500,17982654246,,2026-11-12
+IQV,IQVIA Holdings Inc. Common Stock,Health Care,XLV,sp500,44677280000,,2026-11-12
+IR,Ingersoll Rand Inc. Common Stock,Industrials,XLI,sp500,32764567459,,2026-11-12
+IRM,Iron Mountain Incorporated (Delaware)Common Stock REIT,Real Estate,XLRE,sp500,34125795200,,2026-11-12
+ISRG,Intuitive Surgical Inc. Common Stock,Health Care,XLV,sp500,152485105111,,2026-11-12
+IT,Gartner Inc. Common Stock,Consumer Discretionary,XLY,sp500,12042229906,,2026-11-12
+ITT,ITT Inc. Common Stock,Industrials,XLI,large-us,19148564000,188333961,2026-11-12
+ITW,Illinois Tool Works Inc. Common Stock,Industrials,XLI,sp500,81488666000,,2026-11-12
+IVZ,Invesco Ltd Common Stock,Finance,XLF,sp500,12517784154,,2026-11-12
+J,Jacobs Solutions Inc. Common Stock,Industrials,XLI,sp500,18574027566,,2026-11-12
+JAN,Janus Living Inc. Class A-1 Common Stock,Real Estate,XLRE,large-us,10942971791,109283040,2026-11-12
+JBHT,J.B. Hunt Transport Services Inc. Common Stock,Industrials,XLI,sp500,21222174251,,2026-11-12
+JBL,Jabil Inc. Common Stock,Technology,XLK,sp500,26787778626,,2026-11-12
+JCI,Johnson Controls International plc Ordinary Share,Industrials,XLI,sp500,85555471368,,2026-11-12
+JEF,Jefferies Financial Group Inc. Common Stock,Finance,XLF,large-us,10631407497,99939751,2026-11-12
+JKHY,Jack Henry & Associates Inc. Common Stock,Technology,XLK,sp500,12254982049,,2026-11-12
+JLL,Jones Lang LaSalle Incorporated Common Stock,Finance,XLF,large-us,16702644089,194960061,2026-11-12
+JNJ,Johnson & Johnson Common Stock,Health Care,XLV,sp500,682761337643,,2026-11-12
+JPM,JP Morgan Chase & Co. Common Stock,Finance,XLF,sp500,910820949397,,2026-11-12
+KDP,Keurig Dr Pepper Inc. Common Stock,Consumer Staples,XLP,sp500,48204790557,,2026-11-12
+KEY,KeyCorp Common Stock,Finance,XLF,sp500,22534608270,,2026-11-12
+KEYS,Keysight Technologies Inc. Common Stock,Industrials,XLI,sp500,51788451429,,2026-11-12
+KHC,The Kraft Heinz Company Common Stock,Consumer Staples,XLP,sp500,28991970888,,2026-11-12
+KIM,Kimco Realty Corporation (HC) Common Stock,Real Estate,XLRE,sp500,16911279840,,2026-11-12
+KKR,KKR & Co. Inc. Common Stock,Finance,XLF,sp500,86715962705,,2026-11-12
+KLAC,KLA Corporation Common Stock,Technology,XLK,sp500,204955991026,,2026-11-12
+KMB,Kimberly-Clark Corporation Common Stock,Consumer Discretionary,XLY,sp500,65779856908,,2026-11-12
+KMI,Kinder Morgan Inc. Common Stock,Utilities,XLU,sp500,71331441633,,2026-11-12
+KNX,Knight-Swift Transportation Holdings Inc.,Industrials,XLI,large-us,10054735290,232959962,2026-11-12
+KO,Coca-Cola Company (The) Common Stock,Consumer Staples,XLP,sp500,419091325476,,2026-11-12
+KR,Kroger Company (The) Common Stock,Consumer Staples,XLP,sp500,41226044204,,2026-11-12
+KYMR,Kymera Therapeutics Inc. Common Stock,Health Care,XLV,large-us,10856680556,121855945,2026-11-12
+L,Loews Corporation Common Stock,Finance,XLF,sp500,22618891976,,2026-11-12
+LAMR,Lamar Advertising Company Class A Common Stock,Real Estate,XLRE,large-us,16217318204,109134652,2026-11-12
+LDOS,Leidos Holdings Inc. Common Stock,Technology,XLK,sp500,15999604512,,2026-11-12
+LECO,Lincoln Electric Holdings Inc. Common Shares,Industrials,XLI,large-us,15413072808,100199423,2026-11-12
+LEN,Lennar Corporation Class A Common Stock,Consumer Discretionary,XLY,sp500,19888459980,,2026-11-12
+LFUS,Littelfuse Inc. Common Stock,Energy,XLE,large-us,10075300776,122306307,2026-11-12
+LH,Labcorp Holdings Inc. Common Stock,Health Care,XLV,sp500,30234820000,,2026-11-12
+LHX,L3Harris Technologies Inc. Common Stock,Industrials,XLI,sp500,50616807259,,2026-11-12
+LII,Lennox International Inc. Common Stock,Industrials,XLI,sp500,11900428976,,2026-11-12
+LIN,Linde plc Ordinary Shares,Basic Materials,XLB,sp500,239866683690,,2026-11-12
+LITE,Lumentum Holdings Inc. Common Stock,Telecommunications,XLC,sp500,56655755000,,2026-11-12
+LLY,Eli Lilly and Company Common Stock,Health Care,XLV,sp500,1345387691184,,2026-11-12
+LMT,Lockheed Martin Corporation Common Stock,Industrials,XLI,sp500,139570693442,,2026-11-12
+LNG,Cheniere Energy Inc. Common Stock,Utilities,XLU,large-us,63211321579,740883670,2026-11-12
+LNT,Alliant Energy Corporation Common Stock,Utilities,XLU,sp500,18946368679,,2026-11-12
+LOGI,Logitech International S.A. Ordinary Shares,Technology,XLK,large-us,14266945526,135900606,2026-11-12
+LOW,Lowe's Companies Inc. Common Stock,Consumer Discretionary,XLY,sp500,127617347162,,2026-11-12
+LPLA,LPL Financial Holdings Inc. Common Stock,Finance,XLF,large-us,22758601068,362424484,2026-11-12
+LRCX,Lam Research Corporation Common Stock,Technology,XLK,sp500,292031196380,,2026-11-12
+LSCC,Lattice Semiconductor Corporation Common Stock,Technology,XLK,large-us,16903523375,310664494,2026-11-12
+LTH,Life Time Group Holdings Inc. Common Stock,Consumer Discretionary,XLY,large-us,10228443436,161026410,2026-11-12
+LULU,lululemon athletica inc. Common Stock,Consumer Discretionary,XLY,sp500,11030355925,,2026-11-12
+LUV,Southwest Airlines Company Common Stock,Consumer Discretionary,XLY,sp500,22149611671,,2026-11-12
+LVS,Las Vegas Sands Corp. Common Stock,Consumer Discretionary,XLY,sp500,24665749030,,2026-11-12
+LYB,LyondellBasell Industries NV Ordinary Shares Class A (Netherlands),Industrials,XLI,sp500,20647114432,,2026-11-12
+LYV,Live Nation Entertainment Inc. Common Stock,Consumer Discretionary,XLY,sp500,42467803118,,2026-11-12
+MA,Mastercard Incorporated Common Stock,Consumer Discretionary,XLY,sp500,569644637422,,2026-11-12
+MAA,Mid-America Apartment Communities Inc. Common Stock,Real Estate,XLRE,sp500,13517848810,,2026-11-12
+MAIR,Madison Air Solutions Corporation Class A Common Stock,Industrials,XLI,large-us,14073063537,53205444,2026-11-12
+MANH,Manhattan Associates Inc. Common Stock,Technology,XLK,large-us,14885327508,228148893,2026-11-12
+MAR,Marriott International Class A Common Stock,Consumer Discretionary,XLY,sp500,109351817230,,2026-11-12
+MAS,Masco Corporation Common Stock,Industrials,XLI,sp500,16288989204,,2026-11-12
+MCD,McDonald's Corporation Common Stock,Consumer Discretionary,XLY,sp500,193173284433,,2026-11-12
+MCHP,Microchip Technology Incorporated Common Stock,Technology,XLK,sp500,33785402764,,2026-11-12
+MCK,McKesson Corporation Common Stock,Health Care,XLV,sp500,124436883326,,2026-11-12
+MCO,Moody's Corporation Common Stock,Finance,XLF,sp500,87356804000,,2026-11-12
+MDB,MongoDB Inc. Class A Common Stock,Technology,XLK,large-us,27371433545,510764677,2026-11-12
+MDLN,Medline Inc. Class A Common Stock,Health Care,XLV,large-us,52586550931,395039003,2026-11-12
+MDLZ,Mondelez International Inc. Class A Common Stock,Consumer Staples,XLP,sp500,84254202506,,2026-11-12
+MDT,Medtronic plc. Ordinary Shares,Health Care,XLV,sp500,129167344132,,2026-11-12
+MEDP,Medpace Holdings Inc. Common Stock,Health Care,XLV,large-us,18372922232,208160023,2026-11-12
+MET,MetLife Inc. Common Stock,Finance,XLF,sp500,64057107636,,2026-11-12
+META,Meta Platforms Inc. Class A Common Stock,Technology,XLK,sp500,1594097607783,,2026-11-12
+MGM,MGM Resorts International Common Stock,Consumer Discretionary,XLY,sp500,8408805530,,2026-11-12
+MKC,McCormick & Company Incorporated Common Stock,Consumer Staples,XLP,sp500,12489973115,,2026-11-12
+MKL,Markel Group Inc. Common Stock,Finance,XLF,large-us,23990406467,126966538,2026-11-12
+MKSI,MKS Inc. Common Stock,Industrials,XLI,large-us,14977935213,330156784,2026-11-12
+MLI,Mueller Industries Inc. Common Stock,Industrials,XLI,large-us,11958074542,109392169,2026-11-12
+MLM,Martin Marietta Materials Inc. Common Stock,Industrials,XLI,sp500,36799548878,,2026-11-12
+MMM,3M Company Common Stock,Health Care,XLV,sp500,96277054228,,2026-11-12
+MNST,Monster Beverage Corporation,Consumer Staples,XLP,sp500,89203818286,,2026-11-12
+MO,Altria Group Inc.,Health Care,XLV,sp500,129664907524,,2026-11-12
+MOH,Molina Healthcare Inc Common Stock,Health Care,XLV,large-us,10955475000,210443102,2026-11-12
+MOS,Mosaic Company (The) Common Stock,Industrials,XLI,sp500,6914404496,,2026-11-12
+MPC,Marathon Petroleum Corporation Common Stock,Energy,XLE,sp500,112498869628,,2026-11-12
+MPWR,Monolithic Power Systems Inc. Common Stock,Technology,XLK,sp500,70586803200,,2026-11-12
+MRK,Merck & Company Inc. Common Stock (new),Health Care,XLV,sp500,362366463679,,2026-11-12
+MRNA,Moderna Inc. Common Stock,Health Care,XLV,sp500,93609062566,,2026-11-12
+MRSH,Marsh Common Stock,Finance,XLF,sp500,97870358783,,2026-11-12
+MRVL,Marvell Technology Inc. Common Stock,Technology,XLK,sp500,144206205000,,2026-11-12
+MS,Morgan Stanley Common Stock,Finance,XLF,sp500,296129300000,,2026-11-12
+MSCI,MSCI Inc. Common Stock,Consumer Discretionary,XLY,sp500,46624435000,,2026-11-12
+MSFT,Microsoft Corporation Common Stock,Technology,XLK,sp500,3883899750696,,2026-11-12
+MSI,Motorola Solutions Inc. Common Stock,Technology,XLK,sp500,87696428455,,2026-11-12
+MSTR,Strategy Inc Common Stock Class A,Technology,XLK,large-us,48321590587,2428564787,2026-11-12
+MTB,M&T Bank Corporation Common Stock,Finance,XLF,sp500,31526888373,,2026-11-12
+MTD,Mettler-Toledo International Inc. Common Stock,Industrials,XLI,sp500,34441628586,,2026-11-12
+MTSI,MACOM Technology Solutions Holdings Inc. Common Stock,Technology,XLK,large-us,18871311237,478070879,2026-11-12
+MTZ,MasTec Inc. Common Stock,Industrials,XLI,large-us,14853245080,344701012,2026-11-12
+MU,Micron Technology Inc. Common Stock,Technology,XLK,sp500,903373549389,,2026-11-12
+NBIX,Neurocrine Biosciences Inc. Common Stock,Health Care,XLV,large-us,17146438124,221853528,2026-11-12
+NCLH,Norwegian Cruise Line Holdings Ltd. Ordinary Shares,Consumer Discretionary,XLY,sp500,8292218159,,2026-11-12
+NDAQ,Nasdaq Inc. Common Stock,Finance,XLF,sp500,60296702896,,2026-11-12
+NDSN,Nordson Corporation Common Stock,Industrials,XLI,sp500,18191412936,,2026-11-12
+NEE,NextEra Energy Inc. Common Stock,Utilities,XLU,sp500,178879232919,,2026-11-12
+NEM,Newmont Corporation,Basic Materials,XLB,sp500,117106680018,,2026-11-12
+NET,Cloudflare Inc. Class A Common Stock,Technology,XLK,large-us,114173020675,1253391855,2026-11-12
+NFLX,Netflix Inc. Common Stock,Consumer Discretionary,XLY,sp500,257425570859,,2026-11-12
+NI,NiSource Inc Common Stock,Utilities,XLU,sp500,21976018833,,2026-11-12
+NKE,Nike Inc. Common Stock,Consumer Discretionary,XLY,sp500,56092687927,,2026-11-12
+NLY,Annaly Capital Management Inc. Common Stock,Real Estate,XLRE,large-us,13854570363,208300215,2026-11-12
+NOC,Northrop Grumman Corporation Common Stock,Industrials,XLI,sp500,78024658649,,2026-11-12
+NOW,ServiceNow Inc. Common Stock,Technology,XLK,sp500,104516220000,,2026-11-12
+NRG,NRG Energy Inc. Common Stock,Utilities,XLU,sp500,20590486291,,2026-11-12
+NSC,Norfolk Southern Corporation Common Stock,Industrials,XLI,sp500,74875972278,,2026-11-12
+NTAP,NetApp Inc. Common Stock,Technology,XLK,sp500,36549648450,,2026-11-12
+NTNX,Nutanix Inc. Class A Common Stock,Technology,XLK,large-us,16601214066,143638608,2026-11-12
+NTRA,Natera Inc. Common Stock,Health Care,XLV,large-us,46827760012,787381427,2026-11-12
+NTRS,Northern Trust Corporation Common Stock,Finance,XLF,sp500,32179200592,,2026-11-12
+NUE,Nucor Corporation Common Stock,Industrials,XLI,sp500,58658693036,,2026-11-12
+NVDA,NVIDIA Corporation Common Stock,Technology,XLK,sp500,4005179000000,,2026-11-12
+NVR,NVR Inc. Common Stock,Consumer Discretionary,XLY,sp500,15392109811,,2026-11-12
+NWS,News Corporation Class B Common Stock,Consumer Discretionary,XLY,sp500,15669398659,,2026-11-12
+NWSA,News Corporation Class A Common Stock,Consumer Discretionary,XLY,sp500,14111590770,,2026-11-12
+NXPI,NXP Semiconductors N.V. Common Stock,Technology,XLK,sp500,67371243163,,2026-11-12
+NXT,Nextpower Inc. Common Stock,Technology,XLK,large-us,14093870076,299565442,2026-11-12
+NYT,New York Times Company (The) Common Stock,Consumer Discretionary,XLY,large-us,11425236972,171163690,2026-11-12
+O,Realty Income Corporation Common Stock,Real Estate,XLRE,sp500,56375105005,,2026-11-12
+ODFL,Old Dominion Freight Line Inc. Common Stock,Industrials,XLI,sp500,35368806831,,2026-11-12
+OGE,OGE Energy Corp Common Stock,Utilities,XLU,large-us,10593672589,115316587,2026-11-12
+OHI,Omega Healthcare Investors Inc. Common Stock,Real Estate,XLRE,large-us,14310977175,99120972,2026-11-12
+OKE,ONEOK Inc. Common Stock,Utilities,XLU,sp500,56028130336,,2026-11-12
+OKTA,Okta Inc. Class A Common Stock,Technology,XLK,sp500,31911812197,,2026-11-12
+OMC,Omnicom Group Inc. Common Stock,Consumer Discretionary,XLY,sp500,23692709884,,2026-11-12
+ON,ON Semiconductor Corporation Common Stock,Technology,XLK,sp500,28701945374,,2026-11-12
+ONTO,Onto Innovation Inc. Common Stock,Industrials,XLI,large-us,10294455902,242498301,2026-11-12
+ORCL,Oracle Corporation Common Stock,Technology,XLK,sp500,384437795040,,2026-11-12
+ORLY,O'Reilly Automotive Inc. Common Stock,Consumer Discretionary,XLY,sp500,73435581993,,2026-11-12
+OTIS,Otis Worldwide Corporation Common Stock,Technology,XLK,sp500,29375623183,,2026-11-12
+OWL,Blue Owl Capital Inc. Class A Common Stock,Finance,XLF,large-us,15306709775,199577133,2026-11-12
+OXY,Occidental Petroleum Corporation Common Stock,Energy,XLE,sp500,58403852055,,2026-11-12
+P,Everpure Inc. Class A common stock,Technology,XLK,sp500,36698317153,,2026-11-12
+PAG,Penske Automotive Group Inc. Common Stock,Consumer Discretionary,XLY,large-us,14003020113,99840481,2026-11-12
+PANW,Palo Alto Networks Inc. Common Stock,Technology,XLK,sp500,264078854518,,2026-11-12
+PAYC,Paycom Software Inc. Common Stock,Technology,XLK,large-us,11200602372,198230295,2026-11-12
+PAYX,Paychex Inc. Common Stock,Industrials,XLI,sp500,41001830880,,2026-11-12
+PCAR,PACCAR Inc. Common Stock,Industrials,XLI,sp500,55983311633,,2026-11-12
+PCG,Pacific Gas & Electric Co. Common Stock,Utilities,XLU,sp500,34748446744,,2026-11-12
+PCOR,Procore Technologies Inc. Common Stock,Technology,XLK,large-us,11549025353,239358756,2026-11-12
+PCVX,Vaxcyte Inc. Common Stock,Health Care,XLV,large-us,10240425771,127960515,2026-11-12
+PEG,Public Service Enterprise Group Incorporated Common Stock,Utilities,XLU,sp500,37288953192,,2026-11-12
+PEN,Penumbra Inc. Common Stock,Health Care,XLV,large-us,12640193270,127523233,2026-11-12
+PEP,PepsiCo Inc. Common Stock,Consumer Staples,XLP,sp500,193863547748,,2026-11-12
+PFE,Pfizer Inc. Common Stock,Health Care,XLV,sp500,164383781660,,2026-11-12
+PFG,Principal Financial Group Inc Common Stock,Finance,XLF,sp500,23992169477,,2026-11-12
+PFGC,Performance Food Group Company Common Stock,Consumer Discretionary,XLY,large-us,17351564984,203768169,2026-11-12
+PG,Procter & Gamble Company (The) Common Stock,Consumer Discretionary,XLY,sp500,389596168507,,2026-11-12
+PGR,Progressive Corporation (The) Common Stock,Finance,XLF,sp500,136462966700,,2026-11-12
+PH,Parker-Hannifin Corporation Common Stock,Industrials,XLI,sp500,120785597995,,2026-11-12
+PHM,PulteGroup Inc. Common Stock,Consumer Discretionary,XLY,sp500,23364290818,,2026-11-12
+PINS,Pinterest Inc. Class A Common Stock,Technology,XLK,large-us,10965469901,293055669,2026-11-12
+PKG,Packaging Corporation of America Common Stock,Consumer Discretionary,XLY,sp500,22327211141,,2026-11-12
+PLD,Prologis Inc. Common Stock,Real Estate,XLRE,sp500,122207456410,,2026-11-12
+PLTR,Palantir Technologies Inc. Class A Common Stock,Technology,XLK,sp500,413421576589,,2026-11-12
+PM,Philip Morris International Inc Common Stock,Health Care,XLV,sp500,306517422721,,2026-11-12
+PNC,PNC Financial Services Group Inc. (The) Common Stock,Finance,XLF,sp500,91723172341,,2026-11-12
+PNFP,Pinnacle Financial Partners Inc. Common stock,Finance,XLF,large-us,15006367730,129678531,2026-11-12
+PNR,Pentair plc. Ordinary Share,Industrials,XLI,sp500,10876475211,,2026-11-12
+PNW,Pinnacle West Capital Corporation Common Stock,Utilities,XLU,sp500,12969741161,,2026-11-12
+PODD,Insulet Corporation Common Stock,Health Care,XLV,sp500,10356403009,,2026-11-12
+PPG,PPG Industries Inc. Common Stock,Consumer Discretionary,XLY,sp500,27032637500,,2026-11-12
+PPL,PPL Corporation Common Stock,Utilities,XLU,sp500,26504250918,,2026-11-12
+PR,Permian Resources Corporation Class A Common Stock,Energy,XLE,large-us,19106173678,243359190,2026-11-12
+PRU,Prudential Financial Inc. Common Stock,Finance,XLF,sp500,41986630000,,2026-11-12
+PSA,Public Storage Common Stock,Real Estate,XLRE,sp500,62280526855,,2026-11-12
+PSX,Phillips 66 Common Stock,Energy,XLE,sp500,102573428312,,2026-11-12
+PTC,PTC Inc. Common Stock,Technology,XLK,sp500,21294353721,,2026-11-12
+PWR,Quanta Services Inc. Common Stock,Industrials,XLI,sp500,91354046242,,2026-11-12
+PYPL,PayPal Holdings Inc. Common Stock,Industrials,XLI,sp500,48427378773,,2026-11-12
+Q,Qnity Electronics Inc. Common Stock,Technology,XLK,sp500,25632896190,,2026-11-12
+QCOM,QUALCOMM Incorporated Common Stock,Technology,XLK,sp500,189539800000,,2026-11-12
+QXO,QXO Inc. Common Stock,Consumer Discretionary,XLY,large-us,13279881075,225897571,2026-11-12
+R,Ryder System Inc. Common Stock,Consumer Discretionary,XLY,large-us,10666461169,100680675,2026-11-12
+RBC,RBC Bearings Incorporated Common Stock,Industrials,XLI,large-us,15485830399,176585511,2026-11-12
+RBLX,Roblox Corporation Class A Common Stock,Technology,XLK,large-us,36812716054,492429774,2026-11-12
+RBRK,Rubrik Inc. Class A Common Stock,Technology,XLK,large-us,22869825049,363499897,2026-11-12
+RCL,Royal Caribbean Cruises Ltd. Common Stock,Consumer Discretionary,XLY,sp500,86114939013,,2026-11-12
+RDDT,Reddit Inc. Class A Common Stock,Technology,XLK,sp500,19212826235,,2026-11-12
+REG,Regency Centers Corporation Common Stock,Real Estate,XLRE,sp500,13869893408,,2026-11-12
+REGN,Regeneron Pharmaceuticals Inc. Common Stock,Health Care,XLV,sp500,98398569002,,2026-11-12
+RF,Regions Financial Corporation Common Stock,Finance,XLF,sp500,24213370374,,2026-11-12
+RGA,Reinsurance Group of America Incorporated Common Stock,Finance,XLF,large-us,17819772345,121003236,2026-11-12
+RGEN,Repligen Corporation Common Stock,Health Care,XLV,large-us,10644580852,228426874,2026-11-12
+RGLD,Royal Gold Inc. Common Stock,Industrials,XLI,large-us,21587569139,182134114,2026-11-12
+RIVN,Rivian Automotive Inc. Class A Common Stock,Industrials,XLI,large-us,18682990566,397062328,2026-11-12
+RJF,Raymond James Financial Inc. Common Stock,Finance,XLF,sp500,32197503187,,2026-11-12
+RKLB,Rocket Lab Corporation Common Stock,Industrials,XLI,large-us,40493580024,1084632073,2026-11-12
+RKT,Rocket Companies Inc. Class A Common Stock,Finance,XLF,large-us,38907561906,498804768,2026-11-12
+RL,Ralph Lauren Corporation Common Stock,Industrials,XLI,sp500,23109359236,,2026-11-12
+RMD,ResMed Inc. Common Stock,Health Care,XLV,sp500,33608600545,,2026-11-12
+ROK,Rockwell Automation Inc. Common Stock,Industrials,XLI,sp500,44374333907,,2026-11-12
+ROL,Rollins Inc. Common Stock,Consumer Discretionary,XLY,sp500,18120306338,,2026-11-12
+ROP,Roper Technologies Inc. Common Stock,Industrials,XLI,sp500,47326538326,,2026-11-12
+ROST,Ross Stores Inc. Common Stock,Consumer Discretionary,XLY,sp500,75787055816,,2026-11-12
+RPM,RPM International Inc. Common Stock,Consumer Discretionary,XLY,large-us,13153824787,108353358,2026-11-12
+RPRX,Royalty Pharma plc Class A Ordinary Shares,Health Care,XLV,large-us,39561557748,233734927,2026-11-12
+RRC,Range Resources Corporation Common Stock,Energy,XLE,large-us,12028065939,326646336,2026-11-12
+RRX,Regal Rexnord Corporation Common Stock,Industrials,XLI,large-us,12022796488,207939171,2026-11-12
+RS,Reliance Inc. Common Stock,Industrials,XLI,large-us,22081280309,149599831,2026-11-12
+RSG,Republic Services Inc. Common Stock,Utilities,XLU,sp500,77079925002,,2026-11-12
+RTX,RTX Corporation Common Stock,Industrials,XLI,sp500,267702015912,,2026-11-12
+RVMD,Revolution Medicines Inc. Common Stock,Health Care,XLV,large-us,38143151161,445575000,2026-11-12
+RVTY,Revvity Inc. Common Stock,Industrials,XLI,sp500,17530075818,,2026-11-12
+RYAN,Ryan Specialty Holdings Inc. Class A Common Stock,Finance,XLF,large-us,11610473349,98532444,2026-11-12
+SAIL,SailPoint Inc. Common Stock,Technology,XLK,large-us,11749361407,80814071,2026-11-12
+SBAC,SBA Communications Corporation Class A Common Stock,Real Estate,XLRE,sp500,19483129908,,2026-11-12
+SBUX,Starbucks Corporation Common Stock,Consumer Discretionary,XLY,sp500,122287126000,,2026-11-12
+SCCO,Southern Copper Corporation Common Stock,Basic Materials,XLB,large-us,142035424207,237326768,2026-11-12
+SCHW,Charles Schwab Corporation (The) Common Stock,Finance,XLF,sp500,158361206934,,2026-11-12
+SCI,Service Corporation International Common Stock,Consumer Discretionary,XLY,large-us,10193050725,117835536,2026-11-12
+SEIC,SEI Investments Company Common Stock,Finance,XLF,large-us,12921333335,77036357,2026-11-12
+SF,Stifel Financial Corporation Common Stock,Finance,XLF,large-us,10791313586,107087050,2026-11-12
+SGI,Somnigroup International Inc. Common Stock,Consumer Discretionary,XLY,large-us,13960053317,218443781,2026-11-12
+SHW,Sherwin-Williams Company (The) Common Stock,Consumer Discretionary,XLY,sp500,84897672322,,2026-11-12
+SIRI,SiriusXM Holdings Inc. Common Stock,Consumer Discretionary,XLY,large-us,10680088334,145263246,2026-11-12
+SITM,SiTime Corporation Common Stock,Technology,XLK,large-us,14215188922,363726582,2026-11-12
+SJM,The J.M. Smucker Company Common Stock,Consumer Staples,XLP,sp500,14069681433,,2026-11-12
+SKYD,Skydance Corporation Class B Common Stock,Industrials,XLI,sp500,38285647773,,2026-11-12
+SLB,SLB Limited Common Shares,Energy,XLE,sp500,75188948486,,2026-11-12
+SMCI,Super Micro Computer Inc. Common Stock,Technology,XLK,sp500,17792546635,,2026-11-12
+SMMT,Summit Therapeutics Inc. Common Stock,Health Care,XLV,large-us,12056441064,75667277,2026-11-12
+SMTC,Semtech Corporation Common Stock,Technology,XLK,large-us,11146812769,416728053,2026-11-12
+SN,SharkNinja Inc. Ordinary Shares,Consumer Discretionary,XLY,large-us,31037871768,320015556,2026-11-12
+SNA,Snap-On Incorporated Common Stock,Consumer Discretionary,XLY,sp500,18975188184,,2026-11-12
+SNDK,Sandisk Corporation Common Stock,Technology,XLK,sp500,133390588113,,2026-11-12
+SNOW,Snowflake Inc. Common Stock,Technology,XLK,large-us,105423696000,1392210916,2026-11-12
+SNPS,Synopsys Inc. Common Stock,Technology,XLK,sp500,88668359738,,2026-11-12
+SNX,TD SYNNEX Corporation Common Stock,Technology,XLK,large-us,19349636405,189527347,2026-11-12
+SO,Southern Company (The) Common Stock,Utilities,XLU,sp500,107647574741,,2026-11-12
+SOFI,SoFi Technologies Inc. Common Stock,Finance,XLF,large-us,20285246187,913287574,2026-11-12
+SOLS,Solstice Advanced Materials Inc. Common Stock,Industrials,XLI,large-us,10456105738,157989707,2026-11-12
+SOLV,Solventum Corporation Common Stock,Health Care,XLV,sp500,15074550341,,2026-11-12
+SPCX,Space Exploration Technologies Corp. Class A Common Stock,Technology,XLK,large-us,1900534055437,16245650124,2026-11-12
+SPG,Simon Property Group Inc. Common Stock,Real Estate,XLRE,sp500,75348389502,,2026-11-12
+SPGI,S&P Global Inc. Common Stock,Finance,XLF,sp500,135847140000,,2026-11-12
+SRE,DBA Sempra Common Stock,Utilities,XLU,sp500,51662365297,,2026-11-12
+SSB,SouthState Bank Corporation Common Stock,Finance,XLF,large-us,10086702022,83373343,2026-11-12
+SSNC,SS&C Technologies Holdings Inc. Common Stock,Technology,XLK,large-us,18637341237,186623615,2026-11-12
+STE,STERIS plc (Ireland) Ordinary Shares,Health Care,XLV,sp500,24624398132,,2026-11-12
+STLD,Steel Dynamics Inc.,Industrials,XLI,sp500,33721188343,,2026-11-12
+STT,State Street Corporation Common Stock,Finance,XLF,sp500,47265397630,,2026-11-12
+STX,Seagate Technology Holdings PLC Ordinary Shares (Ireland),Technology,XLK,sp500,125142942960,,2026-11-12
+STZ,Constellation Brands Inc. Common Stock,Consumer Staples,XLP,sp500,24461025266,,2026-11-12
+SUI,Sun Communities Inc. Common Stock,Real Estate,XLRE,large-us,14011155726,157840083,2026-11-12
+SUNB,Sunbelt Rentals Holdings Inc. Common Stock,Consumer Discretionary,XLY,large-us,33404034403,264840288,2026-11-12
+SW,Smurfit WestRock plc Ordinary Shares,Consumer Discretionary,XLY,sp500,22656942728,,2026-11-12
+SWK,Stanley Black & Decker Inc. Common Stock,Consumer Discretionary,XLY,sp500,16812338793,,2026-11-12
+SWKS,Skyworks Solutions Inc. Common Stock,Technology,XLK,sp500,21143961439,,2026-11-12
+SYF,Synchrony Financial Common Stock,Finance,XLF,sp500,22310600765,,2026-11-12
+SYK,Stryker Corporation Common Stock,Health Care,XLV,sp500,118920255830,,2026-11-12
+SYM,Symbotic Inc. Class A Common Stock,Industrials,XLI,large-us,21434172532,62870659,2026-11-12
+SYY,Sysco Corporation Common Stock,Consumer Discretionary,XLY,sp500,37535645145,,2026-11-12
+T,AT&T Inc.,Telecommunications,XLC,sp500,149381298377,,2026-11-12
+TDG,Transdigm Group Incorporated Common Stock,Industrials,XLI,sp500,65727254341,,2026-11-12
+TDY,Teledyne Technologies Incorporated Common Stock,Industrials,XLI,sp500,29803976366,,2026-11-12
+TECH,Bio-Techne Corp Common Stock,Health Care,XLV,sp500,11442488555,,2026-11-12
+TEL,TE Connectivity plc Ordinary Shares,Technology,XLK,sp500,62510998950,,2026-11-12
+TEM,Tempus AI Inc. Class A Common Stock,Technology,XLK,large-us,13842460232,476143728,2026-11-12
+TER,Teradyne Inc. Common Stock,Industrials,XLI,sp500,41177903076,,2026-11-12
+TFC,Truist Financial Corporation Common Stock,Finance,XLF,sp500,59804571759,,2026-11-12
+TGT,Target Corporation Common Stock,Consumer Discretionary,XLY,sp500,73119059659,,2026-11-12
+THC,Tenet Healthcare Corporation Common Stock,Health Care,XLV,large-us,22828226040,256771100,2026-11-12
+TJX,TJX Companies Inc. (The) Common Stock,Consumer Discretionary,XLY,sp500,149557973204,,2026-11-12
+TKO,TKO Group Holdings Inc. Class A Common Stock,Consumer Discretionary,XLY,sp500,36607036009,,2026-11-12
+TLN,Talen Energy Corporation Common Stock,Utilities,XLU,large-us,16822634044,383020281,2026-11-12
+TMO,Thermo Fisher Scientific Inc Common Stock,Industrials,XLI,sp500,259198080618,,2026-11-12
+TMUS,T-Mobile US Inc. Common Stock,Telecommunications,XLC,sp500,181167387818,,2026-11-12
+TOL,Toll Brothers Inc. Common Stock,Consumer Discretionary,XLY,large-us,13635913060,162232064,2026-11-12
+TOST,Toast Inc. Class A Common Stock,Technology,XLK,large-us,19480930000,326007826,2026-11-12
+TPG,TPG Inc. Class A Common Stock,Finance,XLF,large-us,18517456828,133118892,2026-11-12
+TPL,Texas Pacific Land Corporation Common Stock,Energy,XLE,sp500,19391887252,,2026-11-12
+TPR,Tapestry Inc. Common Stock,Consumer Discretionary,XLY,sp500,26062017700,,2026-11-12
+TRGP,Targa Resources Inc. Common Stock,Utilities,XLU,sp500,63598099941,,2026-11-12
+TRI,Thomson Reuters Corporation Common Shares,Consumer Discretionary,XLY,large-us,47355381001,217954451,2026-11-12
+TRMB,Trimble Inc. Common Stock,Industrials,XLI,sp500,12798636746,,2026-11-12
+TROW,T. Rowe Price Group Inc. Common Stock,Finance,XLF,sp500,23086132036,,2026-11-12
+TRU,TransUnion Common Stock,Finance,XLF,large-us,15444793000,260318727,2026-11-12
+TRV,The Travelers Companies Inc. Common Stock,Finance,XLF,sp500,82677405843,,2026-11-12
+TSCO,Tractor Supply Company Common Stock,Consumer Discretionary,XLY,sp500,18995354265,,2026-11-12
+TSLA,Tesla Inc. Common Stock,Industrials,XLI,sp500,1571023645638,,2026-11-12
+TSN,Tyson Foods Inc. Common Stock,Consumer Staples,XLP,sp500,20851275616,,2026-11-12
+TT,Trane Technologies plc,Industrials,XLI,sp500,92802867075,,2026-11-12
+TTC,Toro Company (The) Common Stock,Consumer Discretionary,XLY,large-us,10114781939,66029470,2026-11-12
+TTEK,Tetra Tech Inc. Common Stock,Consumer Discretionary,XLY,large-us,10095831796,113493891,2026-11-12
+TTWO,Take-Two Interactive Software Inc. Common Stock,Technology,XLK,sp500,42488101102,,2026-11-12
+TW,Tradeweb Markets Inc. Class A Common Stock,Finance,XLF,large-us,30558146878,217884258,2026-11-12
+TWLO,Twilio Inc. Class A Common Stock,Technology,XLK,sp500,32836108931,,2026-11-12
+TXN,Texas Instruments Incorporated Common Stock,Technology,XLK,sp500,285534948344,,2026-11-12
+TXRH,Texas Roadhouse Inc. Common Stock,Consumer Discretionary,XLY,large-us,12205663496,223797202,2026-11-12
+TXT,Textron Inc. Common Stock,Industrials,XLI,sp500,14280418230,,2026-11-12
+TYL,Tyler Technologies Inc. Common Stock,Technology,XLK,sp500,16838754807,,2026-11-12
+U,Unity Software Inc. Common Stock,Technology,XLK,large-us,22289077766,588461530,2026-11-12
+UAL,United Airlines Holdings Inc. Common Stock,Consumer Discretionary,XLY,sp500,36144499219,,2026-11-12
+UBER,Uber Technologies Inc. Common Stock,Consumer Discretionary,XLY,sp500,141176832560,,2026-11-12
+UDR,UDR Inc. Common Stock,Real Estate,XLRE,sp500,11453944592,,2026-11-12
+UHS,Universal Health Services Inc. Common Stock,Health Care,XLV,sp500,11174709838,,2026-11-12
+UI,Ubiquiti Inc. Common Stock,Technology,XLK,large-us,41392159534,54769186,2026-11-12
+ULS,UL Solutions Inc. Class A Common Stock,Health Care,XLV,large-us,16467204357,61614576,2026-11-12
+ULTA,Ulta Beauty Inc. Common Stock,Consumer Discretionary,XLY,sp500,27833830897,,2026-11-12
+UMBF,UMB Financial Corporation Common Stock,Finance,XLF,large-us,10138159722,83422162,2026-11-12
+UNH,UnitedHealth Group Incorporated Common Stock (DE),Health Care,XLV,sp500,363166924464,,2026-11-12
+UNM,Unum Group Common Stock,Finance,XLF,large-us,12262178214,200404938,2026-11-12
+UNP,Union Pacific Corporation Common Stock,Industrials,XLI,sp500,180776919051,,2026-11-12
+UPS,United Parcel Service Inc. Common Stock,Industrials,XLI,sp500,93997961322,,2026-11-12
+URI,United Rentals Inc. Common Stock,Consumer Discretionary,XLY,sp500,70545902870,,2026-11-12
+USB,U.S. Bancorp Common Stock,Finance,XLF,sp500,94240469736,,2026-11-12
+USFD,US Foods Holding Corp. Common Stock,Consumer Discretionary,XLY,large-us,23244676747,268138844,2026-11-12
+UTHR,United Therapeutics Corporation Common Stock,Health Care,XLV,large-us,25268317023,312458164,2026-11-12
+V,Visa Inc.,Consumer Discretionary,XLY,sp500,757868912591,,2026-11-12
+VEEV,Veeva Systems Inc. Class A Common Stock,Technology,XLK,sp500,48969331683,,2026-11-12
+VG,Venture Global Inc. Class A common stock,Utilities,XLU,large-us,33409202787,224923481,2026-11-12
+VICI,VICI Properties Inc. Common Stock,Real Estate,XLRE,sp500,27323438767,,2026-11-12
+VIK,Viking Holdings Ltd Ordinary Shares,Consumer Discretionary,XLY,large-us,39621463146,319884047,2026-11-12
+VLO,Valero Energy Corporation Common Stock,Energy,XLE,sp500,104576072312,,2026-11-12
+VLTO,Veralto Corp Common Stock,Industrials,XLI,sp500,28557007229,,2026-11-12
+VMC,Vulcan Materials Company (Holding Company) Common Stock,Industrials,XLI,sp500,35962748767,,2026-11-12
+VMRK,Vivmark Residential Common Shares of Beneficial Interest,Real Estate,XLRE,sp500,49536744975,,2026-11-12
+VNOM,Viper Energy Inc. Class A Common Stock,Energy,XLE,large-us,14766661540,93657294,2026-11-12
+VRSK,Verisk Analytics Inc. Common Stock,Technology,XLK,sp500,26468053555,,2026-11-12
+VRSN,VeriSign Inc. Common Stock,Technology,XLK,sp500,28029456000,,2026-11-12
+VRT,Vertiv Holdings LLC Class A Common Stock,Technology,XLK,sp500,80731767867,,2026-11-12
+VRTX,Vertex Pharmaceuticals Incorporated Common Stock,Health Care,XLV,sp500,137574612666,,2026-11-12
+VST,Vistra Corp. Common Stock,Utilities,XLU,sp500,45624827236,,2026-11-12
+VTR,Ventas Inc. Common Stock,Real Estate,XLRE,sp500,47414001200,,2026-11-12
+VTRS,Viatris Inc. Common Stock,Health Care,XLV,sp500,23697219248,,2026-11-12
+VYLR,Vylor Inc. Common Stock,Consumer Staples,XLP,sp500,48079183312,,2026-11-12
+VZ,Verizon Communications Inc. Common Stock,Telecommunications,XLC,sp500,192972498524,,2026-11-12
+W,Wayfair Inc. Class A Common Stock,Consumer Discretionary,XLY,large-us,15256284911,252468677,2026-11-12
+WAB,Westinghouse Air Brake Technologies Corporation Common Stock,Industrials,XLI,sp500,50424616392,,2026-11-12
+WAT,Waters Corporation Common Stock,Industrials,XLI,sp500,45420740040,,2026-11-12
+WCC,WESCO International Inc. Common Stock,Consumer Discretionary,XLY,large-us,15937421549,251287411,2026-11-12
+WDAY,Workday Inc. Class A Common Stock,Technology,XLK,sp500,45944240000,,2026-11-12
+WDC,Western Digital Corporation Common Stock,Technology,XLK,sp500,116493144545,,2026-11-12
+WEC,WEC Energy Group Inc. Common Stock,Utilities,XLU,sp500,38646728888,,2026-11-12
+WELL,Welltower Inc. Common Stock,Real Estate,XLRE,sp500,179697735942,,2026-11-12
+WFC,Wells Fargo & Company Common Stock,Finance,XLF,sp500,257528738695,,2026-11-12
+WM,Waste Management Inc. Common Stock,Utilities,XLU,sp500,97074612043,,2026-11-12
+WMB,Williams Companies Inc. (The) Common Stock,Utilities,XLU,sp500,176474739081,,2026-11-12
+WMG,Warner Music Group Corp. Class A Common Stock,Consumer Discretionary,XLY,large-us,16566886384,62372722,2026-11-12
+WMT,Walmart Inc. Common Stock,Consumer Discretionary,XLY,sp500,1001159438152,,2026-11-12
+WPC,W. P. Carey Inc. REIT,Real Estate,XLRE,large-us,14941593686,118593157,2026-11-12
+WRB,W.R. Berkley Corporation Common Stock,Finance,XLF,sp500,28677302749,,2026-11-12
+WSM,Williams-Sonoma Inc. Common Stock (DE),Consumer Discretionary,XLY,sp500,29500149461,,2026-11-12
+WSO,Watsco Inc. Common Stock,Consumer Discretionary,XLY,large-us,12741202307,223327279,2026-11-12
+WST,West Pharmaceutical Services Inc. Common Stock,Health Care,XLV,sp500,28675965469,,2026-11-12
+WTFC,Wintrust Financial Corporation Common Stock,Finance,XLF,large-us,10417555713,85976803,2026-11-12
+WTRG,Essential Utilities Inc. Common Stock,Utilities,XLU,large-us,12789553857,103576910,2026-11-12
+WTS,Watts Water Technologies Inc. Class A Common Stock,Industrials,XLI,large-us,11926682395,107824346,2026-11-12
+WTW,Willis Towers Watson Public Limited Company Ordinary Shares,Finance,XLF,sp500,30318852757,,2026-11-12
+WWD,Woodward Inc. Common Stock,Energy,XLE,large-us,19597307658,224872826,2026-11-12
+WY,Weyerhaeuser Company Common Stock,Real Estate,XLRE,sp500,14749043400,,2026-11-12
+WYNN,Wynn Resorts Limited Common stock,Consumer Discretionary,XLY,sp500,8513834745,,2026-11-12
+XEL,Xcel Energy Inc. Common Stock,Utilities,XLU,sp500,52312767512,,2026-11-12
+XOM,ExxonMobil Holdings Corporation Common Stock,Energy,XLE,sp500,692774347665,,2026-11-12
+XPO,XPO Inc. Common Stock,Consumer Discretionary,XLY,large-us,21981733220,236516461,2026-11-12
+XYL,Xylem Inc. Common Stock New,Industrials,XLI,sp500,21571211724,,2026-11-12
+XYZ,Block Inc. Class A Common Stock,Technology,XLK,sp500,49743092770,,2026-11-12
+YUM,Yum! Brands Inc.,Consumer Discretionary,XLY,sp500,42747016993,,2026-11-12
+YUMC,Yum China Holdings Inc. Common Stock,Consumer Discretionary,XLY,large-us,16578573808,90858787,2026-11-12
+ZBH,Zimmer Biomet Holdings Inc. Common Stock,Health Care,XLV,sp500,19794064146,,2026-11-12
+ZBRA,Zebra Technologies Corporation Class A Common Stock,Industrials,XLI,sp500,14965805505,,2026-11-12
+ZM,Zoom Communications Inc. Class A Common Stock,Technology,XLK,large-us,28507268565,255083517,2026-11-12
+ZS,Zscaler Inc. Common Stock,Technology,XLK,large-us,31505428748,541966374,2026-11-12
+ZTS,Zoetis Inc. Class A Common Stock,Health Care,XLV,sp500,33707987555,,2026-11-12

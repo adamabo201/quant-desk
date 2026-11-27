@@ -1,0 +1,1 @@
+"""Trading: the order paths. The Alpaca strategy trader (live), the demo perps hedge and mirror, stops and exits, probes, the pre-trade price and short checks, the STAGING and explore safety gate, the owner switches, the crypto venue switch and the decision traces."""

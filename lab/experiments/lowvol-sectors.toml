@@ -1,0 +1,24 @@
+hypothesis = "The low-risk anomaly (Frazzini & Pedersen 2014, 'Betting against beta'; Baker, Bradley & Wurgler 2011, 'Benchmarks as limits to arbitrage'): leverage-constrained and benchmarked investors overpay for high-beta, high-volatility assets, so the lowest-beta or lowest-volatility US SPDR sectors earn more per unit of risk than the market, and holding them long-only, or long them and short the riskiest sectors with each side scaled to zero ex-ante beta, rebalanced monthly, earns a positive alpha to SPY after stressed costs and borrow."
+strategy = "low_risk"
+universe = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
+signal_symbols = ["SPY"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+notes = "Ranks the nine original SPDR sectors by risk (ex-ante beta to SPY, or trailing volatility), not by return: distinct from sector-momentum (long-only top-k by 12-1 return with an SPY trend filter, FAIL) and sector-rs-ls (dollar-neutral long strong / short weak by 12-1 return, FAIL). The BAB side is beta-neutral (each side scaled by 1/its ex-ante beta, then gross 1, so net long in dollars), not dollar-neutral. Beta = 0.6 x (252-day correlation x volatility ratio) + 0.4, Frazzini & Pedersen's Vasicek shrinkage; one year of synchronous daily ETF returns replaces their five-year three-day correlation window. Long mode holds the low-risk side unlevered (gross 1, no leverage anywhere). SPY is a signal series only, never traded. Monthly rebalance, next-open execution (signal from closes, so the 15-minutes-early close check does not apply). Shorts pay the stressed 1%/yr ETF borrow. Selection is mechanical (highest stressed dev Sharpe across all eight configurations, long and bab alike). Holdout not blind: the sector-momentum and sector-rs-ls holdouts already showed 2018+ returns of these nine sectors, and the defensive sectors' lag behind technology since 2018 is public knowledge. Diagnostic only, not a trial: the dev-window correlation of the selected configuration's daily returns with the selected sector-momentum and sector-rs-ls configurations. XLC and XLRE are too young for the dev window."
+
+[fixed]
+window = 252
+shrink = 0.6
+rebalance = 21
+market = "SPY"
+min_beta = 0.1
+
+[grid]
+measure = ["beta", "vol"]
+weighting = ["rank", "tercile"]
+mode = ["long", "bab"]

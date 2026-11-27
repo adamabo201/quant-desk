@@ -1,0 +1,19 @@
+hypothesis = "Time-series momentum across asset classes (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017), harvested with the futures traders' Donchian channel-breakout rule (the turtle systems; tested on futures by Szakmary, Shen & Sharma 2010) instead of a fixed-horizon return sign: going long a futures-proxy ETF on a close above its prior N-session high and short on a close below its prior N-session low, exiting on the opposite M-session channel, each position sized at entry to a fixed fraction of equity per ATR, earns a premium after stressed costs and borrow across equity-index, REIT, Treasury, credit, gold, silver, broad-commodity, crude, US-dollar and yen ETFs."
+strategy = "donchian_ls"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "VNQ", "TLT", "IEF", "LQD", "GLD", "SLV", "DBC", "USO", "UUP", "FXY"]
+benchmark = "SPY"
+dev = ["2006-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+borrow = {default = 0.01, SLV = 0.02, DBC = 0.02, USO = 0.02, UUP = 0.02, FXY = 0.02}
+live = false
+notes = "Pre-registered 2026-10-07 before any run (issue and PR carry the timestamps). Not a relabel of etf-tsmom-ls (PASS, live at a 10% cap) or multi-asset-trend-ls (FAIL): those hold every ETF long or short by the sign of a fixed-horizon trailing return (one horizon, or the mean sign of three), re-read every 5 or 21 sessions, sized by inverse 63-day close-to-close vol with a 10% book vol target. Here an ETF enters only on an event (a close beyond its prior 55- or 20-session high/low), holds until the opposite, faster 20- or 10-session channel is crossed, and is otherwise flat (three path-dependent states, read every session, no calendar rebalance); each position is sized once at entry to 0.2% of equity per ATR(20) (true range, gaps included) and held at that weight; when the sum of |weights| exceeds 1 every position is scaled down pro rata (no leverage, no book vol target). Same economic effect (the trend premium), so its returns are expected to correlate with etf-tsmom-ls; the dev-window correlation is reported in the PR as a diagnostic, not a trial. Grid: the two canonical turtle systems only, channels (entry, exit) = (55, 20) and (20, 10): 2 trials, nothing tuned; fixed atr_window 20, risk 0.002, max_gross 1. Left out on purpose: the turtles' 2-ATR stop, System 1's skip-after-a-winner filter and pyramiding. Execution next_open (signal at the close, traded at the next open), so the 15-minutes-early close check does not apply. Costs stressed at 8 bp/side (3 base); borrow stressed at 1%/yr, 2% for SLV, DBC, USO, UUP and FXY (FXY is the thinnest, a few tens of $M a day; the rest trade far more). Assets join once they have 55 (or 20) prior sessions and an ATR: UUP and FXY list in 2007. The 2018+ holdout is not blind: 14 of these 15 ETFs were already seen there through etf-tsmom-ls and multi-asset-trend-ls; FXY is new to the lab. Develop bar: dev DSR >= 0.90 at the actual trial count; below it the holdout is not run. live = false: a PASS only makes it eligible; a sleeve would need its own risk review and the user's allocation decision."
+
+[fixed]
+atr_window = 20
+risk = 0.002
+max_gross = 1.0
+
+[grid]
+channels = [[55, 20], [20, 10]]

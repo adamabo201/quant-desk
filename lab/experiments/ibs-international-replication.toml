@@ -1,0 +1,14 @@
+hypothesis = "Replication: the IBS reversal with frozen parameters on liquid non-US country ETFs (different market microstructure and trading hours)."
+strategy = "ibs_reversion"
+live = false
+universe = ["EFA", "EWJ", "EWG", "EWU", "EWC", "EWA", "EEM"]
+benchmark = "EFA"
+dev = ["2004-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 4
+stress_cost_bps = 8
+[fixed]
+entry = 0.1
+exit = 0.7
+max_hold = 3
+trend_window = 0

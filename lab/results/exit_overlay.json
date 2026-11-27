@@ -1,0 +1,354 @@
+{
+ "etf-sma-trend": {
+  "base_config": {
+   "band": 0.02,
+   "rebalance": 21,
+   "window": 150
+  },
+  "overlay_config": {
+   "window": 150,
+   "rebalance": 21,
+   "band": 0.02,
+   "exit_atr": 20,
+   "exit_cooloff": 0,
+   "exit_k": 3,
+   "exit_tp": 0,
+   "exit_trailing": false,
+   "exit_trigger": "close"
+  },
+  "overlay_verdict": "FAIL",
+  "overlay_dev_dsr": 0.6146,
+  "overlay_trials": 72,
+  "windows": {
+   "dev": {
+    "base": {
+     "sharpe": 0.718537,
+     "cagr": 0.055457,
+     "vol": 0.079527,
+     "max_dd": -0.113396,
+     "worst_month": -0.050906096572815196,
+     "cvar_5": -0.01234322391332677,
+     "worst_day": -0.028977852867808074,
+     "turnover_per_year": 1.785396,
+     "cost_drag_per_year": 0.001428,
+     "avg_exposure": 0.678322,
+     "time_in_market": 0.9928008227631128,
+     "t_stat": 2.653142,
+     "days": 2917
+    },
+    "overlay": {
+     "sharpe": 0.784902,
+     "cagr": 0.053668,
+     "vol": 0.069708,
+     "max_dd": -0.076536,
+     "worst_month": -0.029755868395700213,
+     "cvar_5": -0.01095212203703157,
+     "worst_day": -0.027156339136156893,
+     "turnover_per_year": 1.799794,
+     "cost_drag_per_year": 0.00144,
+     "avg_exposure": 0.522226,
+     "time_in_market": 0.9736030167980803,
+     "t_stat": 2.912554,
+     "days": 2917
+    }
+   },
+   "holdout": {
+    "base": {
+     "sharpe": 0.968833,
+     "cagr": 0.070629,
+     "vol": 0.073224,
+     "max_dd": -0.084559,
+     "worst_month": -0.035007389511967024,
+     "cvar_5": -0.011738506492615538,
+     "worst_day": -0.03709100140545196,
+     "turnover_per_year": 1.799453,
+     "cost_drag_per_year": 0.00144,
+     "avg_exposure": 0.668718,
+     "time_in_market": 0.9521422060164084,
+     "t_stat": 3.06047,
+     "days": 2194
+    },
+    "overlay": {
+     "sharpe": 0.721654,
+     "cagr": 0.042064,
+     "vol": 0.059566,
+     "max_dd": -0.08875,
+     "worst_month": -0.03399410823047544,
+     "cvar_5": -0.009780913073770024,
+     "worst_day": -0.03709100140545196,
+     "turnover_per_year": 1.78031,
+     "cost_drag_per_year": 0.001424,
+     "avg_exposure": 0.510787,
+     "time_in_market": 0.9079307201458523,
+     "t_stat": 2.266191,
+     "days": 2194
+    }
+   }
+  },
+  "dev_grid": {
+   "configs": 72,
+   "median_sharpe": 0.427,
+   "share_beating_base": 0.083,
+   "median_sharpe_by_param": {
+    "exit_trigger": {
+     "close": 0.427,
+     "intraday": 0.425
+    },
+    "exit_trailing": {
+     "False": 0.539,
+     "True": 0.268
+    },
+    "exit_tp": {
+     "0": 0.588,
+     "4": 0.345,
+     "6": 0.409
+    },
+    "exit_cooloff": {
+     "0": 0.032,
+     "5": 0.539
+    },
+    "exit_k": {
+     "2": 0.388,
+     "3": 0.439,
+     "4": 0.449
+    }
+   }
+  }
+ },
+ "crypto-trend": {
+  "base_config": {
+   "lookback": 112,
+   "rebalance": 14,
+   "target_vol": 0.4
+  },
+  "overlay_config": {
+   "lookback": 112,
+   "rebalance": 14,
+   "target_vol": 0.4,
+   "exit_atr": 20,
+   "exit_cooloff": 0,
+   "exit_k": 2,
+   "exit_tp": 0,
+   "exit_trailing": false,
+   "exit_trigger": "intraday"
+  },
+  "overlay_verdict": "PASS",
+  "overlay_dev_dsr": 0.9467,
+  "overlay_trials": 72,
+  "windows": {
+   "dev": {
+    "base": {
+     "sharpe": 1.469975,
+     "cagr": 0.62277,
+     "vol": 0.377804,
+     "max_dd": -0.385105,
+     "worst_month": -0.19341552984974075,
+     "cvar_5": -0.046028981636268444,
+     "worst_day": -0.10150950582264195,
+     "turnover_per_year": 4.933053,
+     "cost_drag_per_year": 0.019732,
+     "avg_exposure": 0.389846,
+     "time_in_market": 0.6646132785763176,
+     "t_stat": 2.811212,
+     "days": 1461
+    },
+    "overlay": {
+     "sharpe": 1.680781,
+     "cagr": 0.682696,
+     "vol": 0.344846,
+     "max_dd": -0.291045,
+     "worst_month": -0.14211543155270379,
+     "cvar_5": -0.040784529926959724,
+     "worst_day": -0.10150950582264195,
+     "turnover_per_year": 4.813825,
+     "cost_drag_per_year": 0.019255,
+     "avg_exposure": 0.334032,
+     "time_in_market": 0.5859000684462696,
+     "t_stat": 3.137421,
+     "days": 1461
+    }
+   },
+   "holdout": {
+    "base": {
+     "sharpe": 0.595101,
+     "cagr": 0.153764,
+     "vol": 0.332992,
+     "max_dd": -0.349846,
+     "worst_month": -0.22155035171340864,
+     "cvar_5": -0.04153103421625019,
+     "worst_day": -0.10705702576179932,
+     "turnover_per_year": 6.241443,
+     "cost_drag_per_year": 0.024966,
+     "avg_exposure": 0.465934,
+     "time_in_market": 0.5465587044534413,
+     "t_stat": 1.310943,
+     "days": 1729
+    },
+    "overlay": {
+     "sharpe": 0.848815,
+     "cagr": 0.20243,
+     "vol": 0.255191,
+     "max_dd": -0.217514,
+     "worst_month": -0.12391897522749618,
+     "cvar_5": -0.030885607422624407,
+     "worst_day": -0.08118163839189163,
+     "turnover_per_year": 5.714139,
+     "cost_drag_per_year": 0.022857,
+     "avg_exposure": 0.311238,
+     "time_in_market": 0.4869866975130133,
+     "t_stat": 1.884645,
+     "days": 1729
+    }
+   }
+  },
+  "dev_grid": {
+   "configs": 72,
+   "median_sharpe": 1.067,
+   "share_beating_base": 0.167,
+   "median_sharpe_by_param": {
+    "exit_trigger": {
+     "close": 1.122,
+     "intraday": 0.951
+    },
+    "exit_trailing": {
+     "False": 1.122,
+     "True": 1.001
+    },
+    "exit_tp": {
+     "0": 1.47,
+     "4": 0.951,
+     "6": 0.966
+    },
+    "exit_cooloff": {
+     "0": 0.949,
+     "5": 1.166
+    },
+    "exit_k": {
+     "2": 0.935,
+     "3": 1.001,
+     "4": 1.109
+    }
+   }
+  }
+ },
+ "crypto-trend-basket": {
+  "base_config": {
+   "vol_window": 30,
+   "min_history": 90,
+   "band": 0.0,
+   "rebalance": 7,
+   "window": 50
+  },
+  "overlay_config": {
+   "vol_window": 30,
+   "min_history": 90,
+   "window": 50,
+   "band": 0.0,
+   "rebalance": 7,
+   "exit_atr": 20,
+   "exit_cooloff": 0,
+   "exit_k": 2,
+   "exit_tp": 0,
+   "exit_trailing": true,
+   "exit_trigger": "close"
+  },
+  "overlay_verdict": "PASS",
+  "overlay_dev_dsr": 0.9907,
+  "overlay_trials": 72,
+  "windows": {
+   "dev": {
+    "base": {
+     "sharpe": 1.572494,
+     "cagr": 1.018422,
+     "vol": 0.542198,
+     "max_dd": -0.434532,
+     "worst_month": -0.15989760709931622,
+     "cvar_5": -0.07271887642808891,
+     "worst_day": -0.26196265285637554,
+     "turnover_per_year": 10.654458,
+     "cost_drag_per_year": 0.042618,
+     "avg_exposure": 0.447214,
+     "time_in_market": 0.8308080808080808,
+     "t_stat": 2.909138,
+     "days": 1188
+    },
+    "overlay": {
+     "sharpe": 1.838783,
+     "cagr": 0.771434,
+     "vol": 0.343231,
+     "max_dd": -0.231987,
+     "worst_month": -0.09771792040770932,
+     "cvar_5": -0.04380731953659499,
+     "worst_day": -0.10380232242389731,
+     "turnover_per_year": 9.851767,
+     "cost_drag_per_year": 0.039407,
+     "avg_exposure": 0.275287,
+     "time_in_market": 0.6919191919191919,
+     "t_stat": 3.154577,
+     "days": 1188
+    }
+   },
+   "holdout": {
+    "base": {
+     "sharpe": 0.970175,
+     "cagr": 0.348692,
+     "vol": 0.384245,
+     "max_dd": -0.432525,
+     "worst_month": -0.1467422772634126,
+     "cvar_5": -0.04897301704992576,
+     "worst_day": -0.13700318686792612,
+     "turnover_per_year": 10.862618,
+     "cost_drag_per_year": 0.04345,
+     "avg_exposure": 0.417219,
+     "time_in_market": 0.9193548387096774,
+     "t_stat": 1.72205,
+     "days": 1364
+    },
+    "overlay": {
+     "sharpe": 1.13724,
+     "cagr": 0.280158,
+     "vol": 0.243095,
+     "max_dd": -0.281188,
+     "worst_month": -0.07515938173025505,
+     "cvar_5": -0.03004495868147508,
+     "worst_day": -0.0764588466850575,
+     "turnover_per_year": 10.312635,
+     "cost_drag_per_year": 0.041251,
+     "avg_exposure": 0.234052,
+     "time_in_market": 0.7895894428152492,
+     "t_stat": 1.875832,
+     "days": 1364
+    }
+   }
+  },
+  "dev_grid": {
+   "configs": 72,
+   "median_sharpe": 1.321,
+   "share_beating_base": 0.028,
+   "median_sharpe_by_param": {
+    "exit_trigger": {
+     "close": 1.399,
+     "intraday": 1.195
+    },
+    "exit_trailing": {
+     "False": 1.348,
+     "True": 1.315
+    },
+    "exit_tp": {
+     "0": 1.488,
+     "4": 1.157,
+     "6": 1.336
+    },
+    "exit_cooloff": {
+     "0": 1.352,
+     "5": 1.268
+    },
+    "exit_k": {
+     "2": 1.333,
+     "3": 1.34,
+     "4": 1.304
+    }
+   }
+  }
+ }
+}

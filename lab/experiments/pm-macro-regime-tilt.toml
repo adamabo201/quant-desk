@@ -1,0 +1,29 @@
+hypothesis = "Prediction market consensus odds aggregate real-time forward macroeconomic expectations faster than traditional survey revisions (Mankiw, Reis & Wolfers 2002 'Disagreement about inflation expectations', NBER; Wolfers & Zitzewitz 2004 'Prediction Markets', JEP): when Kalshi/Polymarket consensus FOMC rate-cut or soft-landing probability is above 60%, tilting the core ETF trend sleeve long equity exposure up (multiplier 1.25) and when below 35% sweeping capital to BIL (multiplier 0.50) beats the untimed ETF trend sleeve by at least 1.5%/yr over 13-week T-bills after stressed costs."
+kind = "macro_study"
+study = "pm_macro_regime_tilt"
+strategy = "pm_macro_regime_tilt"
+universe = ["SPY", "QQQ", "IWM", "BIL"]
+benchmark = "SPY"
+instrument = "binary"
+dev = ["2023-01-01", "2026-09-25"]
+holdout = ["2026-09-26", "2027-09-25"]
+live = false
+notes = """QUEUE row 60: Macro Regime Tilt using prediction market consensus probabilities. Pre-registered 2026-10-27.
+The hypothesis evaluates whether state probabilities from prediction markets (Kalshi and Polymarket interest rate and CPI brackets) provide valid forward guidance for equity exposure.
+Data: Kalshi series FED, INX, CPI and Polymarket daily settled brackets.
+Costs: Stressed ETF rebalancing costs at 10 bp/side.
+Selection: Highest dev Sharpe of the grid trials.
+"""
+
+[fixed]
+family = "macro_regime"
+deflation_family = ["growth-trend-equity-timing", "fed-policy-stance-equity", "fed-net-liquidity-equity"]
+min_excess_over_cash = 0.015
+capital_per_notional = 1.0
+cost_stress = 2.0
+rebalance = "weekly"
+
+[grid]
+bull_threshold = [0.55, 0.65]
+bear_threshold = [0.30, 0.40]
+tilt_leverage = [1.25, 1.50]

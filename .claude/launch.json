@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "terminal-dev",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DESK_ENV=dev",
+        "DESK_DATA_DIR=./data/dev",
+        "PORT=8765",
+        ".venv/bin/python",
+        "terminal/service.py"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "terminal-fixtures",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DESK_ENV=dev",
+        "DESK_DATA_DIR=./data/dev",
+        "DESK_FIXTURES=./data/fixtures",
+        "PORT=8766",
+        ".venv/bin/python",
+        "terminal/service.py"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "ui-prod-proxy",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "python3",
+        "terminal/dev_proxy.py",
+        "terminal/static",
+        "8799"
+      ],
+      "port": 8799
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "regime": {
+  "score": 12,
+  "score_change": -3,
+  "components": [
+   {
+    "key": "breadth",
+    "value": -1.4
+   }
+  ]
+ },
+ "mood": {
+  "stance": "neutral"
+ }
+}

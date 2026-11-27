@@ -1,0 +1,17 @@
+hypothesis = "A rank score built from published cross-sectional effects in candles (12-1 momentum, Jegadeesh & Titman 1993; 1-month reversal; 52-week high, George & Hwang 2004; low volatility, Ang et al. 2006; high-volume premium, Gervais et al. 2001), news (headline tone, Tetlock 2007; low coverage, Fang & Peress 2009) and point-in-time fundamentals (earnings yield, Basu 1977; gross profitability, Novy-Marx 2013; asset growth, Cooper et al. 2008; accruals, Sloan 1996), in every combination of the three pillars, picks large-cap US stocks whose long-only top quintile beats the equal-weight universe after costs."
+strategy = "factor_score"
+universe = ["AAPL", "ABBV", "ABT", "ACN", "AIG", "ALL", "AMGN", "AMZN", "AXP", "BA", "BAC", "BIIB", "BKNG", "BLK", "BMY", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CSCO", "CVS", "CVX", "DD", "DHR", "DIS", "DUK", "EMR", "EXC", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HAL", "HD", "HON", "IBM", "INTC", "JNJ", "JPM", "KHC", "KMI", "KO", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT", "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NKE", "ORCL", "OXY", "PEP", "PFE", "PG", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SLB", "SO", "SPG", "T", "TGT", "TXN", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+benchmark = "EW"
+report_benchmarks = ["SPY"]
+dev = ["2015-07-01", "2021-12-31"]
+holdout = ["2022-01-01"]
+cost_bps = 5
+stress_cost_bps = 10
+live = false
+notes = "Universe: roughly the S&P 100 as of early 2016 (from memory, not a vendor constituent file), restricted to the 91 names still listed with Yahoo history in Sept 2026. Choosing 2016 members instead of today's large caps avoids picking later winners (NVDA, TSLA, AVGO are absent), but names acquired or delisted since (CELG, MON, TWX, EMC, AGN, WBA, ...) are missing, and BK was dropped because Yahoo no longer serves it. The benchmark is the equal-weight universe, which shares that survivorship bias; SPY is reported alongside. Windows start in mid-2015 because Alpaca/Benzinga news begins in 2015; both dev and holdout contain news. Research only (live = false): trading it would need a production news and EDGAR pipeline."
+[fixed]
+quantile = 0.2
+min_history = 252
+[grid]
+pillars = ["T", "N", "F", "TN", "TF", "NF", "TNF"]
+rebalance = [5, 21]

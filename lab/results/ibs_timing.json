@@ -1,0 +1,22 @@
+{
+ "window": [
+  "2023-10-26",
+  "2026-09-24"
+ ],
+ "days": 730,
+ "final_close_signal": {
+  "cagr": 0.113323,
+  "sharpe": 1.236316,
+  "max_dd": -0.127484,
+  "t_stat": 2.222535
+ },
+ "signal_at_1530": {
+  "cagr": 0.024334,
+  "sharpe": 0.301428,
+  "max_dd": -0.222199,
+  "t_stat": 0.560127
+ },
+ "position_agreement": 0.8438356164383561,
+ "entries_final": 210,
+ "entries_1530": 236
+}

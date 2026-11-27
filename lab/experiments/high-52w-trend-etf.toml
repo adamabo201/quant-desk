@@ -1,0 +1,31 @@
+# Research queue row 65 (lab/experiments/QUEUE.md), pre-registered 2026-11-02 and committed alone, before any strategy
+# code, trial row or result for this file exists (owner request 2026-11-02: classic technical signals). 52-week-high anchor in time series: the cross-sectional test on single stocks failed (stock-52w-high-ls) and sector-52w-high-rotation FAILED at develop on 2026-10-23 (dev DSR 0.13, holdout never looked at); this is the time-series use of nearness on asset-class funds (Li & Yu 2012), a different universe, form and sizing, not a retune of either.
+#
+# Windows (ADR 0019 OD2, decided here before any result). etf-sma-trend, sma-trend-broad-replication and the other trend
+# experiments have seen these six funds 2006-2026 (holdout 2018+ included), so no seen era can serve as a holdout: the
+# holdout is a pinned forward window nobody has seen, decision days 2026-11-03 (the first session after registration)
+# through 2027-11-08, 255 NYSE sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after
+# 2027-11-09, after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails
+# the verdict. Dev starts 2006-06-01 (as etf-sma-trend) and ends at the last close before registration (2026-10-30).
+# Parameters are the literature's, fixed, one trial; nothing is tuned on dev.
+hypothesis = "Investors anchor on the 52-week high and under-react to news near it (George & Hwang 2004 'The 52-week high and momentum investing', Journal of Finance; Li & Yu 2012 'Investor attention, psychological anchors, and stock return predictability', Journal of Financial Economics, find nearness to the 52-week high predicts the aggregate market), so a fund held while its close is at least 90% of its trailing 252-session high earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout."
+strategy = "high_52w_trend"
+universe = ["SPY", "EFA", "IEF", "DBC", "VNQ", "GLD"]
+benchmark = "SPY"
+report_benchmarks = ["EW"]
+dev = ["2006-06-01", "2026-10-30"]
+holdout = ["2026-11-03", "2027-11-08"]
+trial_family = ["etf-sma-trend", "sector-52w-high-rotation", "stock-52w-high-ls"]
+cost_bps = 3
+# Stressed: the six funds trade billions a day at 1-2 bp spreads; 8 bp/side is the desk's stress for liquid ETFs
+# (etf-sma-trend). A switch into or out of a fund is one one-way trade. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: close over the highest close of the trailing 252 sessions (today included) >= 0.90, per fund, long while true and cash otherwise, equal weight 1/N, decided at close t, executed at the next open. The 0.90 is the conventional correction boundary, fixed in advance and not fitted; no sensitivity to it is run (that would be trials). Grid: one trial (near = 0.90). Deflation: trial_family = etf-sma-trend (54), sector-52w-high-rotation (2) and stock-52w-high-ls (3). Expected weakness, stated before any result: within 10% of a 252-session high is close to above a 200-session average in a rising market, so the rule is a trend filter in another form and I expect a daily-return correlation above 0.85 with etf-sma-trend; the stock version of the anchor failed (Sharpe -0.59) and so did its sector form (FAIL-EW at develop), and Li & Yu's aggregate result is a US sample with no out-of-sample record since publication. Decision rule, fixed here: the registry gate at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial's stressed dev CAGR minus the mean 13-week T-bill over the dev dates (cash_hurdle.cash_rate, Yahoo ^IRX) is >= +0.02 AND its stressed dev Sharpe is above the equal-weight six funds'; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above the equal-weight six funds' over the same sessions; a PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-EW and does not trade. Overlap, measured before develop and reported, not a gate: lab/studies/signal_overlap.py gives the dev-window daily-return correlation with Faber's 200-session SMA rule on the same funds; a PASS with correlation above 0.90 is the etf-sma-trend sleeve again and the risk-officer is told so. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision, and live = false stays until a separate risk-reviewed PR flips it."
+
+[fixed]
+window = 252
+rebalance = 1
+
+[grid]
+near = [0.90]

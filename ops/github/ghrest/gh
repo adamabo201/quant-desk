@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""`gh` over REST for Claude Code cloud sessions (ADR 0013 follow-up, 2026-10-13).
+
+Cloud sessions reach GitHub only through the REST API: GraphQL returns 403 there, and the `gh` subcommands the
+release and verdict scripts use (`pr list|view|create|edit|merge|comment|checks`, `repo view`, `workflow run`,
+`variable get`) are GraphQL-backed. This script sits first on PATH in a cloud session (the SessionStart hook puts
+it there) and answers those subcommands with `gh api` REST calls through the real `gh` further down PATH. Every
+other invocation is handed to the real `gh` unchanged, so the Mac, where GraphQL works, never needs it.
+
+Only the flags the ops scripts use are modelled; an unknown flag on a modelled subcommand is an error, never a
+silent guess. `--json` picks fields by gh's names; `-q`/`--jq` runs jq on the result. Stdlib only.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import urllib.parse
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+
+MARKER = b"`gh` over REST for Claude Code cloud sessions"  # this file's first line: another copy of it is not the real gh
+
+
+def real_gh() -> str:
+    """The real gh further down PATH: never this file, and never another copy of it (the session hook installs one in
+    ~/.local/ghrest; with the repo's copy also on PATH the two would exec each other forever)."""
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        if not d or os.path.realpath(d) == HERE:
+            continue
+        p = os.path.join(d, "gh")
+        if os.path.isfile(p) and os.access(p, os.X_OK) and not _is_adapter(p):
+            return p
+    sys.exit("ops/github/ghrest/gh: no real gh found on PATH")
+
+
+def _is_adapter(path: str) -> bool:
+    try:
+        with open(path, "rb") as fh:
+            return MARKER in fh.read(400)
+    except OSError:
+        return False
+
+
+def die(msg: str, code: int = 1):
+    print(f"ops/github/ghrest/gh: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+def api(path: str, method: str | None = None, body: dict | None = None) -> str:
+    args = [real_gh(), "api"]
+    if method:
+        args += ["-X", method]
+    args.append(path)
+    stdin = None
+    if body is not None:
+        args += ["--input", "-"]
+        stdin = json.dumps(body)
+    r = subprocess.run(args, input=stdin, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr or r.stdout)
+        sys.exit(r.returncode)
+    return r.stdout
+
+
+def api_json(path: str, method: str | None = None, body: dict | None = None):
+    out = api(path, method, body)
+    return json.loads(out) if out.strip() else None
+
+
+def paged(path: str, key: str | None = None) -> list:
+    """Every item across pages, fetched page by page: `gh api --paginate` follows GitHub's Link headers, which name
+    the repository by numeric id (`repositories/<id>/...`), a path the cloud proxy refuses. The pages are arrays, or
+    objects holding the array under `key`."""
+    items, page, per = [], 1, 100
+    sep = "&" if "?" in path else "?"
+    while True:
+        got = api_json(f"{path}{sep}per_page={per}&page={page}") or ([] if key is None else {key: []})
+        batch = got[key] if key else got
+        items.extend(batch)
+        if len(batch) < per or page >= 50:
+            return items
+        page += 1
+
+
+_repo_cache: dict | None = None
+
+
+def repo(explicit: str | None = None) -> dict:
+    global _repo_cache
+    if explicit:
+        return api_json(f"repos/{explicit}")
+    if _repo_cache is None:
+        _repo_cache = api_json("repos/{owner}/{repo}")
+    return _repo_cache
+
+
+def nwo(explicit: str | None = None) -> str:
+    return repo(explicit)["full_name"]
+
+
+# -- output ------------------------------------------------------------------------------------------------------
+
+def emit(data, opts: dict):
+    """Print `data` the way gh would: JSON (filtered to --json fields), through jq when -q/--jq is given."""
+    fields = opts.get("json")
+    if fields:
+        keys = fields.split(",")
+        pick = lambda d: {k: d.get(k) for k in keys}  # noqa: E731
+        data = [pick(d) for d in data] if isinstance(data, list) else pick(data)
+    expr = opts.get("jq")
+    if expr is not None:
+        r = subprocess.run(["jq", "-r", expr], input=json.dumps(data), capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.stderr.write(r.stderr)
+            sys.exit(r.returncode)
+        sys.stdout.write(r.stdout)
+    else:
+        print(json.dumps(data))
+
+
+def parse(argv: list[str], flags: dict[str, int], multi: set[str] = frozenset()) -> tuple[list[str], dict]:
+    """Positional args and {flag: value}. `flags` maps each accepted long/short flag to its value count (0 or 1);
+    flags in `multi` collect a list. `--flag=value` is accepted."""
+    pos, opts = [], {}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a.startswith("-") and a != "-":
+            name, _, inline = a.partition("=")
+            if name not in flags:
+                die(f"flag {name} is not modelled for `gh {' '.join(argv[:2])}`; add it to ops/github/ghrest/gh")
+            if flags[name] == 0:
+                opts[name] = True
+                i += 1
+                continue
+            if _:
+                val = inline
+            else:
+                i += 1
+                if i >= len(argv):
+                    die(f"flag {name} needs a value")
+                val = argv[i]
+            if name in multi:
+                opts.setdefault(name, []).append(val)
+            else:
+                opts[name] = val
+            i += 1
+        else:
+            pos.append(a)
+            i += 1
+    return pos, opts
+
+
+def read_body(opts: dict) -> str | None:
+    if "--body-file" in opts:
+        f = opts["--body-file"]
+        return sys.stdin.read() if f == "-" else open(f).read()
+    return opts.get("--body")
+
+
+# -- field mapping (REST -> gh --json names) ----------------------------------------------------------------------
+
+def pr_fields(p: dict) -> dict:
+    merged = bool(p.get("merged_at")) or p.get("merged") is True
+    state = "MERGED" if merged else p.get("state", "").upper()
+    merge_sha = p.get("merge_commit_sha") if merged else None
+    return {
+        "number": p.get("number"), "title": p.get("title"), "body": p.get("body"), "url": p.get("html_url"),
+        "state": state, "isDraft": p.get("draft"), "headRefName": (p.get("head") or {}).get("ref"),
+        "headRefOid": (p.get("head") or {}).get("sha"), "baseRefName": (p.get("base") or {}).get("ref"),
+        "labels": [{"name": lb.get("name")} for lb in p.get("labels") or []],
+        "mergedAt": p.get("merged_at"), "mergeCommit": {"oid": merge_sha} if merge_sha else None,
+        "mergeable": p.get("mergeable"), "mergeStateStatus": (p.get("mergeable_state") or "").upper(),
+        "author": {"login": (p.get("user") or {}).get("login")},
+    }
+
+
+def bucket_of_run(c: dict) -> str:
+    if c.get("status") != "completed":
+        return "pending"
+    return {"success": "pass", "neutral": "pass", "skipped": "skipping"}.get(c.get("conclusion"), "fail")
+
+
+def bucket_of_status(s: dict) -> str:
+    return {"success": "pass", "pending": "pending"}.get(s.get("state"), "fail")
+
+
+# -- subcommands -------------------------------------------------------------------------------------------------
+
+def cmd_repo_view(argv):
+    _, o = parse(argv, {"--json": 1, "-q": 1, "--jq": 1, "-R": 1, "--repo": 1})
+    r = repo(o.get("-R") or o.get("--repo"))
+    data = {"nameWithOwner": r["full_name"], "name": r["name"], "owner": {"login": r["owner"]["login"]},
+            "url": r["html_url"], "defaultBranchRef": {"name": r["default_branch"]}}
+    emit(data, {"json": o.get("--json"), "jq": o.get("-q", o.get("--jq"))})
+
+
+def cmd_pr_list(argv):
+    _, o = parse(argv, {"--base": 1, "--head": 1, "--state": 1, "--json": 1, "-q": 1, "--jq": 1, "--limit": 1,
+                        "-L": 1, "-R": 1, "--repo": 1})
+    rp = repo(o.get("-R") or o.get("--repo"))
+    state = o.get("--state", "open")
+    q = {"state": "all" if state == "merged" else state}
+    if "--base" in o:
+        q["base"] = o["--base"]
+    if "--head" in o:
+        head = o["--head"]
+        q["head"] = head if ":" in head else f"{rp['owner']['login']}:{head}"
+    rows = paged(f"repos/{rp['full_name']}/pulls?{urllib.parse.urlencode(q)}")
+    rows = [pr_fields(p) for p in rows]
+    if state == "merged":
+        rows = [r for r in rows if r["state"] == "MERGED"]
+    limit = int(o.get("--limit", o.get("-L", "30")))
+    emit(rows[:limit], {"json": o.get("--json"), "jq": o.get("-q", o.get("--jq"))})
+
+
+def cmd_pr_view(argv):
+    pos, o = parse(argv, {"--json": 1, "-q": 1, "--jq": 1, "-R": 1, "--repo": 1})
+    if len(pos) != 1 or not pos[0].isdigit():
+        die("pr view needs a PR number")
+    p = api_json(f"repos/{nwo(o.get('-R') or o.get('--repo'))}/pulls/{pos[0]}")
+    emit(pr_fields(p), {"json": o.get("--json"), "jq": o.get("-q", o.get("--jq"))})
+
+
+def add_labels(rp: str, n: str, labels: list[str]):
+    if labels:
+        api(f"repos/{rp}/issues/{n}/labels", "POST", {"labels": labels})
+
+
+def cmd_pr_create(argv):
+    _, o = parse(argv, {"--base": 1, "--head": 1, "--title": 1, "--body": 1, "--body-file": 1, "--label": 1,
+                        "--draft": 0, "-R": 1, "--repo": 1, "--fill-first": 0, "--fill": 0},
+                 multi={"--label"})
+    if "--fill-first" in o or "--fill" in o:
+        die("pr create --fill is not modelled; pass --title and --body-file")
+    rp = nwo(o.get("-R") or o.get("--repo"))
+    body = {"base": o["--base"], "head": o["--head"], "title": o["--title"], "body": read_body(o) or "",
+            "draft": "--draft" in o}
+    p = api_json(f"repos/{rp}/pulls", "POST", body)
+    add_labels(rp, str(p["number"]), o.get("--label", []))
+    print(p["html_url"])
+
+
+def cmd_pr_edit(argv):
+    pos, o = parse(argv, {"--title": 1, "--body": 1, "--body-file": 1, "--add-label": 1, "--remove-label": 1,
+                          "--base": 1, "-R": 1, "--repo": 1}, multi={"--add-label", "--remove-label"})
+    if len(pos) != 1 or not pos[0].isdigit():
+        die("pr edit needs a PR number")
+    rp, n = nwo(o.get("-R") or o.get("--repo")), pos[0]
+    patch = {}
+    if "--title" in o:
+        patch["title"] = o["--title"]
+    body = read_body(o)
+    if body is not None:
+        patch["body"] = body
+    if "--base" in o:
+        patch["base"] = o["--base"]
+    if patch:
+        api(f"repos/{rp}/pulls/{n}", "PATCH", patch)
+    for lb in o.get("--remove-label", []):
+        r = subprocess.run([real_gh(), "api", "-X", "DELETE", f"repos/{rp}/issues/{n}/labels/{urllib.parse.quote(lb)}"],
+                           capture_output=True, text=True)
+        if r.returncode != 0 and "404" not in (r.stderr + r.stdout):
+            sys.stderr.write(r.stderr or r.stdout)
+            sys.exit(r.returncode)
+    add_labels(rp, n, o.get("--add-label", []))
+    print(f"https://github.com/{rp}/pull/{n}")
+
+
+def cmd_pr_comment(argv):
+    pos, o = parse(argv, {"--body": 1, "--body-file": 1, "-b": 1, "-F": 1, "-R": 1, "--repo": 1})
+    if len(pos) != 1 or not pos[0].isdigit():
+        die("pr comment needs a PR number")
+    if "-b" in o:
+        o["--body"] = o["-b"]
+    if "-F" in o:
+        o["--body-file"] = o["-F"]
+    body = read_body(o)
+    if body is None:
+        die("pr comment needs --body or --body-file")
+    c = api_json(f"repos/{nwo(o.get('-R') or o.get('--repo'))}/issues/{pos[0]}/comments", "POST", {"body": body})
+    print(c["html_url"])
+
+
+def cmd_pr_merge(argv):
+    pos, o = parse(argv, {"--merge": 0, "--squash": 0, "--rebase": 0, "--auto": 0, "--match-head-commit": 1,
+                          "--subject": 1, "-t": 1, "--body": 1, "-b": 1, "--delete-branch": 1, "-d": 0,
+                          "-R": 1, "--repo": 1})
+    if len(pos) != 1 or not pos[0].isdigit():
+        die("pr merge needs a PR number")
+    rp, n = nwo(o.get("-R") or o.get("--repo")), pos[0]
+    method = "squash" if "--squash" in o else "rebase" if "--rebase" in o else "merge"
+    if "--auto" in o:
+        # GitHub's REST API has no auto-merge; cloud sessions have a proxy route for it. If it is refused, fail the
+        # way gh does, so a caller's fallback ("merge it once its checks pass") takes over.
+        r = subprocess.run([real_gh(), "api", "-X", "PUT", f"repos/{rp}/pulls/{n}/ccr/auto_merge", "--input", "-"],
+                           input=json.dumps({"merge_method": method}), capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.stderr.write("auto-merge could not be enabled: " + (r.stderr or r.stdout))
+            sys.exit(1)
+        print(f"✓ Pull request #{n} will be automatically merged when all requirements are met")
+        return
+    body = {"merge_method": method}
+    if "--match-head-commit" in o:
+        body["sha"] = o["--match-head-commit"]
+    title = o.get("--subject", o.get("-t"))
+    if title:
+        body["commit_title"] = title
+    msg = o.get("--body", o.get("-b"))
+    if msg:
+        body["commit_message"] = msg
+    res = api_json(f"repos/{rp}/pulls/{n}/merge", "PUT", body)
+    if not (res or {}).get("merged"):
+        die(f"merge of #{n} not confirmed: {res}")
+    print(f"✓ Merged pull request #{n} ({res.get('sha')})")
+
+
+def cmd_pr_checks(argv):
+    pos, o = parse(argv, {"--json": 1, "-q": 1, "--jq": 1, "--required": 0, "--watch": 0, "-R": 1, "--repo": 1})
+    if "--watch" in o:
+        die("pr checks --watch is not modelled; poll instead")
+    if len(pos) != 1 or not pos[0].isdigit():
+        die("pr checks needs a PR number")
+    rp = nwo(o.get("-R") or o.get("--repo"))
+    sha = api_json(f"repos/{rp}/pulls/{pos[0]}")["head"]["sha"]
+    rows = []
+    for c in paged(f"repos/{rp}/commits/{sha}/check-runs", "check_runs"):
+        rows.append({"name": c.get("name"), "bucket": bucket_of_run(c), "state": (c.get("conclusion") or c.get("status") or "").upper(),
+                     "link": c.get("html_url"), "workflow": (c.get("check_suite") or {}).get("app", {}).get("name", "")})
+    for s in (api_json(f"repos/{rp}/commits/{sha}/status") or {}).get("statuses", []):
+        rows.append({"name": s.get("context"), "bucket": bucket_of_status(s), "state": (s.get("state") or "").upper(),
+                     "link": s.get("target_url"), "workflow": ""})
+    if o.get("--json") or "-q" in o or "--jq" in o:
+        emit(rows, {"json": o.get("--json"), "jq": o.get("-q", o.get("--jq"))})
+    else:
+        for r in rows:
+            print(f"{r['name']}\t{r['bucket']}\t{r['link'] or ''}")
+    if any(r["bucket"] in ("fail", "pending") for r in rows):
+        sys.exit(8)
+
+
+def cmd_workflow_run(argv):
+    pos, o = parse(argv, {"--ref": 1, "-r": 1, "-f": 1, "--raw-field": 1, "-F": 1, "--field": 1, "-R": 1, "--repo": 1},
+                   multi={"-f", "--raw-field", "-F", "--field"})
+    if len(pos) != 1:
+        die("workflow run needs a workflow file or id")
+    rp = repo(o.get("-R") or o.get("--repo"))
+    inputs = {}
+    for kv in o.get("-f", []) + o.get("--raw-field", []) + o.get("-F", []) + o.get("--field", []):
+        k, _, v = kv.partition("=")
+        inputs[k] = v
+    body = {"ref": o.get("--ref", o.get("-r", rp["default_branch"])), "inputs": inputs}
+    api(f"repos/{rp['full_name']}/actions/workflows/{pos[0]}/dispatches", "POST", body)
+    print(f"✓ Created workflow_dispatch event for {pos[0]} at {body['ref']}")
+
+
+def cmd_variable_get(argv):
+    pos, o = parse(argv, {"-R": 1, "--repo": 1, "--json": 1, "-q": 1, "--jq": 1})
+    if len(pos) != 1:
+        die("variable get needs a name")
+    v = api_json(f"repos/{nwo(o.get('-R') or o.get('--repo'))}/actions/variables/{pos[0]}")
+    if o.get("--json") or "-q" in o or "--jq" in o:
+        emit({"name": v["name"], "value": v["value"]}, {"json": o.get("--json"), "jq": o.get("-q", o.get("--jq"))})
+    else:
+        print(v["value"])
+
+
+COMMANDS = {
+    ("repo", "view"): cmd_repo_view, ("pr", "list"): cmd_pr_list, ("pr", "view"): cmd_pr_view,
+    ("pr", "create"): cmd_pr_create, ("pr", "edit"): cmd_pr_edit, ("pr", "comment"): cmd_pr_comment,
+    ("pr", "merge"): cmd_pr_merge, ("pr", "checks"): cmd_pr_checks, ("workflow", "run"): cmd_workflow_run,
+    ("variable", "get"): cmd_variable_get,
+}
+
+
+def cmd_api_paginate(argv):
+    """`gh api --paginate [--slurp] [-H ...] [-q|--jq expr] <path>`: the pages fetched one by one with explicit
+    `page=` numbers, because the real gh follows GitHub's Link headers, which name the repository by numeric id
+    (`repositories/<id>/...`) and the cloud proxy refuses that path (release 2026-10-14 05:18 could not re-gate a
+    442-file PR). `--slurp` prints one array of pages, as gh does; without it the pages' items are one array. A
+    non-GET call, or a response that is not an array, goes to the real gh unchanged."""
+    pos, opts = parse(argv, {"--paginate": 0, "--slurp": 0, "-q": 1, "--jq": 1, "-H": 1, "--header": 1,
+                             "-X": 1, "--method": 1}, multi={"-H", "--header"})
+    method = opts.get("-X", opts.get("--method", "GET")).upper()
+    if len(pos) != 1 or method != "GET":
+        os.execv(real_gh(), ["gh", "api", *argv])
+    path = pos[0]
+    url = urllib.parse.urlsplit(path)
+    query = dict(urllib.parse.parse_qsl(url.query))
+    per = int(query.get("per_page") or 30)
+    headers = [a for h in opts.get("-H", []) + opts.get("--header", []) for a in ("-H", h)]
+    pages, page = [], 1
+    while True:
+        q = urllib.parse.urlencode({**query, "per_page": per, "page": page})
+        got = subprocess.run([real_gh(), "api", *headers, urllib.parse.urlunsplit(url._replace(query=q))],
+                             capture_output=True, text=True)
+        if got.returncode != 0:
+            sys.stderr.write(got.stderr or got.stdout)
+            sys.exit(got.returncode)
+        batch = json.loads(got.stdout) if got.stdout.strip() else []
+        if not isinstance(batch, list):  # a single resource: nothing to page
+            pages, batch = [batch], []
+            break
+        pages.append(batch)
+        if len(batch) < per or page >= 50:
+            break
+        page += 1
+    data = pages if "--slurp" in opts else [item for pg in pages for item in pg]
+    emit(data, {"jq": opts.get("-q", opts.get("--jq"))})
+
+
+def main(argv: list[str]) -> int:
+    key = tuple(argv[:2])
+    if key in COMMANDS and os.environ.get("GHREST", "1") != "0":
+        COMMANDS[key](argv[2:])
+        return 0
+    if argv[:1] == ["api"] and "--paginate" in argv and os.environ.get("GHREST", "1") != "0":
+        cmd_api_paginate(argv[1:])
+        return 0
+    os.execv(real_gh(), ["gh", *argv])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,26 @@
+hypothesis = "Option-pricing efficiency of short-dated crypto binaries (Black-Scholes digital pricing with the underlying's own volatility; the crypto_fair scanner's model): Kalshi hourly BTC/ETH above/below and range contracts are mispriced relative to a lognormal probability from the production Coinbase spot level and production realized (Coinbase spot, Binance perp) or implied (Deribit DVOL) volatility, by more than the stressed taker fee."
+kind = "kalshi_study"
+study = "kalshi_crypto_vol"
+strategy = "crypto_fair"
+universe = ["KXBTCD", "KXETHD", "KXBTC", "KXETH"]
+benchmark = "kalshi_mid"
+dev = ["2026-07-27", "2026-09-01"]
+holdout = ["2026-09-02", "2026-09-24"]
+live = false
+notes = "Study (python -m lab.studies.kalshi_crypto_vol). Production data only: Kalshi public settled markets and 1-minute candles (events closing 2026-07-27..2026-09-24, the markets on the live endpoint after Kalshi's historical cutoff), Coinbase BTC-USD/ETH-USD 1-minute bars, Binance USD-M perp 5-minute bars, Deribit DVOL hourly. Split: first 60% of event dates discovery, the rest holdout. The live crypto_fair scanner traded this period in shadow/demo, so the holdout is unseen by this study's rule selection only. Bar (fixed in advance): holdout net P&L per contract > 0 after stressed costs, >= 50 independent events, event- and date-clustered t >= 2."
+
+[fixed]
+horizons_min = [60, 30, 15]
+level = "Coinbase 1-minute close of the last bar ended by the decision, <= 5 minutes old"
+vol_windows = {"1h" = "Coinbase 5-min returns, 12", "6h" = "Coinbase 5-min returns, 72", "24h" = "Coinbase 5-min returns, 288", "perp24h" = "Binance USD-M perp 5-min returns, 288", "dvol" = "Deribit DVOL, latest hourly print"}
+window_choice = "walk-forward: lowest Brier on 30-minute snapshot rows of the same coin that settled before the decision (>= 30 rows), else 6h (the scanner default)"
+model = "lognormal, zero drift (lab.scanners._prob)"
+strikes = "listed at the decision, within 3 sigma (24h) of the level, at most 20 nearest"
+quote = "latest 1-minute candle ending at or before the decision within 60 minutes; two-sided 0 < bid < ask < 1"
+costs = "taker fee ceil(0.07 P (1-P)) to the cent for 1 contract + 1c spread stress (YES at ask + 1c, NO at 1 - bid + 1c)"
+trade = "first horizon whose model edge at the stressed price >= theta, 2c <= price <= 98c, one trade per market"
+min_trades = 100
+selection = "highest dev event-clustered t among rules with >= min_trades; one holdout look"
+
+[grid]
+theta = [0.03, 0.06, 0.10]

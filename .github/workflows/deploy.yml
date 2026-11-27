@@ -1,0 +1,127 @@
+# Deploy main to production on GCP (ADR 0031), the only deploy path. A push to main that touches
+# what the image holds builds it on Cloud Build and points the production VM at it, keyless (ops/gcp/cd.sh,
+# terraform/deploy.tf). main only changes through PRs whose `ci` passed (rulesets), and ci.yml no longer runs on the
+# push (#1636), so nothing here waits on one. Before the build, a push re-gates the PR it merged with the PARENT
+# commit's ops/review_gates.py (#1636 step 2): the control that stops a PR from editing gates.yml to skip its own
+# check, which ops/release.sh ran at release time until now. A release PR's merge (head release/candidate) skips it,
+# since ops/release.sh re-gated every PR it carries. Rollback: run this workflow by hand on the previous release
+# commit (`sha`); a dispatch is the owner's own act and skips the re-gate. The VM runs the image by digest once the
+# owner sets vars.DEPLOY_BY_DIGEST (by tag until then); a commit
+# whose image is still in the registry is not rebuilt, and a deploy that never goes live puts the previous image back
+# when that is safe (ops/gcp/cd.sh). A failed run opens or comments on the `alert:deploy` issue; the next good deploy
+# closes it.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terminal/**"
+      - "lab/**"
+      - "!lab/forecasts/**"
+      - "ops/jobs/**"
+      - "ops/review_gates.py"
+      - "requirements.txt"
+      - "requirements.lock"
+      - "Dockerfile"
+      - ".dockerignore"
+      - "AGENTS.md"
+      - "docs/decisions/LEDGER.md"   # the decision journal reads it from the image (#1935)
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit of main to deploy (default the branch head); a rollback names an earlier release
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read   # the re-gate reads the merged PR, its files, commits and comments
+  id-token: write
+  issues: write         # the `alert:deploy` issue: opened on a failed deploy, closed by the next good one
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # GitHub-hosted, never the self-hosted light runner that also runs PR jobs (#2513): this job holds the production
+    # deploy identity's token, and a fresh VM per run shares nothing with a PR's code. Needs only curl, jq, git,
+    # python3 and gh, which the image has. Arm minutes ($0.005) on the Actions budget, about 4 to 6 a deploy.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45   # build 20 + live wait 12 + revert wait 6, with margin
+    environment:
+      name: production
+      url: https://example.com/healthz
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Re-gate the merged PR with the parent's review_gates.py
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSHED: ${{ github.sha }}
+        run: |
+          # Never run the gate supplied by the push being judged: the parent's copy decides (python3 -I, a temp
+          # file outside the checkout). No PR, two PRs, an unreadable parent or a non-PASS verdict stops the deploy.
+          set -euo pipefail
+          [[ "$PUSHED" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::re-gate: unexpected sha $PUSHED"; exit 1; }
+          parent=$(git rev-parse --verify "$PUSHED^1")
+          merged=$(gh api "repos/$GITHUB_REPOSITORY/commits/$PUSHED/pulls" \
+            --jq ".[] | select(.merged_at != null and .merge_commit_sha == \"$PUSHED\" and .base.ref == \"main\")
+                  | \"\(.number) \(.head.ref)\"")
+          if [ "$(printf '%s' "$merged" | grep -c .)" != 1 ]; then
+            echo "::error::re-gate: $PUSHED is not the merge of exactly one PR into main (found: ${merged:-none}); deploy it by hand with the sha input once reviewed"
+            exit 1
+          fi
+          read -r pr head <<< "$merged"
+          if [ "$head" = release/candidate ]; then
+            echo "Release PR #$pr: ops/release.sh re-gated every PR it carries" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gate="$RUNNER_TEMP/review_gates_parent.py"
+          git show "$parent:ops/review_gates.py" > "$gate"
+          echo "Re-gating #$pr ($head) with ops/review_gates.py from $parent"
+          python3 -I "$gate" "$pr" --repo "$GITHUB_REPOSITORY"
+      - name: Build, deploy and wait for /healthz
+        env:
+          PROJECT: example-gcp-project
+          WIF_PROVIDER: projects/000000000000/locations/global/workloadIdentityPools/github/providers/github
+          DEPLOYER: desk-deployer@example-gcp-project.iam.gserviceaccount.com
+          REGION: us-central1
+          VM: desk-prod
+          HOST: example.com
+          DEPLOY_SHA: ${{ inputs.sha || github.sha }}
+          # 1 writes desk@sha256:<digest> into desk-image; unset or anything else, the tag (ops/gcp/cd.sh). The owner
+          # sets the repository variable only after the VM's #2536 start script is confirmed booted.
+          DEPLOY_BY_DIGEST: ${{ vars.DEPLOY_BY_DIGEST }}
+        run: bash ops/gcp/cd.sh
+      - name: Open or update the alert:deploy issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DEPLOY_SHA: ${{ inputs.sha || github.sha }}
+        run: |
+          # Labelled `alert` + `alert:deploy`: the incident-triage skill and the Control Tower read it; ops/jobs/alerts.py
+          # ignores a class it does not own. The run summary says whether production was reverted.
+          set -euo pipefail
+          gh label create alert:deploy --color d93f0b --description "Deploy failed (deploy.yml)" 2>/dev/null || true
+          line="The deploy of \`${DEPLOY_SHA:0:12}\` failed: $RUN_URL (its summary says whether the previous image was put back). Triage: the incident-triage skill."
+          open=$(gh issue list --label alert:deploy --state open --json number -q '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$line"
+          else
+            gh issue create --title "[alert] Production deploy failed" --label alert --label alert:deploy --body "$line"
+          fi
+      - name: Close the alert:deploy issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          for n in $(gh issue list --label alert:deploy --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "Deployed and live: $RUN_URL"
+          done

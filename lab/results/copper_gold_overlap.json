@@ -1,0 +1,34 @@
+{
+ "all_over_limit": false,
+ "checks": 307,
+ "comparator_ief_share": {
+  "macro-momentum-duration": 0.2248,
+  "treasury-curve-duration": 0.5081
+ },
+ "dev": [
+  "2001-03-01",
+  "2026-10-22"
+ ],
+ "experiment": "copper-gold-duration",
+ "limit": 0.8,
+ "lookback": {
+  "126": {
+   "agreement": {
+    "macro-momentum-duration": 0.4788,
+    "treasury-curve-duration": 0.4104
+   },
+   "ief_share": 0.544,
+   "over_limit": false
+  },
+  "63": {
+   "agreement": {
+    "macro-momentum-duration": 0.4625,
+    "treasury-curve-duration": 0.4593
+   },
+   "ief_share": 0.5212,
+   "over_limit": false
+  }
+ },
+ "tbill_mean_dev": 0.0176,
+ "tbill_reason": null
+}

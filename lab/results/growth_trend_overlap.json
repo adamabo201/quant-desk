@@ -1,0 +1,30 @@
+{
+ "all_over_limit": false,
+ "checks": 419,
+ "dev": [
+  "1991-11-01",
+  "2026-10-22"
+ ],
+ "experiment": "growth-trend-equity-timing",
+ "growth": {
+  "level": {
+   "agreement": 0.8902,
+   "over_limit": false,
+   "spy_on_share": 0.8854
+  },
+  "level_and_change": {
+   "agreement": 0.8735,
+   "over_limit": false,
+   "spy_on_share": 0.9021
+  }
+ },
+ "limit": 0.9,
+ "sma_on_share": 0.7757,
+ "sma_rule_dev": {
+  "cagr": 0.097985,
+  "max_dd": -0.337173,
+  "sharpe": 0.781024
+ },
+ "tbill_mean_dev": 0.0251,
+ "tbill_reason": null
+}

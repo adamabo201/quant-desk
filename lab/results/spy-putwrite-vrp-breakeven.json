@@ -1,0 +1,21 @@
+{
+ "stress_cost_bp_per_roll": 10.0,
+ "dev": {
+  "rolls_per_year": 12.11,
+  "mean_ann": 0.06078,
+  "vol_ann": 0.14003,
+  "sharpe": 0.434071,
+  "spy_sharpe": 0.492049,
+  "breakeven_bp_sharpe_equals_spy": 3.3
+ },
+ "holdout": {
+  "rolls_per_year": 12.05,
+  "mean_ann": 0.07611,
+  "vol_ann": 0.13581,
+  "sharpe": 0.560398,
+  "spy_sharpe": 0.816614,
+  "breakeven_bp_sharpe_equals_spy": -18.9,
+  "alpha_ann": -0.022634,
+  "breakeven_bp_alpha_zero": -8.8
+ }
+}

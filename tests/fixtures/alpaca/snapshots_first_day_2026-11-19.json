@@ -1,0 +1,16 @@
+{
+ "_note": "Hand-built in the shape of Alpaca /v2/stocks/snapshots?feed=iex (not captured: the endpoint needs credentials). ANT's first session, 2026-11-19: no prevDailyBar, a dailyBar of that session opening at 111.50 (the reported open). The trade price and volumes are illustrative. SPY is a normal name with a prior close.",
+ "ANT": {
+  "latestTrade": {"p": 118.2, "s": 100, "t": "2026-11-19T17:59:41.2Z", "x": "V"},
+  "latestQuote": {"ap": 118.25, "as": 2, "bp": 118.15, "bs": 3, "t": "2026-11-19T17:59:58.5Z"},
+  "minuteBar": {"o": 118.1, "h": 118.4, "l": 118.0, "c": 118.2, "v": 41000, "t": "2026-11-19T17:58:00Z"},
+  "dailyBar": {"o": 111.5, "h": 124.9, "l": 108.3, "c": 118.2, "v": 5200000, "t": "2026-11-19T05:00:00Z"},
+  "prevDailyBar": null
+ },
+ "SPY": {
+  "latestTrade": {"p": 571.0, "s": 100, "t": "2026-11-19T17:59:50.0Z", "x": "V"},
+  "latestQuote": {"ap": 571.02, "as": 3, "bp": 570.98, "bs": 4, "t": "2026-11-19T17:59:59.0Z"},
+  "dailyBar": {"o": 569.0, "h": 572.0, "l": 568.0, "c": 571.0, "v": 2100000, "t": "2026-11-19T05:00:00Z"},
+  "prevDailyBar": {"o": 566.0, "h": 570.0, "l": 565.0, "c": 568.0, "v": 2500000, "t": "2026-11-18T05:00:00Z"}
+ }
+}

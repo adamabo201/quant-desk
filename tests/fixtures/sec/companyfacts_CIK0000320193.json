@@ -1,0 +1,259 @@
+{
+ "cik": 320193,
+ "entityName": "Apple Inc.",
+ "facts": {
+  "us-gaap": {
+   "AccountsPayableCurrent": {
+    "label": "Accounts Payable, Current",
+    "description": "Carrying value as of the balance sheet date of liabilities incurred (and for which invoices have typically been received) and payable to vendors for goods and services received that are used in an entity's business. Used to reflect the current portion of the liabilities (due within one year or within the normal operating cycle if longer).",
+    "units": {
+     "USD": [
+      {
+       "end": "2017-09-30",
+       "val": 49049000000,
+       "accn": "0000320193-17-000070",
+       "fy": 2017,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2017-11-03"
+      },
+      {
+       "end": "2017-09-30",
+       "val": 49049000000,
+       "accn": "0000320193-18-000007",
+       "fy": 2018,
+       "fp": "Q1",
+       "form": "10-Q",
+       "filed": "2018-02-02"
+      },
+      {
+       "end": "2017-09-30",
+       "val": 49049000000,
+       "accn": "0000320193-18-000070",
+       "fy": 2018,
+       "fp": "Q2",
+       "form": "10-Q",
+       "filed": "2018-05-02"
+      },
+      {
+       "end": "2017-09-30",
+       "val": 49049000000,
+       "accn": "0000320193-18-000100",
+       "fy": 2018,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2018-08-01"
+      },
+      {
+       "end": "2017-09-30",
+       "val": 44242000000,
+       "accn": "0000320193-18-000145",
+       "fy": 2018,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2018-11-05",
+       "frame": "CY2017Q3I"
+      },
+      {
+       "end": "2018-09-29",
+       "val": 55888000000,
+       "accn": "0000320193-18-000145",
+       "fy": 2018,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2018-11-05"
+      },
+      {
+       "end": "2018-09-29",
+       "val": 55888000000,
+       "accn": "0000320193-19-000010",
+       "fy": 2019,
+       "fp": "Q1",
+       "form": "10-Q",
+       "filed": "2019-01-30"
+      },
+      {
+       "end": "2018-09-29",
+       "val": 55888000000,
+       "accn": "0000320193-19-000066",
+       "fy": 2019,
+       "fp": "Q2",
+       "form": "10-Q",
+       "filed": "2019-05-01"
+      },
+      {
+       "end": "2018-09-29",
+       "val": 55888000000,
+       "accn": "0000320193-19-000076",
+       "fy": 2019,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2019-07-31"
+      },
+      {
+       "end": "2018-09-29",
+       "val": 55888000000,
+       "accn": "0000320193-19-000119",
+       "fy": 2019,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2019-10-31",
+       "frame": "CY2018Q3I"
+      }
+     ]
+    }
+   },
+   "RevenueFromContractWithCustomerExcludingAssessedTax": {
+    "label": "Revenue from Contract with Customer, Excluding Assessed Tax",
+    "description": "Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise.",
+    "units": {
+     "USD": [
+      {
+       "start": "2017-10-01",
+       "end": "2018-06-30",
+       "val": 202695000000,
+       "accn": "0000320193-19-000076",
+       "fy": 2019,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2019-07-31"
+      },
+      {
+       "start": "2018-04-01",
+       "end": "2018-06-30",
+       "val": 53265000000,
+       "accn": "0000320193-19-000076",
+       "fy": 2019,
+       "fp": "Q3",
+       "form": "10-Q",
+       "filed": "2019-07-31"
+      },
+      {
+       "start": "2018-04-01",
+       "end": "2018-06-30",
+       "val": 53265000000,
+       "accn": "0000320193-19-000119",
+       "fy": 2019,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2019-10-31",
+       "frame": "CY2018Q2"
+      },
+      {
+       "start": "2017-10-01",
+       "end": "2018-09-29",
+       "val": 265595000000,
+       "accn": "0000320193-19-000119",
+       "fy": 2019,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2019-10-31"
+      },
+      {
+       "start": "2017-10-01",
+       "end": "2018-09-29",
+       "val": 265595000000,
+       "accn": "0000320193-20-000096",
+       "fy": 2020,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2020-10-30",
+       "frame": "CY2018"
+      },
+      {
+       "start": "2018-07-01",
+       "end": "2018-09-29",
+       "val": 62900000000,
+       "accn": "0000320193-19-000119",
+       "fy": 2019,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2019-10-31",
+       "frame": "CY2018Q3"
+      }
+     ]
+    }
+   },
+   "EarningsPerShareDiluted": {
+    "label": "Earnings Per Share, Diluted",
+    "description": "The amount of net income (loss) for the period available to each share of common stock or common unit outstanding during the reporting period and to each share or unit that would have been outstanding assuming the issuance of common shares or units for all dilutive potential common shares or units outstanding during the reporting period.",
+    "units": {
+     "USD/shares": [
+      {
+       "start": "2017-10-01",
+       "end": "2018-09-29",
+       "val": 11.91,
+       "accn": "0000320193-18-000145",
+       "fy": 2018,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2018-11-05"
+      },
+      {
+       "start": "2017-10-01",
+       "end": "2018-09-29",
+       "val": 11.91,
+       "accn": "0000320193-19-000119",
+       "fy": 2019,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2019-10-31"
+      },
+      {
+       "start": "2017-10-01",
+       "end": "2018-09-29",
+       "val": 2.98,
+       "accn": "0000320193-20-000096",
+       "fy": 2020,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2020-10-30",
+       "frame": "CY2018"
+      },
+      {
+       "start": "2018-07-01",
+       "end": "2018-09-29",
+       "val": 2.91,
+       "accn": "0000320193-18-000145",
+       "fy": 2018,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2018-11-05"
+      },
+      {
+       "start": "2018-07-01",
+       "end": "2018-09-29",
+       "val": 2.91,
+       "accn": "0000320193-19-000119",
+       "fy": 2019,
+       "fp": "FY",
+       "form": "10-K",
+       "filed": "2019-10-31",
+       "frame": "CY2018Q3"
+      }
+     ]
+    }
+   }
+  },
+  "dei": {
+   "EntityCommonStockSharesOutstanding": {
+    "label": "Entity Common Stock, Shares Outstanding",
+    "description": "Indicate number of shares or other units outstanding of each of registrant's classes of capital or common stock or other ownership interests, if and as stated on cover of related periodic report. Where multiple classes or units exist define each class/interest by adding class of stock items such as Common Class A [Member], Common Class B [Member] or Partnership Interest [Member] onto the Instrument [Domain] of the Entity Listings, Instrument.",
+    "units": {
+     "shares": [
+      {
+       "end": "2019-01-18",
+       "val": 4715280000,
+       "accn": "0000320193-19-000010",
+       "fy": 2019,
+       "fp": "Q1",
+       "form": "10-Q",
+       "filed": "2019-01-30",
+       "frame": "CY2018Q4I"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

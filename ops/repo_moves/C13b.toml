@@ -1,0 +1,6 @@
+# Follow-up to phase C13 of the repository reorganization (#2412, .claude/plans/2026-11-11-repo-organization-code.md):
+# the per-venue read counts move beside the adapters that feed them. Under lab/venues/ the module is a money path
+# (lab/venues/*) and joins CI's strict mypy step, which it passes since its two Optional fixes (same PR).
+
+[modules]
+"lab.venue_stats" = "lab.venues.stats"

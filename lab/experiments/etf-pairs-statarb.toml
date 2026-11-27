@@ -1,0 +1,25 @@
+hypothesis = "Relative-value mean reversion between close substitutes (Gatev, Goetzmann & Rouwenhorst 2006, 'Pairs Trading: Performance of a Relative-Value Arbitrage Rule', distance method): when two economically linked ETFs whose normalized prices tracked each other most closely over a trailing formation window diverge by more than two formation standard deviations of their log price spread, a dollar-neutral position long the cheap leg and short the rich leg earns a market-neutral return as the spread reverts, after stressed costs and borrow."
+strategy = "pairs_distance_ls"
+universe = ["DIA", "EWA", "EWC", "EWG", "EWH", "EWQ", "EWS", "GDX", "GLD", "IJR", "IWM", "KBE", "QQQ", "SLV", "SPY", "XLB", "XLE", "XLF", "XLK", "XME", "XOP"]
+benchmark = "SPY"
+dev = ["2001-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 5
+stress_cost_bps = 12
+borrow = {default = 0.02, GDX = 0.04, KBE = 0.04, XME = 0.04, XOP = 0.04}
+live = false
+notes = "Pre-registered (#610) before any run. Candidate pairs are fixed in advance on economics alone, one link each: energy sector vs oil and gas E&P (XLE/XOP), gold vs gold miners (GLD/GDX), gold vs silver (GLD/SLV), materials vs metals and mining (XLB/XME), financials vs banks (XLF/KBE), Nasdaq-100 vs the tech sector (QQQ/XLK), Russell 2000 vs S&P 600 (IWM/IJR), Dow vs S&P 500 (DIA/SPY), and the commodity-exporter, Asian-hub and eurozone-core country pairs (EWA/EWC, EWH/EWS, EWG/EWQ). Near-identical index trackers (IVV/SPY, VNQ/IYR, XLU/IDU) are left out: their spread is tracking error that costs would eat. Selection is GGR's distance (SSD of normalized prices) on the trailing formation window at each formation date (first trading day of January and July), never on later data; in develop every formation window lies before the dev end. Execution next open (signal at the close, traded at the next open), so the 15-minutes-early close check does not apply. Costs stressed to 12 bp/side because EWQ and EWS trade ~$15-50M/day; borrow stressed to 2%/yr, 4% for GDX, KBE, XME and XOP (heavily used as short hedges). A pair joins once both legs have a full formation window (the GLD, GDX, SLV, XME, XOP and KBE pairs from late 2006 or 2007). The 2018+ paths of several of these funds were already seen by other experiments with different signals (country-momentum-ls, sector-rs-ls, the ETF trend sleeves), so the holdout is not fully blind to them. live = false: a PASS or INCUBATE only makes it eligible; live allocation is a separate decision."
+
+[fixed]
+pairs = [["XLE", "XOP"], ["GLD", "GDX"], ["GLD", "SLV"], ["XLB", "XME"], ["XLF", "KBE"], ["QQQ", "XLK"], ["IWM", "IJR"], ["DIA", "SPY"], ["EWA", "EWC"], ["EWH", "EWS"], ["EWG", "EWQ"]]
+trade_months = 6
+entry = 2.0
+exit = 0.0
+stop = 4.0
+max_hold = 63
+
+# 4 trials. formation: GGR's 12-month formation vs a 6-month one that adapts faster to drifting
+# spreads. n_pairs: the tightest third (4 of 11) vs most of the list (8), GGR's top-5 vs top-20 question.
+[grid]
+formation = [126, 252]
+n_pairs = [4, 8]

@@ -1,0 +1,84 @@
+{
+ "experiment": "eth-btc-ratio-rotation",
+ "hypothesis": "The ETH/BTC price ratio trends ('altseason' charts on X): holding ETH while ETH/BTC is above its 50-day average, else BTC, always fully in one coin, beats a fixed 50/50 BTC/ETH hold and buy-and-hold BTC on stressed Sharpe.",
+ "strategy": "eth_btc_rotation",
+ "universe": [
+  "BTC/USD",
+  "ETH/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2017-10-06",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T04:32:20+00:00",
+ "trials": 39,
+ "selected": {
+  "window": 50
+ },
+ "dev_stats": {
+  "start": "2017-10-06",
+  "end": "2026-10-23",
+  "days": 3305,
+  "cagr": 0.386705,
+  "vol": 0.758315,
+  "sharpe": 0.817428,
+  "sortino": 1.102047,
+  "max_dd": -0.81289,
+  "t_stat": 2.45246,
+  "psr": 0.992565,
+  "hit_rate": 0.509383,
+  "sr_per_period": 0.042786,
+  "calmar": 0.475716,
+  "turnover_per_year": 39.757943,
+  "cost_drag_per_year": 0.159032,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.77882,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.6844,
+ "dev_benchmark": {
+  "start": "2017-10-06",
+  "end": "2026-10-23",
+  "days": 3305,
+  "cagr": 0.383591,
+  "vol": 0.659851,
+  "sharpe": 0.825882,
+  "sortino": 1.117338,
+  "max_dd": -0.831871,
+  "t_stat": 2.445167,
+  "psr": 0.993198,
+  "hit_rate": 0.511649,
+  "sr_per_period": 0.043229,
+  "calmar": 0.461119
+ },
+ "grid_sharpes": [
+  0.817
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons",
+   "bitcoin-mvrv-valuation",
+   "stablecoin-supply-bitcoin",
+   "bitcoin-network-growth",
+   "us-m2-bitcoin",
+   "coinbase-premium-bitcoin"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 39,
+  "n_trials": 39,
+  "var_floor": null
+ }
+}

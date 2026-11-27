@@ -1,0 +1,91 @@
+{
+ "source": "https://data-api.polymarket.com/v2/trades?condition=<cid>&limit=3&taker_only=true, then its next_cursor; recorded 2026-11-23, rows cut to the fields the readers use, the second page marked last, the signed cursor replaced by a short stand-in",
+ "pages": [
+  {
+   "data": [
+    {
+     "proxy_wallet": "0xfa686b1486c0622c54164d86b1d6f784d0bbba5d",
+     "side": "BUY",
+     "condition_id": "0x9f5f88d55232a9635bddc6e1bc92d8a09b50c0086055fca05e1e1a70202d9e76",
+     "size": 8.384616,
+     "price": 0.1299999905,
+     "timestamp": 1795388380,
+     "outcome": "Down",
+     "outcome_index": 1,
+     "transaction_hash": "0x98b98b566870857561054ba5db8cc3daa444b23340a52eed2e36b9210187834c"
+    },
+    {
+     "proxy_wallet": "0x805f5aa0166df1507f6185d5155a1490fe68c1ab",
+     "side": "BUY",
+     "condition_id": "0x9f5f88d55232a9635bddc6e1bc92d8a09b50c0086055fca05e1e1a70202d9e76",
+     "size": 8.333334,
+     "price": 0.1199999904,
+     "timestamp": 1795388378,
+     "outcome": "Down",
+     "outcome_index": 1,
+     "transaction_hash": "0x19c724ea1cfed1f000a4bf8853d45086c2b6d9bd5861d533ee3bfcbc4556e547"
+    },
+    {
+     "proxy_wallet": "0x5e2b9261b0c4f697b55bf921ff2bc227183d9101",
+     "side": "BUY",
+     "condition_id": "0x9f5f88d55232a9635bddc6e1bc92d8a09b50c0086055fca05e1e1a70202d9e76",
+     "size": 5.0,
+     "price": 0.01,
+     "timestamp": 1795388378,
+     "outcome": "Down",
+     "outcome_index": 1,
+     "transaction_hash": "0xeffce5fe62e3df227acbf851fc2a92473e60d19c8b85ff162322d18cb0630b78"
+    }
+   ],
+   "pagination": {
+    "limit": 3,
+    "offset": 0,
+    "has_more": true,
+    "next_cursor": "recorded-cursor-1"
+   }
+  },
+  {
+   "data": [
+    {
+     "proxy_wallet": "0xd57f208fc1cfe34de77a5b0d0217a1da31eeb51d",
+     "side": "SELL",
+     "condition_id": "0x9f5f88d55232a9635bddc6e1bc92d8a09b50c0086055fca05e1e1a70202d9e76",
+     "size": 5.0,
+     "price": 0.99,
+     "timestamp": 1795388377,
+     "outcome": "Up",
+     "outcome_index": 0,
+     "transaction_hash": "0xf7f87bebbeb2f31bcaf41f8e0e5a34123b9876a43eeaf99a67040f729e1fec14"
+    },
+    {
+     "proxy_wallet": "0x028befe0ccc0afc67c17e9e9301996b191987959",
+     "side": "BUY",
+     "condition_id": "0x9f5f88d55232a9635bddc6e1bc92d8a09b50c0086055fca05e1e1a70202d9e76",
+     "size": 17.0,
+     "price": 0.99,
+     "timestamp": 1795388375,
+     "outcome": "Up",
+     "outcome_index": 0,
+     "transaction_hash": "0xd195abed4e5e8e0bbfd01cf653a44931990b24910ae28988e52f8a29bbe24d87"
+    },
+    {
+     "proxy_wallet": "0x2277c18fb73d4cfbd61384be80ef9339a9496604",
+     "side": "BUY",
+     "condition_id": "0x9f5f88d55232a9635bddc6e1bc92d8a09b50c0086055fca05e1e1a70202d9e76",
+     "size": 23.58,
+     "price": 0.99,
+     "timestamp": 1795388375,
+     "outcome": "Up",
+     "outcome_index": 0,
+     "transaction_hash": "0x88d73e24f37118c286d88594e17120637d0f615bec12cb43e6603ba73b8b4bb8"
+    }
+   ],
+   "pagination": {
+    "limit": 3,
+    "offset": 3,
+    "has_more": false,
+    "next_cursor": null
+   }
+  }
+ ]
+}

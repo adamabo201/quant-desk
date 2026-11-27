@@ -1,0 +1,10 @@
+{
+ "days": 3183,
+ "missing_days": 4,
+ "ok": true,
+ "repeated_days": 0,
+ "span": [
+  "2018-02-01",
+  "2026-10-23"
+ ]
+}

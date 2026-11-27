@@ -1,0 +1,22 @@
+# Phase C10 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the research machinery moves into lab/research/: the experiment registry (the gate), the backtester, baselines,
+# metrics, the ML helpers, the drift checks, the cash hurdle, the local idea loop, the discovery grammar and the
+# decision records. lab/studies/ follows in C11.
+
+[modules]
+"lab.registry" = "lab.research.registry"
+"lab.backtest" = "lab.research.backtest"
+"lab.baselines" = "lab.research.baselines"
+"lab.metrics" = "lab.research.metrics"
+"lab.ml" = "lab.research.ml"
+"lab.drift" = "lab.research.drift"
+"lab.drift_stats" = "lab.research.drift_stats"
+"lab.cash_hurdle" = "lab.research.cash_hurdle"
+"lab.local_ideas" = "lab.research.local_ideas"
+"lab.discovery" = "lab.research.discovery"
+
+[paths]
+"lab/decisions" = "lab/research/decisions"
+
+[packages]
+"lab.research" = "Research: the experiment registry (the gate: develop, holdout, verdicts and the leaderboard), the backtester, baselines, metrics, the ML helpers, the drift checks, the cash hurdle, the local idea loop, the discovery grammar and the decision records."

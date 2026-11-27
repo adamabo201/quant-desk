@@ -1,0 +1,95 @@
+{
+ "experiment": "fx-carry-etf-ls",
+ "hypothesis": "Currency carry (Lustig, Roussanov & Verdelhan 2011 'Common Risk Factors in Currency Markets'; Menkhoff, Sarno, Schmeling & Schrimpf 2012 'Carry Trades and Global Foreign Exchange Volatility'; Koijen, Moskowitz, Pedersen & Vrugt 2018 'Carry'): ranking the US dollar and six G10 currencies (AUD, GBP, CAD, EUR, CHF, JPY) by their 3-month interbank rate and holding the CurrencyShares ETFs of the highest-yielding currencies long and of the lowest-yielding short, with the dollar's slot held as cash, earns the interest-rate differential plus a risk premium after stressed costs and borrow, and beats the 13-week T-bill by at least 1%/yr.",
+ "strategy": "fx_carry_ls",
+ "universe": [
+  "FXA",
+  "FXB",
+  "FXC",
+  "FXE",
+  "FXF",
+  "FXY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2007-03-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  "2026-09-30"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 15,
+ "developed_at": "2026-10-14T19:20:16+00:00",
+ "trials": 3,
+ "selected": {
+  "assets": [
+   "FXA",
+   "FXB",
+   "FXC",
+   "FXE",
+   "FXF",
+   "FXY"
+  ],
+  "rates": {
+   "FXA": "IR3TIB01AUM156N",
+   "FXB": "IR3TIB01GBM156N",
+   "FXC": "IR3TIB01CAM156N",
+   "FXE": "IR3TIB01EZM156N",
+   "FXF": "IR3TIB01CHM156N",
+   "FXY": "IR3TIB01JPM156N"
+  },
+  "usd_rate": "IR3TIB01USM156N",
+  "publication_lag_months": 2,
+  "max_stale_months": 12,
+  "rebalance": 21,
+  "max_gross": 1.0,
+  "k": 1
+ },
+ "dev_stats": {
+  "start": "2007-03-01",
+  "end": "2017-12-29",
+  "days": 2730,
+  "cagr": -0.018864,
+  "vol": 0.087747,
+  "sharpe": -0.172906,
+  "sortino": -0.194507,
+  "max_dd": -0.301136,
+  "t_stat": -0.622415,
+  "psr": 0.283196,
+  "hit_rate": 0.520879,
+  "sr_per_period": -0.010892,
+  "calmar": -0.062644,
+  "turnover_per_year": 0.369231,
+  "cost_drag_per_year": 0.000554,
+  "avg_long": 0.5,
+  "avg_short": 0.5,
+  "borrow_drag_per_year": 0.010007,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.015623,
+  "short_gross_per_year": -0.020386,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.124,
+ "dev_benchmark": {
+  "start": "2007-03-01",
+  "end": "2017-12-29",
+  "days": 2730,
+  "cagr": 0.083203,
+  "vol": 0.200647,
+  "sharpe": 0.498594,
+  "sortino": 0.610342,
+  "max_dd": -0.551895,
+  "t_stat": 1.953108,
+  "psr": 0.949772,
+  "hit_rate": 0.5509,
+  "sr_per_period": 0.031408,
+  "calmar": 0.150758
+ },
+ "grid_sharpes": [
+  -0.173,
+  -0.424,
+  -0.581
+ ]
+}

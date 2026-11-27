@@ -1,0 +1,18 @@
+# Pre-registered 2026-11-14 by the local idea loop (lab/local_ideas.py, ADR 0036).
+hypothesis = "Commodities exhibit momentum effects similar to equities, as documented by Jiang, Li & Wang (2021); this should hold in the commodity ETF universe after transaction costs."
+strategy = "sector_momentum"
+universe = ["DBC", "TLT"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+live = false
+trial_family = ["sector-momentum"]
+notes = "Proposed by the local model qwen3:14b on 2026-11-14 from the template sector-momentum (lab/local_ideas.py, ADR 0036); its citation is a paper a committed experiment cites, but that it documents this effect is unverified until the research-review checks it. Why: Jiang et al. found momentum effects in equities; applying the same logic to commodities should yield similar results."
+
+[grid]
+lookback = [63, 252]
+rebalance = [7, 21]
+
+[fixed]

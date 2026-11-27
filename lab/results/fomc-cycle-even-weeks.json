@@ -1,0 +1,83 @@
+{
+ "experiment": "fomc-cycle-even-weeks",
+ "hypothesis": "US stock returns are earned mostly in the even weeks of the FOMC cycle (weeks 0, 2, 4 and 6 counted from a scheduled statement), because Fed information and policy news reach the market on that schedule (Cieslak, Morse & Vissing-Jorgensen 2019 'Stock returns over the FOMC cycle', Journal of Finance 74(5)), so holding SPY on the sessions of even cycle weeks, else BIL, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY.",
+ "strategy": "fomc_cycle",
+ "universe": [
+  "SPY",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-03",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-24T00:39:42+00:00",
+ "trials": 17,
+ "selected": {
+  "weeks": [
+   0,
+   2
+  ]
+ },
+ "dev_stats": {
+  "start": "2000-01-03",
+  "end": "2026-10-22",
+  "days": 6742,
+  "cagr": 0.01021,
+  "vol": 0.109177,
+  "sharpe": 0.147684,
+  "sortino": 0.142117,
+  "max_dd": -0.319897,
+  "t_stat": 0.826116,
+  "psr": 0.777332,
+  "hit_rate": 0.566573,
+  "sr_per_period": 0.009303,
+  "calmar": 0.031917,
+  "turnover_per_year": 63.990507,
+  "cost_drag_per_year": 0.051192,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.067156,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.2492,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2026-10-22",
+  "days": 6742,
+  "cagr": 0.082418,
+  "vol": 0.192293,
+  "sharpe": 0.508086,
+  "sortino": 0.646898,
+  "max_dd": -0.551895,
+  "t_stat": 3.051306,
+  "psr": 0.995665,
+  "hit_rate": 0.545752,
+  "sr_per_period": 0.032006,
+  "calmar": 0.149336
+ },
+ "grid_sharpes": [
+  0.148,
+  0.095
+ ],
+ "deflation": {
+  "trial_family": [
+   "pre-fomc",
+   "turn-of-month",
+   "halloween"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 17,
+  "n_trials": 17,
+  "var_floor": 5.507880500000003e-06
+ }
+}

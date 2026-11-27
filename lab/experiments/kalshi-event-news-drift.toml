@@ -1,0 +1,55 @@
+# Pre-registered 2026-11-13 (#2630), before the study module exists and before any hourly Kalshi quote of these
+# windows was read for this rule. Amended 2026-11-13 before any data was read, answering the research-review on PR
+# #2631: the settlement filters now use the latest expiration fixed at listing, never the actual close (the review's
+# blocker: markets that close early on the event would make following a move win by construction).
+# No trial is appended before the study module exists (a later PR, owner's PC).
+# How it differs from what failed or runs: kalshi-long-horizon-favourite and kalshi-maker-longshot bought or sold by
+# price level (the favourite-longshot bias); this rule buys by price change, inside a 15-85c band that keeps it away
+# from the longshot tails, and is judged against a same-price no-move control so a level bias cannot pass as drift.
+# It uses no fair-value model or other venue, so it is not the closed "Kalshi taker scanners" family (QUEUE.md
+# header; the owner's go on new Kalshi ideas, #2630, is the record of that reading) nor the cross-venue fades.
+# Family: with kalshi-inplay-scoring-response.toml one effect (price response to news) in two markets; the registry's
+# trial_family takes only backtest or discovery tomls, so each holdout needs event-clustered t >= 2.24 (two looks at
+# 2.5% one-sided each), and the eight dev trials are reported together.
+# ADR 0023's forward window (from 2026-10-24) covers Economics fills; this holdout's entries end 2026-10-12 and the
+# study reads quotes only, never that shadow's fills; Mentions is excluded.
+# Seen data: kalshi_maker read 2025-2026 fills in the last 7 days before expiry and kalshi_long_horizon 2025 quotes
+# 7-90 days out, both by price level; the known lessons (2026 volume about 40x 2025; longshots overpriced) are why the
+# price band and the control are fixed here.
+hypothesis = "Information diffuses gradually among traders who each see part of it (Hong & Stein 1999 'A unified theory of underreaction, momentum trading, and overreaction in asset markets', JF 54(6)), and betting prices continue in the direction of news after it arrives (Gil & Levitt 2007, Journal of Prediction Markets 1(3)), so in liquid Kalshi non-sports, non-financial event markets, buying the side a market moved toward by at least J cents over L hours, one hour after the move, earns more than the stressed taker fee and 1c at settlement and more than a same-price no-move control."
+kind = "kalshi_study"
+study = "kalshi_news_drift"
+strategy = "news_drift_follow"
+universe = ["Kalshi series in the categories Politics, Elections, Economics, World, Entertainment, Science and Technology, Companies, Health, Social, Transportation (by /series category); not Sports, Crypto, Financials, Commodities, Climate and Weather, Mentions, Exotics; not KXMVE combos"]
+benchmark = "kalshi_quote"
+# Split by the entry time. A market enters only if its latest_expiration_time (fixed when it lists) is within
+# max_days_to_close of the entry, so every holdout entry settles by 2026-11-11 whatever happens; no filter reads the
+# actual close or settlement time.
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-12"]
+live = false
+notes = "Study (python -m lab.research.studies.kalshi_news_drift, a later PR with a test), run with ops/pc/research_local.sh. Data the desk already reads, no new source or key: Kalshi public settled markets and hourly candles (period_interval 60; live endpoint and /historical, as kalshi_assets). The universe's category list is the series' category as /series reports it on the run day (categories are series metadata, not outcomes). Feasibility before any outcome is read: signals per month and per category, and the share of markets with hourly history, reported in the study-module PR; a category with fewer than 50 dev signals at J = 0.10, L = 1 is dropped then. Four trials (the grid). Selection: highest dev event-clustered t among rules with >= min_dev_trades; if no rule reaches it, FAIL at develop. The selected rule goes to the holdout only if its dev net per contract > 0 with event-clustered t >= 2 and its mean P&L beats the no-move control's, else FAIL at develop. Bar (fixed in advance), the selected rule on the holdout, one look after a research-review: net per contract > 0 after the stressed fee and 1c; event-clustered t >= 2.24 (the family threshold), date-clustered t >= 2 and series-clustered t >= 2; the per-trade P&L minus its matched control's > 0 with event-clustered t >= 2; >= 100 events; the bankroll return >= the mean 13-week T-bill over the holdout + 2%/yr. Worth trading only above that bar. A pass earns, per ADR 0026, a forward shadow scanner, then a risk-reviewed proposal for Kalshi demo orders; never a direct order from this study."
+
+[fixed]
+markets = "result yes/no; open at least L + 1 hours before the signal; latest_expiration_time (as listed) <= entry + max_days_to_close"
+quote = "fields yes_bid.close and yes_ask.close of the hourly candles (labelled by end_period_ts); a market's quote at an hour is the candle ending exactly at that hour; two-sided, spread <= 5c, else no quote"
+move = "mid(t) - mid(t - L hours), both quoted; |move| >= J"
+liquidity = "cumulative volume of the market from candles ending at or before t >= 5,000 contracts"
+side = "YES if the move is up, NO if down (follow)"
+entry = "the hourly candle ending at t + 1 hour: YES at ask + 1c, NO at 1 - bid + 1c; 0.15 <= price <= 0.85; else no trade (counted)"
+max_days_to_close = 30
+hold = "to settlement"
+fee = "lab.predmarkets.event_match.stressed_fee: ceil(0.07 x P x (1 - P) x 100) / 100 dollars per contract, a 1-contract order rounded up to the whole cent, on every series"
+pnl = "per contract: 1 if the bought side settles in the money else 0, minus the entry price (with its 1c) and the fee"
+control = "for each trade, a market of another event in the same category that passes the same markets, quote and liquidity filters at t (all known at t), whose |move| over L hours < 2c, bought on the same side at its own t + 1 hour quote; nearest entry price within 2c, ties by cumulative volume at t then lowest ticker; each control market used at most once per rule; no control, the trade is left out of the control comparison only; the comparison is clustered by the trade's event"
+one_trade = "at most one trade per market per rule (the first signal) and at most three per event"
+capacity_size = "min(10% of the market's volume in the entry hour, 100) contracts per trade (candles show no depth)"
+bankroll = "a $10,000 bankroll: each trade at capacity size, limited by free cash (capital locked from entry to settlement); return = holdout net P&L / $10,000, annualized by calendar days"
+clusters = "event_ticker (event-clustered t), the entry's UTC date (date-clustered t) and series_ticker (series-clustered t)"
+min_dev_trades = 200
+min_holdout_events = 100
+secondary = "not trials: exit at the bid after 24 hours instead of settlement; the fade mirror; per-category and per-price-bucket tables; the same rule without the 1c"
+
+[grid]
+J = [0.10, 0.20]
+L = [1, 6]

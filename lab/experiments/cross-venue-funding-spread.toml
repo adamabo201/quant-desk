@@ -1,0 +1,32 @@
+hypothesis = "Segmented-arbitrage funding dispersion (limits to arbitrage across exchanges: capital is siloed per venue, so the same coin's perpetual funding differs persistently between venues; Makarov & Schoar 2020 'Trading and arbitrage in cryptocurrency markets'): a delta-neutral pair long the perp on the lowest-funding venue and short it on the highest-funding venue among Binance, OKX, Bybit and Hyperliquid earns the funding spread net of stressed taker fees, switching costs and the margin both legs tie up."
+kind = "crypto_study"
+study = "funding_spread"
+strategy = "funding_spread"
+universe = ["BTC", "ETH", "SOL"]
+benchmark = "BTC/USD"
+instrument = "perp"
+dev = ["2022-01-01", "2023-12-31"]
+holdout = ["2024-01-01", "2026-09-24"]
+live = false
+notes = "Study (python -m lab.studies.funding_spread). Mainnet public funding events and daily 00:00 UTC perp closes (price P&L of the two legs is kept, so cross-venue perp price gaps count). Hyperliquid enters the venue set from its first funding print (2023-05). Gate = the registry backtest bar unchanged (dev DSR >= 0.90 over every trial, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 holdout days, one look)."
+
+[fixed]
+venues_cex = ["binance", "okx", "bybit"]
+coins = ["BTC", "ETH", "SOL"]
+decision = "00:00 UTC daily; trailing funding uses events stamped <= the decision; the pair earns events in (D, D+1]"
+margin_fraction_per_leg = 0.5       # 2x per leg: capital = notional x (0.5 + 0.5)
+rebalance_move = 0.20               # move margin between venues and re-size when price moves 20% from the reference
+transfer_cost_bp = 1.0              # per transfer, on the transferred amount (USDT/USDC conversion and network fee)
+hold_fraction = 0.5                 # keep the current pair while its trailing spread > 0.5 x threshold
+switch_margin_apr = "threshold"     # switch only when a new pair beats the current one by more than the threshold
+cost_stress = 2.0
+half_spread_bp = {BTC = 0.5, ETH = 0.5, SOL = 1.0}
+taker_fee_bp = {binance_perp = 5.0, okx_perp = 5.0, bybit_perp = 5.5, hyperliquid_perp = 4.5}
+portfolio = "equal capital per coin; a coin needs >= 2 venues with data on the day"
+selection = "highest dev Sharpe (stressed); one holdout look; other trials' holdouts are diagnostics only"
+capacity = "1% of the smaller leg venue's current perp open interest per coin, summed"
+
+[grid]
+lookback_days = [1, 7]
+threshold_apr = [0.05, 0.15]
+venue_set = ["cex3", "cex3+hyperliquid"]

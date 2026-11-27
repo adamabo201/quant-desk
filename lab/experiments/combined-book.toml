@@ -1,0 +1,67 @@
+hypothesis = "Diversification across the live sleeves (Markowitz 1952, 'Portfolio Selection', JF; Choueifaty & Coignard 2008, 'Toward Maximum Diversification', JPM; Meucci 2009, 'Managing Diversification', Risk): if the book live.passing() and apply_caps build holds several independent effects, the correlation matrix of its sleeves' returns over T-bills has an effective number of independent effects well above 1, the combined book's Sharpe over T-bills exceeds its best sleeve's, and weighting the sleeves by stressed holdout Sharpe alone (promoted_weights) beats equal and inverse-volatility weights of the same sleeves; if the sleeves share one effect, the effective number is near 1 and Sharpe weighting is not distinguishable from naive weights."
+kind = "gate_study"
+study = "combined_book"
+strategy = "combined_book"
+universe = ["credit-spread-equity-filter", "crypto-trend", "crypto-trend-basket", "etf-sma-trend"]
+benchmark = "SPY"
+dev = ["2019-10-01", "2026-09-24"]
+holdout = ["none"]
+live = false
+notes = """\
+Evidence step E3 (#2798; .claude/plans/2026-11-14-evidence-program.md; docs/research/2026-11-14-forward-plan.md). A \
+measurement of the book the trader builds, not a strategy: it changes no weight, verdict, bar, cap, kill, window or \
+allocation, and edits no lab/trading file. It calls live.passing() (which runs promoted_weights and apply_caps) for the \
+allocation and the sleeve set, and lab.research.registry.simulate for each sleeve at its recorded selected \
+configuration and stressed cost, exactly as the gate's holdout does. Evidence for or against "weights by holdout Sharpe \
+alone" is for a later risk-reviewed PR. \
+Universe = the sleeves live.passing() returns on 2026-11-14 (the pre-registration date); the run refuses if the set has \
+changed. \
+SEEN THROUGH ITS COMPONENTS: every session of the window was already seen by at least one recorded look or study of \
+each sleeve: etf-sma-trend's holdout (2018-01-01 on), crypto-trend's dev (2018-2021) and holdout (2022 on), \
+crypto-trend-basket's dev (2019-10-01 to 2022) and holdout (2023 on), and credit-spread-equity-filter's 2018-2026 run \
+(#1305, after its 2007-2017 holdout). The combined result is labelled "seen through its components" in every output and \
+is never holdout evidence. No new holdout look: no sleeve's holdout() runs, no results/<sleeve>.json or state is written, \
+and every price panel is cut at 2026-09-24 (the earliest recorded holdout end of the four) before any strategy runs. \
+credit-spread-equity-filter also reads the FRED BAA10Y series itself (lab/strategies/ls.py credit_filter, the committed \
+snapshot); that series is not cut, but the strategy is causal and its returns are cut at 2026-09-24, so nothing after \
+the recorded looks reaches a reported number; the series is in the run's input fingerprint. \
+Written after the sleeves' recorded holdout Sharpes were public (they set the live weights); no combined-book return, \
+correlation, effective number or weighting comparison of these sleeves had been computed. \
+Amended before the run, after the one research-review (#2824): three of the four holdout Sharpes behind the \
+holdout-Sharpe weights were measured inside this window, so that scheme is in-sample (only 'contradicted' informs) and \
+the readings are carried by a causal trailing-Sharpe scheme; the hypothesis claims got reading rules; inverse-vol is \
+capped like the live rule; a citation and the bootstrap share's name were corrected. \
+Going live is not in scope: etf-sma-trend and both crypto sleeves are INCUBATE, held at a labelled 10% (AGENTS.md), so \
+Sharpe weights on them would need the owner's decision as well as a risk-reviewed PR. live.holdout_sharpe is over \
+T-bills where the look carries it (ADR 0027) and raw otherwise; the bases it mixes are recorded in the results. Run once: \
+python -m lab.research.studies.combined_book (ops/pc/research_local.sh study combined_book).\
+"""
+
+[fixed]
+window = "2019-10-01 (the latest dev start of the four sleeves, crypto-trend-basket's, so no sleeve is scored before its own gate scored it) to 2026-09-24 inclusive"
+price_cut = "each sleeve's exp.prices() panel is cut at 2026-09-24 before simulate; pre-window rows stay as warmup"
+sleeve_returns = "registry.simulate(exp, prices, {**exp.fixed, **state['selected']}, exp.stress_cost_bps).net for each sleeve (its stressed cost: 8 bp a side for the ETF sleeves, 40 bp for the crypto sleeves)"
+sessions = "the session calendar is the index of etf-sma-trend's simulated net series (NYSE days); a crypto sleeve's session return is the product of (1 + its calendar-day returns) over the days after the previous session up to and including the session, minus 1"
+cash = "the 13-week T-bill yield (lab.research.cash_hurdle.tbill, ^IRX), carried forward, / 252 per session (metrics.excess_returns)"
+excess = "a series' session return minus the session T-bill rate"
+allocation = "live.passing() at run time: each sleeve's allocation (share of equity) and live.allocation_view for the cash left by caps; recorded in the results"
+book = "constant-mix: each session the book holds each sleeve at its weight, the rest in cash; R_t = sum_i w_i r_it + w_cash c_t - cost_t, cost_t = sum_i |w_i(t+1) - w_i(t) (1 + r_it) / (1 + R_t gross)| x stress_cost_bps_i / 10000 (the cross-sleeve rebalance back to the weights; trades inside a sleeve are already in its simulated return)"
+books = ["live (primary): the passing() allocations on one equity, cash earning 0 (paper cash; BIL winds down, 2026-11-07)", "live_tbill: the same weights, cash at the T-bill rate", "alpaca: the equity sleeves at their allocations, cash 0 (they size on Alpaca equity)", "crypto_venue: the crypto sleeves at their allocations, cash 0 (they size on the crypto venue's equity, ADR 0010)"]
+schemes = ["live_mix: the passing() allocations rescaled to sum 1", "trailing_sharpe (causal, carries the readings): live.promoted_weights of each sleeve's annualized Sharpe over T-bills on its session excess returns over the 252 sessions to t-1 (pre-window sessions used as history; floored at 0, equal when all are 0, at most 70% each), recomputed on the first window session and every 21 sessions after, held between", "holdout_sharpe (in-sample): live.promoted_weights([live.holdout_sharpe(name)]) over the four sleeves, the Sharpe rule with no tier or cap; three of its four inputs were measured inside the window", "equal: 1/4 each", "inverse_vol: live.promoted_weights of 1 / sd of each sleeve's session returns over the 252 sessions to t-1 (a zero or undefined sd counts 0; so at most 70% each), on the trailing_sharpe schedule"]
+scheme_basis = "schemes are fully invested (sum 1, no cash), so their Sharpe over T-bills is the Sharpe of sum_i w_i x_it - cost_t on the sleeves' excess returns x_it and does not depend on scale"
+statistics = "per sleeve, book and scheme: metrics.summary of session returns (CAGR, vol, Sharpe, max drawdown, HAC t) and metrics.excess_summary over T-bills with SPY (etf-sma-trend's panel close, session returns) as the benchmark (Sharpe over T-bills, t, alpha, beta, alpha t)"
+correlation = "Pearson correlation matrix of the four sleeves' session excess returns over the window (primary); beside it, the matrix on the sessions whose SPY return is in its lowest decile (conditional, biased toward zero under normality: Boyer, Gibson & Loretan 1999) and the participation ratio and pairwise range per calendar year"
+effective_n = "primary count of independent effects: participation ratio of the correlation matrix C, (trace C)^2 / trace(C^2) = K^2 / sum_ij rho_ij^2 (the inverse participation ratio of the normalized eigenvalues, a standard effective-dimension measure; as desk-reality-check), K = 4 for uncorrelated sleeves, 1 for identical ones; with C's eigenvalues"
+book_effective_n = ["diversification ratio squared, (sum_i w_i sigma_i / sigma_p)^2 on the full-window covariance of excess returns (Choueifaty & Coignard 2008, JPM; read as a number of independent bets in Choueifaty, Froidure & Reynier 2013, Journal of Investment Strategies 2(2))", "effective number of bets on principal components, exp(-sum_k p_k ln p_k), p_k = (e_k' w)^2 lambda_k / w' Sigma w (Meucci 2009); moving weights are taken at their window mean"]
+bootstrap = "stationary bootstrap (Politis & Romano 1994; lab.research.discovery.stats.stationary_bootstrap_indices) of whole session rows of the matrix [sleeve excess returns, scheme excess returns]: a 90% percentile interval for the participation ratio, and for each comparison the difference in annualized Sharpe over T-bills, its 95% percentile interval and the two-sided share 2 min(share <= 0, share >= 0) of the resampled differences (a percentile summary, not a p-value under a null; the simpler cousin of Ledoit & Wolf 2008's studentized test). Readings use the interval only"
+comparisons = ["trailing_sharpe - equal", "trailing_sharpe - inverse_vol", "holdout_sharpe - equal", "holdout_sharpe - inverse_vol", "live_mix - best_sleeve"]
+best_sleeve = "the sleeve with the highest live.holdout_sharpe, chosen before the run from the recorded looks (crypto-trend-basket on 2026-11-14), held alone and fully invested"
+lookback = 252
+reweight_every = 21
+seed = 20261114
+reps = 5000
+mean_block = 21                  # sessions, about one month
+reproduction = "integrity check, not a look: each sleeve's simulated stressed return over its recorded holdout window (clipped to 2026-09-24) gives metrics.summary Sharpe within 0.02 (registry.RESCORE_TOLERANCE) of the recorded holdout stress Sharpe; a miss is reported and changes nothing"
+reading = "descriptive only. Independent effects: 'several' when the participation ratio's 90% interval starts at 2 or more, 'about one' when it ends below 1.5, else 'between one and two'. A comparison a - b is 'supported' when the Sharpe difference is above 0 and its 95% interval excludes 0, 'contradicted' when below 0 and the interval excludes 0, else 'not distinguishable'. Sharpe weighting is judged by the trailing_sharpe rows; the holdout_sharpe rows are in-sample and only a 'contradicted' reading there informs. The book beats its best sleeve when live_mix - best_sleeve is 'supported'. Nothing changes a verdict, bar, cap, kill or weight; a change is a later risk-reviewed PR and, for an INCUBATE sleeve, the owner's decision."
+trials = "one row in results/trials.jsonl (experiment combined-book, kind gate_study, sr_per_period null) with the live book's Sharpe over T-bills, the participation ratio, the effects reading and the comparison readings; no sleeve's trial count is touched"
+known_answers = "before the run, tests on synthetic sleeves only: K independent sleeves give a participation ratio near K and identical ones 1; the constant-mix book of two independent equal-Sharpe sleeves has a Sharpe about sqrt(2) times one; DR^2 and Meucci's ENB are K for an equal-weight book of K independent equal-vol sleeves and 1 for one sleeve; a crypto calendar-day series compounds onto sessions exactly; with no cash the rebalance cost is 0 when every sleeve returns the same, and with cash it is the drift back to the weights; Sharpe weights with a planted strong sleeve are 'supported' over equal; visibly unequal weights on near-identical equal-Sharpe sleeves are 'not distinguishable' on most seeds, and on independent equal-Sharpe sleeves they are 'contradicted' (diversification lost); trailing and inverse-vol weights use only past sessions and stay at or below 70%"

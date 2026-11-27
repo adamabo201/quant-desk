@@ -1,0 +1,96 @@
+{
+ "experiment": "bond-momentum-replication",
+ "hypothesis": "Bonds exhibit long-term momentum effects as shown by Liu & Tsyvinski (2021); this effect is expected to be present in the bond ETF universe after costs.",
+ "strategy": "sector_momentum",
+ "universe": [
+  "TLT",
+  "IEF"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2000-01-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-14T00:31:57+00:00",
+ "trials": 28,
+ "selected": {
+  "lookback": 252,
+  "rebalance": 7
+ },
+ "dev_stats": {
+  "start": "2003-08-01",
+  "end": "2017-12-29",
+  "days": 3630,
+  "cagr": 0.05987,
+  "vol": 0.099854,
+  "sharpe": 0.632275,
+  "sortino": 0.972082,
+  "max_dd": -0.18818,
+  "t_stat": 2.60981,
+  "psr": 0.991774,
+  "hit_rate": 0.532507,
+  "sr_per_period": 0.03983,
+  "calmar": 0.318151,
+  "turnover_per_year": 0.069421,
+  "cost_drag_per_year": 5.6e-05,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.062901,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9527,
+ "dev_benchmark": {
+  "start": "2000-01-03",
+  "end": "2017-12-29",
+  "days": 4528,
+  "cagr": 0.053376,
+  "vol": 0.19364,
+  "sharpe": 0.365285,
+  "sortino": 0.473148,
+  "max_dd": -0.551894,
+  "t_stat": 1.817443,
+  "psr": 0.939467,
+  "hit_rate": 0.542895,
+  "sr_per_period": 0.023011,
+  "calmar": 0.096714
+ },
+ "grid_sharpes": [
+  0.632,
+  0.632,
+  0.606,
+  0.606
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.011777,
+  "rf_days": 3630,
+  "sharpe": 0.514298,
+  "t_stat": 2.121643,
+  "alpha_ann": 0.072145,
+  "beta": -0.222249,
+  "alpha_t": 3.162688
+ },
+ "deflation": {
+  "trial_family": [
+   "sector-momentum"
+  ],
+  "experiment_trials": 4,
+  "family_trials": 28,
+  "n_trials": 28,
+  "var_floor": 9.274079999999955e-07
+ },
+ "verdict": "FAIL",
+ "reasons": [
+  "research-review (issues/2671#issuecomment-6871950330): sector_momentum at its default top 3 on two symbols held TLT and IEF 50/50 in every configuration and ranked nothing, so the dev DSR 0.95 measures buy-and-hold Treasuries, not bond momentum",
+  "design failure: FAIL 2026-11-15, closed by its research-review, holdout never looked at; recorded from lab/experiments/QUEUE.md row 82 (ADR 0042 B, #3587)"
+ ]
+}

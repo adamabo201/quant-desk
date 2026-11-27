@@ -1,0 +1,54 @@
+# Research queue row 33 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code, trial
+# row or result for this file exists. From the queue refill of 2026-10-23 (PR #1294): row 26 (macro-momentum-duration)
+# tested macro momentum for bonds (FAIL); the commodity leg of the same paper is untested here.
+#
+# Windows (ADR 0019 OD2, decided here before any result). DBC (listed 2006-02-06) was seen through multi-asset-trend-ls
+# and as commodity-trend-carry-ls's report benchmark, and no proxy with a longer history exists; CPIAUCNS 1913-2026 was
+# seen by macro-momentum-duration. As dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has
+# seen. Dev runs from 2007-03-01 (after about a year of DBC history, the trend filter's 210-session warm-up) to the last
+# close before registration (2026-10-22). BIL lists 2007-05-30, so its proxy VFISX stands in before then.
+#
+# Signal data: FRED CPIAUCNS, the snapshot lab/data_snapshots/fred/CPIAUCNS.csv committed by macro-momentum-duration
+# (#1272), used unchanged (1913-01..2026-09; 2025-10 is blank, never published after the 2025 government shutdown).
+#
+# Grid, 2 trials: filter = "none" (the inflation condition alone) or "trend" (also requiring DBC's close above its
+# 210-session simple moving average). The CPI comparison and its release lag are frozen. Deflated together with
+# commodity-trend-carry-ls and macro-momentum-duration through trial_family.
+#
+# Overlap kill-check, run before develop (study lab/studies/inflation_momentum_overlap.py, dev window only, no returns of
+# this rule): at each monthly check inside dev, each trial's state (DBC held or not) is compared with DBC's own trend
+# state (its close above its 210-session simple moving average) on the same panel. If every trial agrees with it on more
+# than 80% of dev checks, the row stops as a re-run of commodity trend and develop is not run. The study also records the
+# mean 13-week T-bill over the dev dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): DBC's returns over dev are known (the 2008 spike and crash, the 2014-15 oil
+# collapse, a loss over most of the window, the 2021-22 rally); CPI's path over dev is known (2008's spike, the 2021-22
+# shock), and macro-momentum-duration's dev read the same CPI momentum signal. Brooks (2017) reports macro momentum on
+# 1970-2016, which overlaps this dev. Dev is a check that the rule is not dead on arrival; the forward holdout is the
+# only test.
+hypothesis = "Commodities are the asset that gains when inflation surprises up, and inflation trends persist (Brooks 2017 'A half century of macro momentum', AQR, applies macro momentum to commodities as well as bonds; Gorton & Rouwenhorst 2006 'Facts and fantasies about commodity futures', Financial Analysts Journal 62(2), on commodities as an inflation hedge), so holding DBC while CPI year-on-year inflation is above its value 12 months earlier (optionally also requiring DBC's 210-session trend up), else BIL, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold DBC."
+strategy = "inflation_commodities"
+universe = ["DBC", "BIL"]
+proxies = {BIL = "VFISX"}
+benchmark = "DBC"
+dev = ["2007-03-01", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["commodity-trend-carry-ls", "macro-momentum-duration"]
+cost_bps = 5
+# Stressed: DBC trades tens of millions of dollars a day at a 1-cent spread on a ~$20-25 price (4-5 bp); 12 bp/side is
+# the desk's stress for commodity ETFs (commodity-trend-carry-ls). BIL is cheap. Long-only: no borrow.
+stress_cost_bps = 12
+live = false
+notes = "Signal, point in time; blank observations dropped. Inflation momentum up: CPIAUCNS year-on-year inflation (the observation over the one dated 12 months before, minus 1) is strictly above the same figure dated 12 months earlier; a month whose figure cannot be formed (a missing observation) is not up. A CPIAUCNS observation dated the 1st of month M is used from the first NYSE session on or after the 20th of M+1, as macro-momentum-duration does (the CPI release falls on the 10th-15th; 2025-09's came on 2025-10-24, which this rule treats as usable from 2025-10-20, a known 4-session lead in one month). Trend (filter = trend only): DBC's close at t strictly above the mean of its latest 210 closes (all needed). Rule: DBC at 1.0 when inflation momentum is up (and, for filter = trend, the trend is up), else BIL at 1.0; before the signal is warm: BIL; a fund without a price that day gets 0 (cash). Checked every 21 sessions, held in between; executed at the next open (the engine's convention). Grid: filter = none or trend (2 trials). DSR deflation: trial_family = commodity-trend-carry-ls and macro-momentum-duration. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs DBC, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above buy-and-hold DBC's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above buy-and-hold DBC's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-DBC and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: DBC lost money over most of dev, so beating it on Sharpe is easy but beating bills by 2%/yr is not; a 12-month comparison caught the 2021-22 inflation run late and held DBC into the 2008 crash (CPI momentum was still up in mid-2008): expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+series = "CPIAUCNS"
+release_day = 20
+sma = 210
+rebalance = 21
+
+[grid]
+filter = ["none", "trend"]

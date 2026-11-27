@@ -1,0 +1,26 @@
+{
+ "all_over_limit": false,
+ "checks": 1173,
+ "dev": [
+  "2003-07-01",
+  "2026-10-23"
+ ],
+ "experiment": "fed-net-liquidity-equity",
+ "limit": 0.8,
+ "lookback": {
+  "13": {
+   "agreement": 0.4825,
+   "over_limit": false,
+   "spy_share": 0.474
+  },
+  "26": {
+   "agreement": 0.4749,
+   "over_limit": false,
+   "spy_share": 0.451
+  }
+ },
+ "sma_sessions": 200,
+ "tbill_mean_dev": 0.0173,
+ "tbill_reason": null,
+ "trend_spy_share": 0.8073
+}

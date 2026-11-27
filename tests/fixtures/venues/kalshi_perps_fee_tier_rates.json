@@ -1,0 +1,43 @@
+{
+ "_source": "RECORDED 2026-11-22 on the owner's PC (docs/operations/local-pc.md): one read-only GET /margin/fee_tier_rates on the Kalshi demo perps host with the demo credentials (#2440); the reply carries no account id. The path the issue named, /margin/fees/fee_tier_rates, answers 404.",
+ "reply": {
+  "fee_tier_rates": [
+   {
+    "fee_schedule": "kalshi_prime",
+    "maker_fee_rate": 0.0002,
+    "taker_fee_rate": 0.0012,
+    "tier": 0
+   },
+   {
+    "fee_schedule": "kalshi_prime",
+    "maker_fee_rate": 0.00015,
+    "taker_fee_rate": 0.001,
+    "tier": 1
+   },
+   {
+    "fee_schedule": "kalshi_prime",
+    "maker_fee_rate": 0.00012,
+    "taker_fee_rate": 0.0006,
+    "tier": 2
+   },
+   {
+    "fee_schedule": "kalshi_prime",
+    "maker_fee_rate": 0,
+    "taker_fee_rate": 0.0002,
+    "tier": 3
+   },
+   {
+    "fee_schedule": "kalshi_prime",
+    "maker_fee_rate": 0,
+    "taker_fee_rate": 0.00015,
+    "tier": 4
+   },
+   {
+    "fee_schedule": "kalshi_prime",
+    "maker_fee_rate": 0,
+    "taker_fee_rate": 0.0001,
+    "tier": 5
+   }
+  ]
+ }
+}

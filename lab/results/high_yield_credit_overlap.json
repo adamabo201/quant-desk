@@ -1,0 +1,26 @@
+{
+ "all_over_limit": false,
+ "checks": 407,
+ "dev": [
+  "1992-11-02",
+  "2026-10-22"
+ ],
+ "experiment": "high-yield-credit-trend",
+ "limit": 0.8,
+ "mean": {
+  "126": {
+   "agreement": 0.6462,
+   "hyg_share": 0.5651,
+   "over_limit": false
+  },
+  "63": {
+   "agreement": 0.6216,
+   "hyg_share": 0.5504,
+   "over_limit": false
+  }
+ },
+ "sma_sessions": 210,
+ "tbill_mean_dev": 0.0248,
+ "tbill_reason": null,
+ "trend_hyg_share": 0.7912
+}

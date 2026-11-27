@@ -1,0 +1,69 @@
+hypothesis = "Trend shorts pay in crises (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017), but always-on short legs lost to whipsaw (etf-sma-trend-ls dev DSR 0.74), so adding a short in an ETF only when the consensus votes are all bearish to the 3-of-4 long side captures the crisis payoff net of stressed borrow and costs."
+strategy = "consensus_vote"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+signal_symbols = ["cboe:VIX", "cboe:VIX3M", "HYG", "RSP", "UUP"]
+benchmark = "SPY"
+dev = ["2008-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 10
+borrow = {default = 0.02, DBC = 0.05, EEM = 0.03, VNQ = 0.03}
+live = false
+notes = """\
+Pre-registered for #613 (program 2026-10-07, workstream B1, tracking #612), a separate hypothesis from \
+consensus-etf-vote (its long/flat sibling): same universe, windows, votes V1-V4 and sizing, defined there. live = \
+false: the live flip is B4, a separate risk-reviewed PR under the OD1 cap. \
+TERCILE TIES (V2 and V4; amended before any run or trial row, after Astra's red team of PR #644; votes, grid, costs, \
+windows and N unchanged): the n assets with a score today (not NaN) form one total order, score descending, ties \
+broken by the universe order SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, DBC, VNQ (an earlier asset ranks above a \
+later one with an equal score); the first floor(n/3) of that order vote +1 and the last floor(n/3) vote -1, so the \
+two groups are disjoint (3/5/3 on 11 assets even when every score is equal); an asset without a score abstains (0) \
+and is not counted in n; with fewer than 3 scored assets every vote is 0. \
+LONG SIDE fixed at 3of4 (long when at least 3 votes are +1 and none is -1). \
+SHORT RULES (the grid, selectable): 4of4 = short (-1) when all 4 votes are -1; 3of4 = short when at least 3 votes \
+are -1 and none is +1. Long and short never coincide. V3 is 0 for LQD and GLD, so 4of4 never shorts them. \
+SIZING as consensus-etf-vote: conviction x inverse 63-day vol / the sum of inverse vols, the book scaled to a 10% \
+annual vol target, gross <= 1.0 (longs plus shorts), targets changed every 21 rows, next_open execution. \
+REFERENCE (counted as a trial by lab/studies/consensus.py --references before develop; never selectable, never in \
+the grid): the short leg alone, short when 4of4 is bearish, no long side, same sizing. N = 2 + 1 = 3. \
+COSTS stressed at 10 bp/side (3 bp base); borrow stressed at 2%/yr (DBC 5%, EEM 3%, VNQ 3%) on overnight shorts. \
+DEV CONDITIONS for the one holdout look, all required, else a dev FAIL with no holdout: registry dev DSR >= 0.90; \
+family DSR >= 0.90 (lab/studies/family.py, same family as consensus-etf-vote); paired HAC t >= 1.0 of the selected \
+config's stressed daily net minus the mean vote's (consensus-etf-vote's counted mean-vote reference, re-costed at \
+this toml's stress cost; a comparison, not a new configuration); CPCV PBO < 0.5 over the grid (10 folds, 2 test \
+folds, purge 5, embargo 21); and the short leg's paired contribution: the selected config's stressed daily net minus \
+the same strategy with short_rule = none (consensus-etf-vote's counted 3of4 rule, re-costed at this toml's stress cost \
+and borrow) has a mean > 0 and HAC t >= 1.0. The look also waits for OD1 (#611) and for Astra's blind replication of \
+the selected config's dev Sharpe (within 0.02). \
+DEV REPORT (amended before any run or trial row, after the review of PR #644; hypothesis, votes, grid, costs, \
+windows, N, family and bars unchanged): both consensus experiments' counted references and grids complete before \
+either dev report, so each family DSR reads both experiments' trials; the dev decision is recorded once, by the \
+first saved dev report; a later report on different evaluated inputs (another report identity: code, runtime, \
+panel, trial rows or family ledger) is refused, never written over the first, and is reviewed separately. \
+FAMILY for the family DSR: etf-sma-trend, etf-sma-trend-atr-stop, etf-sma-trend-ls, etf-sma-trend-volmanaged, \
+etf-tsmom, etf-tsmom-ls, multi-asset-trend-ls, dual-momentum, sector-momentum, vix-term-regime-ls, \
+sma-trend-broad-replication, momentum-turning-points, commodity-trend-carry-ls, country-momentum-ls, sector-rs-ls; \
+plus consensus-etf-vote and consensus-etf-vote-ls. \
+CAVEATS: new only for the combination question; the 2018+ holdout was seen through every trend component, and in all \
+8 measured long/short books the short leg lost money in that holdout. The flat-first flip lag is a known gap: the \
+backtest flips long to short in one trade at the next open, while a live flip may pass through flat first.\
+"""
+
+[fixed]
+assets = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "GLD", "DBC", "VNQ"]
+rule = "3of4"
+sma_window = 200
+mom_lookback = 252
+mom_skip = 21
+value_lookback = 1260
+regime_threshold = 25
+regime_signs = {SPY = 1, QQQ = 1, IWM = 1, EFA = 1, EEM = 1, VNQ = 1, DBC = 1, TLT = -1, IEF = -1, LQD = 0, GLD = 0}
+vix = "cboe:VIX"
+vix3m = "cboe:VIX3M"
+target_vol = 0.10
+vol_window = 63
+max_gross = 1.0
+rebalance = 21
+
+[grid]
+short_rule = ["4of4", "3of4"]

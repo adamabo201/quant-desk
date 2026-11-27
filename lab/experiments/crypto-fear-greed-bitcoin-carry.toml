@@ -1,0 +1,39 @@
+# Research queue row 57 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any code,
+# data snapshot, trial row or result for this file exists. No index value has been read: row 52's step 0 (run
+# 40062968145, lab/results/fear_greed_coverage.json) recorded only dates: 3,183 days from 2018-02-01 to 2026-10-23,
+# 4 missing, none repeated. Row 52 stopped on its own no-gap rule; this row states its gap rule up front.
+#
+# Why: the Crypto Fear & Greed Index (alternative.me) is posted daily on crypto X, read as 'sell extreme greed'. It
+# blends volatility, momentum, social volume, dominance and search trends, so it is partly a price signal.
+#
+# Signal data: alternative.me's full daily history, fetched by the research runner into lab/results and copied,
+# unchanged, into lab/data_snapshots/alternative_me/fear_greed.csv in a data-only commit before the code. Point in
+# time: the value dated d (its UTC timestamp) is used from day d+1 (lag_days 1), since the API does not say when in
+# day d it is published. A missing day carries the last value. alternative.me may have recomputed past values; that
+# is disclosed, not corrected.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read): dev from 2018-02-02 (the first usable value) to
+# 2026-10-23; BTC's path was seen, so the holdout is the same pinned forward window as rows 46-53.
+#
+# One trial (thresholds 75 and 50, frozen). Deflated with the crypto timing rules through trial_family.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows BTC's path and has seen the index's daily screenshots
+# on X (extreme greed through late 2020-early 2021 and early 2024; extreme fear through 2022); no series was computed.
+hypothesis = "Extreme greed marks crypto tops (the Crypto Fear & Greed Index posted daily on X): holding BTC, but moving to cash from the day after the index first closes above 75 until the day after it falls below 50, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown."
+strategy = "fear_greed_exit"
+universe = ["BTC/USD"]
+benchmark = "BTC/USD"
+dev = ["2018-02-02", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days. The one look is on or after 2027-11-01,
+# after one research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+trial_family = ["crypto-trend", "crypto-risk-regime", "bitcoin-hash-ribbons", "bitcoin-mvrv-valuation", "stablecoin-supply-bitcoin", "bitcoin-network-growth", "us-m2-bitcoin", "coinbase-premium-bitcoin", "eth-btc-ratio-rotation"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Signal: alternative.me Crypto Fear & Greed Index, daily, 0-100; a missing day carries the last value. State: in (BTC at weight 1.0) until the index is strictly above `exit_above` (75); then out (cash) until it is strictly below `reenter_below` (50); then in again. Start in. The state from the value dated d is used from day d + lag_days (1), last state carried; before the first value: BTC. Checked every day; executed at the next open (the engine's convention). Long-only, no leverage. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the trial beats buy-and-hold BTC (dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars: (1) holdout stressed Sharpe above buy-and-hold BTC's over the same days; (2) above crypto-trend's frozen configuration's (lookback 112, rebalance 14, target_vol 0.4) on BTC/USD alone. A registry PASS that misses either is recorded as FAIL-BTC or FAIL-trend and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: extreme greed lasts through the strongest part of rallies, so the exit may cost more than it saves; expected FAIL at the Sharpe bar."
+
+[fixed]
+exit_above = 75
+reenter_below = 50
+lag_days = 1

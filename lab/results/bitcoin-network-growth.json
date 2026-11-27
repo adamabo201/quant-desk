@@ -1,0 +1,83 @@
+{
+ "experiment": "bitcoin-network-growth",
+ "hypothesis": "Crypto network growth predicts returns (Liu & Tsyvinski 2021; Liu, Tsyvinski & Wu 2022): holding BTC while its 7-day average count of active addresses is above its 182-day (or 365-day) average, else cash, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown.",
+ "strategy": "network_growth",
+ "universe": [
+  "BTC/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2014-09-17",
+  "2026-10-23"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-31"
+ ],
+ "cost_bps": 30,
+ "stress_cost_bps": 40,
+ "developed_at": "2026-10-24T03:43:57+00:00",
+ "trials": 36,
+ "selected": {
+  "fast": 7,
+  "lag_days": 2,
+  "slow": 182
+ },
+ "dev_stats": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.383048,
+  "vol": 0.532807,
+  "sharpe": 0.880427,
+  "sortino": 0.850967,
+  "max_dd": -0.835394,
+  "t_stat": 3.038893,
+  "psr": 0.998682,
+  "hit_rate": 0.523596,
+  "sr_per_period": 0.046084,
+  "calmar": 0.458524,
+  "turnover_per_year": 13.050464,
+  "cost_drag_per_year": 0.052202,
+  "avg_long": 0.586558,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.521276,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.586558
+ },
+ "dev_dsr": 0.7887,
+ "dev_benchmark": {
+  "start": "2014-09-17",
+  "end": "2026-10-23",
+  "days": 4419,
+  "cagr": 0.530126,
+  "vol": 0.665053,
+  "sharpe": 0.975945,
+  "sortino": 1.28742,
+  "max_dd": -0.831871,
+  "t_stat": 3.396893,
+  "psr": 0.999619,
+  "hit_rate": 0.522861,
+  "sr_per_period": 0.051083,
+  "calmar": 0.63727
+ },
+ "grid_sharpes": [
+  0.88,
+  0.785
+ ],
+ "deflation": {
+  "trial_family": [
+   "crypto-trend",
+   "crypto-risk-regime",
+   "bitcoin-hash-ribbons",
+   "bitcoin-mvrv-valuation",
+   "stablecoin-supply-bitcoin"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 36,
+  "n_trials": 36,
+  "var_floor": 1.2520008000000007e-05
+ }
+}

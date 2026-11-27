@@ -1,0 +1,61 @@
+hypothesis = "Crypto time-series momentum both ways (Liu & Tsyvinski 2021, 'Risks and Returns of Cryptocurrency', RFS; Moskowitz, Ooi & Pedersen 2012) on the BTC and ETH USDT perpetuals beats BTC on a risk-adjusted, alpha basis after stressed taker fees, spread and stressed funding when a downtrend short is held only while the coin's lagged 7-day mean funding is non-negative, because negative funding means crowded shorts are paying longs to stay short (perpetual funding mechanics: He, Manela, Ross & von Wachter 2022; funding as the price of leveraged positioning: Schmeling, Schrimpf & Todorov 2023, BIS WP 1087), so a filtered short neither pays the carry nor sits in the crowded side of a squeeze."
+strategy = "crypto_trend_ls"
+universe = ["BTC/USD", "ETH/USD"]
+instrument = "perp"
+benchmark = "BTC/USD"
+dev = ["2019-10-01", "2022-12-31"]
+holdout = ["2023-01-01"]
+cost_bps = 10
+stress_cost_bps = 20
+live = false
+trial_family = ["crypto-trend-ls-perp"]
+notes = "Program 2026-10-07 item A5 (#616), binding resolution 6: the only crypto-perp long/short hypothesis of this program, stacked on the #624 funding plumbing (lagged funding signal, [funding_stress]). Pre-registered 2026-10-07 before any run of this toml, any trial row and any look at the lagged funding signal. NOT a relabel of crypto-trend-ls-perp (FAILED 2026-09-25: holdout Sharpe 0.24, t 0.52, alpha t 0.63; its toml and results stay untouched): the trend rule is the same crypto_trend_ls, and the new hypothesis is the short filter. HOLDOUT NOT BLIND TO PRICE PATHS: crypto-trend-ls-perp's holdout (2022-01-01 on) already ran this trend rule, unfiltered, on these two coins over every 2023+ price this holdout uses, and other crypto experiments used them too (crypto-trend-basket's holdout from 2022, crypto-trend's dev 2022-2023 and holdout from 2024); #616's motivation (the perps short book lost 3.0%/yr plus 2.1%/yr funding drag in that holdout) comes from it. What is new on 2023+ is only the filter's interaction with funding. Any reproduction of crypto-trend-ls-perp, or of this rule without the filter, on 2022 or later data is labelled 'seen, not for design' and is never a trial or a design input. Universe: BTC and ETH, exactly crypto-trend-ls-perp's, so the filter is the only change and no coin is chosen with hindsight (the most liquid perps on every venue throughout the window; no survivorship choice, unlike a wider basket without point-in-time listings, see the explore 2026-11 planned entry). Grid (4 trials, #616's budget): crypto-trend-ls-perp's grid with its middle lookback (56) dropped, keeping its endpoints 28 and 112 days (4 and 16 weeks) so the filter is tested over the same span of trend speeds, crossed with its two rebalance periods 7 and 14; target_vol 0.4, vol_window 30 and periods 365 are its [fixed] values. Disclosure: 112/14 was crypto-trend-ls-perp's dev selection (on 2018-2021, which overlaps this dev window from 2019-10 to 2021-12), so the deflated Sharpe counts its 6 trials as this experiment's family (trial_family), 10 trials in all; that can only lower the DSR. Data: Binance spot daily bars (UTC days; lab.data.panel, history from 2017-08 so every lookback is warm before 2019-10) and Binance USDT-perp funding (lab.data.funding: BTC from 2019-09-10, ETH from 2019-11-27), one source for both the signal and the funding booked (registry refuses a signal whose source differs). ETH has no complete funding window until early December 2019, so ETH shorts are blocked (NaN rule) until then; ETH longs before 2019-11-27 book the base rate (registry convention, recorded as dev_funding_gap) [superseded by the contract-eligibility amendment at the end of these notes: before its eligible_from ETH holds nothing on either side, so those base-rate days carry no ETH position; dev_funding_gap still lists them]. The run is local (the Mac, where Binance answers); a US-hosted runner gets HTTP 451 and lab.data's OKX fallback, whose BTC/ETH funding holds only September 2021 and then 2022-01-16 on, would leave the signal NaN for most of the dev window (blocking those shorts) and is not this experiment. Costs: 10 bp/side base (#616's A5 cost, above OKX 5 bp / Bybit 5.5 bp base-tier taker plus a 2-2.5 bp half-spread on these two coins), stressed 2x to 20 bp/side; funding stressed by the #624 table below on every dev trial and on the holdout stress run that decides the verdict (the holdout base run books actual funding). Gate: the registry defaults (DEFAULT_PROMOTION, max holdout DD -35%), no [promotion] override. The one holdout look runs only if registry.dev_bar_check passes (selected dev DSR >= 0.90 after the family deflation); otherwise the verdict is FAIL at the develop bar and 2023+ is never evaluated. live = false: nothing trades it; a PASS would only make it eligible for the deferred directional perps runner (#616 Deferred, OD5), which does not exist. AMENDMENT 2026-10-07, contract eligibility (ASTRA-RISK271 BLOCK on #670 at 2f4d7680): toml-only, committed and pushed before the code that implements it, before any run of this toml, any trial row and any look at its targets. Why: the spot panel holds ETH from 2017-08 but the ETH USDT perpetual did not exist before late November 2019, and nothing in the backtest masks a contract before its listing, so the rule as first registered could book untradeable pre-listing ETH-perp longs (with synthetic base funding) into the scored dev days 2019-10-01..2019-11-29. Rule (eligible_from in [fixed], per traded symbol): every row dated before the symbol's eligible_from has a zero target for that symbol, long or short. It is applied to the held book after the rebalance hold and after the short filter, as a separate step: it reads no funding and zeros longs too. It only zeros: the freed weight stays in cash and the other coin's weight is unchanged (no redistribution), so gross only falls. Spot history before eligible_from stays in the signal: lookback returns, inverse vol and the vol scale are computed on every spot close exactly as before, so warmup is unchanged. The eligible_from row is the first that may be nonzero; it is decided at that row's close and filled next_open at the following 00:00 UTC, so the first UTC day with a position, funding or P&L in the contract is the day after eligible_from. Dates, from launch documents and never from the first archived funding print: ETH/USD = 2019-11-30. Binance's blog 'Binance Futures Trading Platform Launches ETH/USDT Contracts with 50x Max Leverage' is dated 2019-11-28 and says trading begins that day, with no time or timezone (https://www.binance.com/en/blog/all/407077773202501632); Binance's announcement 'Binance Futures Launches ETH/USDT Perpetual Contract - Up to 50x Leverage' is dated 2019-11-29, in the past tense, with no time (https://www.binance.com/en-PH/support/announcement/detail/360036964392). Neither gives an executable timestamp and Binance's dates may be local (UTC+8), so the date is the first full UTC day after the later document's date, by which the launch is documented whatever the timezone; ETH's first position is on 2019-12-01 UTC. The archived funding print of 2019-11-27 (lab.data.funding) predates both documents and is deliberately not used. BTC/USD = 2019-09-14. Binance Futures opened invitation-only on 2019-09-09 (Binance blog 'Leverage and Derivatives: Overview of Binance Futures in 2019', 2020-01-16, https://www.binance.com/en/blog/futures/421499824684900356) and went live to all users at 2019-09-13 04:00 UTC (Binance's announcement as quoted by Bitcoinist on 2019-09-12, https://bitcoinist.com/binance-successfully-debuts-bitcoin-futures-1-week-before-bakkt/amp/; The Block, 2019-09-12, live the next day after a beta, https://www.theblock.co/linked/39490/). Invitation-only days are not general availability, so the date is the first full UTC day after the public go-live (BTC's archived funding from 2019-09-10 is not used either). Effect: BTC's date precedes dev, so it changes no dev or holdout day; ETH's removes every ETH position on the UTC days up to 2019-11-30 (the dev rows 2019-10-01..2019-11-29 and the warmup rows before them) and nothing later; both dates precede the holdout. Off by default: crypto_trend_ls without eligible_from is unchanged, and crypto-trend-ls-perp and crypto-trend-ls-etf declare none. Hypothesis, grid, costs, windows, family, funding stress and gate are unchanged; eligible_from is a [fixed] value, so it is in every trial row's config."
+
+# Signal (pre-registered; lab/strategies_ls.py crypto_trend_ls implements exactly this).
+#   Trend book (unchanged crypto_trend_ls, byte-identical to crypto-trend-ls-perp's rule):
+#     past[t]   = close[t] / close[t - lookback] - 1 per coin (Binance spot UTC daily closes).
+#     state[t]  = +1 if past > 0, -1 if past < 0 (band 0), 0 before `lookback` closes exist.
+#     raw[t]    = state x the coin's inverse-vol share (std of `vol_window` daily returns) of the coins with a signal.
+#     book[t]   = raw scaled to target_vol / raw's trailing `vol_window`-day realized vol (annualised with
+#                 `periods` = 365, scale capped at 3), then gross capped at 1 (1x, fully collateralised), and only
+#                 changed every `rebalance` rows (held in between).
+#   Funding signal (#624, registry.lagged_funding, passed as `funding_signal`):
+#     F[t, coin] = mean of the coin's daily summed funding rate (per-day rate; positive = longs pay) over the 7
+#                  complete UTC days t-7 .. t-1 (FUNDING_SIGNAL_DAYS = 7, FUNDING_SIGNAL_LAG = 1). Row t is decided
+#                  at its close, 00:00 UTC t+1, and filled next_open, so the newest print used is about 32 hours old.
+#                  NaN unless all 7 days are complete days with prints (before a perp lists, at a gap, at the newest
+#                  days); never filled with the base rate.
+#   Short filter (short_filter = "funding_nonnegative"), applied to the held book every row, after the rebalance hold:
+#     a coin's weight w[t] < 0 is kept only if F[t, coin] >= 0; otherwise (F < 0, or F NaN) it is set to 0 (flat).
+#     Longs are never changed, the freed weight stays in cash (gross only falls), and the vol scale is the trend
+#     book's, so the filter changes no long weight. A short dropped mid-period comes back at its held weight on the
+#     first row its F is >= 0 again, until the next rebalance. F exactly 0 allows the short.
+#   A spot experiment never receives F; short_filter without it raises (never a silent unfiltered run).
+#   Contract eligibility (amendment 2026-10-07, ASTRA-RISK271; eligible_from, a separate step after the filter):
+#     w[t, coin] = 0, long or short, on every row t dated before eligible_from[coin]; never redistributed.
+#     The eligible_from row is the first that may be nonzero; next_open fills it at the following 00:00 UTC.
+#     BTC/USD 2019-09-14 (public go-live 2019-09-13 04:00 UTC), ETH/USD 2019-11-30 (launch documents dated
+#     2019-11-28 and 2019-11-29); provenance in notes. Every traded coin must be named; spot history before the
+#     date still feeds lookback, inverse vol and the vol scale.
+# Grid: 2 x 2 = 4 trials, every one recorded in lab/results/trials.jsonl; deflated with crypto-trend-ls-perp's 6.
+#   lookback : 28 or 112 days (crypto-trend-ls-perp's endpoints).
+#   rebalance: 7 or 14 days (crypto-trend-ls-perp's two).
+
+[fixed]
+target_vol = 0.4
+vol_window = 30
+periods = 365
+short_filter = "funding_nonnegative"
+eligible_from = {"BTC/USD" = "2019-09-14", "ETH/USD" = "2019-11-30"}
+
+[grid]
+lookback = [28, 112]
+rebalance = [7, 14]
+
+# #624 funding stress, the issue's defaults written out: longs pay 1.5x positive funding and receive 0.5x negative
+# funding; shorts receive 0.5x positive funding and pay 1.5x negative funding.
+[funding_stress]
+long_pay = 1.5
+long_receive = 0.5
+short_pay = 1.5
+short_receive = 0.5

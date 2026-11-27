@@ -1,0 +1,158 @@
+# Infrastructure applies itself after a release (owner, 2026-10-30; terraform/global/infra_ci.tf, ops/gcp/infra.sh).
+# A push to main that changes terraform/ (a release merge) plans every terraform root, one job each, in this order:
+# global, prod, then legacy (the flat root terraform/ with production.tfvars, last so a move phase's
+# receiving root imports before the old root forgets; .claude/plans/2026-11-11-repo-organization-terraform.md T1).
+# Each job runs `ops/gcp/tf_guard.py --root <root>`: a plan the guard allows applies at once. A held plan in global,
+# prod or legacy (global and prod hold on any change) waits in that root's `*_approved` job for the owner's click on
+# the `infra-approval` environment (required reviewer: the owner, set in the repository's environment settings;
+# docs/operations/ops.md); while that job is off (vars.INFRA_APPROVAL_READY false) the held root's job fails, so the
+# run is red, never green with a notice (#2568). A root runs only when the one before it applied or had nothing to
+# apply.
+# Remote approval (#3250, docs/operations/gcp.md): a held global, prod or legacy plan prints its sha256; a dispatch on
+# main by APPROVER with that hash and his authenticator's one-time code applies exactly that plan (ops/gcp/tf_guard.py
+# --approve decides and fails closed). ops/gcp/infra.sh reads the two inputs from the event file, so they are in no
+# step's env and no log, and reads the seed from Secret Manager as desk-terraform: no GitHub secret holds it.
+# Keyless: GitHub's OIDC token for this workflow file on main is the only way to act as desk-terraform.
+# GitHub-hosted runner, never the self-hosted one: these jobs hold rights over the whole GCP project.
+name: infra
+
+on:
+  push:
+    branches: [main]
+    paths: ["terraform/**", "ops/gcp/infra.sh", "ops/gcp/tf_guard.py", ".github/workflows/infra.yml"]
+  workflow_dispatch:
+    inputs:
+      approve_plan_sha256:
+        description: "Owner only: the sha256 a held plan printed, to apply exactly that plan (#3250)"
+        required: false
+        type: string
+      approve_code:
+        description: "Owner only: the authenticator's six-digit code for that approval"
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+  id-token: write
+
+concurrency:
+  group: infra
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  PROJECT: example-gcp-project
+  WIF_PROVIDER: projects/000000000000/locations/global/workloadIdentityPools/github/providers/github
+  INFRA_SA: desk-terraform@example-gcp-project.iam.gserviceaccount.com
+  APPROVER: example-user   # the one login whose dispatch may carry a remote approval
+  TF_VERSION: 1.16.7
+  TF_SHA256: 2d6a3f1098de94f1672aaa4e6873ef91ade9eac38851d3a403e2009193208de4   # terraform_1.16.7_linux_arm64.zip
+
+jobs:
+  global:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    outputs:
+      needs_approval: ${{ steps.apply.outputs.needs_approval }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan terraform/global, and apply when the guard allows
+        id: apply
+        run: bash ops/gcp/infra.sh auto terraform/global
+      - name: Stop on a held plan while the approval job is off (#2568)
+        if: steps.apply.outputs.needs_approval == 'true' && vars.INFRA_APPROVAL_READY != 'true'
+        run: |
+          echo "::error::tf_guard holds the global plan (held actions in this run's summary): nothing applied; the owner reviews and applies it locally (docs/operations/gcp.md)"
+          exit 1
+
+  global_approved:
+    # Off while vars.INFRA_APPROVAL_READY is false (ops/github/settings.sh; GitHub refuses a reviewer on `infra-approval`,
+    # #2563): a held plan never applies in CI; the reviewer applies it locally after reviewing (docs/operations/gcp.md).
+    needs: global
+    if: needs.global.outputs.needs_approval == 'true' && vars.INFRA_APPROVAL_READY == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    environment:
+      name: infra-approval
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan terraform/global again and apply (approved by the owner)
+        run: bash ops/gcp/infra.sh approved terraform/global
+
+  prod:
+    needs: [global, global_approved]
+    if: >-
+      !cancelled() && needs.global.result == 'success'
+      && (needs.global.outputs.needs_approval != 'true' || needs.global_approved.result == 'success')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    outputs:
+      needs_approval: ${{ steps.apply.outputs.needs_approval }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan terraform/envs/prod, and apply when the guard allows
+        id: apply
+        run: bash ops/gcp/infra.sh auto terraform/envs/prod
+      - name: Stop on a held plan while the approval job is off (#2568)
+        if: steps.apply.outputs.needs_approval == 'true' && vars.INFRA_APPROVAL_READY != 'true'
+        run: |
+          echo "::error::tf_guard holds the prod plan (held actions in this run's summary): nothing applied; the owner reviews and applies it locally (docs/operations/gcp.md)"
+          exit 1
+
+  prod_approved:
+    needs: prod
+    if: needs.prod.outputs.needs_approval == 'true' && vars.INFRA_APPROVAL_READY == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    environment:
+      name: infra-approval
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan terraform/envs/prod again and apply (approved by the owner)
+        run: bash ops/gcp/infra.sh approved terraform/envs/prod
+
+  # The flat root terraform/ (state prefix `desk`) until reorg phase T5 deletes it; always last.
+  legacy:
+    needs: [prod, prod_approved]
+    if: >-
+      !cancelled() && needs.prod.result == 'success'
+      && (needs.prod.outputs.needs_approval != 'true' || needs.prod_approved.result == 'success')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    outputs:
+      needs_approval: ${{ steps.apply.outputs.needs_approval }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan terraform/ (legacy), and apply when the guard allows
+        id: apply
+        run: bash ops/gcp/infra.sh auto terraform
+      - name: Stop on a held plan while the approval job is off (#2568)
+        if: steps.apply.outputs.needs_approval == 'true' && vars.INFRA_APPROVAL_READY != 'true'
+        run: |
+          echo "::error::tf_guard holds the legacy plan (held actions in this run's summary): nothing applied; the owner reviews and applies it locally (docs/operations/gcp.md)"
+          exit 1
+
+  legacy_approved:
+    needs: legacy
+    if: needs.legacy.outputs.needs_approval == 'true' && vars.INFRA_APPROVAL_READY == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    environment:
+      name: infra-approval
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan terraform/ (legacy) again and apply (approved by the owner)
+        run: bash ops/gcp/infra.sh approved terraform

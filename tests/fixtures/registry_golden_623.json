@@ -1,0 +1,466 @@
+{
+ "base": "4b8860e2",
+ "experiments": {
+  "ai-intraday-news": {
+   "dev_dsr": null,
+   "inputs_sha256": "1b8360d129909cfd4de9afb3f262b050ac9b719f1fe889a387d4b977845a0325",
+   "reasons": [],
+   "verdict": "NOT_RUN"
+  },
+  "commodity-trend-carry-ls": {
+   "dev_dsr": 0.5131,
+   "inputs_sha256": "ee4d5d777162183f2fe65a876b9d3780f1fcf5265effe181bef11bfcbb8fe820",
+   "reasons": [
+    "dev DSR 0.51 vs 0.9 (8 trials)",
+    "holdout Sharpe 0.39 vs 0.4"
+   ],
+   "verdict": "FAIL"
+  },
+  "country-momentum-ls": {
+   "dev_dsr": 0.0552,
+   "inputs_sha256": "2b48d4abcc35504f191086c582146b523dc5cd97de661b8e601fcabc9ff551d1",
+   "reasons": [
+    "dev DSR 0.06 vs 0.9 (8 trials)",
+    "holdout Sharpe -0.02 vs 0.4",
+    "holdout t -0.06 vs 1.0",
+    "holdout alpha t -0.13 vs 1.0 (beta 0.00)"
+   ],
+   "verdict": "FAIL"
+  },
+  "cpcv-gate-check": {
+   "dev_dsr": null,
+   "inputs_sha256": "0d86e888ac010a1cf3de753eb3f9b05e9c2fffbc0132f307fd47994151f0491b",
+   "reasons": [
+    "CPCV disagrees with the gate on 3 of 9: crypto-trend, etf-sma-trend, etf-tsmom-ls. No gate change here; see the recommendation."
+   ],
+   "verdict": "NOT_RUN"
+  },
+  "cross-venue-dislocation": {
+   "dev_dsr": null,
+   "inputs_sha256": "f730585858ceb37b78e22540d8f6081d2f8395d77df3e7f0dc593e322b4eee53",
+   "reasons": [
+    "The selected rule traded on only 0 holdout days (needs 50).",
+    "holdout spot/k1.0/h5: 0 trades on 0 days, net None bp/trade after four stressed fills, t None (date-clustered)"
+   ],
+   "verdict": "FAIL"
+  },
+  "cross-venue-funding-spread": {
+   "dev_dsr": null,
+   "inputs_sha256": "9bcb0c06dcc2f945a9f630b335ecfc7f9d54263e766988428779e146355ad3de",
+   "reasons": [
+    "L7/th0.15/cex3+hyperliquid (dev-selected of 8): dev DSR 0.00 vs 0.9 (8 trials)",
+    "holdout L7/th0.15/cex3+hyperliquid: 1.8%/yr net, Sharpe 2.45, t 2.65, max DD -1.2%"
+   ],
+   "verdict": "FAIL"
+  },
+  "crypto-risk-regime": {
+   "dev_dsr": 0.9916,
+   "inputs_sha256": "deee72e0e3edc5988201ac10e52afdc8e403fc3017b5bbcbe8b4006609a99173",
+   "reasons": [
+    "holdout max DD -50.8% vs -45%",
+    "holdout alpha t 0.99 vs 1.0 (beta 0.65)"
+   ],
+   "verdict": "FAIL"
+  },
+  "crypto-trend": {
+   "dev_dsr": 0.9915,
+   "inputs_sha256": "a2735030bfe6d009ab791bcc1beb3aeb87bba672569f18b28d5200d2630907e9",
+   "reasons": [
+    "holdout alpha t 0.79 vs 1.0 (beta 0.43)",
+    "incubation: 10% paper allocation; graduates after 6 months of positive forward results, killed at a -25% sleeve drawdown"
+   ],
+   "verdict": "INCUBATE"
+  },
+  "crypto-trend-atr-stop": {
+   "dev_dsr": 0.9467,
+   "inputs_sha256": "db8622797c6a0039a20ebc0ceafd2e812c4c24e24b4e1c0dfa7f91037378ae59",
+   "reasons": [
+    "dev DSR 0.95 vs 0.9 (72 trials)",
+    "holdout Sharpe 0.85 vs 0.4",
+    "holdout t 1.88 vs 1.0",
+    "holdout max DD -21.8% vs -45%",
+    "holdout days 1729 vs 250",
+    "holdout alpha t 1.53 vs 1.0 (beta 0.29)"
+   ],
+   "verdict": "PASS"
+  },
+  "crypto-trend-basket": {
+   "dev_dsr": 0.9829,
+   "inputs_sha256": "2a5ba1bb40d27b52d4f5a5ec7925089dd5e89d8ab2782150338c41f13492d50f",
+   "reasons": [
+    "holdout alpha t 0.67 vs 1.0 (beta 0.46)",
+    "incubation: 10% paper allocation; graduates after 6 months of positive forward results, killed at a -25% sleeve drawdown"
+   ],
+   "verdict": "INCUBATE"
+  },
+  "crypto-trend-basket-atr-stop": {
+   "dev_dsr": 0.9907,
+   "inputs_sha256": "5502f713d0b43b820534b3a159b92143e186205d35c39f8fb04cdcb6c068a467",
+   "reasons": [
+    "dev DSR 0.99 vs 0.9 (72 trials)",
+    "holdout Sharpe 1.14 vs 0.4",
+    "holdout t 1.88 vs 1.0",
+    "holdout max DD -28.1% vs -45%",
+    "holdout days 1364 vs 250",
+    "holdout alpha t 1.16 vs 1.0 (beta 0.24)"
+   ],
+   "verdict": "PASS"
+  },
+  "crypto-trend-ls-etf": {
+   "dev_dsr": 0.9651,
+   "inputs_sha256": "c7c68babccc12fb2033ae218d2703124bf88b5f40df1d79348cf8747b53b5b37",
+   "reasons": [
+    "holdout Sharpe 0.18 vs 0.4",
+    "holdout t 0.38 vs 1.0",
+    "holdout max DD -53.4% vs -45%",
+    "holdout alpha t 0.48 vs 1.0 (beta -0.07)"
+   ],
+   "verdict": "FAIL"
+  },
+  "crypto-trend-ls-perp": {
+   "dev_dsr": 0.9626,
+   "inputs_sha256": "2139221d3be98a98d59db1b5a3d4a8688b3ab2274272df17225b9cc2c6ba4114",
+   "reasons": [
+    "holdout Sharpe 0.24 vs 0.4",
+    "holdout t 0.52 vs 1.0",
+    "holdout alpha t 0.63 vs 1.0 (beta -0.08)"
+   ],
+   "verdict": "FAIL"
+  },
+  "crypto-weekend-reversal": {
+   "dev_dsr": 0.1608,
+   "inputs_sha256": "4a83292a8b2fb7d3137d6b9c8bcc93cd9dc4b1191a22b064d9301785d54b9379",
+   "reasons": [
+    "dev DSR 0.16 vs 0.9 (4 trials)",
+    "develop bar: stopped at development, holdout not run (pre-registered)"
+   ],
+   "verdict": "FAIL"
+  },
+  "crypto-xsmom": {
+   "dev_dsr": 0.9837,
+   "inputs_sha256": "5bf88f3bf4d67be982e6daa10c0419ce982317f9fa439ad4ec0c6ac760b63d34",
+   "reasons": [
+    "holdout max DD -64.1% vs -45%",
+    "holdout alpha t -0.19 vs 1.0 (beta 0.82)"
+   ],
+   "verdict": "FAIL"
+  },
+  "dual-momentum": {
+   "dev_dsr": 0.9821,
+   "inputs_sha256": "93adccabf55d2326c178e39f9281972d85e44cc6bc693a7511f46c65d6167794",
+   "reasons": [
+    "holdout alpha t -0.21 vs 1.0 (beta 0.53)"
+   ],
+   "verdict": "FAIL"
+  },
+  "etf-sma-trend": {
+   "dev_dsr": 0.9616,
+   "inputs_sha256": "ce94ed95e614501ed68879f8fe52056ec88df0f1ec979ee6d277d1e9b56e4171",
+   "reasons": [
+    "dev DSR 0.96 vs 0.9 (36 trials)",
+    "holdout Sharpe 0.97 vs 0.4",
+    "holdout t 3.06 vs 1.0",
+    "holdout max DD -8.5% vs -35%",
+    "holdout days 2194 vs 250",
+    "holdout alpha t 2.06 vs 1.0 (beta 0.21)"
+   ],
+   "verdict": "PASS"
+  },
+  "etf-sma-trend-atr-stop": {
+   "dev_dsr": 0.6146,
+   "inputs_sha256": "8cfe3d4ae77fa96c1fe6a8d28964c68f6c10b9e8942b6f6aaf57b12b8d9aec46",
+   "reasons": [
+    "dev DSR 0.61 vs 0.9 (72 trials)"
+   ],
+   "verdict": "FAIL"
+  },
+  "etf-sma-trend-ls": {
+   "dev_dsr": 0.7424,
+   "inputs_sha256": "b38f9636b72f39e3d726525e9e835c1478df28a223280d7b77517986572a7f4e",
+   "reasons": [
+    "dev DSR 0.74 vs 0.9 (12 trials)"
+   ],
+   "verdict": "FAIL"
+  },
+  "etf-sma-trend-volmanaged": {
+   "dev_dsr": 0.9792,
+   "inputs_sha256": "2c934f2ae4cb3b0b0cc36d6c74aed01e60b62fb6396bfdc36a8114673df434d7",
+   "reasons": [
+    "dev DSR 0.98 vs 0.9 (12 trials)",
+    "holdout Sharpe 0.96 vs 0.4",
+    "holdout t 3.05 vs 1.0",
+    "holdout max DD -8.5% vs -35%",
+    "holdout days 2194 vs 250",
+    "holdout alpha t 2.03 vs 1.0 (beta 0.21)"
+   ],
+   "verdict": "PASS"
+  },
+  "etf-tsmom": {
+   "dev_dsr": 0.9994,
+   "inputs_sha256": "a12b89be3225823cd67aa8bd8cb42e1ccc84839a454a991134d66db21c601116",
+   "reasons": [
+    "holdout alpha t 0.23 vs 1.0 (beta 0.27)"
+   ],
+   "verdict": "FAIL"
+  },
+  "etf-tsmom-ls": {
+   "dev_dsr": 0.9615,
+   "inputs_sha256": "f267d5b9539d5b3ed095c715d57586a49e1502ed7d314b3b9091ea55ad7ad9af",
+   "reasons": [
+    "dev DSR 0.96 vs 0.9 (8 trials)",
+    "holdout Sharpe 0.42 vs 0.4",
+    "holdout t 1.36 vs 1.0",
+    "holdout max DD -11.4% vs -35%",
+    "holdout days 2194 vs 250",
+    "holdout alpha t 1.60 vs 1.0 (beta -0.03)"
+   ],
+   "verdict": "PASS"
+  },
+  "halloween": {
+   "dev_dsr": 0.9907,
+   "inputs_sha256": "03a01e7918d16eaf92ad8b569abdfc82312b131f66e0bc8afa6898e84cb37f59",
+   "reasons": [
+    "holdout alpha t -1.34 vs 1.0 (beta 0.65)"
+   ],
+   "verdict": "FAIL"
+  },
+  "hrp-allocator": {
+   "dev_dsr": null,
+   "inputs_sha256": "094a58ddb92186691d4595fcde386620f8e2ff4746d38445442cae43997aabf5",
+   "reasons": [
+    "HRP does not beat the live Sharpe rule on the dev window in both sleeve sets with paired HAC t >= 1: FAIL on dev; no holdout look, and the live allocation rule is unchanged."
+   ],
+   "verdict": "FAIL"
+  },
+  "ibs-international-replication": {
+   "dev_dsr": 0.9927,
+   "inputs_sha256": "8139445773f113ad32309e78f8318cb448d58fe08af6b77012c23755578a38d0",
+   "reasons": [
+    "holdout Sharpe 0.31 vs 0.4",
+    "holdout t 0.90 vs 1.0",
+    "holdout alpha t -0.05 vs 1.0 (beta 0.46)"
+   ],
+   "verdict": "FAIL"
+  },
+  "ibs-reversion": {
+   "dev_dsr": 0.89,
+   "inputs_sha256": "a2cead9a4c26d2657e63bb1dcbebcd574dff6c01ddc13e708a55903c52f3f7a0",
+   "reasons": [
+    "dev DSR 0.89 vs 0.9 (48 trials)"
+   ],
+   "verdict": "FAIL"
+  },
+  "ibs-sectors-replication": {
+   "dev_dsr": 0.9723,
+   "inputs_sha256": "ad8743c893121993d0ab7b98e454f814d7d76a72c09b6481fc784ec5dda753f4",
+   "reasons": [
+    "holdout Sharpe 0.07 vs 0.4",
+    "holdout t 0.24 vs 1.0",
+    "holdout max DD -42.7% vs -35%",
+    "holdout alpha t -1.98 vs 1.0 (beta 0.60)"
+   ],
+   "verdict": "FAIL"
+  },
+  "kalshi-crypto-vol-fair": {
+   "dev_dsr": null,
+   "inputs_sha256": "67e253ca0c926a10df4568d04469c50ac0531cb6277ad1655834557e06334fc2",
+   "reasons": [
+    "The discovery-selected rule loses money on the holdout after stressed fees and a 1c spread.",
+    "holdout: 314 independent events, net -0.0321 USD/contract after stressed costs, t -1.95 (event-clustered)"
+   ],
+   "verdict": "FAIL"
+  },
+  "kalshi-long-horizon-favourite": {
+   "dev_dsr": null,
+   "inputs_sha256": "cc35888280733e4a031e6a14fef62a730fbbc79975a614ca2392b67731c32b27",
+   "reasons": [
+    "Development window only; the holdout has not been looked at. Dev-selected rule: H=90d, favourite >= 0.90, 127 trades / 83 events, +1.81c per contract, event t 1.59, date t 1.56."
+   ],
+   "verdict": "NOT_RUN"
+  },
+  "kalshi-weather-nws-pfm": {
+   "dev_dsr": null,
+   "inputs_sha256": "2489333f78e27d4a10b6753214a341de2598b716bbc35e2a83d8f2bfdc9e9979",
+   "reasons": [
+    "The discovery-selected rule loses money on the holdout after stressed fees and a 1c spread. On Brier the Kalshi mid beats the model in both halves: the market already prices more than the NWS point forecast.",
+    "holdout: 621 independent events, net -0.04629 USD/contract after stressed costs, t -5.42 (event-clustered)"
+   ],
+   "verdict": "FAIL"
+  },
+  "momentum-turning-points": {
+   "dev_dsr": 0.9534,
+   "inputs_sha256": "5b9dd745244d96ce75f1afb10520bd2735013440ab46d7cce8b14dcae3b03d75",
+   "reasons": [
+    "holdout alpha t 0.74 vs 1.0 (beta 0.11)"
+   ],
+   "verdict": "FAIL"
+  },
+  "multi-asset-trend-ls": {
+   "dev_dsr": 0.8524,
+   "inputs_sha256": "9da6036e7855f6b10c28de063e4c98e1386b643366b87b8fb9d303cf58f5e2e0",
+   "reasons": [
+    "dev DSR 0.85 vs 0.9 (4 trials)",
+    "holdout Sharpe 0.32 vs 0.4"
+   ],
+   "verdict": "FAIL"
+  },
+  "news-drift-big-names": {
+   "dev_dsr": 0.3882,
+   "inputs_sha256": "7339f6387186a7eb75057323e78b004a92440e5c715128d95ab9bb6552001fb4",
+   "reasons": [
+    "dev DSR 0.39 vs 0.9 (12 trials)",
+    "holdout alpha t 0.49 vs 1.0 (beta 0.99)"
+   ],
+   "verdict": "FAIL"
+  },
+  "overnight-drift": {
+   "dev_dsr": 0.3681,
+   "inputs_sha256": "c2b3a425a8061942c8314621c56299297ac9a6e530322b49a84c4db44305fd2b",
+   "reasons": [
+    "dev DSR 0.37 vs 0.9 (3 trials)",
+    "holdout Sharpe 0.28 vs 0.4",
+    "holdout alpha t -0.58 vs 1.0 (beta 0.23)"
+   ],
+   "verdict": "FAIL"
+  },
+  "perp-funding-carry": {
+   "dev_dsr": null,
+   "inputs_sha256": "7999baf4fcf0f7c6dd64a4b213080bda20005dd6164f8dd9bc5494b5380bf971",
+   "reasons": [
+    "hyperliquid:L14/in0.00/long-only (dev-selected of 36): dev DSR 0.94 vs 0.9 (36 trials); holdout Sharpe 8.46 vs 0.4; holdout t 7.29 vs 1.0; holdout max DD -1.2% vs -35%; holdout days 998 vs 250; holdout alpha t 7.28 vs 1.0 (beta -0.00)",
+    "holdout hyperliquid:L14/in0.00/long-only: 7.5%/yr net, Sharpe 8.46, t 7.29, max DD -1.2%"
+   ],
+   "verdict": "PASS"
+  },
+  "pre-fomc": {
+   "dev_dsr": 0.9616,
+   "inputs_sha256": "179590ae2a789ce36b106d2b07d81a03b00b365eda06d2b7bd8af015157448e1",
+   "reasons": [
+    "holdout Sharpe -0.30 vs 0.4",
+    "holdout t -0.98 vs 1.0",
+    "holdout alpha t -1.57 vs 1.0 (beta 0.04)"
+   ],
+   "verdict": "FAIL"
+  },
+  "rsi2-pullback": {
+   "dev_dsr": 0.9427,
+   "inputs_sha256": "e2e79852371a967da3f53a104deb0250511d86b3256ec839c3b50a1353e95f88",
+   "reasons": [
+    "holdout Sharpe 0.12 vs 0.4",
+    "holdout t 0.40 vs 1.0",
+    "holdout max DD -41.0% vs -35%",
+    "holdout alpha t -1.77 vs 1.0 (beta 0.49)"
+   ],
+   "verdict": "FAIL"
+  },
+  "sector-momentum": {
+   "dev_dsr": 0.9828,
+   "inputs_sha256": "e5aae8003f0ebd49374fc20c5876784cde1463d3fb1958bfd04001ea3c5de7f5",
+   "reasons": [
+    "holdout alpha t 0.40 vs 1.0 (beta 0.46)"
+   ],
+   "verdict": "FAIL"
+  },
+  "sector-rs-ls": {
+   "dev_dsr": 0.208,
+   "inputs_sha256": "09763e4139004280b46156d9bd4007eba0c4bf0385ba4d5d3b4ed6d28da15e8b",
+   "reasons": [
+    "dev DSR 0.21 vs 0.9 (8 trials)",
+    "holdout Sharpe -0.04 vs 0.4",
+    "holdout t -0.14 vs 1.0",
+    "holdout alpha t -0.12 vs 1.0 (beta -0.00)"
+   ],
+   "verdict": "FAIL"
+  },
+  "sma-trend-broad-replication": {
+   "dev_dsr": 0.9939,
+   "inputs_sha256": "7a2c2243f53dbb733891e845a310cee360dcdeffc1cbed1c131429e82fdc86d6",
+   "reasons": [
+    "dev DSR 0.99 vs 0.9 (2 trials)",
+    "holdout Sharpe 0.80 vs 0.4",
+    "holdout t 2.48 vs 1.0",
+    "holdout max DD -9.9% vs -35%",
+    "holdout days 2194 vs 250",
+    "holdout alpha t 1.36 vs 1.0 (beta 0.21)"
+   ],
+   "verdict": "PASS"
+  },
+  "spy-putwrite-vrp": {
+   "dev_dsr": 0.9237,
+   "inputs_sha256": "561a9ab3f09f65a343dcbf081ab5b493ec8a59093e89cf4c39393644643e7eca",
+   "reasons": [
+    "holdout alpha t -1.28 vs 1.0 (beta 0.64)"
+   ],
+   "verdict": "FAIL"
+  },
+  "stock-52w-high-ls": {
+   "dev_dsr": 0.0287,
+   "inputs_sha256": "1e3e023fbfb0d30ec374e5cb76323d12428b5be362fff1e972af8c1bad8bb086",
+   "reasons": [
+    "dev DSR 0.03 vs 0.9 (3 trials)",
+    "holdout Sharpe -0.39 vs 0.4",
+    "holdout t -1.15 vs 1.0",
+    "holdout max DD -60.6% vs -35%",
+    "holdout alpha t -0.32 vs 1.0 (beta -0.27)"
+   ],
+   "verdict": "FAIL"
+  },
+  "stock-momentum-ls": {
+   "dev_dsr": 0.5233,
+   "inputs_sha256": "9754dcca699755010d0adf72e2539db16945a1abf4e06ba7b1a3c8da143dda68",
+   "reasons": [
+    "dev DSR 0.52 vs 0.9 (6 trials)",
+    "holdout Sharpe 0.33 vs 0.4",
+    "holdout t 0.96 vs 1.0"
+   ],
+   "verdict": "FAIL"
+  },
+  "stock-reversal-ls": {
+   "dev_dsr": 0.021,
+   "inputs_sha256": "a90b78b74bf0f1ea7ea294b7c57a09a39cbbf4337794bb4c371a1d17dae7e659",
+   "reasons": [
+    "dev DSR 0.02 vs 0.9 (4 trials)",
+    "holdout Sharpe -0.59 vs 0.4",
+    "holdout t -1.75 vs 1.0",
+    "holdout max DD -57.8% vs -35%",
+    "holdout alpha t -2.49 vs 1.0 (beta 0.18)"
+   ],
+   "verdict": "FAIL"
+  },
+  "three-pillar-score": {
+   "dev_dsr": 0.9404,
+   "inputs_sha256": "93a97a094e22d18a56f5b2d0fe6702f22385544d64429db7a23a9c90183e603e",
+   "reasons": [
+    "holdout alpha t -0.17 vs 1.0 (beta 0.97)"
+   ],
+   "verdict": "FAIL"
+  },
+  "turn-of-month": {
+   "dev_dsr": 0.9604,
+   "inputs_sha256": "6c35e0bf62be39f79fe8eb345bc99c359097feac804766adea8aff366ec8cf84",
+   "reasons": [
+    "holdout alpha t -0.03 vs 1.0 (beta 0.26)"
+   ],
+   "verdict": "FAIL"
+  },
+  "vix-term-regime-ls": {
+   "dev_dsr": 0.8987,
+   "inputs_sha256": "a77f4dee0be5d0cfae3053006e8465f072696ffcec7af13849b5b53a2c488ecd",
+   "reasons": [
+    "dev DSR 0.90 vs 0.9 (8 trials)"
+   ],
+   "verdict": "FAIL"
+  },
+  "vol-carry": {
+   "dev_dsr": 0.9608,
+   "inputs_sha256": "1491a10c87e4fda12ef81a19a28b389ab2a5dbb4d8ec8dabbda460c08129580c",
+   "reasons": [
+    "holdout Sharpe 0.02 vs 0.4",
+    "holdout t 0.08 vs 1.0",
+    "holdout alpha t -0.81 vs 1.0 (beta 0.14)"
+   ],
+   "verdict": "FAIL"
+  }
+ },
+ "note": "Golden snapshot for #623: the leaderboard verdict, reasons and dev DSR of every experiment on origin/develop 4b8860e2 before registry tightening, with a hash of the inputs each row is derived from (toml, results file, study results file)."
+}

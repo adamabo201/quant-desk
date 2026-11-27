@@ -1,0 +1,90 @@
+{
+ "experiment": "rsi-divergence-crypto",
+ "hypothesis": "Regular RSI divergence (Wilder 1978) marks momentum exhaustion ahead of a short-horizon reversal (the technical-rule evidence of Brock, Lakonishok & LeBaron 1992), so on liquid crypto majors traded both ways as USDT perpetual futures a confirmed bullish divergence bought and a confirmed bearish one sold short earns a positive return after stressed taker fees, spread and historical funding, despite the 1-4 week time-series momentum Liu & Tsyvinski (2021) document in crypto.",
+ "strategy": "rsi_divergence",
+ "universe": [
+  "BTC/USD",
+  "ETH/USD",
+  "SOL/USD",
+  "XRP/USD",
+  "ADA/USD",
+  "DOGE/USD",
+  "LTC/USD",
+  "LINK/USD"
+ ],
+ "benchmark": "BTC/USD",
+ "dev": [
+  "2018-01-01",
+  "2021-12-31"
+ ],
+ "holdout_window": [
+  "2022-01-01",
+  null
+ ],
+ "cost_bps": 8,
+ "stress_cost_bps": 15,
+ "developed_at": "2026-10-07T16:29:09+00:00",
+ "trials": 8,
+ "selected": {
+  "rsi_n": 14,
+  "min_gap": 10,
+  "max_gap": 60,
+  "exit_level": 50.0,
+  "min_history": 60,
+  "max_hold": 20,
+  "pivot": 5,
+  "trend_window": 200
+ },
+ "dev_stats": {
+  "start": "2018-05-11",
+  "end": "2021-12-31",
+  "days": 1331,
+  "cagr": 0.013793,
+  "vol": 0.023717,
+  "sharpe": 0.589273,
+  "sortino": 0.338664,
+  "max_dd": -0.020379,
+  "t_stat": 1.22049,
+  "psr": 0.93549,
+  "hit_rate": 0.395349,
+  "sr_per_period": 0.030844,
+  "calmar": 0.676813,
+  "turnover_per_year": 0.325158,
+  "cost_drag_per_year": 0.000488,
+  "avg_long": 0.001221,
+  "avg_short": 0.002565,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": -0.00029,
+  "long_gross_per_year": 0.010793,
+  "short_gross_per_year": 0.003381,
+  "avg_exposure": 0.003786,
+  "funding_source": "binance",
+  "funding_from": "2020-09-13"
+ },
+ "dev_dsr": 0.3864,
+ "dev_benchmark": {
+  "start": "2018-01-01",
+  "end": "2021-12-31",
+  "days": 1461,
+  "cagr": 0.354566,
+  "vol": 0.773531,
+  "sharpe": 0.788004,
+  "sortino": 1.038111,
+  "max_dd": -0.811848,
+  "t_stat": 1.584392,
+  "psr": 0.940182,
+  "hit_rate": 0.524983,
+  "sr_per_period": 0.041246,
+  "calmar": 0.43674
+ },
+ "grid_sharpes": [
+  0.589,
+  0.202,
+  0.1,
+  0.019,
+  -0.053,
+  -0.103,
+  -0.722,
+  -0.88
+ ]
+}

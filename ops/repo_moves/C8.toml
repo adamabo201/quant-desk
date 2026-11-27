@@ -1,0 +1,15 @@
+# Phase C8 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the desk analyst's modules move into lab/analyst/: its validated documents (analyst -> documents), its scorecard
+# (analyst_scorecard -> scorecard), the scored position calls, the veto retros, the shadow AI ideas and the scored
+# vetoes. Names are kept otherwise.
+
+[modules]
+"lab.analyst" = "lab.analyst.documents"
+"lab.analyst_scorecard" = "lab.analyst.scorecard"
+"lab.review_calls" = "lab.analyst.review_calls"
+"lab.retros" = "lab.analyst.retros"
+"lab.shadow_ideas" = "lab.analyst.shadow_ideas"
+"lab.vetoes" = "lab.analyst.vetoes"
+
+[packages]
+"lab.analyst" = "The desk analyst: its documents validated before the bot uses them (the AI-ideas sleeve's entries, exits and stops), its scorecard, the scored position calls, the shadow AI ideas, the scored vetoes and their retros."

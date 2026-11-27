@@ -1,0 +1,116 @@
+{
+ "experiment": "earnings-drift-large-caps",
+ "study": "earnings_drift",
+ "developed_at": "2026-11-04T06:06:42+00:00",
+ "sample": {
+  "dev": {
+   "tickers": 747,
+   "events": 13893,
+   "skipped": {
+    "no_cik": 79,
+    "no_bars": 0
+   },
+   "members_sha256": "36326709d46d6cd25834de5df457b16f5f96fad3a06b9beac28f7b88aa0b0d54"
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "threshold_pct": 3,
+    "hold": 20,
+    "sides": "long",
+    "events": 3230,
+    "sharpe": -0.161,
+    "t_monthly": -0.378,
+    "annual_pct": -1.84,
+    "max_drawdown": -0.389
+   },
+   {
+    "threshold_pct": 3,
+    "hold": 20,
+    "sides": "long_short",
+    "events": 6326,
+    "sharpe": -1.038,
+    "t_monthly": -2.675,
+    "annual_pct": -5.22,
+    "max_drawdown": -0.33
+   },
+   {
+    "threshold_pct": 3,
+    "hold": 60,
+    "sides": "long",
+    "events": 3230,
+    "sharpe": 0.052,
+    "t_monthly": 0.133,
+    "annual_pct": 0.13,
+    "max_drawdown": -0.209
+   },
+   {
+    "threshold_pct": 3,
+    "hold": 60,
+    "sides": "long_short",
+    "events": 6326,
+    "sharpe": -1.175,
+    "t_monthly": -3.507,
+    "annual_pct": -2.89,
+    "max_drawdown": -0.204
+   },
+   {
+    "threshold_pct": 5,
+    "hold": 20,
+    "sides": "long",
+    "events": 1729,
+    "sharpe": -0.419,
+    "t_monthly": -1.05,
+    "annual_pct": -5.23,
+    "max_drawdown": -0.433
+   },
+   {
+    "threshold_pct": 5,
+    "hold": 20,
+    "sides": "long_short",
+    "events": 3503,
+    "sharpe": -0.786,
+    "t_monthly": -2.15,
+    "annual_pct": -5.54,
+    "max_drawdown": -0.352
+   },
+   {
+    "threshold_pct": 5,
+    "hold": 60,
+    "sides": "long",
+    "events": 1729,
+    "sharpe": -0.037,
+    "t_monthly": -0.155,
+    "annual_pct": -0.55,
+    "max_drawdown": -0.246
+   },
+   {
+    "threshold_pct": 5,
+    "hold": 60,
+    "sides": "long_short",
+    "events": 3503,
+    "sharpe": -1.163,
+    "t_monthly": -3.587,
+    "annual_pct": -4.05,
+    "max_drawdown": -0.255
+   }
+  ],
+  "selected": {
+   "threshold_pct": 3,
+   "hold": 60,
+   "sides": "long",
+   "events": 3230,
+   "sharpe": 0.052,
+   "t_monthly": 0.133,
+   "annual_pct": 0.13,
+   "max_drawdown": -0.209
+  },
+  "cleared_develop_bar": false
+ },
+ "summary": {
+  "verdict_reason": "Dev-selected: reaction >= 3%, hold 60, long: 3230 events, Sharpe 0.052, monthly t 0.133, 0.13%/yr over SPY, drawdown -0.209. Below the develop bar (t >= 2.5, Sharpe >= 0.5): the holdout is not looked at."
+ },
+ "holdout": null,
+ "verdict": "no edge"
+}

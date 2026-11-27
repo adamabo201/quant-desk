@@ -1,0 +1,32 @@
+hypothesis = "Liquidity providers in prediction markets earn what takers lose to the favourite-longshot bias (Snowberg & Wolfers 2010; Burgi, Deng & Whelan 2025 on Kalshi makers and takers): on Kalshi, the resting side of fills in which the taker bought a cheap contract earns a positive return per contract within the final 7 days before scheduled expiry, net of a stressed maker fee and a 1c queue-position haircut."
+kind = "kalshi_study"
+study = "kalshi_maker"
+strategy = "maker_longshot"
+universe = ["Kalshi trade tape, every series except KXMVE combos, sampled by random one-minute slices (public /markets/trades and /historical/trades)"]
+benchmark = "kalshi_trade_price"
+dev = ["2025-01-01", "2025-12-31"]
+holdout = ["2026-01-01", "2026-10-15"]
+live = false
+notes = "Kalshi study (python -m lab.studies.kalshi_maker), pre-registered 2026-10-23 before any maker P&L was computed. Data: Kalshi's public trade tape (each fill's price, size, time and taker side), sampled as 4 one-minute slices per UTC day at minutes drawn with a fixed seed (at most 2,000 fills per slice, newest first), so the sample is volume-weighted across all series; each fill's market result and scheduled expiry come from /historical/markets and /markets. The pma archive cannot be fetched from the research environment (host blocked), so the tape comes from Kalshi directly. Windows split on the fill's created time. Only fills within 7 days of the market's scheduled expiry are used, so no fill overlaps the trades kalshi-long-horizon-favourite's owed holdout reads (7-90 days before expiry, 2025). Seen-era caveat: kalshi_longshot (2025-04..2026-09 quotes 24h before expiry) already showed longshots overpriced, so the holdout is not independent of that finding. Bar (fixed in advance): the dev-selected rule's holdout net > 0 per contract after the stressed fee and haircut, >= 50 independent events, event- and date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the holdout + 2%/yr. A pass earns an ADR and a forward demo shadow, never live money."
+
+[fixed]
+slices_per_day = 4
+slice_seconds = 60
+max_fills_per_slice = 2000
+seed = 20261023
+markets = "result yes/no, not KXMVE*, scheduled expiry (expected_expiration_time) known; fills with 0 < created time to scheduled expiry <= 7 days"
+maker_side = "the side opposite the taker: taker bought YES at p -> the maker holds NO at 1 - p, and vice versa"
+pnl = "per contract: 1 if the maker side wins else 0, minus the maker side price, the stressed maker fee and the haircut"
+fee = "ceil_4dp(0.0175 x 100 x P x (1 - P)) / 100 per contract (a 100-lot maker fill), charged on every series even where Kalshi's fee_type has no maker fee"
+haircut = 0.01
+weight = "min(count, 100) contracts per fill"
+capital = "maker side price x contracts, locked from the fill to the market's close (at least 1 hour)"
+clusters = "event_ticker (event-clustered t) and the fill's UTC date (date-clustered t)"
+min_fills = 1000
+min_events = 100
+selection = "highest dev event-clustered t among rules with >= min_fills fills and >= min_events events; one holdout look for that rule only"
+diagnostics = "the same rules with no haircut and with each series' actual fee_type; category table; maker notional per day scaled from the sampled minutes; not trials"
+
+[grid]
+max_taker_price = [0.10, 0.20, 0.35, 1.00]
+segment = ["fast", "slow"]          # fast = series frequency fifteen_min or hourly; slow = every other series

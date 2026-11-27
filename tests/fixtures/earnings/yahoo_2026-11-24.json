@@ -1,0 +1,124 @@
+{
+ "finance": {
+  "result": {
+   "earnings": [
+    {
+     "timestamp": 1795496400000,
+     "timestampString": "2026-11-24",
+     "timezone": "America/New_York",
+     "count": 8,
+     "totalCount": 8,
+     "records": [
+      {
+       "earnings": true,
+       "ticker": "DELL",
+       "companyShortName": "Dell Technologies Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795554000000,
+       "startDateTimeType": "AMC",
+       "fiscalYear": "2027",
+       "quarter": "Q3",
+       "epsEstimate": 6.55,
+       "rank": 131536,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "ADI",
+       "companyShortName": "Analog Devices, Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795527000000,
+       "startDateTimeType": "BMO",
+       "fiscalYear": "2026",
+       "quarter": "Q4",
+       "epsEstimate": 3.88,
+       "rank": 27759,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "MDT",
+       "companyShortName": "Medtronic plc",
+       "dateIsEstimate": false,
+       "startDateTime": 1795527000000,
+       "startDateTimeType": "BMO",
+       "fiscalYear": "2027",
+       "quarter": "Q2",
+       "epsEstimate": 1.33,
+       "rank": 27393,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "WDAY",
+       "companyShortName": "Workday, Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795554000000,
+       "startDateTimeType": "AMC",
+       "fiscalYear": "2027",
+       "quarter": "Q3",
+       "epsEstimate": 2.74,
+       "rank": 25995,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "ADSK",
+       "companyShortName": "Autodesk, Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795554000000,
+       "startDateTimeType": "AMC",
+       "fiscalYear": "2027",
+       "quarter": "Q3",
+       "epsEstimate": 3.07,
+       "rank": 23568,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "NTNX",
+       "companyShortName": "Nutanix, Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795554000000,
+       "startDateTimeType": "AMC",
+       "fiscalYear": "2027",
+       "quarter": "Q1",
+       "epsEstimate": 0.61,
+       "rank": 23112,
+       "gmtOffsetMilliSeconds": -18000000
+      },
+      {
+       "earnings": true,
+       "ticker": "DKS.MX",
+       "companyShortName": "DICK'S Sporting Goods, Inc.",
+       "dateIsEstimate": false,
+       "startDateTime": 1795523400000,
+       "startDateTimeType": "BMO",
+       "fiscalYear": "2026",
+       "quarter": "Q3",
+       "epsEstimate": 2.71,
+       "surprisePercent": 0.0,
+       "rank": 20009,
+       "gmtOffsetMilliSeconds": -21600000
+      },
+      {
+       "earnings": true,
+       "ticker": "BWLP",
+       "companyShortName": "BW LPG Limited",
+       "dateIsEstimate": false,
+       "startDateTime": 1795554000000,
+       "startDateTimeType": "TNS",
+       "fiscalYear": "2026",
+       "quarter": "Q3",
+       "epsEstimate": 1.86,
+       "surprisePercent": 0.0,
+       "rank": 20658,
+       "gmtOffsetMilliSeconds": -18000000
+      }
+     ]
+    }
+   ]
+  },
+  "error": null
+ }
+}

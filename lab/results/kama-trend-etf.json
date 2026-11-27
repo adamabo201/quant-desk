@@ -1,0 +1,95 @@
+{
+ "experiment": "kama-trend-etf",
+ "hypothesis": "Dynamically adjusting trend lookbacks to the price efficiency ratio via Kaufman Adaptive Moving Average (KAMA) cuts chop whipsaw losses and achieves higher risk-adjusted return (Sharpe >= 0.50, DSR >= 0.90) than the fixed 200 SMA on liquid ETFs (SPY, EFA, IEF, DBC, VNQ, GLD) after stressed costs.",
+ "strategy": "kama_trend",
+ "universe": [
+  "SPY",
+  "EFA",
+  "IEF",
+  "DBC",
+  "VNQ",
+  "GLD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  "2026-10-30"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-08T23:56:06+00:00",
+ "trials": 37,
+ "selected": {
+  "er_window": 10,
+  "fast": 2,
+  "slow": 30,
+  "rebalance": 21,
+  "band": 0.0
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.01799,
+  "vol": 0.0839,
+  "sharpe": 0.254522,
+  "sortino": 0.300823,
+  "max_dd": -0.162255,
+  "t_stat": 0.982624,
+  "psr": 0.805895,
+  "hit_rate": 0.533429,
+  "sr_per_period": 0.016033,
+  "calmar": 0.110877,
+  "turnover_per_year": 5.615358,
+  "cost_drag_per_year": 0.004492,
+  "avg_long": 0.584219,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.025714,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.584219
+ },
+ "dev_dsr": 0.5327,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.53034,
+  "sortino": 0.645642,
+  "max_dd": -0.551894,
+  "t_stat": 2.146212,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.255
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.008844,
+  "rf_days": 2917,
+  "sharpe": 0.149139,
+  "t_stat": 0.576892,
+  "alpha_ann": -0.008486,
+  "beta": 0.220998,
+  "alpha_t": -0.44811
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 37,
+  "n_trials": 37,
+  "var_floor": null
+ }
+}

@@ -1,0 +1,62 @@
+# Research queue row 42 (lab/experiments/QUEUE.md, PR #1310), pre-registered 2026-10-24 and committed alone, before any
+# code, data snapshot, trial row or result for this file exists. No hash-rate value has been read for this row: the
+# step 0 probe (#1316, lab/results/source_reachability.json) recorded only HTTP outcomes, body sizes and date spans.
+#
+# Why: the most-cited on-chain rule on crypto X; its signal is the network's hash rate, not a price, so it is a new
+# family beside crypto trend. It has no peer-reviewed test.
+#
+# Windows (ADR 0019 OD2, decided here before any data is read). BTC's daily path over 2014-2026 was seen by the crypto
+# trend rules (crypto-trend 2018-2026, crypto-trend-presample-replication 2014-2017), so, as dollar-cycle-em-equity and
+# stock-bond-correlation-hedge did, the holdout is a pinned forward window nobody has seen. Dev runs from 2014-09-17
+# (the first Yahoo BTC-USD close; the first ~90 days are warm-up for the 60-day hash-rate average and the 20-day price
+# average) to 2026-10-23.
+#
+# Signal data: Coin Metrics community API, asset btc, metric HashRate (daily mean hash rate, TH/s, from the block
+# headers), the source the step 0 probe reached with dated daily rows. The runner fetches it (this container cannot)
+# in a study that writes only the series into lab/results; that file is then copied, unchanged, into
+# lab/data_snapshots/ in a data-only commit before develop.
+#
+# Grid, 2 trials (variant): "filter" holds BTC except while the 30-day average hash rate is below the 60-day average
+# (miner capitulation), when it holds cash; "edwards" is the published rule (Edwards 2019): buy when the 30-day average
+# crosses back above the 60-day average while BTC's 10-day price average is above its 20-day average, and sell to
+# cash when the 30-day average next crosses below the 60-day average. Everything else is frozen. Deflated with the
+# crypto timing rules through trial_family (crypto-trend, crypto-risk-regime).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows BTC's price path, the miner capitulations most cited for
+# this rule (late 2018 after the BCH fork, March 2020, the mid-2021 China mining ban, late 2022 after FTX) and that
+# the rule's promoters date its buy signals near the bottoms that followed. That is why the rule is frozen to its
+# published 30/60 form, the dev bar requires beating buy-and-hold BTC on both Sharpe and drawdown, and the only test
+# is the forward holdout.
+hypothesis = "Miner capitulation marks Bitcoin bottoms (Edwards 2019 'Hash Ribbons'): holding BTC except while its 30-day average hash rate is below its 60-day average, or holding it only from the hash ribbon's recovery cross (confirmed by BTC's 10-day price average above its 20-day) to the next capitulation, beats buy-and-hold BTC on stressed Sharpe with a shallower max drawdown."
+strategy = "hash_ribbons"
+universe = ["BTC/USD"]
+proxies = {"BTC/USD" = "BTC-USD"}
+benchmark = "BTC/USD"
+dev = ["2014-09-17", "2026-10-23"]
+# Pinned forward holdout: 2026-10-26 through 2027-10-31, 371 calendar days (crypto trades every day; >= the 250-day
+# bar). The one look is on or after 2027-11-01, after one research-review. A look before then needs --force, is
+# recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-31"]
+trial_family = ["crypto-trend", "crypto-risk-regime"]
+cost_bps = 30
+stress_cost_bps = 40
+live = false
+notes = "Signal: Coin Metrics community HashRate for btc, daily. Point in time: the value dated d (computed from the blocks of day d, UTC) is used from day d+2 (lag_days = 2), so a decision at the close of day t sees values dated t-2 or earlier; a day without a value carries the last one. Averages are simple moving averages over the latest 30 and 60 valid daily values (itself included); not warm before 60 values exist, and the rule holds cash before then. Price averages (edwards only) use the engine's daily BTC/USD closes, 10 and 20 days, up to and including the decision day. Variants: filter = BTC at weight 1.0 while the 30-day average is at or above the 60-day average, else cash (weight 0); edwards = enter BTC at weight 1.0 on a day when the 30-day average is at or above the 60-day average after having been below it on the previous day, provided the 10-day price average is above the 20-day; if the price condition fails on the cross day, enter on the first later day it holds while the 30-day average is still at or above the 60-day; exit to cash on the first day the 30-day average is below the 60-day. Checked every day; executed at the next open (the engine's convention; before 2017-08-17 the proxy's open equals its close, so fills land a day late, as in crypto-trend-presample-replication). Long-only, no leverage. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC/USD, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the dev DSR is >= 0.90 AND the selected trial beats buy-and-hold BTC (the results json's dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold BTC's over the same days; (2) holdout stressed Sharpe above crypto-trend's frozen configuration's (lookback 112, rebalance 14, target_vol 0.4) on BTC/USD alone over the same days. A registry PASS that misses either is recorded in QUEUE.md as FAIL-BTC or FAIL-trend and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: hash rate follows price with a lag (miners switch off after prices fall), so the filter is a slow price-trend rule in disguise, and the forward year may hold no capitulation at all, making the holdout buy-and-hold BTC: alpha t >= 1 is unlikely: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+fast = 30
+slow = 60
+price_fast = 10
+price_slow = 20
+lag_days = 2
+
+[grid]
+variant = ["filter", "edwards"]
+
+# 2026-10-25 note (forward-holdout review, docs/research/2026-10-25-forward-holdout-review.md; no rule, window or cost
+# changes):
+# lab/data_snapshots/coinmetrics/btc_HashRate.csv is refreshed once, in a data-only commit before the look, to cover the holdout. Fetch: python -m lab.studies.btc_hashrate_fetch on the research runner.
+# Rows dated on or before the old snapshot end are diffed and any change is listed in that commit. The current
+# vintage is used, as dev did (no ALFRED vintages), and DATA_VERSION is not bumped.
+# Before the look, check that every input's last date reaches the holdout end plus the lag; if one does not, do not
+# look. The signal code carries the last value forward, so a stale file would score one frozen October-2026 state.

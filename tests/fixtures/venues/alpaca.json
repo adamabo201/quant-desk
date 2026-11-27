@@ -1,0 +1,56 @@
+{
+ "_source": "Alpaca paper API shapes (2026-09-25), hand-written with the fields lab.trading.live and lab.accounting.ledger read; no account data. Keys are the request path after the host (paper-api or data).",
+ "responses": {
+  "/v2/account": {"id": "00000000-0000-0000-0000-000000000000", "status": "ACTIVE", "currency": "USD", "equity": "100523.17",
+                  "last_equity": "100100.05", "cash": "40211.50", "buying_power": "180422.34", "long_market_value": "62311.67",
+                  "short_market_value": "-2000.00"},
+  "/v2/positions": [
+   {"symbol": "SPY", "asset_class": "us_equity", "side": "long", "qty": "50", "avg_entry_price": "661.20", "current_price": "668.40",
+    "market_value": "33420.00", "cost_basis": "33060.00", "unrealized_pl": "360.00", "unrealized_plpc": "0.01089",
+    "unrealized_intraday_pl": "95.50", "change_today": "0.0029"},
+   {"symbol": "TLT", "asset_class": "us_equity", "side": "short", "qty": "-20", "avg_entry_price": "101.10", "current_price": "100.00",
+    "market_value": "-2000.00", "cost_basis": "-2022.00", "unrealized_pl": "22.00", "unrealized_plpc": "0.0109",
+    "unrealized_intraday_pl": "-4.00", "change_today": "-0.002"},
+   {"symbol": "BTCUSD", "asset_class": "crypto", "side": "long", "qty": "0.344912803", "avg_entry_price": "83012.40", "current_price": "83790.00",
+    "market_value": "28900.05", "cost_basis": "28631.83", "unrealized_pl": "268.22", "unrealized_plpc": "0.00937",
+    "unrealized_intraday_pl": "41.10", "change_today": "0.0011"}
+  ],
+  "/v2/account/portfolio/history?period=3M&timeframe=1D": {"timestamp": [1790208000, 1790294400], "equity": [100100.05, 100523.17]},
+  "/v2/orders?status=all&limit=100&direction=desc&nested=false": [
+   {"id": "b6f7c1e2-0000-4000-8000-000000000001", "client_order_id": "lab-20260925-open-SPY", "symbol": "SPY", "side": "buy",
+    "qty": "10", "notional": null, "filled_qty": "10", "filled_avg_price": "667.91", "status": "filled", "type": "market",
+    "time_in_force": "day", "submitted_at": "2026-09-25T14:00:03Z", "filled_at": "2026-09-25T14:00:03Z", "asset_class": "us_equity",
+    "position_intent": "buy_to_open"}
+  ],
+  "/v2/orders:by_client_order_id?client_order_id=lab-20260925-open-SPY": {
+    "id": "b6f7c1e2-0000-4000-8000-000000000001", "client_order_id": "lab-20260925-open-SPY", "symbol": "SPY", "side": "buy",
+    "qty": "10", "filled_qty": "10", "filled_avg_price": "667.91", "status": "filled", "type": "market", "time_in_force": "day",
+    "submitted_at": "2026-09-25T14:00:03Z"},
+  "/v2/orders/b6f7c1e2-0000-4000-8000-000000000001": {"id": "b6f7c1e2-0000-4000-8000-000000000001", "client_order_id": "lab-20260925-open-SPY"},
+  "/v2/orders/c7a8d2f3-0000-4000-8000-000000000002": {"id": "c7a8d2f3-0000-4000-8000-000000000002", "client_order_id": "lab-20260925-0010-BTCUSD"},
+  "/v2/account/activities/FILL": [
+   {"id": "20260925140003123::a1", "activity_type": "FILL", "transaction_time": "2026-09-25T14:00:03.123Z", "type": "fill",
+    "price": "667.91", "qty": "10", "side": "buy", "symbol": "SPY", "leaves_qty": "0", "order_id": "b6f7c1e2-0000-4000-8000-000000000001",
+    "cum_qty": "10", "order_status": "filled"},
+   {"id": "20260925001003456::b2", "activity_type": "FILL", "transaction_time": "2026-09-25T00:10:03.456Z", "type": "fill",
+    "price": "83790.00", "qty": "0.012", "side": "sell", "symbol": "BTC/USD", "leaves_qty": "0", "order_id": "c7a8d2f3-0000-4000-8000-000000000002",
+    "cum_qty": "0.012", "order_status": "filled"}
+  ],
+  "/v2/stocks/snapshots?feed=iex&symbols=SPY": {"SPY": {
+    "latestTrade": {"t": "2026-09-25T17:40:01Z", "p": 668.4, "s": 100},
+    "latestQuote": {"t": "2026-09-25T17:40:02Z", "bp": 668.38, "bs": 3, "ap": 668.42, "as": 2},
+    "dailyBar": {"t": "2026-09-25T04:00:00Z", "o": 666.5, "h": 669.1, "l": 665.9, "c": 668.4, "v": 1834512}}},
+  "/v1beta3/crypto/us/snapshots?symbols=BTC/USD": {"snapshots": {"BTC/USD": {
+    "latestTrade": {"t": "2026-09-25T17:40:00Z", "p": 83790.0, "s": 0.01},
+    "latestQuote": {"t": "2026-09-25T17:40:01Z", "bp": 83771.2, "bs": 0.4, "ap": 83812.9, "as": 0.38}}}},
+  "/v1beta3/crypto/us/latest/orderbooks?symbols=BTC/USD": {"orderbooks": {"BTC/USD": {"t": "2026-09-25T17:40:01Z",
+    "b": [{"p": 83760.0, "s": 1.1}, {"p": 83771.2, "s": 0.4}], "a": [{"p": 83830.5, "s": 0.9}, {"p": 83812.9, "s": 0.38}]}}},
+  "/v1beta3/crypto/us/latest/trades?symbols=BTC/USD": {"trades": {"BTC/USD": {"t": "2026-09-25T17:40:00Z", "p": 83790.0, "s": 0.01}}},
+  "/v2/assets?status=active&asset_class=crypto": [
+   {"id": "276e2673-764b-4ab6-a611-caf665ca6340", "class": "crypto", "symbol": "BTC/USD", "tradable": true, "min_order_size": "0.000013",
+    "min_trade_increment": "0.000000001", "price_increment": "1"},
+   {"id": "35f33a69-f5d6-4dc9-b158-4485e5e92e4b", "class": "crypto", "symbol": "ETH/USD", "tradable": true, "min_order_size": "0.00046",
+    "min_trade_increment": "0.000000001", "price_increment": "0.1"}
+  ]
+ }
+}

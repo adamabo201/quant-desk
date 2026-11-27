@@ -1,0 +1,51 @@
+hypothesis = "Data snooping across a reused holdout window (White 2000, 'A Reality Check for Data Snooping', Econometrica; Hansen 2005, 'A Test for Superior Predictive Ability', JBES; Bailey & López de Prado 2014, 'The Deflated Sharpe Ratio', JPM): if the desk's PASS and INCUBATE holdout results reflect skill rather than the best of many looks at the same window, then each one's holdout Sharpe over T-bills exceeds the expected maximum Sharpe of N zero-skill trials on its window for N from the window's strategy families to its looks, and the bootstrap reality check over the window's stored holdout series rejects 'no look beats T-bills' at 5%."
+kind = "gate_study"
+study = "desk_reality_check"
+strategy = "desk_reality_check"
+universe = ["credit-spread-equity-filter", "crypto-trend", "crypto-trend-atr-stop", "crypto-trend-basket", "crypto-trend-basket-atr-stop", "crypto-trend-presample-replication", "etf-sma-trend", "etf-sma-trend-presample-replication", "etf-sma-trend-volmanaged"]
+benchmark = "none"
+dev = ["2000-01-01", "2026-11-14"]
+holdout = ["none"]
+live = false
+notes = """\
+Evidence step E2 (#2797; docs/research/2026-11-14-forward-plan.md ranked item 6, research agenda questions 2 and 7; \
+docs/research/2026-10-30-state.md Gate health item 2). A diagnostic of the research gate, not a strategy: it changes \
+no bar, verdict, cap, window or allocation, runs no backtest and triggers no holdout look. It reads only what is \
+already recorded: every lab/results/<name>.json holdout, lab/results/leaderboard.json for the verdicts (the only home \
+of a verdict), the experiment tomls for the families, and the cached 13-week T-bill yield (Yahoo ^IRX, the series \
+lab.research.cash_hurdle uses). Run once: python -m lab.research.studies.desk_reality_check. Universe = the PASS and \
+INCUBATE backtest experiments on the board on 2026-11-14 (the targets the hurdle is shown beside); perp-funding-carry \
+(PASS, a crypto_study) has no stored holdout equity and is listed as not covered. \
+Written after the recorded summary Sharpes of the looks were already public (the board, the 2026-10-30 state review); \
+no bootstrap, correlation or hurdle of this study had been computed. \
+Harvey & Liu (2015, 'Backtesting', JPM) haircut: left out. The forward plan read only a secondary summary of it (the \
+PDF did not open) and this study implements nothing from a source it has not read. The cross-check from summary \
+statistics is a Holm (1979) step-down on each look's one-sided excess-return t within its window instead.\
+"""
+
+[fixed]
+# What counts as a look.
+look = "a lab/results/<name>.json whose holdout holds a stress summary (start, end) and a non-empty equity series: one look per experiment, its current holdout. A previous_holdouts entry whose config equals the current holdout's config is the allowed DATA_VERSION re-look of the same configuration (the 15 of 2026-09-25) and counts once with it; an entry with a different config counts as one more look. A holdout with looks but no equity series (the prediction-market studies) is listed, not scored."
+window = "the experiment's recorded holdout_window, exactly as saved (primary grouping). Secondary grouping: windows whose start dates are within merge_start_days of each other are merged (they differ only in when the data ended)."
+family = "the toml's strategy; vol_managed counts as its [fixed] base strategy; a toml with a trial_family counts as its first entry's family. A results file without a toml uses its saved strategy."
+returns = "from each look's stored stress equity points (lab.research.metrics.equity_curve, about 400 points): the return between consecutive points, minus cash = the ^IRX yield (decimal) on or before the interval's start x calendar days / 365"
+sharpe = "annualized Sharpe over T-bills of those interval returns: mean / sd (ddof 1) x sqrt(intervals per year), intervals per year = intervals / ((last date - first date).days / 365.25)"
+years = "window length in years = the median over the window's looks of (last stored date - first stored date).days / 365.25"
+hurdle = "expected maximum Sharpe of N zero-skill trials, sigma x ((1 - gamma) Z^-1(1 - 1/N) + gamma Z^-1(1 - 1/(N e))) (Bailey & López de Prado 2014; lab.research.discovery.stats.expected_max_z), 0 for N < 2"
+sigma = ["theory: 1 / sqrt(years), the standard error of an annualized Sharpe at zero skill (Lo 2002)", "empirical: the sample sd (ddof 1) of the window's looks' Sharpes over T-bills, none for fewer than 2 looks"]
+n_bracket = "families, effective N (when the bootstrap set has 2 or more series) and looks, per window; and desk-wide: N = every scored look and every distinct family across windows, at the target's own window's sigma"
+primary_hurdle = "N = the window's looks, theory sigma; the board shows it with the range over the whole bracket and both sigmas"
+effective_n = "participation ratio of the correlation matrix C of the window's aligned excess return series: (trace C)^2 / trace(C^2) = K^2 / sum of rho_ij^2; K for uncorrelated series, 1 for identical ones; rounded to the nearest integer when used as N"
+alignment = "series of one window aligned on the intersection of their stored dates; returns recomputed between consecutive common dates from the equity points; fewer than min_common_points common dates: no bootstrap for that window"
+bootstrap = "stationary bootstrap (Politis & Romano 1994; lab.research.discovery.stats.stationary_bootstrap_indices) of whole rows of the aligned excess returns"
+reality_check = "White (2000) RC: V = max_k sqrt(T) mean_k, V*_b = max_k sqrt(T) (mean*_bk - mean_k), p = share of V*_b >= V. Hansen (2005) SPA, consistent p, studentized (lab.research.discovery.stats.spa) beside it. The window's best look is the one with the highest studentized mean."
+holm = "cross-check: one-sided p = P(Z >= t) of each look's excess-return t (mean / sd x sqrt(intervals)) on its own stored series, Holm-adjusted within its window"
+seed = 20261114
+reps = 5000
+mean_block = 10                  # stored points (about 50 trading days on the 2018+ grid)
+min_common_points = 100
+merge_start_days = 7
+alpha = 0.05
+reading = "descriptive only: a target 'clears' its window's luck hurdle if its Sharpe over T-bills exceeds the primary hurdle; the reality check rejects at alpha if its p < alpha. Nothing changes a verdict, a bar, a cap or the live book; a gap is for the owner (E4, #2799)."
+trials = "one row per primary window in results/trials.jsonl (experiment desk-reality-check, kind gate_study, sr_per_period null); the looks' own trial counts are not touched"
+known_answers = "before the run, tests on synthetic trials only: zero skill, the mean best Sharpe of N iid trials is within 10% of the hurdle; one planted edge (annual Sharpe 2 over 8.7 years) among 25 zero-skill series is the best look and p < 0.01; zero-skill panels reject at most 15% of the time at 5%; effective N is K, 1 and m for independent, identical and m-block series"

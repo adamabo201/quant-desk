@@ -1,0 +1,26 @@
+# Pre-registered 2026-11-12 by the local idea loop (lab/local_ideas.py, ADR 0036).
+hypothesis = "SMA-based trend following works across asset classes (Liu and Teng, 2017); this effect should hold in commodities ETFs after costs."
+strategy = "vol_managed"
+universe = ["SLB", "PFE"]
+benchmark = "SPY"
+dev = ["1997-01-02", "2001-12-31"]
+holdout = ["2002-01-02", "2006-05-31"]
+cost_bps = 3
+stress_cost_bps = 8
+trial_family = ["etf-sma-trend", "etf-sma-trend-volmanaged", "etf-sma-trend-presample-replication", "etf-sma-trend-atr-stop", "etf-sma-trend-ls", "sma-trend-broad-replication", "etf-sma-trend-volmanaged-presample-replication"]
+notes = "Proposed by the local model qwen3:14b on 2026-11-12 from the template etf-sma-trend-volmanaged-presample-replication (lab/local_ideas.py, ADR 0036); its citation is unverified until the research-review checks it. Why: Commodities ETFs (SLB, PFE) provide a different asset class context than equities and bonds in the original template."
+live = false
+
+[proxies]
+
+[fixed]
+base = "sma_trend"
+window = 150
+band = 0.02
+rebalance = 21
+scale_rebalance = 5
+power = 2
+target_vol = 0.1
+vol_window = 21
+
+[grid]

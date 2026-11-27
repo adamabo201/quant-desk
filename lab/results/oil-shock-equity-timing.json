@@ -1,0 +1,83 @@
+{
+ "experiment": "oil-shock-equity-timing",
+ "hypothesis": "Rising oil prices predict lower stock returns over the next month because investors under-react to oil news (Driesprong, Jacobsen & Maat 2008 'Striking oil: Another puzzle?', Journal of Financial Economics; Narayan & Gupta 2015 'Has oil price predicted stock returns for over a century?', Energy Economics): holding the S&P 500 (SPY) unless the latest monthly change of WTI spot (FRED DCOILWTICO) is above zero, or above its trailing 60-month median, and Treasury bills (BIL) otherwise, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY.",
+ "strategy": "oil_shock",
+ "universe": [
+  "SPY",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1986-07-01",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T14:22:51+00:00",
+ "trials": 2,
+ "selected": {
+  "series": "DCOILWTICO",
+  "lookback": 21,
+  "median_window": 1260,
+  "median_min": 252,
+  "publication_lag_sessions": 5,
+  "max_stale_sessions": 15,
+  "rebalance": 21,
+  "risky": "SPY",
+  "safe": "BIL",
+  "hurdle": "median"
+ },
+ "dev_stats": {
+  "start": "1986-07-01",
+  "end": "2026-10-22",
+  "days": 10156,
+  "cagr": 0.059875,
+  "vol": 0.145082,
+  "sharpe": 0.474015,
+  "sortino": 0.462912,
+  "max_dd": -0.510577,
+  "t_stat": 3.516088,
+  "psr": 0.998392,
+  "hit_rate": 0.559237,
+  "sr_per_period": 0.02986,
+  "calmar": 0.11727,
+  "turnover_per_year": 11.314691,
+  "cost_drag_per_year": 0.009052,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.077566,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.9979,
+ "dev_benchmark": {
+  "start": "1986-07-01",
+  "end": "2026-10-22",
+  "days": 10156,
+  "cagr": 0.108178,
+  "vol": 0.184893,
+  "sharpe": 0.648645,
+  "sortino": 0.796726,
+  "max_dd": -0.551894,
+  "t_stat": 4.746615,
+  "psr": 0.999974,
+  "hit_rate": 0.545409,
+  "sr_per_period": 0.040861,
+  "calmar": 0.196013
+ },
+ "grid_sharpes": [
+  0.474,
+  0.44
+ ],
+ "verdict": "FAIL",
+ "reasons": [
+  "selected 60-month-median hurdle: dev stressed Sharpe 0.47 vs buy-and-hold SPY 0.65: the Sharpe misses SPY's (+2.9%/yr over cash clears +2%)",
+  "develop bar (pre-registered in the toml): FAIL 2026-10-23, stopped at development, holdout never looked at; recorded from lab/experiments/QUEUE.md row 16 (ADR 0042 B, #3587)"
+ ]
+}

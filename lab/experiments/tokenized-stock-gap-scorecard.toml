@@ -1,0 +1,132 @@
+# Pre-registered 2026-11-15 (#2945), QUEUE row 89, before the study module exists and before any token bar was
+# downloaded for it. A measurement and scorecard first, as the owner asked: its outcomes are "promising" or "stop",
+# never PASS. ADR 0040 (proposed in #2938) is followed as if merged: a study (outside its rule) with a forward holdout.
+# registered = 2026-11-15; the top-level `registered` key is added when #2938's registry field merges (develop's
+# Experiment refuses unknown keys today).
+# Seen data, disclosed: the live tokenized scanner reads these tokens' quotes before the US open (lab/scanners/
+# tokenized.py); no US-hours token price has been compared with the stock by this desk. Not the pre-open trend idea
+# stock-trend-247-price (another session's pre-registration, #2926), which uses the 24/7 mark only before 09:30.
+hypothesis = "Arbitrage between a tokenized stock and its share is limited because only the issuer's KYC'd partners can mint and redeem (limits to arbitrage, Shleifer & Vishny 1997, JF 52(1); dual-listed and ETF premium deviations, Gagnon & Karolyi 2010, 'Multi-market trading and arbitrage', JFE 97(1); Petajisto 2017, 'Inefficiencies in the pricing of exchange-traded funds', FAJ 73(1)), so during US regular hours a Bybit or OKX token's price departs from the Alpaca stock price by more than a stressed hedged round trip often enough, and converges fast enough, that buying the cheap leg and selling the rich one earns a positive net return per event."
+kind = "alpha_study"
+study = "tokenized_stock_gap"
+strategy = "tokenized_stock_gap"
+universe = ["AAPL", "AMZN", "COIN", "CRCL", "GOOGL", "HOOD", "META", "NVDA", "TSLA"]
+benchmark = "SPY"
+instrument = "spot"
+dev = ["2025-07-01", "2026-11-13"]
+holdout = ["2026-11-16", "2027-02-26"]
+live = false
+notes = """QUEUE row 89, issue #2945, one of seven ideas the owner asked for in a desk session on 2026-11-15 (recorded in
+issue #2945; no ledger line). Study (python -m
+lab.research.studies.tokenized_stock_gap, a later PR with a unit test of the minute join), run with
+ops/pc/research_local.sh. A scorecard: its words are "promising" and "stop" (not registry.STUDY_VERDICT words, so the
+board can never read it as PASS). "Promising" earns a new pre-registered experiment with its own forward holdout,
+order code only after a risk review; it trades nothing itself.
+
+Prior against, stated up front: cross-venue-dislocation found no same-coin gap across crypto venues wider than four
+fills (0 trades); the issuer mints and redeems 24/5 in US hours, which is when this looks; token fees (Bybit 0.20% a
+side, unverified, docs/architecture/tokenized-venues.md) are ten times Alpaca's. How it differs: the two legs are
+different instruments (a token and the share), arbitraged only through a gated issuer, not the same coin on two
+open venues. Not the closed mean-reversion family: the anchor is a contemporaneous price of the same claim, not the
+token's own past price. Deflated with cross-venue-dislocation and the overnight family it shares data with.
+
+Universe: the nine tokens Bybit demo lists against USDT on 2026-11-14 (AAPLX, AMZNX, COINX, CRCLX, GOOGLX, HOODX,
+METAX, NVDAX, TSLAX) and the three OKX lists (AAPLX, AMZNX, TSLAX), each venue scored apart. A token enters on its
+first full listed session.
+Data: Bybit v5 public spot klines and OKX public history-candles, 1 minute, token vs USDT (USDT taken as $1; the
+Coinbase USDT-USD 1-minute close is reported beside it); Alpaca SIP 1-minute stock bars (feed sip, adjustment none,
+as tokens track the unadjusted share; a split day is dropped). Regular hours only, 09:35-15:55 ET.
+Gap at minute t: g = token close / stock close - 1, both bars ending at t, only where both bars traded.
+Event: |g| >= threshold x C, where C = the stressed hedged round trip (below); one event per token per 30 minutes.
+Trade: buy the cheap leg and sell the rich one at the closes of the bars ending t + 1 (one minute of latency), equal
+notional; sell side of the token only from pre-positioned inventory (as cross-venue-dislocation), the stock side as a
+short on Alpaca when the stock is rich. If either leg has no bar ending t + 1, the trade is skipped. Exit signal: the
+first minute-end e after entry where |g_e| <= 0.5 x |g_t| (half-way back), or e = t + 1 + H, or e = 15:55 ET. The exit
+fills one minute later, at the closes of the bars ending e + 1 (as cross-venue-dislocation fills both sides), so the
+close that triggers the exit is never the fill price; if either leg has no bar ending e + 1, at the first later minute
+where both legs have one.
+Costs (stressed, per side): Bybit token 20 bp taker x 2 = 40 bp, OKX token 10 bp x 2 = 20 bp, stock 5 bp x 2 = 10 bp;
+C = 2 x (token + stock) per venue (Bybit 100 bp, OKX 60 bp). Inventory carry is not charged (a stated caveat).
+Stated limitation: the bars are last-trade prices, so no token bid-ask spread is in the costs beyond the stress
+multiple, and a stale last trade can show a gap no quote offered. No top-of-book recording is added for the forward
+window; a "promising" result has to be confirmed on recorded quotes by the new pre-registration it earns.
+Feasibility, before any trial: per token the share of US-hours minutes with a token trade and the gap census (share of
+minutes with |g| >= C), counts only, no convergence P&L. A venue with fewer than 30 dev events at threshold 1.0 is
+reported "stop: no gaps" and its trials are not appended.
+Grid and trials: venue x threshold x H = 8 trials (4 per venue), all appended. Selection per venue: the highest dev
+date-clustered t of net per-event return.
+Dev bar (to read the forward window): net per event > 0, date-clustered t >= 2.0, >= 50 events.
+Forward bar (fixed now, one look on or after fixed.look_after, HOLDOUT_REVIEW required, earlier only with --force as
+early_look): "promising" only if net per event > 0, date-clustered t >= 2.0, >= 50 events, and the capacity-limited
+return (each event at min($10,000, 5% of the token's dollar volume in the 30 minutes before t)) on a $50,000
+sleeve >= the mean 13-week T-bill + 2%/yr; else "stop".
+Worth a trading experiment only above T-bill + 2%/yr on a $50,000 sleeve, the demo budget's scale.
+Secondary, not trials: zero-latency entry; the token's pre-open and after-hours gaps (reported, never scored);
+per-token and per-month tables."""
+
+[fixed]
+family = "token_parity"
+deflation_family = ["cross-venue-dislocation", "tokenized-equity-weekend-lead", "overnight-perp-lead", "overnight-perp-session", "perp-premarket-lead", "tokenized-gap-live-rule"]
+hours_et = ["09:35", "15:55"]
+entry_latency_minutes = 1
+exit_rule = "half-way back, or H minutes, or 15:55 ET"
+bybit_token_cost_bps = 20
+okx_token_cost_bps = 10
+stock_cost_bps = 5
+cost_stress = 2.0
+event_spacing_minutes = 30
+min_feasibility_events = 30
+min_dev_events = 50
+min_forward_events = 50
+develop_t = 2.0
+forward_t = 2.0
+sleeve_usd = 50000
+max_event_usd = 10000
+max_volume_share = 0.05
+min_excess_over_cash = 0.02
+look_after = "2027-03-01"
+
+[grid]
+venue = ["bybit", "okx"]
+threshold = [1.0, 1.5]
+hold_minutes = [5, 30]
+
+# Amendment 2026-11-24 (#3518): readings of the rules above where they are silent, fixed before the study module ran
+# and before any token-vs-stock gap was computed. No rule, cost, window, grid or bar changes. Seen before it: a
+# coverage probe of the venues' 1-minute history (listing dates, bar and traded-minute counts; a few OKX closes in
+# passing) and a 15-minute AAPLX/AAPL fixture (2025-07-15 09:30-09:44 ET) for the unit test.
+# - Coverage (probe 2026-11-24): Bybit mainnet public spot klines keep every token's 1-minute bars from its listing,
+#   2025-06-30 (COINX, NVDAX) to 2025-07-08 (TSLAX); the demo lists the same symbols. OKX: AAPLX-USDT, AMZNX-USDT and
+#   TSLAX-USDT exist only on OKX demo (listed 2026-06-26..29; mainnet answers 51001, no such instrument), where
+#   history-candles are mostly flat zero-volume bars. OKX mainnet lists its xStocks as XAAPL-USDT, XAMZN-USDT,
+#   XTSLA-USDT and six more, from 2026-07-16. The toml names the demo instruments, so the OKX leg is read from OKX
+#   demo history-candles (header x-simulated-trading: 1), as written; the mainnet X-prefixed instruments are not this
+#   experiment's (a new pre-registration would be).
+# - Clock: a bar is labelled by its start, so "the bar ending t" starts at t - 1 minute; legs are joined on the UTC
+#   minute, ET is America/New_York (tz database DST). Sessions and 13:00 early closes from lab/calendars/nyse.py;
+#   "09:35-15:55" reads as open + 5 minutes to close - 5 minutes (09:35-12:55 on an early close), minute ends inclusive.
+# - Traded: a bar with volume > 0 (Bybit and OKX print flat zero-volume bars; Alpaca prints none). "Has a bar" means
+#   a traded bar, for the gap, the entry and the exit fill.
+# - Events: minute ends t from open + 5 to close - 7, so the entry (t + 1) comes before the last exit-signal minute
+#   (close - 5). One event per token per 30 minutes: the next event is no earlier than t + 30, counted from every
+#   event, including one whose trade is skipped for want of a bar at t + 1.
+# - Exit signal: e from t + 2, the first minute end after the entry at t + 1. Half-way back is read only where both
+#   legs traded at e; the time stops (t + 1 + H, close - 5) apply whether or not they traded. The fill search from
+#   e + 1 runs through extended hours and later sessions up to the window's last loaded minute; a trade with no fill
+#   there, or whose fill falls after a dropped split day, is "unfilled", left out and counted.
+# - Return per event, on one leg's notional: short the rich leg and buy the cheap one; gross = the sum of the two
+#   legs' returns from the entry closes to the fill closes; net = gross - C.
+# - The bar's events are the trades with a fill; the date-clustered t is CR1 by the ET date of t
+#   (lab.research.studies.kalshi_weather.cluster_t). Selection ties go to the first configuration in grid order.
+# - A token enters on the first session whose 09:30 ET open is after its first 1-minute bar (any volume). A split day
+#   is a session on which the ratio of Alpaca raw to split-adjusted daily closes changes; that stock's session is
+#   dropped.
+# - Feasibility count: events at threshold 1.0 (spaced as above, before the trade rule), summed over a venue's tokens.
+# - Reported, never bars or trials: the dev capacity-limited return (the forward bar's formula, token dollar volume =
+#   close x volume of the traded bars ending t - 29 .. t, on $50,000 over the venue's dev span from its first entry
+#   session); the Coinbase USDT-USD close at event minutes; a DSR of the daily sum of net returns against the
+#   deflation family; zero-latency entry (fills at the closes ending t, exit signal from t + 1); the pre-open
+#   (04:00-09:30) and after-hours (16:00-20:00) gap census; per-token and per-month tables.
+# - Words in lab/results/tokenized_stock_gap.json: verdict "no edge" (the board's FAIL) with scorecard "stop" when no
+#   venue clears the dev bar; "in-progress" when one does, until its forward look writes scorecard "promising" or
+#   "stop" (verdict "no edge" for stop, "in-progress" kept for promising). Never "edge".

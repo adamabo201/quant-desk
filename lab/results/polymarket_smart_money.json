@@ -1,0 +1,353 @@
+{
+ "experiment": "polymarket-smart-money-follow",
+ "study": "polymarket_smart_money",
+ "holdout": {
+  "at": "2026-10-23T20:13:39+00:00",
+  "selected": {
+   "skill_quantile": 0.01,
+   "delay_minutes": 5,
+   "min_markets": 20,
+   "top": true,
+   "smart_wallets_mean": 110.22222222222223,
+   "trades": 9,
+   "events": 9,
+   "mean_pnl": 0.00014946958752043785,
+   "t_event": 0.0010161565791175558,
+   "t_date": 0.0010161565791175558,
+   "win_rate": 0.6666666666666666,
+   "mean_entry": 0.6538888609,
+   "mean_hold_days": 4.910516975308641,
+   "wallets": 6,
+   "roc_ann": 0.020647435415408973
+  },
+  "cash_rate": 0.0366,
+  "cash_reason": null,
+  "cash_bar": 0.0566,
+  "diagnostics": {
+   "dumb_money": [
+    {
+     "skill_quantile": 0.01,
+     "delay_minutes": 5,
+     "min_markets": 20,
+     "top": false,
+     "smart_wallets_mean": 110.22222222222223,
+     "trades": 0,
+     "events": 0
+    }
+   ]
+  }
+ },
+ "feasibility": {
+  "at": "2026-10-23T19:55:51+00:00",
+  "drawn": 8100,
+  "complete": 7593,
+  "share_markets": 0.9374074074074074,
+  "share_volume": 0.9679557195174233,
+  "rows": 29616132,
+  "feasible": true,
+  "by_month": {
+   "2024-07": {
+    "drawn": 300,
+    "complete": 296
+   },
+   "2024-08": {
+    "drawn": 300,
+    "complete": 299
+   },
+   "2024-09": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2024-10": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2024-11": {
+    "drawn": 300,
+    "complete": 298
+   },
+   "2024-12": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-01": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-02": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-03": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-04": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-05": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-06": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2025-07": {
+    "drawn": 300,
+    "complete": 299
+   },
+   "2025-08": {
+    "drawn": 300,
+    "complete": 299
+   },
+   "2025-09": {
+    "drawn": 300,
+    "complete": 294
+   },
+   "2025-10": {
+    "drawn": 300,
+    "complete": 252
+   },
+   "2025-11": {
+    "drawn": 300,
+    "complete": 250
+   },
+   "2025-12": {
+    "drawn": 300,
+    "complete": 257
+   },
+   "2026-01": {
+    "drawn": 300,
+    "complete": 262
+   },
+   "2026-02": {
+    "drawn": 300,
+    "complete": 269
+   },
+   "2026-03": {
+    "drawn": 300,
+    "complete": 256
+   },
+   "2026-04": {
+    "drawn": 300,
+    "complete": 68
+   },
+   "2026-05": {
+    "drawn": 300,
+    "complete": 299
+   },
+   "2026-06": {
+    "drawn": 300,
+    "complete": 300
+   },
+   "2026-07": {
+    "drawn": 300,
+    "complete": 299
+   },
+   "2026-08": {
+    "drawn": 300,
+    "complete": 299
+   },
+   "2026-09": {
+    "drawn": 300,
+    "complete": 297
+   }
+  },
+  "requests": 0
+ },
+ "developed_at": "2026-10-23T19:55:58+00:00",
+ "dev_grid": [
+  {
+   "skill_quantile": 0.01,
+   "delay_minutes": 5,
+   "min_markets": 20,
+   "top": true,
+   "smart_wallets_mean": 65.5,
+   "trades": 699,
+   "events": 536,
+   "mean_pnl": -0.018820471041781132,
+   "t_event": -1.1015707486539672,
+   "t_date": -1.1467802754886416,
+   "win_rate": 0.6037195994277539,
+   "mean_entry": 0.6094986415454936,
+   "mean_hold_days": 6.4726264206803386,
+   "wallets": 49,
+   "roc_ann": -1.4930816121558215
+  },
+  {
+   "skill_quantile": 0.01,
+   "delay_minutes": 60,
+   "min_markets": 20,
+   "top": true,
+   "smart_wallets_mean": 65.5,
+   "trades": 635,
+   "events": 502,
+   "mean_pnl": -0.022228460537563662,
+   "t_event": -1.2781667087005835,
+   "t_date": -1.3477017560021116,
+   "win_rate": 0.5905511811023622,
+   "mean_entry": 0.6002787949861418,
+   "mean_hold_days": 6.772168507582385,
+   "wallets": 47,
+   "roc_ann": -1.7067746914796735
+  },
+  {
+   "skill_quantile": 0.05,
+   "delay_minutes": 5,
+   "min_markets": 20,
+   "top": true,
+   "smart_wallets_mean": 154.08333333333334,
+   "trades": 1850,
+   "events": 880,
+   "mean_pnl": -0.01858258132976261,
+   "t_event": -1.6605571350782573,
+   "t_date": -1.853418163518244,
+   "win_rate": 0.607027027027027,
+   "mean_entry": 0.612941581023081,
+   "mean_hold_days": 8.906090090090093,
+   "wallets": 127,
+   "roc_ann": -1.140636432599364
+  },
+  {
+   "skill_quantile": 0.05,
+   "delay_minutes": 60,
+   "min_markets": 20,
+   "top": true,
+   "smart_wallets_mean": 154.08333333333334,
+   "trades": 1727,
+   "events": 855,
+   "mean_pnl": -0.025424368812838508,
+   "t_event": -2.1860867398435406,
+   "t_date": -2.57796999604047,
+   "win_rate": 0.5923566878980892,
+   "mean_entry": 0.6055781580292415,
+   "mean_hold_days": 9.222638031053638,
+   "wallets": 122,
+   "roc_ann": -1.5227090758262274
+  }
+ ],
+ "selected": {
+  "skill_quantile": 0.01,
+  "delay_minutes": 5,
+  "min_markets": 20,
+  "top": true,
+  "smart_wallets_mean": 65.5,
+  "trades": 699,
+  "events": 536,
+  "mean_pnl": -0.018820471041781132,
+  "t_event": -1.1015707486539672,
+  "t_date": -1.1467802754886416,
+  "win_rate": 0.6037195994277539,
+  "mean_entry": 0.6094986415454936,
+  "mean_hold_days": 6.4726264206803386,
+  "wallets": 49,
+  "roc_ann": -1.4930816121558215
+ },
+ "diagnostics_dev": {
+  "dumb_money": [
+   {
+    "skill_quantile": 0.01,
+    "delay_minutes": 5,
+    "min_markets": 20,
+    "top": false,
+    "smart_wallets_mean": 65.5,
+    "trades": 1,
+    "events": 1
+   },
+   {
+    "skill_quantile": 0.01,
+    "delay_minutes": 60,
+    "min_markets": 20,
+    "top": false,
+    "smart_wallets_mean": 65.5,
+    "trades": 2,
+    "events": 2,
+    "mean_pnl": -0.22097346,
+    "t_event": -0.8617820970682863,
+    "t_date": -0.8617820970682863,
+    "win_rate": 0.5,
+    "mean_entry": 0.711,
+    "mean_hold_days": 1.8722337962962963,
+    "wallets": 2,
+    "roc_ann": -46.20534048202424
+   },
+   {
+    "skill_quantile": 0.05,
+    "delay_minutes": 5,
+    "min_markets": 20,
+    "top": false,
+    "smart_wallets_mean": 324.8333333333333,
+    "trades": 118,
+    "events": 90,
+    "mean_pnl": -0.048384096398073825,
+    "t_event": -1.393021434249823,
+    "t_date": -1.431550620670306,
+    "win_rate": 0.5254237288135594,
+    "mean_entry": 0.5627014720864407,
+    "mean_hold_days": 21.04919265929065,
+    "wallets": 20,
+    "roc_ann": -1.5490481493600423
+   },
+   {
+    "skill_quantile": 0.05,
+    "delay_minutes": 60,
+    "min_markets": 20,
+    "top": false,
+    "smart_wallets_mean": 324.8333333333333,
+    "trades": 113,
+    "events": 86,
+    "mean_pnl": -0.05208636599381663,
+    "t_event": -1.425138064689357,
+    "t_date": -1.5485507133118923,
+    "win_rate": 0.5132743362831859,
+    "mean_entry": 0.5542520968362832,
+    "mean_hold_days": 21.794806415929205,
+    "wallets": 20,
+    "roc_ann": -1.6199461742214343
+   }
+  ],
+  "no_delay": [
+   {
+    "skill_quantile": 0.01,
+    "delay_minutes": 0,
+    "min_markets": 20,
+    "top": true,
+    "smart_wallets_mean": 65.5,
+    "trades": 718,
+    "events": 555,
+    "mean_pnl": -0.010854972652947449,
+    "t_event": -0.6470069185282986,
+    "t_date": -0.6641848417047426,
+    "win_rate": 0.6086350974930362,
+    "mean_entry": 0.606211290310585,
+    "mean_hold_days": 6.662503852651398,
+    "wallets": 51,
+    "roc_ann": -0.8622399344754076
+   },
+   {
+    "skill_quantile": 0.05,
+    "delay_minutes": 0,
+    "min_markets": 20,
+    "top": true,
+    "smart_wallets_mean": 154.08333333333334,
+    "trades": 1935,
+    "events": 926,
+    "mean_pnl": -0.010702879811874068,
+    "t_event": -0.9844050596819707,
+    "t_date": -1.092508843310217,
+    "win_rate": 0.6134366925064599,
+    "mean_entry": 0.6113593000846511,
+    "mean_hold_days": 9.411625059814336,
+    "wallets": 131,
+    "roc_ann": -0.6320395628871599
+   }
+  ]
+ },
+ "contaminated": false,
+ "verdict": "inconclusive",
+ "summary": {
+  "verdict_reason": "The selected rule traded only 9 independent holdout events (needs 50)."
+ }
+}

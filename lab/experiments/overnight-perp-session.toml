@@ -1,0 +1,39 @@
+hypothesis = "Price discovery after the US close is slow and partial (Barclay & Hendershott 2003, 'Price Discovery and Trading After Hours', RFS; Jiang, Likitapiwat & McInish 2012 on information in after-hours trades), so a 24/7 equity perp's move in the four hours after the close continues (or reverses) through the rest of the night, and trading the perp itself from 00:00 to 12:00 UTC on that move beats the 13-week T-bill by at least 2%/yr after stressed perp costs and funding."
+kind = "alpha_study"
+study = "overnight_perp_session"
+strategy = "overnight_perp_session"
+universe = ["SPY", "QQQ", "NVDA", "TSLA", "AAPL", "MSFT", "GOOGL", "AMD", "MU", "ORCL", "PLTR", "HOOD", "CRCL", "TSM", "LLY", "CRWV"]
+benchmark = "SPY"
+instrument = "perp"
+dev = ["2025-10-14", "2026-07-31"]
+holdout = ["2026-08-01", "2026-11-12"]
+live = false
+notes = """QUEUE row 77. Pre-registered 2026-11-13, after overnight-perp-lead (row 76) found the overnight move is priced
+by the 09:30 open, and before any outcome of this rule was computed. The owner wants the tokenized line to keep
+trading (2026-11-13); the trade here stays on the 24/7 venue and is flat before the US open.
+Universe: the 24 names of row 76 that OKX demo lists as USDT perps on 2026-11-13 (where a PASS would trade; AGENTS.md
+"a new directional perps strategy passes the gate first"). xyz:XYZ100 stands for QQQ and xyz:SP500 for SPY.
+Data: Hyperliquid trade.xyz 4h candles (the same cache as row 76), the price proxy for the OKX perp; OKX's own
+history starts 2026-03, too short. The forward record on OKX demo is the check on that basis.
+For each NYSE session day d: signal = the perp's return from 20:00 UTC on d to 00:00 UTC on d+1 (the after-hours
+window; 16:00-20:00 ET in summer, 15:00-19:00 ET in winter). Trade the perp from 00:00 to 12:00 UTC on d+1 in
+direction x sign(signal) when |signal| >= threshold; flat outside that window (also before the US open).
+Book: equal weight across active names, gross 1, cash otherwise. Costs 5 bp/side stressed 2x (10 bp/side) plus
+2 bp funding per trade (12 h at about 0.0125%/8h, rounded up).
+Develop bar: t >= 2.0 on the daily series, >= 2%/yr over the 13-week T-bill, at least 30 active sessions.
+"""
+
+[fixed]
+family = "overnight_lead"
+deflation_family = ["tokenized-equity-weekend-lead", "overnight-perp-lead"]
+min_excess_over_cash = 0.02
+cost_bps = 5
+cost_stress = 2.0
+funding_bps_per_trade = 2
+min_active_sessions = 30
+signal_clock_utc = ["20:00 session day", "00:00 next day"]
+hold_clock_utc = ["00:00 next day", "12:00 next day"]
+
+[grid]
+direction = ["follow", "fade"]
+threshold_bp = [50, 100]

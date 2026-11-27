@@ -1,0 +1,50 @@
+hypothesis = "Cross-sectional crypto carry (Schmeling, Schrimpf & Todorov 2023 'Crypto Carry', BIS WP 1087; He, Manela, Ross & von Wachter 2022 'Fundamentals of Perpetual Futures'): funding is paid by crowded leveraged longs and is much higher and more persistent on some coins than on BTC/ETH, so a daily delta-neutral book long spot / short the USDT perp on the K coins of a point-in-time top-25 universe with the highest trailing funding earns more than the 13-week T-bill net of stressed fees, spreads, margin capital, delistings and liquidations."
+kind = "crypto_study"
+study = "funding_carry_xs"
+strategy = "funding_carry_xs"
+universe = ["BTC", "ETH", "BNB", "SOL", "ADA", "XRP", "LUNA", "DOT", "AVAX", "DOGE", "SHIB", "MATIC", "CRO", "LTC", "LINK", "UNI", "ALGO", "NEAR", "BCH", "TRX", "ATOM", "XLM", "MANA", "AXS", "FTT", "VET", "SAND", "FTM", "ICP", "HBAR"]
+benchmark = "BTC/USD"
+instrument = "perp"
+dev = ["2022-01-01", "2023-12-31"]
+holdout = ["2024-01-01", "2026-09-30"]
+live = false
+notes = """Study (python -m lab.studies.funding_carry_xs; dev only by default, --holdout is the one look). Pre-registered 2026-10-14 before any data of this study was loaded. A new hypothesis, not a tweak of perp-funding-carry (PASS on Hyperliquid BTC/ETH/SOL): there, the OKX and Bybit dev-best rules earned about 3.2%/yr in the holdout against a 4.3% T-bill, so single-coin major carry on the desk's venues does not beat cash; this one is the cross-section of 25 coins on those venues.
+
+Universe (survivorship): `universe` is the candidate list, frozen here, in CoinMarketCap market-cap order on 2022-01-01 with stablecoins (USDT, USDC, BUSD, UST, DAI) and wrapped tokens (WBTC) removed; ranks below about 15 are recalled at registration and approximate, never re-derived from later data. The traded universe is the first 25 candidates that had both a Binance spot USDT pair and a Binance USDT-M perpetual with a daily bar on 2021-12-17 (point-in-time listing check on the Binance public archive, which keeps delisted symbols; CRO fails it). Coins that later collapsed or were delisted stay in (LUNA in May 2022; FTT, which qualifies at rank 25). The same 25 coins are used on every venue. When a venue's API no longer serves a coin's history from before 2021-12-17 (delisted or renamed), that coin uses the Binance archive series with the venue's own fees (`proxy`); the report gives each venue's proxy share. A venue that serves fewer than 13 of the 25 coins itself is not run, and if OKX or Bybit is not run the whole run stops before any trial is appended.
+
+Delisting and gaps: a series ends at its first gap of more than 2 days in either leg; data after it is ignored (this drops ticker reuse such as LUNA 2.0 under LUNAUSDT). A held coin whose data ends is closed at its last 00:00 prices with the normal stressed fills plus `delist_exit_cost` of notional. A shorter gap closes the position with the normal fills.
+
+Gate: the registry backtest bar unchanged (dev DSR >= 0.90 over every trial of this experiment and of perp-funding-carry (`deflation_family`, with the variance floored at this experiment's own trial variance, as registry.deflation_args does), holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs BTC, max DD better than -35%, >= 250 holdout days, one look), PLUS a tightening declared here: the holdout's annual return minus the mean 13-week T-bill yield (Yahoo ^IRX) over the holdout must be > 0. The holdout is looked at only if the dev-selected trial has dev DSR >= 0.90 and dev excess over the T-bill > 0, and only after a research-review; otherwise the verdict is FAIL at the develop bar and 2024+ is never evaluated for this rule. Selection: the highest dev Sharpe among OKX and Bybit trials; Binance trials are diagnostics (the desk has no Binance demo) but count as trials.
+
+Seen data, disclosed: perp-funding-carry's holdout already showed 2024-2026 funding of BTC, ETH and SOL on these venues (its funding-by-year table); no 2024+ alt funding has been looked at by this desk with a carry rule. crypto-funding-contrarian's dev (2020-2022, no holdout) used Binance funding of 11 of these coins. The DSR deflates by perp-funding-carry's 36 trials as well, which can only lower it (a study toml cannot declare trial_family, so the study applies it).
+
+AMENDMENT 2026-10-14, before any run: Bybit is removed from the venues and the grid. Bybit's public API returns HTTP 403 to the US-hosted research runner (run 38523090206 stopped at its one-request reachability probe; runs 38518434916 and 38522816782 produced nothing). No data of this study had been loaded, no trial appended and no result seen. Selection is now OKX only; Binance stays diagnostic (its trials count); 16 trials. Where the notes above say OKX and Bybit, read OKX. Everything else (universe, rule, costs, gate, the extra deflation by perp-funding-carry's 36 trials) is unchanged."""
+
+[fixed]
+venues = ["okx", "binance"]                   # binance = diagnostic only (public archive data.binance.vision, not tradable here)
+selectable_venues = ["okx"]
+deflation_family = ["perp-funding-carry"]
+universe_size = 25
+listing_check_day = "2021-12-17"              # both Binance legs must have a daily bar on this day (14-day lookback warm by 2022-01-01)
+decision = "00:00 UTC daily; ranks use the trailing mean of daily funding over D-L..D-1 (prints stamped <= D 00:00); the book earns funding in (D, D+1] and both legs' moves from the D and D+1 00:00 closes"
+direction = "long carry only: long spot / short perp. No reverse carry: alt coin borrow is scarce and its rate spikes exactly when funding is negative, so a borrow model would be fiction."
+portfolio = "K equal-capital slots; an entrant gets cash / (free slots); idle capital earns 0 (the T-bill comparison is made on the whole book)"
+exit_apr = 0.0                                # a held coin exits when its trailing APR < 0
+hysteresis = 2                                # a held coin stays while its rank <= K + 2; entrants must rank <= K and exceed enter_apr
+perp_margin_fraction = 0.5                    # perp leg at 2x, no cross-margin credit for the spot leg (as perp-funding-carry)
+capital_per_notional = 1.5
+rebalance_move = 0.20                         # re-size both legs and move margin when spot moves 20% from the last reference
+transfer_cost_bp = 1.0
+maintenance_margin = 0.05                     # stressed (base-tier alt MMR is about 1-2.5%)
+liquidation = "if the perp's intraday high of day D reaches the price where margin equity = maintenance_margin x notional (margin set at the last reference, no top-up during the day), the whole perp margin is lost, no funding is earned that day, and the spot leg is sold at the D+1 00:00 close with the stressed fill; the coin may re-enter the next day by the rule"
+delist_exit_cost = 0.10                       # extra 10% of notional on a forced exit when a coin's data ends
+cost_stress = 2.0                             # stressed cost per fill = 2 x (base-tier taker + half-spread), each leg
+taker_fee_bp = {binance_spot = 10.0, binance_perp = 5.0, okx_spot = 10.0, okx_perp = 5.0, bybit_spot = 10.0, bybit_perp = 5.5}
+half_spread_bp = {BTC = 0.5, ETH = 0.5, SOL = 2.0, BNB = 2.0, XRP = 2.0, DOGE = 2.0, ADA = 2.0, default = 5.0}
+trials = "16 = 2 venues x 2 lookbacks x 2 K x 2 entry thresholds (24 with Bybit before the 2026-10-14 amendment)"
+
+[grid]
+venue = ["okx", "binance"]
+lookback_days = [3, 14]
+top_k = [3, 5]
+enter_apr = [0.05, 0.20]                      # both at or above the dev-window T-bill average (about 3.5%)

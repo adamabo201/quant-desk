@@ -1,0 +1,42 @@
+# Tool configuration only (reorg D2, #2231): no [project] table, the repo is not installed as a package.
+
+# Lint, the same rules in ci and locally (ADR 0013). Minimal on purpose: syntax errors, undefined names and
+# misused f-strings/asserts fail; style is not enforced. Widen one rule family at a time in its own PR.
+# Extended with bugbear (B) and pyupgrade (UP) rules (issue #1767).
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["terminal/static/vendor", "data", "outputs", ".venv"]
+namespace-packages = ["ops"]  # ops.jobs imports resolve as ops.jobs (ops/ has no __init__.py; TID252 fixes, #2231)
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F811", "F841", "B", "UP", "TID252"]  # F811/F841: a shadowed name or a value never read is dead code (#2178); TID252: absolute imports only (#2231)
+ignore = [
+    "B007",   # Loop control variable not used
+    "B023",   # Function definition does not bind loop variable in closures
+    "B905",   # zip() without strict=
+    "UP006",  # Non-PEP 585 generics (typing.List/Dict)
+    "UP007",  # Non-PEP 604 union (typing.Union)
+    "UP017",  # Use datetime.UTC alias
+    "UP031",  # Use format specifiers instead of percent format
+    "UP032",  # Use f-string instead of format call
+    "UP033",  # Use functools.cache instead of lru_cache
+    "UP034",  # Extraneous parentheses
+    "UP035",  # Import from collections.abc
+    "UP037",  # Remove quotes from type annotation
+    "UP041",  # Replace aliased errors
+    "UP045",  # Use X | None for Optional
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"  # one spelling per module, so a package move rewrites every import (#2231)
+
+# Type check of the money paths in ci (issue #1767): `mypy --config-file pyproject.toml lab/trading/live.py
+# lab/trading/live_*.py lab/venues/` (the glob is expanded; ops/check.py runs the same list).
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_ignores = true
+check_untyped_defs = true
+disallow_untyped_defs = false

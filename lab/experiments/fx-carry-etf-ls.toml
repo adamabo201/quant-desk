@@ -1,0 +1,30 @@
+# Research queue item 5 (lab/experiments/QUEUE.md), pre-registered 2026-10-14 before any code or result exists.
+# A new family for the lab: currency carry. No earlier experiment traded FXA, FXB, FXC, FXE, FXF or FXY.
+hypothesis = "Currency carry (Lustig, Roussanov & Verdelhan 2011 'Common Risk Factors in Currency Markets'; Menkhoff, Sarno, Schmeling & Schrimpf 2012 'Carry Trades and Global Foreign Exchange Volatility'; Koijen, Moskowitz, Pedersen & Vrugt 2018 'Carry'): ranking the US dollar and six G10 currencies (AUD, GBP, CAD, EUR, CHF, JPY) by their 3-month interbank rate and holding the CurrencyShares ETFs of the highest-yielding currencies long and of the lowest-yielding short, with the dollar's slot held as cash, earns the interest-rate differential plus a risk premium after stressed costs and borrow, and beats the 13-week T-bill by at least 1%/yr."
+strategy = "fx_carry_ls"
+universe = ["FXA", "FXB", "FXC", "FXE", "FXF", "FXY"]
+benchmark = "SPY"
+# FXY lists 2007-02-13; every other fund by 2006-06-26. The rate series start before 2003.
+dev = ["2007-03-01", "2017-12-31"]
+# Pinned: the one look is on or after 2026-10-01. No earlier experiment traded these six funds; UUP (multi-asset-trend-ls)
+# is the only currency fund the lab has seen since 2018.
+holdout = ["2018-01-01", "2026-09-30"]
+cost_bps = 5
+# Stressed: FXA trades about $1M/day and FXB/FXC about $3M/day (250-day mean to 2026-10-14), FXE/FXY/FXF $8-16M.
+stress_cost_bps = 15
+borrow = {default = 0.02, FXA = 0.03, FXB = 0.03, FXC = 0.03}
+live = false
+notes = "Signal: the OECD 3-month interbank rate per currency (FRED IR3TIB01<CC>M156N, monthly averages, keyless fredgraph.csv; the dollar uses IR3TIB01USM156N, so every leg is read the same way). Point in time: month m's value is used only from the first session of month m+2 (OECD MEI publishes about 4-6 weeks after the month); interest rates are not revised in practice. A currency whose last usable value is more than 12 months old drops out of the ranking (GBP and EUR end 2026-01 on FRED today). Rule: on each rebalance day rank the 7 currencies (6 funds + USD) by rate; long the top k at +0.5/k each, short the bottom k at -0.5/k each; the USD slot, wherever it ranks, is cash (weight 0), so the book is dollar neutral only when USD is in the middle. Gross <= 1.0 and short gross <= 0.5, inside ADR 0019 OD3. Ties broken by currency order. Rebalance every 21 sessions, next-open execution. The funds' adjusted closes include the deposit interest the trusts pass on (and the negative-rate charges on EUR, CHF and JPY deposits), so a long earns and a short pays the foreign deposit rate; idle capital earns nothing in the backtest, so beating the T-bill is a strict hurdle. Capacity is small: 1% of ADV is about $11k/day in FXA and $28k in FXB/FXC; a paper sleeve fits, a large book would not. Gate: the registry bar (dev DSR >= 0.90 over this experiment's 3 trials, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days) and, pre-registered here, the holdout's stressed CAGR minus the mean 13-week T-bill (lab/results/cash_hurdle.json basis) >= +0.01. A registry PASS below that cash bar is recorded as FAIL-cash in QUEUE.md and is not traded. Expected: weak in G10 since 2008 (carry crashes 2008, 2015, 2020); the 2021-24 yen short is the main hope."
+
+[fixed]
+assets = ["FXA", "FXB", "FXC", "FXE", "FXF", "FXY"]
+rates = {FXA = "IR3TIB01AUM156N", FXB = "IR3TIB01GBM156N", FXC = "IR3TIB01CAM156N", FXE = "IR3TIB01EZM156N", FXF = "IR3TIB01CHM156N", FXY = "IR3TIB01JPM156N"}
+usd_rate = "IR3TIB01USM156N"
+publication_lag_months = 2
+max_stale_months = 12
+rebalance = 21
+max_gross = 1.0
+
+# 3 trials, all pre-declared: how many currencies each leg holds out of 7.
+[grid]
+k = [1, 2, 3]

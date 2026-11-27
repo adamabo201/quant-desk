@@ -1,0 +1,44 @@
+{
+ "btc": {
+  "AdrActCnt": {
+   "days": 6503,
+   "missing_days": 0,
+   "ok": true,
+   "span": [
+    "2009-01-03",
+    "2026-10-23"
+   ]
+  },
+  "CapMVRVCur": {
+   "days": 5942,
+   "missing_days": 0,
+   "ok": true,
+   "span": [
+    "2010-07-18",
+    "2026-10-23"
+   ]
+  }
+ },
+ "usdc": {
+  "SplyCur": {
+   "days": 3001,
+   "missing_days": 0,
+   "ok": true,
+   "span": [
+    "2018-08-03",
+    "2026-10-20"
+   ]
+  }
+ },
+ "usdt": {
+  "SplyCur": {
+   "days": 4398,
+   "missing_days": 0,
+   "ok": true,
+   "span": [
+    "2014-10-06",
+    "2026-10-20"
+   ]
+  }
+ }
+}

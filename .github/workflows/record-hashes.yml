@@ -1,0 +1,58 @@
+# The daily SHA-256 of the public record's curve (#3263, owner decision 2026-11-23): fetches the public
+# https://example.com/api/public/record (no login), recomputes every committed line from it, fails red and writes
+# nothing if one no longer matches, else appends the newest settled day to curve-sha256.txt on the `record-hashes`
+# branch. The canonical form, the settle lag and the recipe to recompute a line by hand: ops/github/record_hashes.py.
+# Rights: one job, GitHub-hosted, `contents: write` for the one fast-forward push to `record-hashes`; no secret, no
+# identity, no other token. The develop and main rulesets already refuse this token; the record-hashes rulesets
+# (ops/github/rulesets.sh) refuse a force-push or deletion from anyone and any push but this app's.
+name: record-hashes
+
+on:
+  schedule:
+    - cron: "40 6 * * *"   # daily, 06:40 UTC; the script hashes only days at least two days old
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-hashes
+  cancel-in-progress: false
+
+jobs:
+  append:
+    runs-on: ubuntu-24.04-arm   # ADR 0021; it holds a write right, so never the self-hosted runner
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # The script only, from the workflow's own commit, with no token kept.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: desk
+          persist-credentials: false
+          sparse-checkout: ops/github/record_hashes.py
+          sparse-checkout-cone-mode: false
+      # The hash file; this checkout keeps the job token for the one push below.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: hashes
+          ref: record-hashes
+      - name: Check every committed line, append the newest settled day
+        working-directory: hashes
+        run: python3 ../desk/ops/github/record_hashes.py append curve-sha256.txt
+      - name: Commit only an appended line
+        working-directory: hashes
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new to record"; exit 0; fi
+          # Append-only: the one changed file is curve-sha256.txt and its committed text is a prefix of the new one.
+          size=$(git cat-file -s HEAD:curve-sha256.txt)
+          if [ "$(git diff --cached --name-only)" != "curve-sha256.txt" ] \
+             || ! git show HEAD:curve-sha256.txt | cmp -s - <(head -c "$size" curve-sha256.txt); then
+            echo "refusing: the change touches more than added lines in curve-sha256.txt"; exit 1
+          fi
+          line=$(tail -n 1 curve-sha256.txt)
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "record: ${line}"
+          git push origin HEAD:refs/heads/record-hashes

@@ -1,0 +1,28 @@
+hypothesis = "Long-horizon compression of prediction-market prices (Page & Clemen 2013, 'Do Prediction Markets Produce Well-Calibrated Probability Forecasts?', Economic Journal: prices far from expiry are pulled toward 50% by traders' time preference; the favourite-longshot bias, Snowberg & Wolfers 2010): Kalshi contracts 7 to 90 days before their scheduled expiry underprice the favourite, so buying the favourite side at the taker price earns a positive return net of the stressed taker fee and a 1c staleness spread."
+kind = "kalshi_study"
+study = "kalshi_long_horizon"
+strategy = "long_horizon_favourite"
+universe = ["Kalshi finalized binary markets from series whose frequency is not hourly, daily or fifteen_min (pma archive)"]
+benchmark = "kalshi_trade_price"
+dev = ["2021-07-01", "2024-12-31"]
+holdout = ["2025-01-01", "2025-11-23"]
+live = false
+notes = "Kalshi study (python -m lab.studies.kalshi_long_horizon) on the Jon-Becker/prediction-market-analysis archive (MIT; lab/studies/pma_archive.py, PMA_DATA_VERSION 1, ETag pinned), with each market's scheduled expiry from Kalshi's public /historical/markets. Not a relabel of the earlier favourite-longshot study (lab/results/kalshi_longshot.md, no edge): that one tested 24h/6h/1h before expiry on quotes from 2025-04 on; this tests the horizon mechanism at 7-90 days on trade prices, with a development window (2021-07..2024-12) that study never saw. Development window only until QA has checked the pipeline; then one holdout look on markets with scheduled expiry 2025-01-01..2025-11-23 (the archive ends 2025-11-23). Bar (fixed in advance, the Kalshi study bar): holdout of the dev-selected rule net > 0 per contract after stressed costs, >= 50 independent events, event- and date-clustered t >= 2."
+
+[fixed]
+markets = "status finalized, result yes/no, volume > 0, not KXMVE combos, series frequency (Kalshi /series) not hourly, daily or fifteen_min; split by scheduled expiry (expected_expiration_time from /historical/markets?tickers=), never by the actual close_time, which moves to the resolution time for markets that close early"
+decision = "t = scheduled expiry - H; eligible if open_time <= t < actual close_time (open and not yet closed at t)"
+lookback_hours = 72
+reference = "yes_price of the last trade (any side) with created_time <= t within the lookback; favourite = YES if reference > 50c, NO if < 50c, skip at exactly 50c"
+entry = "the favourite side's price on the latest trade within the lookback whose taker bought that side (YES: yes_price, NO: no_price), + 1c staleness stress; skip if there is no such trade or the stressed price > 99c"
+fee = "taker fee ceil(0.07 x P x (1 - P)) rounded up to the cent for a 1-contract order (stressed; Kalshi's 2021-2023 schedules differed)"
+pnl = "per contract: 1 if the favourite side wins else 0, minus the stressed price and fee; one trade per market per rule"
+clusters = "event_ticker (event-clustered t) and scheduled expiry date (date-clustered t)"
+min_trades = 100
+min_events = 30
+selection = "highest dev event-clustered t among rules with >= min_trades trades and >= min_events events; one holdout look for that rule only"
+diagnostics = "calibration table of the reference price vs the YES rate at each horizon (dev only), annualized return on capital = mean(pnl / price) x 365 / H; not trials"
+
+[grid]
+horizon_days = [7, 30, 90]
+min_favourite_price = [0.60, 0.75, 0.90]

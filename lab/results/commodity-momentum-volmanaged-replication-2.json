@@ -1,0 +1,114 @@
+{
+ "experiment": "commodity-momentum-volmanaged-replication-2",
+ "hypothesis": "Momentum effects in commodities should persist under volatility management, as documented by Moskowitz, Ooi & Pedersen (2012); the effect is robust to market conditions and transaction costs when managed for risk.",
+ "strategy": "vol_managed",
+ "universe": [
+  "DBC",
+  "TLT"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-21T16:33:19+00:00",
+ "trials": 16,
+ "selected": {
+  "base": "sma_trend",
+  "window": 150,
+  "band": 0.02,
+  "rebalance": 21,
+  "scale_rebalance": 5,
+  "power": 2,
+  "target_vol": 0.1
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.0265,
+  "vol": 0.072697,
+  "sharpe": 0.396143,
+  "sortino": 0.563585,
+  "max_dd": -0.213019,
+  "t_stat": 1.381729,
+  "psr": 0.910786,
+  "hit_rate": 0.521618,
+  "sr_per_period": 0.024955,
+  "calmar": 0.124402,
+  "turnover_per_year": 2.744897,
+  "cost_drag_per_year": 0.002196,
+  "avg_long": 0.519429,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.031122,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.519429
+ },
+ "dev_dsr": 0.5505,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.530341,
+  "sortino": 0.645644,
+  "max_dd": -0.551894,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.396,
+  0.114
+ ],
+ "dev_neighbours": {
+  "axes": [
+   "target_vol"
+  ],
+  "n": 1,
+  "share_positive": 1.0,
+  "median_sharpe": 0.1143,
+  "sharpe": 0.3961
+ },
+ "dev_drawdown": {
+  "historical": -0.213019,
+  "median": -0.166777,
+  "p95": -0.297469,
+  "share_deeper": 0.2475,
+  "returns": 2917,
+  "mean_block": 21,
+  "reps": 2000,
+  "seed": 2700
+ },
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.008844,
+  "rf_days": 2917,
+  "sharpe": 0.274547,
+  "t_stat": 0.95936,
+  "alpha_ann": 0.025375,
+  "beta": -0.057058,
+  "alpha_t": 1.22301
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend-volmanaged",
+   "bond-momentum-volmanaged-replication"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 16,
+  "n_trials": 16,
+  "var_floor": 0.00015756675200000002
+ }
+}

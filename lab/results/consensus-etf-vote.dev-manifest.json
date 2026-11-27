@@ -1,0 +1,125 @@
+{
+ "experiment": "consensus-etf-vote",
+ "issue": 613,
+ "written_at": "2026-10-08T06:49:02+00:00",
+ "written_by": "python -m lab.studies.consensus --references",
+ "dev": [
+  "2008-06-01",
+  "2017-12-31"
+ ],
+ "panel": {
+  "sha256": "d024df250b7f40b71190883e1028919676b3f869ef2fb9b1e99ceada2867e2c9",
+  "fields": [
+   "close",
+   "high",
+   "low",
+   "open",
+   "volume"
+  ],
+  "rows": 7056,
+  "columns": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "EFA",
+   "EEM",
+   "TLT",
+   "IEF",
+   "LQD",
+   "GLD",
+   "DBC",
+   "VNQ",
+   "cboe:VIX",
+   "cboe:VIX3M",
+   "HYG",
+   "RSP",
+   "UUP"
+  ],
+  "first": "1990-01-02",
+  "last": "2017-12-29"
+ },
+ "code": {
+  "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lab/studies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lab/studies/consensus.py": "687e65eac88aa6bf325b1c789b880f7b0bd45a1235108d79a2a0ce087fa87e49",
+  "lab/studies/family.py": "a7a735475264a8bc976b70ffdf26af028afbd28a47c8b2a89dc19401b0f4ab58",
+  "lab/studies/cpcv_gate.py": "93bd2096b67e05e444ef9eeb1f27f9345e96e9fdad161f31f8abef84d171f459",
+  "lab/registry.py": "8a136e48ca0274c7ba59b332ced3d9c6f4dcebfeca96c0eea4038015b46e50a7",
+  "lab/strategies.py": "46e3112501e207524eb98f287259b29093189ee71bb3ab05d79bb391b0ec25ce",
+  "lab/strategies_consensus.py": "c150b5180d716bc30a8ac6bd3859c0e3a206a1238fdf97fc5299499b00a03717",
+  "lab/backtest.py": "0bef1e29f8d6f7b2b7d38a3e3ce77ec77e9fda61fcfb6dca280954e30727ee1d",
+  "lab/exits.py": "aeaf60cb2d51ecc7925557beb926f83849a4f933d6de2e4587614f34be3b97c4",
+  "lab/metrics.py": "6507bc76697f6e10b02a889223d5f2e14ebe0fddae4e7790cb8c9992059e0e5d",
+  "lab/baselines.py": "6446f33fc26d814345f6420f0a396a3d971a3278c2491910441497a295bbb518",
+  "lab/data.py": "3cae8ec253d326246e4b64d417699bd3a10990a2ccdb9ad7dc79a154a9bcfef6",
+  "lab/data_receipts.py": "f34148946495f067fd22eb7d3d3817589b1357a3c906feef905d592ffea622a5",
+  "lab/strategies_breakout.py": "65bb3c3737e95e3d36c74f8c54504e3d8b5cca98631bfe8c9f0e3a6cf3127646",
+  "lab/strategies_crypto.py": "a8491f206b00d7594fbd998327e0beda4bed974b57737605e05536d324723df7",
+  "lab/strategies_divergence.py": "4e629653efa4d0f09b216ec99901f82a30d4bb157efa3940335c219449a8d4fa",
+  "lab/strategies_factor.py": "7c956d11626c6bb751f9c18d8915b5e70b44a9c0134c686034a36c33dff0e7d8",
+  "lab/strategies_funding.py": "c36b6f67a111a803940e95ee8edb0c07813bc45678293e9f801c3ba984bab779",
+  "lab/strategies_lowvol.py": "4f98602643f128343354e464da9d816869904872d8e2e1b9b15841b773238e70",
+  "lab/strategies_ls.py": "628ca666c632f1d87900d659a659ed5b7a6faa8ce4a5d0d10572d7d224c0eaf9",
+  "lab/strategies_news.py": "479a9e59657bdb7e46174a8bcd2ae62576c8645a30b21679bb606e545a1d51fb",
+  "lab/strategies_optidx.py": "c6238d4f5ec2fc8fa3adf8f99914371c9a4086362ba359716d83aa224a5d04e1",
+  "lab/strategies_optsent.py": "fca2ce553252bfae065d75e49f6c8fcc1f8c30fc485160d66816429bc6373de0",
+  "lab/strategies_pairs.py": "bbf6e2cdfb17a7ab1cebd79b1e28c62e1f60801a14be7e4de3631e9f6aa5e6d1",
+  "lab/strategies_vrp.py": "072884c661c66b45a1f1b8746aad2acff8341f2d81337b10b1cd4a7ca59c3b1d",
+  "lab/data_putcall.py": "18fb1f43f0ae0f745bdfa59477003cc68b4c89504d9b3c5a7f00a94675d6c815",
+  "lab/nyse_calendar.py": "6249875f9c09475fe2a0889affab623b357a06f1f25bb12b71ab0f0312e94b8a",
+  "lab/safety.py": "04b2c29c0379d66cf5fed9063cd496f3a27ba492e6151326344d0d37bce42dd8",
+  "lab/experiments/consensus-etf-vote.toml": "d6e6782e3bd1b3e4960b0f5178fd284f33a2e3cf33d0ed0a5da30ed2b7829fe2",
+  "lab/experiments/consensus-etf-vote-ls.toml": "15130e2be55a0ca0a4fc22524f97fa772ece3d4c58bb2e1d8d931b354becee28"
+ },
+ "runtime": {
+  "python": "CPython 3.12.14",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "modules": {
+   "numpy": "2.5.3",
+   "pandas": "3.0.6",
+   "dateutil": "2.9.0.post0",
+   "six": "1.17.0",
+   "pyarrow": "25.0.1",
+   "bottleneck": null,
+   "numexpr": null
+  },
+  "numpy_build": {
+   "blas": "accelerate",
+   "blas_version": "unknown",
+   "lapack": "accelerate",
+   "lapack_version": "unknown",
+   "simd": {
+    "baseline": [
+     "NEON",
+     "NEON_FP16",
+     "NEON_VFPV4",
+     "ASIMD"
+    ],
+    "found": [
+     "ASIMDHP",
+     "ASIMDDP"
+    ],
+    "not found": [
+     "ASIMDFHM"
+    ]
+   }
+  },
+  "pandas_options": {
+   "compute.use_bottleneck": true,
+   "compute.use_numexpr": true
+  }
+ },
+ "trials": {
+  "rows_before": 0,
+  "reference_rows": 5,
+  "sha256": "006a1097e46f302289b486513c1f652cf64d0d7062aeeee7045bc4c0efe4ac20",
+  "returns_sha256": {
+   "ref:V1": "1fadc088669e35ded15b7a54dd04c4833169954aa9dd95c8a871ebe810fa0936",
+   "ref:V2": "f030e066ff4772455afeaf3f4e32609e3f4b3b462585713efb2c86eafb2db371",
+   "ref:V3": "a6c3f4718855ce75c55d1d3352c82078ff2342c1fc4aab3d4bb7cfa5518252f3",
+   "ref:V4": "b3f320e8c4c3a13a6dc03c1afb348f3a06bba909395d607d067b824f9f0cb80a",
+   "ref:mean": "e06aa5cec2ea0151c10914119743b558b62dc72eaa5c8c0d37288d2a4f823dd2"
+  }
+ },
+ "identity_sha256": "299227f0d94c3571d4ac69d8ad048de2f6545e3ccfc24094352016020668c0cd"
+}

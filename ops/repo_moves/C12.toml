@@ -1,0 +1,28 @@
+# Phase C12 of the repository reorganization (.claude/plans/2026-11-11-repo-organization-code.md, package map):
+# the strategy library and its fifteen family modules move into lab/strategies/: strategies -> library,
+# strategies_<x> -> <x>. library.py keeps the registration imports of the family modules (behaviour, not a shim).
+# Experiments' `strategy = "<name>"` fields are registered names (library.STRATEGIES), not paths: unchanged.
+
+[modules]
+"lab.strategies" = "lab.strategies.library"
+"lab.strategies_breakout" = "lab.strategies.breakout"
+"lab.strategies_consensus" = "lab.strategies.consensus"
+"lab.strategies_crypto" = "lab.strategies.crypto"
+"lab.strategies_divergence" = "lab.strategies.divergence"
+"lab.strategies_factor" = "lab.strategies.factor"
+"lab.strategies_funding" = "lab.strategies.funding"
+"lab.strategies_lowvol" = "lab.strategies.lowvol"
+"lab.strategies_ls" = "lab.strategies.ls"
+"lab.strategies_ml" = "lab.strategies.ml"
+"lab.strategies_news" = "lab.strategies.news"
+"lab.strategies_optidx" = "lab.strategies.optidx"
+"lab.strategies_optsent" = "lab.strategies.optsent"
+"lab.strategies_pairs" = "lab.strategies.pairs"
+"lab.strategies_signals" = "lab.strategies.signals"
+"lab.strategies_vrp" = "lab.strategies.vrp"
+
+[globs]
+"lab/strategies*.py" = "lab/strategies/*"
+
+[packages]
+"lab.strategies" = "Strategies: the strategy library (the registry of strategy names, lab.strategies.library.STRATEGIES, and the core rules) and the fifteen family modules it imports so that each registers its rules."

@@ -1,0 +1,31 @@
+{
+ "all_over_limit": false,
+ "comparator_config": {
+  "lookback": 126,
+  "skip": 21,
+  "top": 4,
+  "trend_filter": true
+ },
+ "dev": [
+  "2002-01-02",
+  "2026-10-22"
+ ],
+ "experiment": "sector-residual-momentum",
+ "limit": 0.7,
+ "tbill_mean_dev": 0.0171,
+ "tbill_reason": null,
+ "top": {
+  "3": {
+   "checks": 297,
+   "identical": 0.1279,
+   "over_limit": false,
+   "slots_in_common": 0.5859
+  },
+  "4": {
+   "checks": 297,
+   "identical": 0.1347,
+   "over_limit": false,
+   "slots_in_common": 0.67
+  }
+ }
+}

@@ -1,0 +1,1000 @@
+{
+ "experiment": "combined-book",
+ "study": "combined_book",
+ "run_at": "2026-11-14T20:13:21+00:00",
+ "kind": "gate_study",
+ "verdict": "diagnostic",
+ "data_version": 2,
+ "spec": {
+  "sleeves": [
+   "credit-spread-equity-filter",
+   "crypto-trend",
+   "crypto-trend-basket",
+   "etf-sma-trend"
+  ],
+  "start": "2019-10-01",
+  "end": "2026-09-24",
+  "seed": 20261114,
+  "reps": 5000,
+  "mean_block": 21.0,
+  "lookback": 252,
+  "reweight_every": 21,
+  "comparisons": [
+   [
+    "trailing_sharpe",
+    "equal"
+   ],
+   [
+    "trailing_sharpe",
+    "inverse_vol"
+   ],
+   [
+    "holdout_sharpe",
+    "equal"
+   ],
+   [
+    "holdout_sharpe",
+    "inverse_vol"
+   ],
+   [
+    "live_mix",
+    "best_sleeve"
+   ]
+  ]
+ },
+ "label": "seen through its components",
+ "window": [
+  "2019-10-01",
+  "2026-09-24"
+ ],
+ "sessions": 1755,
+ "allocation": {
+  "credit-spread-equity-filter": 0.1,
+  "crypto-trend": 0.1,
+  "crypto-trend-basket": 0.1,
+  "etf-sma-trend": 0.35
+ },
+ "cash_share": 0.35,
+ "holdout_sharpes": {
+  "credit-spread-equity-filter": 0.617685,
+  "crypto-trend": 0.595101,
+  "crypto-trend-basket": 0.970175,
+  "etf-sma-trend": 0.611141
+ },
+ "cost_bps": {
+  "credit-spread-equity-filter": 8,
+  "crypto-trend": 40,
+  "crypto-trend-basket": 40,
+  "etf-sma-trend": 8
+ },
+ "venues": {
+  "credit-spread-equity-filter": "alpaca",
+  "crypto-trend": "crypto_venue",
+  "crypto-trend-basket": "crypto_venue",
+  "etf-sma-trend": "alpaca"
+ },
+ "sleeves": {
+  "credit-spread-equity-filter": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.093644,
+   "vol": 0.160598,
+   "sharpe": 0.638377,
+   "max_dd": -0.337173,
+   "t_stat": 1.9619,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 0.465061,
+    "t_stat": 1.429699,
+    "alpha_ann": -0.019292,
+    "beta": 0.659274,
+    "alpha_t": -0.607382
+   }
+  },
+  "crypto-trend": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.398869,
+   "vol": 0.362884,
+   "sharpe": 1.104994,
+   "max_dd": -0.389365,
+   "t_stat": 2.876747,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.028193,
+    "t_stat": 2.675229,
+    "alpha_ann": 0.317936,
+    "beta": 0.387332,
+    "alpha_t": 2.362
+   }
+  },
+  "crypto-trend-basket": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.628224,
+   "vol": 0.461725,
+   "sharpe": 1.288024,
+   "max_dd": -0.430324,
+   "t_stat": 3.172084,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.227569,
+    "t_stat": 3.02076,
+    "alpha_ann": 0.500745,
+    "beta": 0.46393,
+    "alpha_t": 2.762341
+   }
+  },
+  "etf-sma-trend": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.083024,
+   "vol": 0.077164,
+   "sharpe": 1.072426,
+   "max_dd": -0.084559,
+   "t_stat": 3.053368,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 0.711479,
+    "t_stat": 2.021082,
+    "alpha_ann": 0.025415,
+    "beta": 0.206953,
+    "alpha_t": 1.14732
+   }
+  }
+ },
+ "books": {
+  "live": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.140719,
+   "vol": 0.092069,
+   "sharpe": 1.47641,
+   "max_dd": -0.124095,
+   "t_stat": 3.761036,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.173396,
+    "t_stat": 2.978335,
+    "alpha_ann": 0.076232,
+    "beta": 0.223523,
+    "alpha_t": 2.441683
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.1,
+    "crypto-trend": 0.1,
+    "crypto-trend-basket": 0.1,
+    "etf-sma-trend": 0.35
+   },
+   "dr_squared": 1.8572772886499895,
+   "meucci_enb": 1.740303900405742
+  },
+  "live_tbill": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.151882,
+   "vol": 0.092055,
+   "sharpe": 1.582472,
+   "max_dd": -0.123864,
+   "t_stat": 4.035151,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.279439,
+    "t_stat": 3.252063,
+    "alpha_ann": 0.085975,
+    "beta": 0.22352,
+    "alpha_t": 2.759715
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.1,
+    "crypto-trend": 0.1,
+    "crypto-trend-basket": 0.1,
+    "etf-sma-trend": 0.35
+   },
+   "dr_squared": 1.8572772886499895,
+   "meucci_enb": 1.740303900405742
+  },
+  "alpaca": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.039002,
+   "vol": 0.037777,
+   "sharpe": 1.031801,
+   "max_dd": -0.061626,
+   "t_stat": 2.973379,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 0.29473,
+    "t_stat": 0.844573,
+    "alpha_ann": -0.008583,
+    "beta": 0.138372,
+    "alpha_t": -0.960488
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.1,
+    "etf-sma-trend": 0.35
+   },
+   "dr_squared": 1.299883304320383,
+   "meucci_enb": 2.3563010587222184
+  },
+  "crypto_venue": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.098805,
+   "vol": 0.075695,
+   "sharpe": 1.282791,
+   "max_dd": -0.093507,
+   "t_stat": 3.273375,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 0.91429,
+    "t_stat": 2.320869,
+    "alpha_ann": 0.057123,
+    "beta": 0.085171,
+    "alpha_t": 1.997195
+   },
+   "weights": {
+    "crypto-trend": 0.1,
+    "crypto-trend-basket": 0.1
+   },
+   "dr_squared": 1.185789175406957,
+   "meucci_enb": 1.0366054309842427
+  }
+ },
+ "schemes": {
+  "live_mix": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.220354,
+   "vol": 0.141647,
+   "sharpe": 1.477303,
+   "max_dd": -0.185645,
+   "t_stat": 3.762931,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.280337,
+    "t_stat": 3.254016,
+    "alpha_ann": 0.132402,
+    "beta": 0.343868,
+    "alpha_t": 2.762089
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.15384615384615383,
+    "crypto-trend": 0.15384615384615383,
+    "crypto-trend-basket": 0.15384615384615383,
+    "etf-sma-trend": 0.5384615384615384
+   },
+   "dr_squared": 1.8572772886499895,
+   "meucci_enb": 1.7403039004057421
+  },
+  "holdout_sharpe": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.348402,
+   "vol": 0.235389,
+   "sharpe": 1.388247,
+   "max_dd": -0.277572,
+   "t_stat": 3.481697,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.269699,
+    "t_stat": 3.179901,
+    "alpha_ann": 0.236984,
+    "beta": 0.434649,
+    "alpha_t": 2.757135
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.2210674485040274,
+    "crypto-trend": 0.2129847085038413,
+    "crypto-trend-basket": 0.3472224707616257,
+    "etf-sma-trend": 0.21872537223050553
+   },
+   "dr_squared": 1.5168491255609793,
+   "meucci_enb": 1.1480901491892948
+  },
+  "equal": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.30718,
+   "vol": 0.208015,
+   "sharpe": 1.392348,
+   "max_dd": -0.255389,
+   "t_stat": 3.518639,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.258228,
+    "t_stat": 3.17496,
+    "alpha_ann": 0.200579,
+    "beta": 0.429427,
+    "alpha_t": 2.710819
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.25,
+    "crypto-trend": 0.25,
+    "crypto-trend-basket": 0.25,
+    "etf-sma-trend": 0.25
+   },
+   "dr_squared": 1.629104759211718,
+   "meucci_enb": 1.285484226047556
+  },
+  "trailing_sharpe": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.381335,
+   "vol": 0.280358,
+   "sharpe": 1.292545,
+   "max_dd": -0.298921,
+   "t_stat": 3.323453,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.192965,
+    "t_stat": 3.06258,
+    "alpha_ann": 0.279196,
+    "beta": 0.388242,
+    "alpha_t": 2.722545
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.1834949248847687,
+    "crypto-trend": 0.29375612913161714,
+    "crypto-trend-basket": 0.2859569708510079,
+    "etf-sma-trend": 0.2367919751326045
+   },
+   "dr_squared": 1.5162971749139857,
+   "meucci_enb": 1.1746403290862182,
+   "weight_range": {
+    "min": {
+     "credit-spread-equity-filter": 0.0,
+     "crypto-trend": 0.0,
+     "crypto-trend-basket": 0.0,
+     "etf-sma-trend": 0.0
+    },
+    "max": {
+     "credit-spread-equity-filter": 0.4665,
+     "crypto-trend": 0.7,
+     "crypto-trend-basket": 0.7,
+     "etf-sma-trend": 0.7
+    },
+    "sessions_over_half": 642
+   }
+  },
+  "inverse_vol": {
+   "start": "2019-10-01",
+   "end": "2026-09-24",
+   "days": 1755,
+   "cagr": 0.178797,
+   "vol": 0.11718,
+   "sharpe": 1.462885,
+   "max_dd": -0.178617,
+   "t_stat": 3.825165,
+   "excess": {
+    "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+    "rf_mean": 0.027837,
+    "rf_days": 1755,
+    "sharpe": 1.224879,
+    "t_stat": 3.194817,
+    "alpha_ann": 0.09099,
+    "beta": 0.368961,
+    "alpha_t": 2.58524
+   },
+   "weights": {
+    "credit-spread-equity-filter": 0.2840829428712334,
+    "crypto-trend": 0.10501028226179404,
+    "crypto-trend-basket": 0.08852488114440978,
+    "etf-sma-trend": 0.5223818937225565
+   },
+   "dr_squared": 2.03033091292414,
+   "meucci_enb": 2.4484601238727954,
+   "weight_range": {
+    "min": {
+     "credit-spread-equity-filter": 0.1615,
+     "crypto-trend": 0.0699,
+     "crypto-trend-basket": 0.053,
+     "etf-sma-trend": 0.3787
+    },
+    "max": {
+     "credit-spread-equity-filter": 0.3977,
+     "crypto-trend": 0.1653,
+     "crypto-trend-basket": 0.1506,
+     "etf-sma-trend": 0.6381
+    },
+    "sessions_over_half": 1155
+   }
+  }
+ },
+ "correlation": {
+  "sleeves": [
+   "credit-spread-equity-filter",
+   "crypto-trend",
+   "crypto-trend-basket",
+   "etf-sma-trend"
+  ],
+  "full": {
+   "n": 1755,
+   "matrix": [
+    [
+     1.0,
+     0.2047,
+     0.1907,
+     0.5067
+    ],
+    [
+     0.2047,
+     1.0,
+     0.6821,
+     0.1982
+    ],
+    [
+     0.1907,
+     0.6821,
+     1.0,
+     0.1656
+    ],
+    [
+     0.5067,
+     0.1982,
+     0.1656,
+     1.0
+    ]
+   ],
+   "participation_ratio": 2.790440393341442,
+   "eigenvalues": [
+    1.9842,
+    1.2053,
+    0.4936,
+    0.3169
+   ],
+   "pairwise_min": 0.16556156288858292,
+   "pairwise_max": 0.6820709140529495
+  },
+  "spy_lowest_decile": {
+   "n": 176,
+   "matrix": [
+    [
+     1.0,
+     0.1643,
+     0.1846,
+     0.3066
+    ],
+    [
+     0.1643,
+     1.0,
+     0.7247,
+     0.2272
+    ],
+    [
+     0.1846,
+     0.7247,
+     1.0,
+     0.2022
+    ],
+    [
+     0.3066,
+     0.2272,
+     0.2022,
+     1.0
+    ]
+   ],
+   "participation_ratio": 2.885124964106168,
+   "eigenvalues": [
+    1.9584,
+    1.075,
+    0.6926,
+    0.274
+   ],
+   "pairwise_min": 0.16433432919645405,
+   "pairwise_max": 0.7247490812400887
+  },
+  "by_year": {
+   "2019": {
+    "n": 64,
+    "matrix": [
+     [
+      1.0,
+      -0.0171,
+      -0.0827,
+      0.5105
+     ],
+     [
+      -0.0171,
+      1.0,
+      0.1173,
+      -0.0277
+     ],
+     [
+      -0.0827,
+      0.1173,
+      1.0,
+      0.073
+     ],
+     [
+      0.5105,
+      -0.0277,
+      0.073,
+      1.0
+     ]
+    ],
+    "participation_ratio": 3.4970556858738835,
+    "eigenvalues": [
+     1.5129,
+     1.1241,
+     0.8981,
+     0.4648
+    ],
+    "pairwise_min": -0.0827045416686005,
+    "pairwise_max": 0.5105417731704245
+   },
+   "2020": {
+    "n": 253,
+    "matrix": [
+     [
+      1.0,
+      0.1912,
+      0.1993,
+      0.4803
+     ],
+     [
+      0.1912,
+      1.0,
+      0.7998,
+      0.2508
+     ],
+     [
+      0.1993,
+      0.7998,
+      1.0,
+      0.2024
+     ],
+     [
+      0.4803,
+      0.2508,
+      0.2024,
+      1.0
+     ]
+    ],
+    "participation_ratio": 2.622382545303437,
+    "eigenvalues": [
+     2.0917,
+     1.1897,
+     0.5213,
+     0.1973
+    ],
+    "pairwise_min": 0.19122545927025655,
+    "pairwise_max": 0.7998491050635937
+   },
+   "2021": {
+    "n": 252,
+    "matrix": [
+     [
+      1.0,
+      0.2454,
+      0.2399,
+      0.8391
+     ],
+     [
+      0.2454,
+      1.0,
+      0.7655,
+      0.2234
+     ],
+     [
+      0.2399,
+      0.7655,
+      1.0,
+      0.2357
+     ],
+     [
+      0.8391,
+      0.2234,
+      0.2357,
+      1.0
+     ]
+    ],
+    "participation_ratio": 2.2770833413389924,
+    "eigenvalues": [
+     2.2759,
+     1.3288,
+     0.2356,
+     0.1597
+    ],
+    "pairwise_min": 0.2233828561137833,
+    "pairwise_max": 0.8390980375962015
+   },
+   "2022": {
+    "n": 251,
+    "matrix": [
+     [
+      1.0,
+      0.1172,
+      0.1513,
+      0.4233
+     ],
+     [
+      0.1172,
+      1.0,
+      0.4159,
+      0.0732
+     ],
+     [
+      0.1513,
+      0.4159,
+      1.0,
+      0.051
+     ],
+     [
+      0.4233,
+      0.0732,
+      0.051,
+      1.0
+     ]
+    ],
+    "participation_ratio": 3.3377725479790867,
+    "eigenvalues": [
+     1.6185,
+     1.2273,
+     0.6061,
+     0.5481
+    ],
+    "pairwise_min": 0.05096392058578796,
+    "pairwise_max": 0.42334610146123075
+   },
+   "2023": {
+    "n": 250,
+    "matrix": [
+     [
+      1.0,
+      0.1697,
+      0.2265,
+      0.6331
+     ],
+     [
+      0.1697,
+      1.0,
+      0.6512,
+      0.1697
+     ],
+     [
+      0.2265,
+      0.6512,
+      1.0,
+      0.1324
+     ],
+     [
+      0.6331,
+      0.1697,
+      0.1324,
+      1.0
+     ]
+    ],
+    "participation_ratio": 2.7106001870861216,
+    "eigenvalues": [
+     1.9922,
+     1.2941,
+     0.4047,
+     0.309
+    ],
+    "pairwise_min": 0.1323610718287058,
+    "pairwise_max": 0.6512232376959871
+   },
+   "2024": {
+    "n": 252,
+    "matrix": [
+     [
+      1.0,
+      0.2704,
+      0.2019,
+      0.5946
+     ],
+     [
+      0.2704,
+      1.0,
+      0.6914,
+      0.1684
+     ],
+     [
+      0.2019,
+      0.6914,
+      1.0,
+      0.1956
+     ],
+     [
+      0.5946,
+      0.1684,
+      0.1956,
+      1.0
+     ]
+    ],
+    "participation_ratio": 2.6559735028074525,
+    "eigenvalues": [
+     2.0651,
+     1.2238,
+     0.4231,
+     0.2881
+    ],
+    "pairwise_min": 0.16841651632986254,
+    "pairwise_max": 0.691404219152624
+   },
+   "2025": {
+    "n": 250,
+    "matrix": [
+     [
+      1.0,
+      0.4536,
+      0.2363,
+      0.4701
+     ],
+     [
+      0.4536,
+      1.0,
+      0.5883,
+      0.2941
+     ],
+     [
+      0.2363,
+      0.5883,
+      1.0,
+      0.0894
+     ],
+     [
+      0.4701,
+      0.2941,
+      0.0894,
+      1.0
+     ]
+    ],
+    "participation_ratio": 2.7367716865082423,
+    "eigenvalues": [
+     2.0894,
+     1.0475,
+     0.5054,
+     0.3577
+    ],
+    "pairwise_min": 0.08939676170724449,
+    "pairwise_max": 0.5882516196117646
+   },
+   "2026": {
+    "n": 183,
+    "matrix": [
+     [
+      1.0,
+      0.3051,
+      0.2684,
+      0.4723
+     ],
+     [
+      0.3051,
+      1.0,
+      0.5591,
+      0.1579
+     ],
+     [
+      0.2684,
+      0.5591,
+      1.0,
+      0.1201
+     ],
+     [
+      0.4723,
+      0.1579,
+      0.1201,
+      1.0
+     ]
+    ],
+    "participation_ratio": 2.9195766870409767,
+    "eigenvalues": [
+     1.9526,
+     1.1055,
+     0.5027,
+     0.4393
+    ],
+    "pairwise_min": 0.12008974598937121,
+    "pairwise_max": 0.559091606917339
+   }
+  },
+  "pr_interval": [
+   2.645583467250135,
+   2.9056683308411406
+  ],
+  "effects_reading": "several"
+ },
+ "comparisons": {
+  "trailing_sharpe - equal": {
+   "diff": -0.06526250117644139,
+   "interval": [
+    -0.3071441033091892,
+    0.16098925906144576
+   ],
+   "share_2sided": 0.52,
+   "reading": "not distinguishable"
+  },
+  "trailing_sharpe - inverse_vol": {
+   "diff": -0.0319139514151936,
+   "interval": [
+    -0.44837427117035594,
+    0.3473145834756557
+   ],
+   "share_2sided": 0.8012,
+   "reading": "not distinguishable"
+  },
+  "holdout_sharpe - equal": {
+   "diff": 0.01147115335326987,
+   "interval": [
+    -0.07400107022293867,
+    0.09526566743126301
+   ],
+   "share_2sided": 0.8152,
+   "reading": "not distinguishable"
+  },
+  "holdout_sharpe - inverse_vol": {
+   "diff": 0.04481970311451766,
+   "interval": [
+    -0.3038082643054699,
+    0.3685346767302821
+   ],
+   "share_2sided": 0.8412,
+   "reading": "not distinguishable"
+  },
+  "live_mix - best_sleeve": {
+   "diff": 0.05276841615197325,
+   "interval": [
+    -0.347158462499286,
+    0.45593626472791965
+   ],
+   "share_2sided": 0.7692,
+   "reading": "not distinguishable"
+  }
+ },
+ "best_sleeve": "crypto-trend-basket",
+ "reproduction": {
+  "credit-spread-equity-filter": {
+   "window": [
+    "2007-01-03",
+    "2017-12-29"
+   ],
+   "recorded": 0.671248,
+   "resimulated": 0.6712,
+   "days": 2769,
+   "recorded_days": 2769,
+   "within_tolerance": true,
+   "config_is_recorded_look": true
+  },
+  "crypto-trend": {
+   "window": [
+    "2022-01-01",
+    "2026-09-24"
+   ],
+   "recorded": 0.595101,
+   "resimulated": 0.5982,
+   "days": 1728,
+   "recorded_days": 1729,
+   "within_tolerance": true,
+   "config_is_recorded_look": true
+  },
+  "crypto-trend-basket": {
+   "window": [
+    "2023-01-01",
+    "2026-09-24"
+   ],
+   "recorded": 0.970175,
+   "resimulated": 0.9645,
+   "days": 1363,
+   "recorded_days": 1364,
+   "within_tolerance": true,
+   "config_is_recorded_look": true
+  },
+  "etf-sma-trend": {
+   "window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "recorded": 0.968833,
+   "resimulated": 0.9713,
+   "days": 2194,
+   "recorded_days": 2194,
+   "within_tolerance": true,
+   "config_is_recorded_look": true
+  }
+ },
+ "allocation_view": {
+  "sleeves": {
+   "credit-spread-equity-filter": {
+    "tier": "promoted",
+    "allocation": 0.1,
+    "rule": "sharpe",
+    "rule_allocation": 0.7,
+    "cap": {
+     "max": 0.1,
+     "decided": "2026-10-23",
+     "by": "user",
+     "reason": "PASS (PR #1145), but its 2007-2017 holdout was inside the ETF trend dev windows and the 2008 credit crisis was known (ADR 0019 OD1): 10% with the -25% incubation kill until its forward record matches",
+     "freed": 0.6,
+     "kill": -0.25,
+     "to_cash": 0.35
+    }
+   },
+   "crypto-trend": {
+    "tier": "incubation",
+    "allocation": 0.1,
+    "rule": "incubation",
+    "rule_allocation": 0.1
+   },
+   "crypto-trend-basket": {
+    "tier": "incubation",
+    "allocation": 0.1,
+    "rule": "incubation",
+    "rule_allocation": 0.1
+   },
+   "etf-sma-trend": {
+    "tier": "incubation",
+    "allocation": 0.35,
+    "rule": "incubation",
+    "rule_allocation": 0.1,
+    "freed_in": 0.24999999999999997,
+    "freed_from": [
+     "credit-spread-equity-filter"
+    ]
+   }
+  },
+  "cash": 0.35,
+  "cap_cash": 0.35,
+  "cash_reason": "70% single-sleeve cap binds; freed by the credit-spread-equity-filter cap"
+ },
+ "holdout_sharpe_basis": {
+  "credit-spread-equity-filter": "over T-bills",
+  "crypto-trend": "raw",
+  "crypto-trend-basket": "raw",
+  "etf-sma-trend": "over T-bills"
+ },
+ "caveats": [
+  "Seen through its components: every session of the window was in a recorded look or study of each sleeve; this measures the book, it is not out-of-sample evidence for it.",
+  "Today's allocation is held over the whole window; the live book had other sleeves and weights in the past.",
+  "The one-equity book rebalances across venues each session, which two separate accounts (Alpaca, the crypto venue) cannot; the per-venue books show each account on its own.",
+  "Cash earns 0 in the primary book (paper cash, BIL wound down); live_tbill shows the book with cash at T-bills.",
+  "Four sleeves and about seven years: a Sharpe difference between weightings needs to be large to be told apart.",
+  "The holdout_sharpe weights are in-sample: three of their four inputs (etf-sma-trend 2018 on, crypto-trend 2022 on, crypto-trend-basket 2023 on) were measured inside this window, so only a \"contradicted\" reading there informs; the trailing_sharpe rows carry the reading. live.holdout_sharpe is over T-bills where the look carries it and raw otherwise (holdout_sharpe_basis).",
+  "Not a path to live weights on its own: etf-sma-trend and both crypto sleeves are INCUBATE, held at a labelled 10% (AGENTS.md); Sharpe weights on them would need the owner as well as a risk-reviewed PR.",
+  "The four-sleeve book leaves out the treasury buffer, the AI-ideas, ai-ratings and tokenized-gap sleeves, and the crypto venue's idle cash (80% of its equity at today's allocations).",
+  "Crypto days end at 00:00 UTC, three to four hours after the NYSE close, so part of a crypto move lands one session later than the ETF move it answers: the ETF-crypto correlation is slightly understated and the effective number slightly overstated.",
+  "crypto-trend-basket trades today's coin list over the whole window (survivorship inherited from its experiment).",
+  "A session before a sleeve's data starts counts as a 0 return; every sleeve has history before 2019-10-01.",
+  "The lowest-decile correlation is conditional on a tail and biased toward zero under normality (Boyer, Gibson & Loretan 1999); read it beside the full-window matrix, not alone."
+ ],
+ "summary": {
+  "verdict_reason": "Seen through its components, 2019-10-01..2026-09-24: the 4 live sleeves hold 2.8 independent effects (participation ratio, 90% interval 2.6-2.9: several). Sharpe over T-bills, max drawdown: Alpaca book 0.29, -6.2%; crypto-venue book 0.91, -9.4%; the rule's one-equity book 1.17, -12.4%. Causal Sharpe weights against equal -0.07 (not distinguishable) and inverse-vol -0.03 (not distinguishable); holdout-Sharpe weights (in-sample) against equal 0.01 (not distinguishable); the live mix against its best sleeve, crypto-trend-basket, 0.05 (not distinguishable). Report-only: no weight, verdict, cap or kill changes."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "bounds": [
+  0.1,
+  0.9
+ ],
+ "changes": 13,
+ "dev": [
+  "1992-01-02",
+  "2026-10-23"
+ ],
+ "easing": 5269,
+ "experiment": "fed-policy-stance-equity",
+ "min_changes": 6,
+ "sessions": 8765,
+ "share": 0.601141,
+ "stop": false
+}

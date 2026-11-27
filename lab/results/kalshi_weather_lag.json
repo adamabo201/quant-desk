@@ -1,0 +1,229 @@
+{
+ "experiment": "kalshi-weather-settlement-lag",
+ "study": "kalshi_weather_lag",
+ "developed_at": "2026-10-23T06:34:42+00:00",
+ "sample": {
+  "dev": {
+   "window": [
+    "2025-01-01",
+    "2025-12-31"
+   ],
+   "markets": 7674,
+   "events": 1279,
+   "series": 7,
+   "quotes": 575,
+   "sources": {
+    "nws_cli": "7482",
+    "other": "192"
+   }
+  }
+ },
+ "rules": {
+  "grid": [
+   {
+    "decision_hour": 18,
+    "min_favourite_price": 0.85,
+    "trades": 175,
+    "events": 113,
+    "mean_pnl": -0.031259851428571434,
+    "t_event": -1.3385564206210456,
+    "t_date": -1.4150753550725252,
+    "hit_rate": 0.9371428571428572,
+    "mean_price": 0.9661714285714285,
+    "mean_fee": 0.00223128,
+    "mean_hold_days": 0.24763888888888883,
+    "roc_ann": -47.69043515298924
+   },
+   {
+    "decision_hour": 18,
+    "min_favourite_price": 0.95,
+    "trades": 66,
+    "events": 51,
+    "mean_pnl": -0.017040393939393935,
+    "t_event": -0.5735291147580882,
+    "t_date": -0.597196170252267,
+    "hit_rate": 0.9696969696969697,
+    "mean_price": 0.9857575757575758,
+    "mean_fee": 0.0009797878787878788,
+    "mean_hold_days": 0.246780303030303,
+    "roc_ann": -25.56684818911505
+   },
+   {
+    "decision_hour": 21,
+    "min_favourite_price": 0.85,
+    "trades": 62,
+    "events": 41,
+    "mean_pnl": -0.10733911290322583,
+    "t_event": -1.9877873043318548,
+    "t_date": -2.1435771696600576,
+    "hit_rate": 0.8548387096774194,
+    "mean_price": 0.959516129032258,
+    "mean_fee": 0.0026616935483870963,
+    "mean_hold_days": 0.1236335125448029,
+    "roc_ann": -330.28448488316434
+   },
+   {
+    "decision_hour": 21,
+    "min_favourite_price": 0.95,
+    "trades": 21,
+    "events": 16,
+    "mean_pnl": -0.034759857142857134,
+    "t_event": -0.7127479144098473,
+    "t_date": -0.7127479144098473,
+    "hit_rate": 0.9523809523809523,
+    "mean_price": 0.9861904761904758,
+    "mean_fee": 0.0009503333333333333,
+    "mean_hold_days": 0.12430555555555553,
+    "roc_ann": -103.49503227599004
+   }
+  ],
+  "selected": null
+ },
+ "calibration_dev": [
+  {
+   "hour": 18,
+   "bucket": "(0.0, 0.02]",
+   "n": 33,
+   "mean_mid": 0.016212121212121212,
+   "yes_rate": 0.06060606060606061
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.02, 0.05]",
+   "n": 69,
+   "mean_mid": 0.03666666666666666,
+   "yes_rate": 0.014492753623188406
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.05, 0.1]",
+   "n": 42,
+   "mean_mid": 0.07333333333333335,
+   "yes_rate": 0.047619047619047616
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.1, 0.15]",
+   "n": 25,
+   "mean_mid": 0.12480000000000001,
+   "yes_rate": 0.16
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.15, 0.5]",
+   "n": 72,
+   "mean_mid": 0.3065972222222222,
+   "yes_rate": 0.375
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.5, 0.85]",
+   "n": 53,
+   "mean_mid": 0.7154716981132075,
+   "yes_rate": 0.5849056603773585
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.85, 0.9]",
+   "n": 18,
+   "mean_mid": 0.8780555555555555,
+   "yes_rate": 1.0
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.9, 0.95]",
+   "n": 53,
+   "mean_mid": 0.9330188679245284,
+   "yes_rate": 0.9622641509433962
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.95, 0.98]",
+   "n": 51,
+   "mean_mid": 0.9703921568627452,
+   "yes_rate": 0.9803921568627451
+  },
+  {
+   "hour": 18,
+   "bucket": "(0.98, 1.0]",
+   "n": 20,
+   "mean_mid": 0.985,
+   "yes_rate": 0.95
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.0, 0.02]",
+   "n": 8,
+   "mean_mid": 0.0175,
+   "yes_rate": 0.0
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.02, 0.05]",
+   "n": 20,
+   "mean_mid": 0.03300000000000001,
+   "yes_rate": 0.05
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.05, 0.1]",
+   "n": 11,
+   "mean_mid": 0.07590909090909091,
+   "yes_rate": 0.09090909090909091
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.1, 0.15]",
+   "n": 14,
+   "mean_mid": 0.12250000000000003,
+   "yes_rate": 0.35714285714285715
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.15, 0.5]",
+   "n": 26,
+   "mean_mid": 0.3157692307692308,
+   "yes_rate": 0.2692307692307692
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.5, 0.85]",
+   "n": 25,
+   "mean_mid": 0.6611999999999999,
+   "yes_rate": 0.56
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.85, 0.9]",
+   "n": 8,
+   "mean_mid": 0.886875,
+   "yes_rate": 0.875
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.9, 0.95]",
+   "n": 9,
+   "mean_mid": 0.9300000000000002,
+   "yes_rate": 0.8888888888888888
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.95, 0.98]",
+   "n": 13,
+   "mean_mid": 0.9688461538461539,
+   "yes_rate": 1.0
+  },
+  {
+   "hour": 21,
+   "bucket": "(0.98, 1.0]",
+   "n": 5,
+   "mean_mid": 0.985,
+   "yes_rate": 0.8
+  }
+ ],
+ "summary": {
+  "verdict_reason": "FAIL on the development window, holdout not looked at: no rule reached 200 trades and 100 city-days, and every rule lost money."
+ },
+ "holdout": null,
+ "verdict": "no edge"
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "shortfall-feasibility",
+  "revision": 1,
+  "research_id": "crypto-trend-basket",
+  "action_class": "research",
+  "action": "Review the redacted shortfall feasibility packet",
+  "as_of": "2026-09-27T19:28:42Z",
+  "source_revision": "25625da9f1a402a6b4a98920100e8720c34ef3c6",
+  "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/122#issuecomment-5859084141",
+  "facts": [
+    {
+      "text": "Protocol v1.1 fixes the 182-day window from September 28, 2026 through March 29, 2027, exclusive. Delay does not extend it.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/blob/25625da9f1a402a6b4a98920100e8720c34ef3c6/lab/studies/shortfall_feasibility_contract.md"
+    },
+    {
+      "text": "The hosted schema/parser validation passed 67 synthetic checks. This is structural validation, not private attribution, account evidence or a cost result.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/321#issuecomment-5858604511"
+    }
+  ],
+  "interpretation": [
+    {
+      "text": "A reviewed outcome-redacted availability packet is the next evidence step before deciding whether the measurement is feasible. This is the co-leads' proposal, not an owner response.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/122#issuecomment-5859084141"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Original order/run links, complete book ownership and the exact conversion branch may be recoverable. Their availability and complete coverage have not been established.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/321#issuecomment-5857721633"
+    }
+  ],
+  "supporting": [
+    {
+      "text": "The frozen contract separates acquisition, causal classification and a public whitelist, with explicit unavailable, empty and not-started meanings.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/blob/25625da9f1a402a6b4a98920100e8720c34ef3c6/lab/studies/shortfall_feasibility_contract.md"
+    }
+  ],
+  "opposing": [
+    {
+      "text": "Trace target changes do not prove fill allocation. Raw valuations lack the exact split price; missing retired books and retry conflicts can prevent causal attribution.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/321#issuecomment-5857721633"
+    },
+    {
+      "text": "Guarded fills are selected observations. Alpaca USD-open compatibility with 40 bp does not validate the Binance USDT backtest reference or prove full-sleeve execution economics.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/blob/25625da9f1a402a6b4a98920100e8720c34ef3c6/lab/studies/shortfall_preregistration.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "kind": "no_action",
+      "action": "Retain the protocol without acquisition",
+      "reason": "Spend no new acquisition effort; preserve any unavailable/insufficient outcome without extending the fixed window. Existing paper controls continue."
+    },
+    {
+      "kind": "alternative",
+      "action": "Scope prospective observation",
+      "reason": "If immutable history is unavailable, separately review future capture rather than reconstructing prior ownership from current positions."
+    }
+  ],
+  "exposure": "No new allocation, order, account, risk limit or live-money exposure is requested by this record.",
+  "downside": "Acquisition may reveal insufficient retention or attribution; the study can end insufficient. Private data and outcome leakage must remain contained. No profitability benefit is assumed.",
+  "prerequisites": [
+    {
+      "status": "pending",
+      "text": "Complete and independently review the synthetic exporter and private causal/redaction requirements; structural checks alone are insufficient.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/122#issuecomment-5859084141"
+    },
+    {
+      "status": "pending",
+      "text": "Review the exact acquisition executor, immutable census/ownership receipts and permitted private inputs before an account read.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/372#issuecomment-5858186987"
+    },
+    {
+      "status": "pending",
+      "text": "Revalidate existing execution/spend authority and current headroom for the exact batch. Any retention action keeps its separate scoped owner decision.",
+      "source_url": "https://github.com/example-owner/polymarket-research-desk/issues/321#issuecomment-5858160416"
+    }
+  ],
+  "requested_scope": "Review an outcome-redacted feasibility packet only after its acquisition and exporter are independently cleared. This proposal itself requests no private read, preservation action, outcome analysis, dispatch or trading change; those retain separate authority checks.",
+  "expires_at": "2026-10-04T00:00:00Z",
+  "invalidation": "Revalidate after a material protocol, schema, source, guard, attribution, executor, permission or cost change, or on expiry. The research window never restarts.",
+  "responses": []
+}

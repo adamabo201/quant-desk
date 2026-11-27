@@ -1,0 +1,53 @@
+# Forward-only measurement, pre-registered 2026-11-15 (#2944, QUEUE.md row 72, item 2 of #2199) before any pair has
+# been collected or scored. No account, key or order on either venue: public quotes and settlements only. Polymarket is
+# data only (ADR 0026), so this study carries no order or signing code; live = false, and a study kind never trades.
+# On 2026-11-15 the probability_parity scanner had recorded 0 pairs since it started (2026-11-07; counts read from
+# /api/predmarkets/poly-shadow, no P&L read), so the study adds its own collector over the matched game universe of
+# lab.predmarkets.event_match. ADR 0040 (proposed in #2938) puts studies outside its spent-window rule; this window is
+# forward anyway: it starts after this commit and its end and look date are pinned below.
+# Amended 2026-11-15, after the research-review and before the window opens (no pair in it exists; none was scored):
+# the bar reads game pairs only (scanner pairs are reported beside it), a pair settled on one venue only by the look
+# is a mismatch, a missing T-bill rate stops the look, "first" is per window (shake-out rows never pre-empt it), and
+# "priced" means both directions quoted. `registered` stays in [fixed] until ADR 0040's top-level field exists
+# (#2938); the registry refuses unknown top-level keys today.
+hypothesis = "The law of one price holds across venues only within the limits of arbitrage (Shleifer & Vishny 1997, 'The Limits of Arbitrage', Journal of Finance), here capital split across two venues and settlement rules that can differ, so when buying YES on one of Kalshi and Polymarket and the opposite outcome on the other costs at least 2.5c under $1 after both venues' taker fees, the pair settles for a positive return per pair net of 1c slippage on each leg, with resolutions that differ between the venues counted as losses, above the 13-week T-bill on the capital it locks on both venues."
+kind = "kalshi_study"   # the registry's prediction-market study kind; this one reads Kalshi and Polymarket public data
+study = "parity_scorecard"
+strategy = "cross_venue_parity"
+universe = ["Open Kalshi two-way game events of lab.predmarkets.event_match.LEAGUES (NFL, college football, MLB, NBA, NHL, WNBA, men's college basketball, ATP, WTA) matched to one Polymarket moneyline game by event_match.match_game, quoted 5 minutes to 48 hours before the scheduled start", "Every probability_parity signal the Kalshi scanner records (lab/scanners/engine.py scan_probability_parity) with its Polymarket shadow leg (lab/predmarkets/poly_shadow.py)"]
+benchmark = "parity_pair_cost"
+# Mechanics shake-out only: collector runs between registration and the window start check the code and the store.
+# Not evidence: no verdict, no trial, never scored.
+dev = ["2026-11-15", "2026-11-16"]
+# The forward window, by the pair's recorded time (UTC date): 13 weeks. One look on or after fixed.look_after; an
+# earlier look is refused without --force and is recorded as early_look, which fails the verdict. A second look needs
+# --force and is recorded as contaminated.
+holdout = ["2026-11-17", "2027-02-14"]
+live = false
+notes = "Study (python -m lab.research.studies.parity_scorecard): --collect takes one snapshot (no order), --status reports counts only (snapshots, matched games, qualifying pairs, events, scanner pairs; never a price outcome or P&L), --look is the one look, after its research-review (HOLDOUT_REVIEW). One rule, one trial, appended at the look; no grid. Collection needs a scheduled --collect every 10 minutes on the VM or the PC (not part of the registering PR); the cadence achieved is reported at the look, and runs missed do not change the rule. The terminal's Polymarket shadow panel shows the scanner pairs' own P&L as they settle; the rule and the bar here are fixed, so seeing it cannot change the test. A pass earns, per ADR 0026, a separate pre-registered proposal (a forward shadow of real order sizes and the real-money preconditions, the owner's go), never an order from this study; a fail closes cross-venue parity as a taker idea and is a reason to retire the probability_parity scanner."
+
+[fixed]
+registered = "2026-11-15"
+look_after = "2027-03-01"
+min_net_edge = 0.025          # the scanner's PARITY_MIN_NET_EDGE: qualifying net edge at the quoted asks after both fees
+slippage = 0.01               # per leg, added to each leg's price before its fee is computed
+min_pairs = 50                # settled pairs (each a distinct Kalshi event) below which the look is inconclusive
+min_hours_to_start = 0.0833   # 5 minutes: pre-game quotes only (games), as the event_consensus scanner
+max_hours_to_start = 48.0
+max_quote_gap_seconds = 60    # a league snapshot whose Kalshi and Polymarket reads are further apart is dropped
+cash_spread = 0.02            # the cash bar is the mean 13-week T-bill over the window plus this, per year
+pair = "for each Polymarket outcome j of a matched game: buy outcome j on Polymarket at its CLOB best ask, and the Kalshi complement of j at its ask (YES on the Kalshi market mapped to the other outcome, or NO on the one mapped to j, whichever costs less after its fee); scanner pairs use the two asks the scanner recorded (meta kalshi_ask and poly_no_ask, or poly_ask and kalshi_no_ask)"
+qualifies = "1 - kalshi ask - polymarket ask - kalshi fee - polymarket fee >= min_net_edge, both asks in (0, 1), at the quoted prices (no slippage)"
+unit = "one pair per Kalshi event and window: the first snapshot in the window at which either direction qualifies (shake-out snapshots before the window never pre-empt it); later snapshots of that event count only toward the frequency. A game is priced in a snapshot when both directions have two asks in (0, 1)"
+bar_set = "the game pairs only. Scanner pairs (probability_parity) are scored the same way and reported beside the verdict, never pooled into it: the scanner prices Polymarket from gamma's cached bestBid/bestAsk, has no quote-gap or pre-game check and no rule check on its forecast mapping"
+kalshi_fee = "ceil(0.07 x P x (1 - P)) to the whole cent per contract (lab.predmarkets.event_match.stressed_fee), on every series, at the slipped price"
+polymarket_fee = "ceil_4dp(rate x P x (1 - P)) per share at the slipped price, rate = max(the market's own feeSchedule.rate when feesEnabled else 0, 0.05): 0.05 is Fee Structure V2's sports, economics and other rate, above politics and finance (0.04); the max keeps crypto's 0.07"
+payout = "Kalshi leg: settlement_value_dollars of the market (YES) or 1 minus it (NO); Polymarket leg: the gamma outcomePrices entry of the bought outcome once closed and resolved (1, 0 or a 0.5 split)"
+mismatch = "the two legs' payouts do not sum to exactly $1 (the venues resolved the event differently, one voided or settled at a fair price, or a 0.5 split on one venue only): the pair's payout is counted as 0, a loss of everything it cost. Detected only at settlement, from both venues' public outcomes; ex ante the game matcher accepts only league, ET date and both participants confirmed by name, two-way games whose rules agree (event_match docstring: MLB cancelled games and tennis walkovers are the known differences); scanner pairs are mapped by forecasts.json and have no rule check, so they are reported separately too"
+pnl = "per pair: payout - (kalshi price + 0.01) - (polymarket price + 0.01) - both fees"
+capital = "both legs' slipped prices plus both fees, locked from the recorded time to the later of the two venues' settlement times (Kalshi settlement_ts, gamma closedTime; at least 1 hour)"
+unsettled = "a pair that neither venue has settled by the look is left out of the bar and counted, by source and league; a pair that one venue has settled and the other has not (a dispute, a void, Kalshi determined but not finalized) counts as a mismatch; a market Kalshi or gamma answers as not found counts as a mismatch; any other failed read, the T-bill series included, stops the look before any trial is written, and the look is then run again"
+clusters = "the Kalshi event_ticker (event-clustered t) and the pair's UTC recorded date (date-clustered t)"
+bar = "edge when, over the settled game pairs in the window: pairs >= min_pairs, mean pnl > 0, event-clustered t >= 2, date-clustered t >= 2, and annualized return on locked capital >= the mean 13-week T-bill over the window + cash_spread; inconclusive below min_pairs; else no edge"
+frequency = "reported, not a bar: qualifying events / priced events, and qualifying event-snapshots / priced event-snapshots, by league, with matched snapshots beside them"
+diagnostics = "reported beside the verdict, never part of it: the mismatch share and its pairs, the no-slippage P&L, per source (games, scanner) and per league, the capacity (contracts at both asks, min of Kalshi ask size and Polymarket depth at the ask, capped at 100, times net per pair), the quote gap and the hours to start"

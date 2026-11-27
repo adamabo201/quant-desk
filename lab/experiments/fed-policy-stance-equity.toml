@@ -1,0 +1,52 @@
+# Research queue row 40 (lab/experiments/QUEUE.md, PR #1310), pre-registered 2026-10-24 and committed alone, before any
+# code, data snapshot, trial row or result for this file exists. No FRED target series has been read for this row.
+#
+# Why: the lab has timed the FOMC calendar (fomc-cycle-even-weeks, pre-fomc) but never the direction of policy.
+#
+# Windows (ADR 0019 OD2, decided here before any result). SPY/VFINX, IEF/VFITX and BIL/VFISX over 1992-2026 were seen
+# by many rules here; no unseen pre-sample with these funds exists, so, as stock-bond-correlation-hedge (row 38) did,
+# the holdout is a pinned forward window nobody has seen. Dev runs from 1992-01-02 to the last close before
+# registration (2026-10-23).
+#
+# Signal data: FRED DFEDTAR (federal funds target rate, daily, to 2008-12-15) followed by DFEDTARU (upper bound of the
+# target range, daily, from 2008-12-16), fetched keyless and committed as data snapshots in their own data-only commit
+# after this file. The target is not revised: a value dated d is the target set on d.
+#
+# Grid, 2 trials: safe = IEF or BIL. Everything else is frozen. Deflated with the equity timing switches through
+# trial_family (credit-spread-equity-filter, growth-trend-equity-timing, oil-shock-equity-timing): the same SPY-or-safe
+# choice, timed by another macro signal.
+#
+# State kill-check, run before develop (study lab/studies/fed_policy_state.py, dev window only, no returns of this
+# rule): the share of warm dev sessions in the easing state and the number of state changes. If the share is under 10%
+# or over 90%, or there are fewer than 6 state changes, the row stops (the rule is a fixed holding) and develop is not
+# run.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): the researcher knows the Fed's cycles in outline (cuts in 1992, 1995-98,
+# 2001-03, 2007-08, 2019-20 and 2024-25; hikes in 1994, 1999-2000, 2004-06, 2015-18 and 2022-23) and that equities
+# fell sharply during the 2001 and 2007-08 easing cycles, which is why the prior below is FAIL. Dev is a check that
+# the rule is not dead on arrival; the forward holdout will likely sit in one state throughout, so it tests that
+# state's holding, not the switching.
+hypothesis = "Stocks earn more while the Fed is easing than while it is tightening (Jensen, Mercer & Johnson 1996 'Business conditions, monetary policy, and expected security returns', Journal of Financial Economics 40(2); Thorbecke 1997 'On stock market returns and monetary policy', Journal of Finance 52(2)), so holding SPY while the latest change in the FOMC's federal funds target was a cut, and Treasuries (IEF or BIL) while it was a hike, earns a higher stressed Sharpe than buy-and-hold SPY with a shallower max drawdown and at least 2%/yr over the 13-week T-bill."
+strategy = "fed_stance"
+universe = ["SPY", "IEF", "BIL"]
+proxies = {SPY = "VFINX", IEF = "VFITX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1992-01-02", "2026-10-23"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["credit-spread-equity-filter", "growth-trend-equity-timing", "oil-shock-equity-timing"]
+cost_bps = 3
+# Stressed: SPY, IEF and BIL trade hundreds of millions of dollars a day or more at 1-cent spreads; 8 bp/side is the
+# desk's stress for liquid ETFs. Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Signal: the FOMC federal funds target, DFEDTAR to 2008-12-15 then DFEDTARU (the upper bound) from 2008-12-16, spliced into one daily series (the splice day itself, 1.00 to 0.25, is a cut). A change is any valid observation that differs from the previous valid observation; the state after a change is easing if it was a cut and tightening if it was a hike, and holds until the next change. Point in time: an observation dated d is used only from the second NYSE session after d (as credit-spread-equity-filter), which also covers the years before 1994 when the Fed did not announce changes and the market inferred them from open-market operations within a day or two. Rule: SPY at weight 1.0 while easing, the safe fund at weight 1.0 while tightening; the safe fund too before the first change in the data is usable. Checked every session (state changes are rare, so turnover is a few switches a decade); executed at the next open (the engine's convention); a fund without a price that day gets 0 (cash). Grid: safe = IEF or BIL (2 trials). DSR deflation: trial_family = the equity timing switches above. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the state check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already beats buy-and-hold SPY (the results json's dev_benchmark) on the dev window on both stressed Sharpe and max drawdown; otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed Sharpe above buy-and-hold SPY's over the same sessions; (2) holdout stressed max drawdown shallower than SPY's; (3) holdout stressed CAGR minus the mean 13-week T-bill over the same dates (cash_hurdle.cash_rate, Yahoo ^IRX) >= +0.02. A registry PASS that misses any of them is recorded in QUEUE.md as FAIL-SPY or FAIL-cash and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the published effect is mostly before 1990, and the Fed cut through the 2001-02 and 2007-09 bear markets, so the easing state held SPY into both: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+risky = "SPY"
+lag_sessions = 2
+
+[grid]
+safe = ["IEF", "BIL"]

@@ -1,0 +1,19 @@
+# Pre-registered 2026-11-15 by the local idea loop (lab/local_ideas.py, ADR 0036).
+hypothesis = "Sector momentum persists in bonds, replicating Jiang, Li & Wang 2021's findings for equities; applying it to bond ETFs should yield similar performance after costs."
+strategy = "sector_momentum"
+universe = ["LQD", "HYG"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+trial_family = ["sector-momentum", "sector-momentum-replication-commodities"]
+notes = "Proposed by the local model qwen3:14b on 2026-11-15 from the template sector-momentum-replication-commodities (lab/local_ideas.py, ADR 0036); its citation is a paper a committed experiment cites, but that it documents this effect is unverified until the research-review checks it. Why: Bonds and equities both have sectoral components; momentum strategies should work similarly if applied to bond ETFs."
+live = false
+
+[grid]
+lookback = [63, 90]
+rebalance = [7, 14]
+
+[fixed]
+skip = 21

@@ -1,0 +1,428 @@
+[
+  {
+    "id": "fed-oct-2026-hike25",
+    "market": "KXFEDDECISION-26OCT-H25",
+    "question": "Will the Fed hike 25bp on October 28, 2026?",
+    "probability": 0.175,
+    "low": 0.1,
+    "high": 0.28,
+    "thesis": "The market moved from 43c to about 17.5c after the Sept jobs report (Oct 2): payrolls rose only +29k against 84k expected, with July and August revised down by a combined 60k, and unemployment rose to 4.2%. Jefferies called it 'the nail in the coffin for an October hike'. Kalshi (17/18) and Polymarket (0.175) agree, and I have no information dated after the report, so I sit at the market. The band stays wide because the Fed hiked in September with 16 of 19 dots seeing another 2026 hike, and Sept CPI (Oct 14) prints before the Oct 28 meeting. What changes my mind: a hot Sept CPI (0.6%+ headline with core 0.4%+) or a hawkish voter calling October live moves me toward 0.30+. A soft CPI or Williams/Powell signalling December moves me toward 0.08.",
+    "keywords": [
+      "Fed",
+      "FOMC",
+      "rate hike",
+      "Warsh",
+      "Powell"
+    ],
+    "sources": [
+      {
+        "title": "CNBC: Jobs report September 2026",
+        "url": "https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "BLS Employment Situation, September 2026",
+        "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "Invezz: Payrolls rise just 29,000; Fed October hike bets fade",
+        "url": "https://invezz.com/en-ae/news/2026/10/02/us-jobs-report-payrolls-rise-just-29000-fed-october-hike-bets-fade/",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "Reuters via US News: Fed's Williams sees no urgency for next Fed rate hike",
+        "url": "https://money.usnews.com/investing/news/articles/2026-09-29/feds-williams-sees-no-urgency-for-next-fed-rate-hike",
+        "date": "2026-09-29"
+      },
+      {
+        "title": "Fed Hikes in 12-0 Vote, Commits to Inflation Fight (Schwab)",
+        "url": "https://www.schwab.com/learn/story/fomc-meeting",
+        "date": "2026-09-16"
+      }
+    ],
+    "author": "claude (scheduled review: anchored to market)",
+    "updated_at": "2026-10-04T06:15:00Z",
+    "review_by": "2026-10-15",
+    "status": "active",
+    "market_at_forecast": 0.175,
+    "external": [
+      {
+        "source": "polymarket",
+        "markets": [
+          "will-the-fed-increase-interest-rates-by-25-bps-after-the-october-2026-meeting-20260617190324032"
+        ],
+        "note": "Fed Decision in October: 25 bps increase"
+      }
+    ]
+  },
+  {
+    "id": "cpi-sep-2026-above-0.5",
+    "market": "KXCPI-26SEP-T0.5",
+    "question": "Will September 2026 CPI print above 0.5% m/m (i.e. 0.6% or more, single decimal)?",
+    "probability": 0.62,
+    "low": 0.48,
+    "high": 0.74,
+    "thesis": "Moved further toward the market. Kalshi T0.5 rose to 64/65 by Oct 14 00:10 UTC (from 59/61 on Oct 12; T0.4 87/89, T0.6 16/17, so ~48% on exactly 0.6% and ~23% on 0.5%) and Polymarket 0.6+0.7+>=0.8 is 0.67, so both venues agree and both moved up. The Cleveland Fed nowcast is unchanged at +0.53% headline / 0.20% core (updated 10/13; y/y 3.60%), which rounds to 0.5% (No), while the street consensus is +0.6% m/m (y/y ~3.7%). The Kalshi price has beaten the Cleveland nowcast in 7 of 8 desk tests and I have no information newer than the market's, so I sit just under the mid for the nowcast and keep a wide band because the print sits on the 0.5/0.6 rounding line. Resolves on the Oct 14 08:30 ET release; no further review before then unless the nowcast moves to 0.56%+ (to the market) or under 0.48% (toward 0.45).",
+    "keywords": [
+      "CPI",
+      "inflation",
+      "consumer prices",
+      "gasoline"
+    ],
+    "sources": [
+      {
+        "title": "Cleveland Fed inflation nowcasting (Sept CPI m/m 0.53%, core 0.20%; updated 10/13)",
+        "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+        "date": "2026-10-14"
+      },
+      {
+        "title": "Kalshi KXCPI-26SEP ladder Oct 14 00:10 UTC (T0.4 87/89, T0.5 64/65, T0.6 16/17)",
+        "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXCPI-26SEP-T0.5",
+        "date": "2026-10-14"
+      },
+      {
+        "title": "Admiral Markets: US CPI preview September 2026 (headline y/y consensus ~3.7% from 3.4%)",
+        "url": "https://admiralmarkets.com/analytics/traders-blog/us-cpi-preview-september-2026-forecasts-and-the-core-cpi-outlook",
+        "date": "2026-10-11"
+      },
+      {
+        "title": "US September CPI preview: inflation set to hit 3.7% (consensus +0.6% m/m headline, +0.2% core)",
+        "url": "https://mitrade.com/insights/more/inflation/us-cpi-preview-december-fed-hike-20261010J1122",
+        "date": "2026-10-10"
+      }
+    ],
+    "author": "claude (scheduled review: anchored to market)",
+    "updated_at": "2026-10-14T00:15:00Z",
+    "review_by": "2026-10-14",
+    "status": "active",
+    "market_at_forecast": 0.645,
+    "external": [
+      {
+        "source": "polymarket",
+        "markets": [
+          "will-monthly-inflation-increase-by-0pt6-in-september-2026",
+          "will-monthly-inflation-increase-by-0pt7-in-september-2026",
+          "will-monthly-inflation-increase-by-0pt8-or-more-in-september-2026"
+        ],
+        "note": "September Inflation US - Monthly: 0.6% + 0.7% + >=0.8%"
+      }
+    ]
+  },
+  {
+    "id": "gdp-q3-2026-above-3",
+    "market": "KXGDP-26OCT30-T3.0",
+    "question": "Will Q3 2026 real GDP (advance estimate, Oct 30) exceed 3.0% annualized?",
+    "probability": 0.64,
+    "low": 0.48,
+    "high": 0.78,
+    "thesis": "Nowcasts still split, a little lower on the GDPNow side. Atlanta GDPNow eased to 3.6% on Oct 8 (from 3.7%) after the August wholesale report trimmed the inventory contribution to 1.98pp; net exports remain a -2.69pp drag. The NY Fed Staff Nowcast was last confirmed near 2.2-2.3% (50% band 1.1-3.4%); I could not confirm its Oct 9 update. GDPNow alone (sd ~1.2pp) gives ~68% for >3.0, an average of the two ~50%. Kalshi is 63/70 (mid 0.665, wide and thin, ~1 contract/24h) and Polymarket 0.675, so both venues still lean toward GDPNow. The only information newer than the market's last move is the 0.1pp GDPNow dip, which is small, so I hold 0.64 slightly under the mid with a wide band containing both venues. What changes my mind: September retail sales and the Oct 15 GDPNow update (above 4% moves me to ~0.72; below 3.2% moves me toward 0.50), or a NY Fed nowcast above 3% (toward the market) or below 2% (toward 0.55).",
+    "keywords": [
+      "GDP",
+      "GDPNow",
+      "nowcast",
+      "economic growth"
+    ],
+    "sources": [
+      {
+        "title": "Trading Economics: Atlanta Fed GDPNow estimate for Q3 growth eases to 3.6% (Oct 8)",
+        "url": "https://tradingeconomics.com/united-states/gdpnow/news/590577",
+        "date": "2026-10-08"
+      },
+      {
+        "title": "investingLive: Atlanta Fed GDPNow Q3 tracker 3.6% vs 3.7% prior",
+        "url": "https://investinglive.com/news/atlanta-fed-gdpnow-q3-tracker-3-6-vs-3-7-prior/",
+        "date": "2026-10-08"
+      },
+      {
+        "title": "FX.co: GDPNow holds at 3.7% for Q3 2026 (Oct 6 update)",
+        "url": "https://www.fx.co/en/forex-news/3208904",
+        "date": "2026-10-06"
+      },
+      {
+        "title": "New York Fed Staff Nowcast (Q3 ~2.2%, 50% band 1.1-3.4%)",
+        "url": "https://www.newyorkfed.org/research/policy/nowcast",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "Kalshi KXGDP-26OCT30-T3.0 book 63/70 on Oct 13",
+        "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXGDP-26OCT30-T3.0",
+        "date": "2026-10-13"
+      }
+    ],
+    "author": "claude (scheduled review)",
+    "updated_at": "2026-10-13T00:20:00Z",
+    "review_by": "2026-10-16",
+    "status": "active",
+    "market_at_forecast": 0.665,
+    "external": [
+      {
+        "source": "polymarket",
+        "markets": [
+          "will-us-gdp-growth-in-q3-2026-be-greater-than-3pt0-20260730144539774"
+        ],
+        "note": "US GDP growth in Q3 2026: >=3.0% (Kalshi needs >3.0; exact 3.0 is the only mismatch)"
+      }
+    ]
+  },
+  {
+    "id": "gas-sep30-2026-above-4.50",
+    "market": "KXAAAGASM-26SEP30-4.50",
+    "question": "Will the AAA national average regular gas price be above $4.50 on Sept 30, 2026?",
+    "probability": 0.01,
+    "low": 0.005,
+    "high": 0.03,
+    "thesis": "AAA fell a fourth straight day and by the most this week: $4.4558 on Sept 29 (from $4.4768 Sept 28, $4.4798 Sept 27, $4.4874 Sept 26). The market closes before the Sept 30 print, so YES now needs a one-day rise of about +4.4c, while daily moves this week have been between -2.1c and +0.8c. The Sept 29 print came out after the market last traded, and it is below the $4.475 line my previous thesis called 'near zero'. The Kalshi 2/3c quote is floor pricing, not information. Would move above 5% only on an RBOB spike above $3.70 overnight on renewed Hormuz hostilities feeding straight into retail.",
+    "keywords": [
+      "gas prices",
+      "gasoline",
+      "AAA",
+      "crude oil",
+      "Hormuz"
+    ],
+    "sources": [
+      {
+        "title": "AAA gas prices: national average $4.4558 on 9/29/26, yesterday $4.4768, week ago $4.4750, month ago $4.0810",
+        "url": "https://gasprices.aaa.com/?state=US",
+        "date": "2026-09-29"
+      },
+      {
+        "title": "AAA gas prices: national average $4.4768 on 9/28/26, yesterday $4.4798, week ago $4.4786, month ago $4.0898",
+        "url": "https://gasprices.aaa.com/",
+        "date": "2026-09-28"
+      },
+      {
+        "title": "Trading Economics: US gasoline futures ~$3.41 on Sept 28, +0.4% on the day",
+        "url": "https://tradingeconomics.com/commodity/gasoline",
+        "date": "2026-09-28"
+      },
+      {
+        "title": "CNBC: Oil prices rise as Trump rejects Iranian proposal to reopen Strait of Hormuz",
+        "url": "https://www.cnbc.com/2026/09/28/oil-price-today-wti-brent-trump-iran.html",
+        "date": "2026-09-28"
+      }
+    ],
+    "author": "claude (scheduled review)",
+    "updated_at": "2026-09-29T12:30:00Z",
+    "review_by": "2026-10-01",
+    "status": "settled",
+    "market_at_forecast": 0.025,
+    "outcome": 0.0,
+    "brier_ai": 0.0001,
+    "brier_market": 0.0006,
+    "settled_at": "2026-10-04T06:08:51+00:00"
+  },
+  {
+    "id": "payrolls-sep-2026-above-100k",
+    "market": "KXPAYROLLS-26SEP-T100000",
+    "question": "Will September 2026 nonfarm payrolls (Oct 2 report) exceed +100,000?",
+    "probability": 0.44,
+    "low": 0.32,
+    "high": 0.56,
+    "thesis": "Consensus for September is +90k (range 35-180k), after August's +162k, which was helped by seasonal factors. Barclays and Capital Economics expect 50k and BofA expects 60k. Payroll surprises have a standard deviation of about 75k, so >100k (strictly above) is about 40-45%. The Sept 29 data leaned soft: JOLTS openings 7.08m vs 7.2m, and the Conference Board labor differential weakened. Kalshi rose to 47-48c and Polymarket's 100k+ buckets sum to about 41c. I sit between the venues, slightly under Kalshi. ADP on Sept 30 is the next input: ADP above 120k moves me toward 0.52, below 40k toward 0.35.",
+    "keywords": [
+      "payrolls",
+      "jobs report",
+      "nonfarm",
+      "employment"
+    ],
+    "sources": [
+      {
+        "title": "U.S. payrolls rose 162,000 in August (CNBC)",
+        "url": "https://www.cnbc.com/2026/09/04/jobs-report-august-2026.html",
+        "date": "2026-09-04"
+      },
+      {
+        "title": "BLS Employment Situation, August 2026",
+        "url": "https://www.bls.gov/news.release/empsit.nr0.htm",
+        "date": "2026-09-04"
+      },
+      {
+        "title": "FinancialJuice: US Nonfarm Payrolls prep (consensus 90k)",
+        "url": "https://features.financialjuice.com/2026/09/28/us-nonfarm-payrolls-prep-15/",
+        "date": "2026-09-28"
+      },
+      {
+        "title": "BLS JOLTS, August 2026",
+        "url": "https://www.bls.gov/news.release/archives/jolts_09292026.htm",
+        "date": "2026-09-29"
+      }
+    ],
+    "author": "claude (scheduled review)",
+    "updated_at": "2026-09-29T18:25:00Z",
+    "review_by": "2026-10-01",
+    "status": "settled",
+    "market_at_forecast": 0.475,
+    "external": [
+      {
+        "source": "polymarket",
+        "markets": [
+          "will-the-us-add-between-100k-and-150k-jobs-in-september-2026",
+          "will-the-us-add-at-least-150k-jobs-in-september-2026",
+          "will-the-us-add-at-least-200k-jobs-in-september"
+        ],
+        "note": "How many jobs added in September: 100k and above (boundary at exactly 100k differs)"
+      }
+    ],
+    "outcome": 0.0,
+    "brier_ai": 0.1936,
+    "brier_market": 0.2256,
+    "settled_at": "2026-10-04T06:08:51+00:00"
+  },
+  {
+    "id": "u3-sep-2026-above-4.0",
+    "market": "KXU3-26SEP-T4.0",
+    "question": "Will the September 2026 unemployment rate be above 4.0% (i.e. 4.1% or more)?",
+    "probability": 0.72,
+    "low": 0.6,
+    "high": 0.82,
+    "thesis": "Unemployment was 4.1% in August (unchanged). The month-to-month change is roughly ±0.1pp with a slight upward drift in a hiking cycle. The chance of falling to 4.0% or below is ~25-30%. Kalshi at 68-72c agrees.",
+    "keywords": [
+      "unemployment",
+      "jobs report",
+      "labor market"
+    ],
+    "sources": [
+      {
+        "title": "U.S. payrolls rose 162,000 in August; unemployment 4.1% (CNBC)",
+        "url": "https://www.cnbc.com/2026/09/04/jobs-report-august-2026.html",
+        "date": "2026-09-04"
+      }
+    ],
+    "author": "claude (initial research)",
+    "updated_at": "2026-09-25T08:45:00Z",
+    "review_by": "2026-10-01",
+    "status": "settled",
+    "market_at_forecast": 0.7,
+    "external": [
+      {
+        "source": "polymarket",
+        "markets": [
+          "will-the-september-2026-unemployment-rate-be-4pt1",
+          "will-the-september-2026-unemployment-rate-be-4pt2",
+          "will-the-september-2026-unemployment-rate-be-4pt3",
+          "will-the-september-2026-unemployment-rate-be-4pt4",
+          "will-the-september-2026-unemployment-rate-be-4pt5",
+          "will-the-september-2026-unemployment-rate-be-4pt6"
+        ],
+        "note": "September Unemployment Rate: 4.1% and above"
+      }
+    ],
+    "outcome": 1.0,
+    "brier_ai": 0.0784,
+    "brier_market": 0.09,
+    "settled_at": "2026-10-04T06:08:51+00:00"
+  },
+  {
+    "id": "gas-oct31-2026-above-4.30",
+    "market": "KXAAAGASM-26OCT31-4.30",
+    "question": "Will the AAA national average regular gas price be strictly above $4.30 on Oct 31, 2026?",
+    "probability": 0.52,
+    "low": 0.37,
+    "high": 0.67,
+    "thesis": "Isaias was a miss for refining: it weakened to post-tropical after landfall near Destin, FL, east of the Louisiana/Mississippi refining corridor, with no reported refinery damage and Chevron Pascagoula operating, so the upside hurricane tail I widened for on Oct 9 has mostly gone. AAA is still gliding down slowly: $4.3585 on Oct 11 (Oct 10 $4.3669, week ago $4.3697), only ~1c/week, so Oct 31 above $4.30 needs the decline to stay under ~5.9c over 20 days. RBOB eased to ~$3.26 on Oct 12 (from ~$3.31 Oct 8), a retail-wholesale spread near $1.10, a little wide, which argues for some further pass-through decline; against that, Iran/Hormuz risk keeps Brent ~$100+ and gasoline stocks are ~6% below the 5-year average. Kalshi 55/56 already reflects the landfall; the only thing newer is the Oct 12 RBOB dip, so I sit slightly under the mid. What changes my mind: AAA under $4.33 by Oct 19 or RBOB under $3.15 moves me toward 0.35; renewed Hormuz escalation with RBOB above $3.40 moves me toward 0.70.",
+    "keywords": [
+      "gas prices",
+      "gasoline",
+      "AAA",
+      "RBOB",
+      "crude oil",
+      "hurricane",
+      "Isaias"
+    ],
+    "sources": [
+      {
+        "title": "AAA gas prices: national average $4.3585 on Oct 11 (yesterday $4.3669, week ago $4.3697, month ago $4.2950)",
+        "url": "https://gasprices.aaa.com/",
+        "date": "2026-10-11"
+      },
+      {
+        "title": "Trading Economics: gasoline futures ~$3.26 on Oct 12 (-1.2%), ~$3.30 Oct 9 on Hormuz/Isaias risk; stocks ~6% below 5-yr avg",
+        "url": "https://tradingeconomics.com/commodity/gasoline",
+        "date": "2026-10-12"
+      },
+      {
+        "title": "NBC News: Isaias weakens to a post-tropical cyclone after making landfall near Destin, Florida",
+        "url": "https://www.nbcnews.com/weather/hurricanes/live-blog/live-updates-hurricane-isaias-rcna602422",
+        "date": "2026-10-10"
+      },
+      {
+        "title": "CNBC: Hurricane Isaias disrupts U.S. oil production in Gulf of Mexico, threatens refineries (Pascagoula operating)",
+        "url": "https://www.cnbc.com/2026/10/09/hurricane-isaias-gulf-mexico-oil-refinery.html",
+        "date": "2026-10-09"
+      },
+      {
+        "title": "Kalshi KXAAAGASM-26OCT31-4.30 book 55/56 on Oct 12",
+        "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXAAAGASM-26OCT31-4.30",
+        "date": "2026-10-12"
+      }
+    ],
+    "author": "claude (scheduled review: anchored to market)",
+    "updated_at": "2026-10-12T00:10:00Z",
+    "review_by": "2026-10-19",
+    "status": "active",
+    "market_at_forecast": 0.555,
+    "external": []
+  },
+  {
+    "id": "u3-oct-2026-above-4.1",
+    "market": "KXU3-26OCT-T4.1",
+    "question": "Will the October 2026 unemployment rate (BLS U-3, released Nov 6) be above 4.1%?",
+    "probability": 0.64,
+    "low": 0.5,
+    "high": 0.77,
+    "thesis": "September U-3 printed 4.2% but unrounded it is about 4.176% (7.11m unemployed / 170.26m labor force), only ~0.03pp above the 4.15% rounding line, so Yes needs October's change to be no worse than about -0.03pp. Monthly changes have a ~0.13pp s.d.; with zero drift that gives ~0.58, with the weak-hiring upward drift (+29k payrolls, 3-month avg ~71k) ~0.65. Layoffs stay low: initial claims 197k for the week to Oct 3 (4-week avg 198k), though continuing claims ticked up 17k to 1.716m. Kalshi has fallen back from 72/74 (Oct 8) to 64/65 with ~5k contracts/24h, and Polymarket's 4.2%+ buckets are 0.67; both venues now sit near my previous 0.66. I have nothing newer than the market, so I move to the Kalshi mid (0.66 -> 0.64). What changes my mind: initial claims above 230k or continuing claims rising through October, weak October ADP/Challenger, or a Chicago Fed real-time October forecast at 4.2%+ moves me to 0.72; claims near 200k and a Chicago Fed forecast near 4.1% moves me toward 0.55.",
+    "keywords": [
+      "unemployment",
+      "jobs report",
+      "labor market",
+      "BLS",
+      "U-3"
+    ],
+    "sources": [
+      {
+        "title": "BLS Employment Situation, September 2026 (archived)",
+        "url": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "Trading Economics: US unemployment rate rises to 4.2% in September (unemployed 7.11m, labor force 170.26m)",
+        "url": "https://tradingeconomics.com/united-states/unemployment-rate/news/589164",
+        "date": "2026-10-02"
+      },
+      {
+        "title": "Polymarket: October unemployment rate 2026 (4.1 0.275, 4.2 0.345, 4.3 0.265, 4.4 0.08; sum 1.14)",
+        "url": "https://polymarket.com/event/october-unemployment-rate-2026",
+        "date": "2026-10-08"
+      },
+      {
+        "title": "DOL Unemployment Insurance Weekly Claims (week ending Oct 3: 197k; insured 1.716m)",
+        "url": "https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261561.pdf",
+        "date": "2026-10-08"
+      },
+      {
+        "title": "Kalshi KXU3-26OCT-T4.1 book 64/65 on Oct 13",
+        "url": "https://api.elections.kalshi.com/trade-api/v2/markets/KXU3-26OCT-T4.1",
+        "date": "2026-10-13"
+      }
+    ],
+    "author": "claude (scheduled review: anchored to market)",
+    "updated_at": "2026-10-13T00:20:00Z",
+    "review_by": "2026-10-16",
+    "status": "active",
+    "market_at_forecast": 0.645,
+    "external": [
+      {
+        "source": "polymarket",
+        "markets": [
+          "will-the-october-2026-unemployment-rate-be-4pt2",
+          "will-the-october-2026-unemployment-rate-be-4pt3",
+          "will-the-october-2026-unemployment-rate-be-4pt4",
+          "will-the-october-2026-unemployment-rate-be-4pt5",
+          "will-the-october-2026-unemployment-rate-be-4pt6"
+        ],
+        "note": "October Unemployment Rate: 4.2% through 4.6% buckets (Kalshi >4.1 = 4.2%+)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+{
+ "experiment": "donchian-breakout-ls",
+ "hypothesis": "Time-series momentum across asset classes (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017), harvested with the futures traders' Donchian channel-breakout rule (the turtle systems; tested on futures by Szakmary, Shen & Sharma 2010) instead of a fixed-horizon return sign: going long a futures-proxy ETF on a close above its prior N-session high and short on a close below its prior N-session low, exiting on the opposite M-session channel, each position sized at entry to a fixed fraction of equity per ATR, earns a premium after stressed costs and borrow across equity-index, REIT, Treasury, credit, gold, silver, broad-commodity, crude, US-dollar and yen ETFs.",
+ "strategy": "donchian_ls",
+ "universe": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "EFA",
+  "EEM",
+  "VNQ",
+  "TLT",
+  "IEF",
+  "LQD",
+  "GLD",
+  "SLV",
+  "DBC",
+  "USO",
+  "UUP",
+  "FXY"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2017-12-31"
+ ],
+ "holdout_window": [
+  "2018-01-01",
+  null
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-07T16:20:21+00:00",
+ "trials": 2,
+ "selected": {
+  "atr_window": 20,
+  "risk": 0.002,
+  "max_gross": 1.0,
+  "channels": [
+   55,
+   20
+  ]
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.012768,
+  "vol": 0.105773,
+  "sharpe": 0.17289,
+  "sortino": 0.211553,
+  "max_dd": -0.205633,
+  "t_stat": 0.704976,
+  "psr": 0.721463,
+  "hit_rate": 0.533768,
+  "sr_per_period": 0.010891,
+  "calmar": 0.062089,
+  "turnover_per_year": 19.183441,
+  "cost_drag_per_year": 0.015347,
+  "avg_long": 0.632557,
+  "avg_short": 0.331265,
+  "borrow_drag_per_year": 0.004729,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.037335,
+  "short_gross_per_year": 0.000635,
+  "avg_exposure": 0.963822
+ },
+ "dev_dsr": 0.558,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2017-12-29",
+  "days": 2917,
+  "cagr": 0.088373,
+  "vol": 0.195819,
+  "sharpe": 0.53034,
+  "sortino": 0.645644,
+  "max_dd": -0.551895,
+  "t_stat": 2.146211,
+  "psr": 0.964502,
+  "hit_rate": 0.551926,
+  "sr_per_period": 0.033408,
+  "calmar": 0.160126
+ },
+ "grid_sharpes": [
+  0.173,
+  -0.181
+ ]
+}

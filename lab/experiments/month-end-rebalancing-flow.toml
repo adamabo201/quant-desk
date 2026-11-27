@@ -1,0 +1,49 @@
+# Research queue row 28 (lab/experiments/QUEUE.md), pre-registered 2026-10-23 and committed alone, before any code, trial
+# row or result for this file exists. From the queue refill of 2026-10-23 (PR #1278), a public-scan follow-up.
+#
+# Windows (ADR 0019 OD2, decided here before any result). SPY/VFINX 1992+ and IEF/VFITX 1992+ were seen
+# (credit-spread-equity-filter, treasury-curve-duration, bond-equity-cross-momentum, macro-momentum-duration and the
+# pre-sample replications), and no unseen pre-sample with all three funds exists (VFITX and VFISX list 1991-10-28). As
+# dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen; dev runs from 1992-01-02
+# to the last close before registration (2026-10-22).
+#
+# Grid, 2 trials: threshold = 0.0 or 0.02 (the month-to-date SPY-minus-IEF return gap needed to act). The 5-session
+# window is frozen. Deflated together with etf-tsmom (12 trials: the same funds, monthly in-or-out) and turn-of-month
+# (9: the only month-end rule the lab has run), 23 in all.
+#
+# Calendar kill-check, run before develop (study lab/studies/month_end_flow_check.py, dev window only): the study books,
+# with the same engine (backtest.run, next-open execution, the stressed cost below), each trial, the two unconditional
+# variants (always SPY in the window, always IEF in the window; BIL outside it, as the rule) and buy-and-hold BIL. A
+# variant's "return" is its dev stressed CAGR minus buy-and-hold BIL's. If, for every trial, the trial's return is not
+# positive or the better unconditional variant's return is more than half the trial's, the row stops as FAIL-calendar
+# (calendar effects are a closed family) and develop is not run. The study also books a 60/40 SPY/IEF portfolio
+# (rebalanced every 21 sessions, same engine and cost) and records its dev stressed Sharpe (the develop bar below), and
+# the mean 13-week T-bill over the dev dates.
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): SPY's and IEF's daily returns over 1992-2026 were seen through the
+# experiments above; turn-of-month (FAIL) showed what an unconditional month-end equity window earned on SPY. Harvey,
+# Mazzoleni & Melone (2025) report the effect on 1997-2023 US data, which overlaps this dev. Dev is a check that the
+# rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "Balanced funds and pensions rebalance to fixed stock-bond weights near month end, and the flow is predictable from the month's relative return (Harvey, Mazzoleni & Melone 2025 'The unintended consequences of rebalancing', NBER WP 33554), so in the last 5 sessions of each month holding IEF when SPY's month-to-date return leads IEF's by more than a threshold, SPY when it trails by more than the threshold, and BIL otherwise and outside the window, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than a 60/40 SPY/IEF portfolio."
+strategy = "month_end_flow"
+universe = ["SPY", "IEF", "BIL"]
+proxies = {SPY = "VFINX", IEF = "VFITX", BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["1992-01-02", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict.
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["etf-tsmom", "turn-of-month"]
+cost_bps = 3
+# Stressed: SPY, IEF and BIL trade billions to hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is
+# the desk's stress for liquid ETFs (bond-equity-cross-momentum, macro-momentum-duration). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Sessions: the rows of the price panel; a month's sessions are its rows, and for the panel's last month, which may be incomplete, the weekdays after the last row through the month's end that are not NYSE holidays (lab/nyse_calendar.py, where listed) count as sessions still to come, so a cut-off panel never treats its last rows as month end. from_end = the number of the month's sessions after a row (0 on its last session). Signal at the close of the row with from_end = 5 (the 6th-last session): gap = SPY's return from the previous month's last close to this close minus IEF's over the same closes (Yahoo adjusted closes, the proxies before each fund lists). Rule: on rows with from_end 5 down to 1, target IEF at 1.0 if gap > threshold, SPY at 1.0 if gap < -threshold, else BIL at 1.0; on every other row (from_end = 0 included) BIL at 1.0. A target set at a close executes at the next open (the engine's convention), so a position is held from the open of the 5th-last session to the open of the next month's first session. Missing gap (a fund without both closes): BIL; a fund without a price that day gets 0 (cash). Grid: threshold = 0.0 or 0.02 (2 trials). DSR deflation: trial_family = etf-tsmom (12) and turn-of-month (9), 23 trials in all. Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the calendar check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.01; stressed Sharpe above the 60/40 portfolio's, from the study); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.01; (2) holdout stressed Sharpe above the 60/40 portfolio's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-6040 and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the paper's effect is about 17 bp a month on the stock-bond spread, the rule is invested only about a quarter of the sessions, and about 24 switches a year at 8 bp per side cost about 4%/yr: expected FAIL. Capacity is not a constraint at paper size."
+
+[fixed]
+window = 5
+
+[grid]
+threshold = [0.0, 0.02]

@@ -1,0 +1,69 @@
+{
+ "experiment": "bitcoin-leads-nasdaq-presample",
+ "hypothesis": "Bitcoin's trend carried tech-stock risk appetite before 2017 too: row 54's rule, unchanged (QQQ while BTC is above its 50-session average, else BIL), clears the gate on 2014-2017 after stressed costs, with a higher Sharpe than buy-and-hold QQQ and than QQQ's own 50-session trend rule on the 2016-07..2017-10 holdout.",
+ "strategy": "crypto_signal_equity_yahoo",
+ "universe": [
+  "QQQ",
+  "BIL"
+ ],
+ "benchmark": "QQQ",
+ "dev": [
+  "2014-11-25",
+  "2016-06-30"
+ ],
+ "holdout_window": [
+  "2016-07-01",
+  "2017-10-27"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 10,
+ "developed_at": "2026-10-24T05:00:09+00:00",
+ "trials": 1,
+ "selected": {
+  "window": 50,
+  "signal": "BTC-USD"
+ },
+ "dev_stats": {
+  "start": "2014-11-25",
+  "end": "2016-06-30",
+  "days": 402,
+  "cagr": 0.01015,
+  "vol": 0.129808,
+  "sharpe": 0.142746,
+  "sortino": 0.157095,
+  "max_dd": -0.125403,
+  "t_stat": 0.189039,
+  "psr": 0.571275,
+  "hit_rate": 0.498507,
+  "sr_per_period": 0.008992,
+  "calmar": 0.080943,
+  "turnover_per_year": 23.820896,
+  "cost_drag_per_year": 0.023821,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.042033,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.5713,
+ "dev_benchmark": {
+  "start": "2014-11-25",
+  "end": "2016-06-30",
+  "days": 402,
+  "cagr": 0.029494,
+  "vol": 0.183539,
+  "sharpe": 0.2501,
+  "sortino": 0.342671,
+  "max_dd": -0.161044,
+  "t_stat": 0.32971,
+  "psr": 0.623567,
+  "hit_rate": 0.518797,
+  "sr_per_period": 0.015755,
+  "calmar": 0.183144
+ },
+ "grid_sharpes": [
+  0.143
+ ]
+}

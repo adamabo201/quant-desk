@@ -1,0 +1,65 @@
+hypothesis = "Selling one-month at-the-money SPX/SPY puts fully collateralised in T-bills earns the variance risk premium (Ungar & Moran 2009; Carr & Wu 2009; Israelov & Nielsen), giving SPY-like returns with lower volatility and so a higher Sharpe than SPY after stressed option costs."
+strategy = "putwrite_index"
+universe = ["cboe:PUT"]
+benchmark = "SPY"
+report_benchmarks = ["cboe:BXM"]
+dev = ["2007-01-03", "2017-12-31"]
+holdout = ["2018-01-01"]
+# Costs are bp of put notional per monthly roll (one unit of turnover per roll, see below).
+cost_bps = 3
+stress_cost_bps = 10
+live = false
+notes = "Index evidence only: CBOE PUT is a rules-based index with no trading costs, so the backtest holds it and charges a stressed monthly roll cost. Even a PASS does not trade: going live needs an Alpaca options execution path and a risk review, a team and user decision. The researcher knows the published PUT record in broad terms and saw the file's rows per year and its last two levels before this spec, so the holdout is not fully blind; vol-carry's holdout also covered this 2018+ VRP regime."
+
+[fixed]
+
+# ---------------------------------------------------------------------------------------------
+# Pre-registration (committed before any backtest; issue in the PR body)
+#
+# Data feasibility step (bounded, run before develop):
+#   Series: CBOE PUT (S&P 500 PutWrite) and BXM (BuyWrite, reference only) from the free
+#   https://cdn.cboe.com/api/global/us_indices/daily_prices/<NAME>_History.csv; SPY total return
+#   from the lab's existing Yahoo loader. Nothing is bought, no key is used.
+#   The loader keeps only the continuous daily record (it drops the sparse pre-2007 rows).
+#   Usable only if all hold:
+#     1. the files download without a key or payment;
+#     2. the continuous daily PUT record starts on or before 2007-01-31;
+#     3. in each window PUT has its own print on >= 98% of SPY trading days;
+#     4. the longest run of SPY days without a PUT print is <= 5 days;
+#     5. dev window only: every day with |PUT return| > 10% has a SPY return of the same sign
+#        (a sign mismatch on a big day means a bad print). The holdout gets only checks 3 and 4,
+#        so no holdout returns are looked at before the one look.
+#   If any fails: stop and report; no backtest, no purchase.
+#
+# Model: hold 1.0x the PUT index (it is already T-bill collateralised, so no leverage), rebalanced
+#   never; decided once, so there is no signal and nothing to look ahead with. Execution next_open on
+#   close-only index data (open = close), which only delays the entry by a day.
+#   Roll: the index sells a new one-month ATM SPX put on each monthly expiration, the third Friday
+#   (the previous trading day when that Friday is a holiday). Each roll is charged as one unit of
+#   turnover on the notional at the experiment's cost rate, without changing the position.
+#
+# Costs (bp of notional per roll):
+#   base   3 bp  = 3% of a premium of ~1% of the underlying (the brief's conservative floor);
+#   stress 10 bp = the verdict's cost: 3% of a ~2% premium (a typical one-month ATM SPY put) plus
+#                  ~4 bp stressed extra for a wide market, early buy-back or assignment handling.
+#   A typical SPY ATM monthly half-spread is ~0.3-0.8 bp of notional, so both are conservative;
+#   they cover crossing half the bid/ask, commissions and regulatory fees. The index's own VWAP
+#   put sale is kept, so the charge is on top of it. Stress drag: ~1.2%/yr.
+#
+# Grid: one configuration, so this experiment adds exactly 1 trial. Cost levels are not a grid
+#   (the base and stress costs are the holdout's two cost runs, not a selection).
+#
+# Windows: the ETF convention (holdout 2018-01-01 onward, the most recent span); dev starts on the
+#   first day of PUT's continuous daily record.
+#
+# Decision rule (bars unchanged): holdout runs once and only if dev DSR >= 0.90. PASS / INCUBATE /
+#   FAIL exactly as lab.registry.verdict with DEFAULT_PROMOTION (holdout Sharpe >= 0.4, t >= 1,
+#   alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). The hypothesis's own claim is also
+#   reported: stressed Sharpe above SPY's in dev and in holdout.
+#
+# Break-even (reporting only, no extra trials): the per-roll cost at which the stressed Sharpe
+#   falls to SPY's Sharpe in the same window, c* = c_stress + (mu - S_spy * sigma) / k, and, for
+#   the holdout, the cost at which the alpha vs SPY reaches zero, c* = c_stress + alpha / k, with
+#   mu, sigma the annualised mean and vol of the stressed series and k its turnover per year
+#   (~12 rolls). Computed from the recorded statistics by lab/studies/putwrite_vrp.py.
+# ---------------------------------------------------------------------------------------------

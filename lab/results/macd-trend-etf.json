@@ -1,0 +1,94 @@
+{
+ "experiment": "macd-trend-etf",
+ "hypothesis": "A fund held while its MACD line (EMA12 minus EMA26 of closes) is above its 9-session signal line (Appel 1979, the standard daily settings; trend-following in the sense of Hurst, Ooi & Pedersen 2017 'A century of evidence on trend-following investing') earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout.",
+ "strategy": "macd_trend",
+ "universe": [
+  "SPY",
+  "EFA",
+  "IEF",
+  "DBC",
+  "VNQ",
+  "GLD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2026-10-30"
+ ],
+ "holdout_window": [
+  "2026-11-03",
+  "2027-11-08"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-02T06:50:13+00:00",
+ "trials": 37,
+ "selected": {
+  "fast": 12,
+  "slow": 26,
+  "rebalance": 1,
+  "signal": 9
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.018417,
+  "vol": 0.080234,
+  "sharpe": 0.26759,
+  "sortino": 0.319826,
+  "max_dd": -0.275882,
+  "t_stat": 1.365803,
+  "psr": 0.88617,
+  "hit_rate": 0.519396,
+  "sr_per_period": 0.016857,
+  "calmar": 0.066758,
+  "turnover_per_year": 20.325482,
+  "cost_drag_per_year": 0.01626,
+  "avg_long": 0.512167,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.037542,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.512167
+ },
+ "dev_dsr": 0.5711,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.111445,
+  "vol": 0.193052,
+  "sharpe": 0.644016,
+  "sortino": 0.787412,
+  "max_dd": -0.551894,
+  "t_stat": 3.393063,
+  "psr": 0.998118,
+  "hit_rate": 0.551717,
+  "sr_per_period": 0.040569,
+  "calmar": 0.201932
+ },
+ "grid_sharpes": [
+  0.268
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.016483,
+  "rf_days": 5137,
+  "sharpe": 0.062152,
+  "t_stat": 0.317207,
+  "alpha_ann": -0.017585,
+  "beta": 0.209293,
+  "alpha_t": -1.338488
+ },
+ "deflation": {
+  "trial_family": [
+   "etf-sma-trend"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 37,
+  "n_trials": 37,
+  "var_floor": null
+ }
+}

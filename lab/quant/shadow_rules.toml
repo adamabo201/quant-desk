@@ -1,0 +1,53 @@
+# Pre-registered shadow options rules (plan .claude/plans/2026-11-13-quant-vol-desk.md step 6, #2454).
+# Written and committed on 2026-11-13, before the chain recorder's first recorded session, and never edited after a
+# session it scores: a changed rule is a new id. Scored by lab/quant/shadow.py on the recorded chains: a simulation,
+# not evidence, never a balance. Costs: fills at the recorded bid (sell) and ask (buy); fee_per_contract stresses
+# the regulatory and clearing fees on a commission-free account (about $0.03 a contract in 2026) to $0.05;
+# hedge_cost_bp is SPY's half-spread plus impact for a daily hedge.
+schema = 1
+registered = "2026-11-13"
+underlying = "SPY"
+fee_per_contract = 0.05
+hedge_cost_bp = 1.0
+
+[[rule]]
+id = "short-straddle-dh"
+what = "Sell the ATM straddle of the expiry nearest 30 days (21-45), delta-hedge daily in SPY at the recorded spot, buy back at 7 days to expiry; one at a time."
+structure = "straddle"
+side = "short"
+target_days = 30
+min_days = 21
+max_days = 45
+exit_days = 7
+hedge = true
+
+[[rule]]
+id = "iron-condor-25-10"
+what = "Sell the 25-delta put and call, buy the 10-delta put and call, same expiry nearest 30 days; no hedge; close at 7 days to expiry."
+structure = "condor"
+short_delta = 0.25
+long_delta = 0.10
+target_days = 30
+min_days = 21
+max_days = 45
+exit_days = 7
+hedge = false
+
+[[rule]]
+id = "cash-secured-put-30d"
+what = "Sell the 30-delta put of the expiry nearest 30 days, collateral the strike; no hedge; buy back at 7 days to expiry."
+structure = "put"
+short_delta = 0.30
+target_days = 30
+min_days = 21
+max_days = 45
+exit_days = 7
+hedge = false
+
+[[rule]]
+id = "vrp-long-spy"
+what = "Hold SPY for the next session when the 30-day variance risk premium (vol_metrics vrp_30d) is in the top third of its own recorded history (at least 60 sessions), else flat."
+structure = "underlying"
+signal = "vrp_30d"
+quantile = 0.6667
+min_history = 60

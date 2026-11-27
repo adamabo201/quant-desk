@@ -1,0 +1,96 @@
+{
+ "experiment": "low-52w-rebound-etf",
+ "hypothesis": "Oversold funds rebound: a fund bought the session its close is the lowest of the trailing 252 and held 21 sessions (De Bondt & Thaler 1985 'Does the stock market overreact?', Journal of Finance; Jegadeesh 1990 'Evidence of predictable behavior of security returns', Journal of Finance, for the one-month reversal) earns at least 2%/yr over the 13-week T-bill after stressed costs, with a higher Sharpe than the equal-weight six funds, on a forward holdout.",
+ "strategy": "low_52w_rebound",
+ "universe": [
+  "SPY",
+  "EFA",
+  "IEF",
+  "DBC",
+  "VNQ",
+  "GLD"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "2006-06-01",
+  "2026-10-30"
+ ],
+ "holdout_window": [
+  "2026-11-03",
+  "2027-11-08"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-11-02T06:50:26+00:00",
+ "trials": 98,
+ "selected": {
+  "window": 252,
+  "rebalance": 1,
+  "hold": 21
+ },
+ "dev_stats": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.001925,
+  "vol": 0.073597,
+  "sharpe": 0.06293,
+  "sortino": 0.040374,
+  "max_dd": -0.282321,
+  "t_stat": 0.377587,
+  "psr": 0.611865,
+  "hit_rate": 0.502729,
+  "sr_per_period": 0.003964,
+  "calmar": 0.006818,
+  "turnover_per_year": 1.226397,
+  "cost_drag_per_year": 0.000981,
+  "avg_long": 0.0888,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.005283,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 0.0888
+ },
+ "dev_dsr": 0.002,
+ "dev_benchmark": {
+  "start": "2006-06-01",
+  "end": "2026-10-30",
+  "days": 5137,
+  "cagr": 0.111445,
+  "vol": 0.193052,
+  "sharpe": 0.644016,
+  "sortino": 0.787412,
+  "max_dd": -0.551894,
+  "t_stat": 3.393063,
+  "psr": 0.998118,
+  "hit_rate": 0.551717,
+  "sr_per_period": 0.040569,
+  "calmar": 0.201932
+ },
+ "grid_sharpes": [
+  0.063
+ ],
+ "dev_excess": {
+  "basis": "daily return minus the 13-week T-bill yield / periods per year (ADR 0027)",
+  "rf_mean": 0.016483,
+  "rf_days": 5137,
+  "sharpe": -0.161029,
+  "t_stat": -0.965505,
+  "alpha_ann": -0.036849,
+  "beta": 0.231789,
+  "alpha_t": -3.628155
+ },
+ "deflation": {
+  "trial_family": [
+   "ibs-reversion",
+   "rsi2-pullback",
+   "stock-reversal-ls",
+   "etf-sma-trend"
+  ],
+  "experiment_trials": 1,
+  "family_trials": 98,
+  "n_trials": 98,
+  "var_floor": null
+ }
+}

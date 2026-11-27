@@ -1,0 +1,26 @@
+# Pre-registered 2026-11-15 by the local idea loop (lab/local_ideas.py, ADR 0036).
+hypothesis = "Factor momentum persists after transaction costs, as shown by Moskowitz, Ooi & Pedersen 2012; applying volatility-managed trend following to factor ETFs should yield similar performance."
+strategy = "vol_managed"
+universe = ["MTUM", "QUAL"]
+benchmark = "SPY"
+dev = ["1997-01-02", "2001-12-31"]
+holdout = ["2002-01-02", "2006-05-31"]
+cost_bps = 3
+stress_cost_bps = 8
+trial_family = ["etf-sma-trend", "etf-sma-trend-volmanaged", "etf-sma-trend-presample-replication", "etf-sma-trend-atr-stop", "etf-sma-trend-ls", "sma-trend-broad-replication", "etf-sma-trend-volmanaged-presample-replication"]
+notes = "Proposed by the local model qwen3:14b on 2026-11-15 from the template etf-sma-trend-volmanaged-presample-replication (lab/local_ideas.py, ADR 0036); its citation is a paper a committed experiment cites, but that it documents this effect is unverified until the research-review checks it. Why: Factor ETFs exhibit trend patterns similar to equities and should respond similarly to volatility-managed strategies."
+live = false
+
+[proxies]
+
+[fixed]
+base = "sma_trend"
+window = 150
+band = 0.02
+rebalance = 21
+scale_rebalance = 5
+power = 2
+vol_window = 63
+
+[grid]
+target_vol = [0.15, 0.2]

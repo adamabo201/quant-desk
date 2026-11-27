@@ -1,0 +1,412 @@
+{
+ "experiment": "kalshi-crypto-vol-fair",
+ "verdict": "no edge",
+ "run_at": "2026-09-25T21:22:55+00:00",
+ "contaminated": false,
+ "previous_holdouts": [],
+ "summary": {
+  "verdict_reason": "The discovery-selected rule loses money on the holdout after stressed fees and a 1c spread.",
+  "bar": "holdout net > 0 after stressed costs, >= 50 events, event- and date-clustered t >= 2"
+ },
+ "sample": {
+  "split": "2026-09-01",
+  "events": 5605,
+  "observations": 167061,
+  "two_sided": 66713,
+  "markets_by_series": {
+   "KXBTCD": 257662,
+   "KXETHD": 405680,
+   "KXBTC": 257232,
+   "KXETH": 405680
+  },
+  "skipped": {
+   "no_strike_in_band": 72
+  },
+  "events_by_half": {
+   "discovery": 3366,
+   "holdout": 2239
+  }
+ },
+ "rules": {
+  "selected": {
+   "theta": 0.1
+  },
+  "selected_discovery": {
+   "theta": 0.1,
+   "trades": 996,
+   "events": 633,
+   "days": 36,
+   "mean_pnl": -0.0298,
+   "hit_rate": 0.361,
+   "t_event": -2.22,
+   "t_date": -1.47,
+   "mean_price": 0.3753,
+   "claimed_edge": 0.1355,
+   "median_contracts_60m_before": 3915.0,
+   "by_series": {
+    "KXBTC": {
+     "trades": 220,
+     "mean_pnl": 0.0202,
+     "t_event": 0.63
+    },
+    "KXBTCD": {
+     "trades": 261,
+     "mean_pnl": -0.0182,
+     "t_event": -0.76
+    },
+    "KXETH": {
+     "trades": 239,
+     "mean_pnl": -0.0321,
+     "t_event": -1.1
+    },
+    "KXETHD": {
+     "trades": 276,
+     "mean_pnl": -0.0786,
+     "t_event": -3.76
+    }
+   }
+  },
+  "grid_discovery": [
+   {
+    "theta": 0.03,
+    "trades": 5437,
+    "events": 2290,
+    "days": 36,
+    "mean_pnl": -0.0262,
+    "hit_rate": 0.398,
+    "t_event": -4.65,
+    "t_date": -3.11,
+    "mean_price": 0.4089,
+    "claimed_edge": 0.0664,
+    "median_contracts_60m_before": 4884.1,
+    "by_series": {
+     "KXBTC": {
+      "trades": 1047,
+      "mean_pnl": -0.0261,
+      "t_event": -1.96
+     },
+     "KXBTCD": {
+      "trades": 1883,
+      "mean_pnl": -0.0276,
+      "t_event": -2.7
+     },
+     "KXETH": {
+      "trades": 1008,
+      "mean_pnl": -0.0296,
+      "t_event": -2.22
+     },
+     "KXETHD": {
+      "trades": 1499,
+      "mean_pnl": -0.0222,
+      "t_event": -2.38
+     }
+    }
+   },
+   {
+    "theta": 0.06,
+    "trades": 2663,
+    "events": 1412,
+    "days": 36,
+    "mean_pnl": -0.029,
+    "hit_rate": 0.373,
+    "t_event": -3.62,
+    "t_date": -2.27,
+    "mean_price": 0.387,
+    "claimed_edge": 0.0962,
+    "median_contracts_60m_before": 4911.4,
+    "by_series": {
+     "KXBTC": {
+      "trades": 552,
+      "mean_pnl": -0.0056,
+      "t_event": -0.29
+     },
+     "KXBTCD": {
+      "trades": 854,
+      "mean_pnl": -0.0191,
+      "t_event": -1.32
+     },
+     "KXETH": {
+      "trades": 501,
+      "mean_pnl": -0.0428,
+      "t_event": -2.17
+     },
+     "KXETHD": {
+      "trades": 756,
+      "mean_pnl": -0.0483,
+      "t_event": -3.91
+     }
+    }
+   },
+   {
+    "theta": 0.1,
+    "trades": 996,
+    "events": 633,
+    "days": 36,
+    "mean_pnl": -0.0298,
+    "hit_rate": 0.361,
+    "t_event": -2.22,
+    "t_date": -1.47,
+    "mean_price": 0.3753,
+    "claimed_edge": 0.1355,
+    "median_contracts_60m_before": 3915.0,
+    "by_series": {
+     "KXBTC": {
+      "trades": 220,
+      "mean_pnl": 0.0202,
+      "t_event": 0.63
+     },
+     "KXBTCD": {
+      "trades": 261,
+      "mean_pnl": -0.0182,
+      "t_event": -0.76
+     },
+     "KXETH": {
+      "trades": 239,
+      "mean_pnl": -0.0321,
+      "t_event": -1.1
+     },
+     "KXETHD": {
+      "trades": 276,
+      "mean_pnl": -0.0786,
+      "t_event": -3.76
+     }
+    }
+   }
+  ],
+  "min_trades": 100
+ },
+ "holdout": {
+  "selected": {
+   "trades": 638,
+   "events": 314,
+   "days": 24,
+   "mean_pnl": -0.0321,
+   "hit_rate": 0.371,
+   "t_event": -1.95,
+   "t_date": -1.59,
+   "mean_price": 0.3883,
+   "claimed_edge": 0.1331,
+   "median_contracts_60m_before": 4039.0,
+   "by_series": {
+    "KXBTC": {
+     "trades": 107,
+     "mean_pnl": 0.039,
+     "t_event": 0.96
+    },
+    "KXBTCD": {
+     "trades": 238,
+     "mean_pnl": -0.0546,
+     "t_event": -2.29
+    },
+    "KXETH": {
+     "trades": 88,
+     "mean_pnl": 0.0102,
+     "t_event": 0.2
+    },
+    "KXETHD": {
+     "trades": 205,
+     "mean_pnl": -0.0613,
+     "t_event": -2.14
+    }
+   }
+  },
+  "grid_diagnostic": {
+   "note": "every theta on the holdout, NOT used for selection",
+   "rules": [
+    {
+     "theta": 0.03,
+     "trades": 3765,
+     "events": 1344,
+     "days": 24,
+     "mean_pnl": -0.041,
+     "hit_rate": 0.448,
+     "t_event": -6.25,
+     "t_date": -4.64,
+     "mean_price": 0.4744,
+     "claimed_edge": 0.0648,
+     "median_contracts_60m_before": 4578.3,
+     "by_series": {
+      "KXBTC": {
+       "trades": 588,
+       "mean_pnl": -0.0319,
+       "t_event": -1.96
+      },
+      "KXBTCD": {
+       "trades": 1483,
+       "mean_pnl": -0.0553,
+       "t_event": -5.22
+      },
+      "KXETH": {
+       "trades": 534,
+       "mean_pnl": -0.0278,
+       "t_event": -1.52
+      },
+      "KXETHD": {
+       "trades": 1160,
+       "mean_pnl": -0.0335,
+       "t_event": -2.96
+      }
+     }
+    },
+    {
+     "theta": 0.06,
+     "trades": 1747,
+     "events": 752,
+     "days": 24,
+     "mean_pnl": -0.0411,
+     "hit_rate": 0.396,
+     "t_event": -4.15,
+     "t_date": -3.01,
+     "mean_price": 0.4222,
+     "claimed_edge": 0.0947,
+     "median_contracts_60m_before": 5045.5,
+     "by_series": {
+      "KXBTC": {
+       "trades": 240,
+       "mean_pnl": -0.0155,
+       "t_event": -0.59
+      },
+      "KXBTCD": {
+       "trades": 701,
+       "mean_pnl": -0.0631,
+       "t_event": -4.05
+      },
+      "KXETH": {
+       "trades": 228,
+       "mean_pnl": -0.0026,
+       "t_event": -0.09
+      },
+      "KXETHD": {
+       "trades": 578,
+       "mean_pnl": -0.0403,
+       "t_event": -2.48
+      }
+     }
+    },
+    {
+     "theta": 0.1,
+     "trades": 638,
+     "events": 314,
+     "days": 24,
+     "mean_pnl": -0.0321,
+     "hit_rate": 0.371,
+     "t_event": -1.95,
+     "t_date": -1.59,
+     "mean_price": 0.3883,
+     "claimed_edge": 0.1331,
+     "median_contracts_60m_before": 4039.0,
+     "by_series": {
+      "KXBTC": {
+       "trades": 107,
+       "mean_pnl": 0.039,
+       "t_event": 0.96
+      },
+      "KXBTCD": {
+       "trades": 238,
+       "mean_pnl": -0.0546,
+       "t_event": -2.29
+      },
+      "KXETH": {
+       "trades": 88,
+       "mean_pnl": 0.0102,
+       "t_event": 0.2
+      },
+      "KXETHD": {
+       "trades": 205,
+       "mean_pnl": -0.0613,
+       "t_event": -2.14
+      }
+     }
+    }
+   ]
+  }
+ },
+ "brier": {
+  "discovery/15": {
+   "quotes": 15372,
+   "events": 3335,
+   "brier_model": 0.106,
+   "brier_mid": 0.1025,
+   "model_minus_mid": 0.00357,
+   "t_event": 8.52,
+   "tight_quotes": 7192,
+   "tight_model_minus_mid": 0.00519,
+   "tight_t_event": 7.55
+  },
+  "discovery/30": {
+   "quotes": 20559,
+   "events": 3346,
+   "brier_model": 0.1084,
+   "brier_mid": 0.1066,
+   "model_minus_mid": 0.00187,
+   "t_event": 5.37,
+   "tight_quotes": 10356,
+   "tight_model_minus_mid": 0.00291,
+   "tight_t_event": 5.21
+  },
+  "discovery/60": {
+   "quotes": 416,
+   "events": 131,
+   "brier_model": 0.0824,
+   "brier_mid": 0.0902,
+   "model_minus_mid": -0.00776,
+   "t_event": -3.06,
+   "tight_quotes": 121,
+   "tight_model_minus_mid": -0.00737,
+   "tight_t_event": -1.77
+  },
+  "holdout/15": {
+   "quotes": 12809,
+   "events": 2232,
+   "brier_model": 0.1055,
+   "brier_mid": 0.1036,
+   "model_minus_mid": 0.00192,
+   "t_event": 5.18,
+   "tight_quotes": 6410,
+   "tight_model_minus_mid": 0.00239,
+   "tight_t_event": 3.99
+  },
+  "holdout/30": {
+   "quotes": 17220,
+   "events": 2238,
+   "brier_model": 0.1058,
+   "brier_mid": 0.1031,
+   "model_minus_mid": 0.00276,
+   "t_event": 7.63,
+   "tight_quotes": 9225,
+   "tight_model_minus_mid": 0.00392,
+   "tight_t_event": 7.1
+  },
+  "holdout/60": {
+   "quotes": 337,
+   "events": 95,
+   "brier_model": 0.0844,
+   "brier_mid": 0.0801,
+   "model_minus_mid": 0.00433,
+   "t_event": 1.38,
+   "tight_quotes": 105,
+   "tight_model_minus_mid": 0.01146,
+   "tight_t_event": 2.37
+  }
+ },
+ "windows": {
+  "1h": 0.968,
+  "24h": 0.023,
+  "perp24h": 0.007,
+  "6h": 0.002
+ },
+ "tracking": {
+  "60m": {
+   "n": 5601,
+   "median_abs_bp": 17.5
+  }
+ },
+ "caveats": [
+  "The live crypto_fair scanner traded this window on demo and in the paper book (the desk brief of 2026-09-25 reported t=0.98 on 358 signals and -$151 in the paper book): the holdout is unseen by this study's rule selection only.",
+  "Quotes are 1-minute candle closes (top of book, no size); fills of one contract at the stressed price are assumed. Earlier paper-book work found BTC often moved before a signal could be filled, which this study does not model beyond the 1c stress.",
+  "Kalshi settles on the CF Benchmarks BRTI (a 60-second average of several exchanges); the level is the Coinbase close. The tracking row compares the decision-time level to the settled value (it mixes tracking error with the move to close).",
+  "Only markets on the live endpoint after Kalshi's historical cutoff (2026-07-27) are covered; older markets need one request per strike.",
+  "Strikes are the 20 nearest within 3 sigma; far strikes (1-2c or 98-99c) are excluded by both the band and the 2c..98c rule."
+ ],
+ "runtime_seconds": 14
+}

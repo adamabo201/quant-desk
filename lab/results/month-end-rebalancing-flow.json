@@ -1,0 +1,81 @@
+{
+ "experiment": "month-end-rebalancing-flow",
+ "hypothesis": "Balanced funds and pensions rebalance to fixed stock-bond weights near month end, and the flow is predictable from the month's relative return (Harvey, Mazzoleni & Melone 2025 'The unintended consequences of rebalancing', NBER WP 33554), so in the last 5 sessions of each month holding IEF when SPY's month-to-date return leads IEF's by more than a threshold, SPY when it trails by more than the threshold, and BIL otherwise and outside the window, earns at least 1%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than a 60/40 SPY/IEF portfolio.",
+ "strategy": "month_end_flow",
+ "universe": [
+  "SPY",
+  "IEF",
+  "BIL"
+ ],
+ "benchmark": "SPY",
+ "dev": [
+  "1992-01-02",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 3,
+ "stress_cost_bps": 8,
+ "developed_at": "2026-10-23T21:46:07+00:00",
+ "trials": 23,
+ "selected": {
+  "window": 5,
+  "threshold": 0.02
+ },
+ "dev_stats": {
+  "start": "1992-01-02",
+  "end": "2026-10-22",
+  "days": 8764,
+  "cagr": 0.036218,
+  "vol": 0.064746,
+  "sharpe": 0.58169,
+  "sortino": 0.55237,
+  "max_dd": -0.166158,
+  "t_stat": 3.671973,
+  "psr": 0.999786,
+  "hit_rate": 0.576342,
+  "sr_per_period": 0.036643,
+  "calmar": 0.217973,
+  "turnover_per_year": 29.559105,
+  "cost_drag_per_year": 0.023647,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.061187,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.5466,
+ "dev_benchmark": {
+  "start": "1992-01-02",
+  "end": "2026-10-22",
+  "days": 8764,
+  "cagr": 0.10709,
+  "vol": 0.183028,
+  "sharpe": 0.64751,
+  "sortino": 0.826545,
+  "max_dd": -0.551894,
+  "t_stat": 4.451542,
+  "psr": 0.99993,
+  "hit_rate": 0.544136,
+  "sr_per_period": 0.040789,
+  "calmar": 0.19404
+ },
+ "grid_sharpes": [
+  0.582,
+  0.36
+ ],
+ "deflation": {
+  "trial_family": [
+   "etf-tsmom",
+   "turn-of-month"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 23,
+  "n_trials": 23,
+  "var_floor": 9.723151250000004e-05
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "study": "forward_residual",
+ "preregistration": "lab/research/studies/forward_residual_preregistration.md",
+ "mode": "interim",
+ "as_of": "2026-11-23",
+ "e1": {
+  "file": "lab/results/forward_scorecard.json",
+  "mode": "interim",
+  "as_of": "2026-11-15",
+  "window": [
+   "2026-11-16",
+   "2027-03-31"
+  ],
+  "through": "2026-11-14"
+ },
+ "fit_file": "lab/results/forward_residual_fit.json",
+ "rows": [
+  {
+   "sleeve": "ai-ideas",
+   "benchmark": "T-bills",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "reading": "no fit",
+    "reason": "no holdout"
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "reading": "no prediction",
+     "basis": "no prediction: no holdout result"
+    },
+    "residual": {
+     "reading": "no prediction",
+     "basis": "no holdout"
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "ai-ratings",
+   "benchmark": "SPY",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "reading": "no fit",
+    "reason": "no holdout"
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "reading": "no prediction",
+     "basis": "no prediction: no holdout result"
+    },
+    "residual": {
+     "reading": "counts only here: its figures wait for its own look (lab/research/studies/ai_ratings_forward_preregistration.md)"
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "credit-spread-equity-filter",
+   "benchmark": "SPY",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "benchmark": "SPY",
+    "a": 6.844082020951316e-05,
+    "b_m": 0.21416284669539765,
+    "b_t": 0.5621683071740993,
+    "se_m": 0.009595726592461431,
+    "se_t": 0.017162583076353124,
+    "signal_on_share": 0.7695086705202312,
+    "window": [
+     "2007-01-03",
+     "2017-12-29"
+    ],
+    "spans": 2768,
+    "sessions_per_return": 1,
+    "source": "baseline",
+    "residual_ir_per_span": 0.012993985137709486,
+    "variance_share_in_fit": 0.5567342866009259,
+    "inputs_sha256": "adbe2fdc64372d40462a6e7138ba172fa10fd7f680232d06693ba6b8617c6e14",
+    "data_version": 2,
+    "e1_pin": {
+     "hash": "610963ab2864",
+     "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+    }
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "basis": "lab/results/credit-spread-equity-filter.json holdout.stress sr_per_period 0.042285, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 1516,
+     "at_50pct": 6057
+    },
+    "residual": {
+     "basis": "forward_residual_fit.json residual_ir_per_span 0.012994 over 1-session spans, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 16030,
+     "at_50pct": 64110
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "crypto-trend",
+   "benchmark": "BTC/USD",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "benchmark": "BTC/USD",
+    "a": -0.0006550281280554018,
+    "b_m": 0.18545281601190566,
+    "b_t": 0.5720984200705946,
+    "se_m": 0.02621314563726121,
+    "se_t": 0.03923129688572906,
+    "signal_on_share": 0.515625,
+    "window": [
+     "2022-01-01",
+     "2026-09-25"
+    ],
+    "spans": 432,
+    "sessions_per_return": 4,
+    "source": "equity_curve",
+    "residual_ir_per_span": -0.030109204254841603,
+    "variance_share_in_fit": 0.6392301368390328,
+    "inputs_sha256": "5399945c683ac0bf0608be2fff7c5bbaaaf6f939adbba2555051828251b4a600",
+    "data_version": 2,
+    "e1_pin": {
+     "hash": "8c6ca1c0386b",
+     "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+    }
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "basis": "lab/results/crypto-trend.json holdout.stress sr_per_period 0.031149, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 1928,
+     "at_50pct": 7704
+    },
+    "residual": {
+     "reading": "no prediction",
+     "basis": "fit residual information ratio at or below zero"
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "crypto-trend-basket",
+   "benchmark": "BTC/USD",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "benchmark": "BTC/USD",
+    "a": 0.0008977253066122181,
+    "b_m": 0.16188304217311206,
+    "b_t": 0.33854105278297375,
+    "se_m": 0.04961947094584823,
+    "se_t": 0.06346395760583,
+    "signal_on_share": 0.6542124542124541,
+    "window": [
+     "2023-01-01",
+     "2026-09-25"
+    ],
+    "spans": 455,
+    "sessions_per_return": 3,
+    "source": "equity_curve",
+    "residual_ir_per_span": 0.03124726125072315,
+    "variance_share_in_fit": 0.2807771605364753,
+    "inputs_sha256": "92baa27d1404595ede713651668663d70b6b7e9002b4fa429d1f4e425d4f64e4",
+    "data_version": 2,
+    "e1_pin": {
+     "hash": "6a2c06aeb17c",
+     "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+    }
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "basis": "lab/results/crypto-trend-basket.json holdout.stress sr_per_period 0.050781, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 727,
+     "at_50pct": 2900
+    },
+    "residual": {
+     "basis": "forward_residual_fit.json residual_ir_per_span 0.031247 over 3-session spans, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 5746,
+     "at_50pct": 22967
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "etf-sma-trend",
+   "benchmark": "SPY",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "benchmark": "SPY",
+    "a": 0.00013750051156226017,
+    "b_m": 0.13901104573699688,
+    "b_t": 0.2238203027009919,
+    "se_m": 0.0204379122239874,
+    "se_t": 0.029353073934614546,
+    "signal_on_share": 0.8173120728929384,
+    "window": [
+     "2018-01-02",
+     "2026-09-24"
+    ],
+    "spans": 439,
+    "sessions_per_return": 5,
+    "source": "equity_curve",
+    "residual_ir_per_span": 0.018416007213246783,
+    "variance_share_in_fit": 0.44268507769571763,
+    "inputs_sha256": "c37b402cd39ece725973df8e41053422bd0be5c1f5476fcf8a45188eadae9068",
+    "data_version": 2,
+    "e1_pin": {
+     "hash": "da217780b078",
+     "commit": "25e9a469f1a4e3299378206d2bb552bc58ab4738"
+    }
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "basis": "lab/results/etf-sma-trend.json holdout.stress sr_per_period 0.061031, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 729,
+     "at_50pct": 2909
+    },
+    "residual": {
+     "basis": "forward_residual_fit.json residual_ir_per_span 0.018416 over 5-session spans, normal moments (g3 = 0, g4 = 3); fat tails make the true figure longer",
+     "units": "NYSE sessions",
+     "at_100pct": 39907,
+     "at_50pct": 159589
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  },
+  {
+   "sleeve": "tokenized-gap",
+   "benchmark": "T-bills",
+   "status": "no record",
+   "counts": {
+    "basis": "broker-confirmed",
+    "trusted": false,
+    "reasons": [
+     "no window session yet"
+    ],
+    "window_sessions": 0,
+    "valued_sessions": 0,
+    "nyse_sessions": 0,
+    "clean_sessions": null,
+    "observations": 0,
+    "undated": 0
+   },
+   "fit": {
+    "reading": "no fit",
+    "reason": "no holdout"
+   },
+   "sessions_still_needed": {
+    "raw_excess": {
+     "reading": "no prediction",
+     "basis": "no prediction: no holdout result"
+    },
+    "residual": {
+     "reading": "counts only here: its figures wait for its own look (lab/research/studies/tokenized_gap_forward_preregistration.md)"
+    }
+   },
+   "figures": "withheld until the one look on or after 2027-04-02 (interim reads give counts only)"
+  }
+ ]
+}

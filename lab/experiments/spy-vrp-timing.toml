@@ -1,0 +1,66 @@
+hypothesis = "The variance risk premium, one-month implied variance (VIX squared) minus the past month's realised variance, predicts S&P 500 returns over the following one to three months (Bollerslev, Tauchen & Zhou 2009, RFS), so holding SPY only when, or in proportion to how much, the premium is high against its own history, and going flat or short when it is low, beats buy-and-hold SPY on a risk-adjusted basis after stressed costs and borrow."
+strategy = "vrp_timing"
+universe = ["SPY"]
+signal_symbols = ["^VIX"]
+benchmark = "SPY"
+dev = ["1994-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+notes = "Options data as a predictor for the underlying; no option is traded. Different from spy-putwrite-vrp (harvests the premium by writing puts, FAIL), vix-term-regime-ls (times SPY/QQQ by the VIX/VIX3M slope, FAIL at the develop bar) and vol-carry (holds SVXY in contango, FAIL). The signal uses the 16:15 ET VIX close and the 16:00 SPY close and trades at the next open, so the close-timing check does not apply. live = false: even a PASS trades nothing until a separate allocation decision. The dev window overlaps BTZ's 1990-2007 sample, so dev partly re-tests the paper in sample; the 2018+ holdout is out of sample for the paper but not fully blind (the researcher knows the 2018+ market in broad terms and saw the holdouts of the three experiments above). Shorts pay the stressed 1%/yr ETF borrow."
+
+[fixed]
+asset = "SPY"
+vix = "^VIX"
+rv_window = 21
+smooth = 5
+threshold = 0.5
+min_history = 252
+
+[grid]
+rule = ["switch", "scale"]
+rebalance = [5, 21]
+off = ["flat", "short"]
+
+# ---------------------------------------------------------------------------------------------
+# Pre-registration (committed before any backtest or data check; issue #628, tracking #627)
+#
+# Signal (lab/strategies_vrp.py, strategy vrp_timing), on each close t, annualised variance units:
+#   IV_t  = (VIX_t / 100)^2                       VIX close (16:15 ET), Yahoo ^VIX
+#   RV_t  = 252 * mean of the last 21 squared daily log returns of SPY's adjusted close
+#   VRP_t = IV_t - RV_t, averaged over the last 5 closes (smooth)
+#   pct_t = expanding percentile rank of that average among all its values up to t (>= 252 values)
+#   BTZ (2009) use monthly units (both terms / 12) and 5-minute realised variance; a rank ignores the
+#   constant, and daily squared returns are the free, long-history (noisier) estimate of the same quantity.
+# Rule (target weight of SPY, gross <= 1):
+#   switch: 1 when pct_t >= 0.5 (the premium at or above its historical median), else 0 (flat) or -1 (short)
+#   scale:  pct_t (flat) or 2 * pct_t - 1 (short)
+#   0 before the rank is ready. Targets change every `rebalance` rows (5 = weekly, 21 = monthly), are decided
+#   on the close and are traded at the next open (execution next_open).
+#
+# Grid: rule {switch, scale} x rebalance {5, 21} x off {flat, short} = 8 configurations = 8 trials.
+#   Everything in [fixed] is fixed in advance and is not a grid dimension.
+#
+# Costs: 2 bp base, 5 bp stressed per unit of turnover (SPY's half-spread is ~0.3 bp); shorts pay 1%/yr borrow
+#   (registry ETF default). Selection and the verdict use the stressed cost.
+#
+# Windows: dev 1994-06-01..2017-12-31 (SPY lists 1993-01-29; the signal needs 277 rows of warmup, ready about
+#   March 1994, plus at most one monthly rebalance); holdout 2018-01-01 onward (the ETF convention).
+#
+# Data feasibility (python -m lab.studies.vrp_timing check, once, after this commit and before develop; adds no
+#   trial). Usable only if all hold:
+#     1. SPY, ^VIX (Yahoo) and CBOE's VIX_History.csv download without a key or payment;
+#     2. the signal's warmup (277 rows with both SPY and ^VIX) ends before the dev start;
+#     3. in each window ^VIX has its own close on >= 99% of SPY trading days, and no run of more than 3 SPY days
+#        is missing it;
+#     4. dev window only: Yahoo's ^VIX matches CBOE's official VIX close within 0.05 points on >= 99% of their
+#        common days. The holdout gets checks 3 only, so no holdout level or return is looked at before the look.
+#   If any fails: stop and report; no develop.
+#
+# Decision rule (bars unchanged): selection is mechanical (highest stressed dev Sharpe). The holdout runs once and
+#   only if the selected dev DSR (deflated over all 8 trials) >= 0.90. PASS / INCUBATE / FAIL exactly as
+#   lab.registry.verdict with DEFAULT_PROMOTION (holdout Sharpe >= 0.4, t >= 1, alpha t >= 1 vs SPY, max DD better
+#   than -35%, >= 250 days). The hypothesis's own claim is also reported: stressed Sharpe above SPY's in dev (and
+#   in the holdout if it runs). live = false either way: trading needs a separate allocation decision.
+# ---------------------------------------------------------------------------------------------

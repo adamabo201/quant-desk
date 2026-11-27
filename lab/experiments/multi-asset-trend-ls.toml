@@ -1,0 +1,21 @@
+hypothesis = "Multi-horizon trend following across asset classes (Hurst, Ooi & Pedersen 2017 'A Century of Evidence on Trend-Following Investing'): averaging the signs of short, medium and 12-month returns and giving every asset equal risk across US and international equities (incl. QQQ), Treasuries, credit, TIPS, gold, silver, crude, natural gas, agriculture, REITs and the US dollar, long or short, earns a premium after stressed costs and borrow that is lowly correlated with equities."
+strategy = "trend_multi_ls"
+universe = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "HYG", "TIP", "GLD", "SLV", "USO", "UNG", "DBA", "VNQ", "UUP"]
+benchmark = "SPY"
+dev = ["2008-06-01", "2017-12-31"]
+holdout = ["2018-01-01"]
+cost_bps = 3
+stress_cost_bps = 8
+borrow = {default = 0.01, SLV = 0.02, USO = 0.02, UNG = 0.05, DBA = 0.05, UUP = 0.02, HYG = 0.02, TIP = 0.02}
+live = false
+notes = "A different signal (multi-horizon and graded, not a single-lookback sign) and a broader universe than etf-tsmom-ls (PASS), which trades 11 of these 17 ETFs; that sleeve's 2018+ holdout was already seen, so this holdout is not blind for those 11. New here: HYG, TIP, SLV, USO, UNG, DBA, UUP. Costs stressed at 8 bp/side (DBA ~$30M/day, the rest far more liquid); borrow stressed at 1-5%/yr by name."
+
+[fixed]
+assets = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "LQD", "HYG", "TIP", "GLD", "SLV", "USO", "UNG", "DBA", "VNQ", "UUP"]
+target_vol = 0.10
+vol_window = 63
+max_gross = 1.0
+
+[grid]
+horizons = [[21, 63, 252], [63, 126, 252]]
+rebalance = [5, 21]

@@ -1,0 +1,1350 @@
+{
+ "basis": "holdout CAGR minus the mean 13-week T-bill yield (Yahoo ^IRX) over the same dates; report-only, not part of the verdict",
+ "experiments": {
+  "ai-intraday-news": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "binance-quarterly-basis-carry": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bitcoin-hash-ribbons": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bitcoin-leads-nasdaq": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bitcoin-leads-nasdaq-presample": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bitcoin-leads-small-caps": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bitcoin-mvrv-valuation": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bitcoin-network-growth": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bond-equity-cross-momentum": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bond-momentum-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "bond-momentum-volmanaged-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "breakeven-tips-rotation": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "btc-shock-alt-lag": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "coinbase-premium-bitcoin": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "combined-book": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "commodity-momentum-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "commodity-trend-carry-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.034956,
+   "holdout_excess_cash": 0.0086
+  },
+  "consensus-etf-vote": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "consensus-etf-vote-ls": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "consumer-sentiment-contrarian": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "copper-gold-duration": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "cot-hedging-pressure-commodities": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "country-momentum-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": -0.004535,
+   "holdout_excess_cash": -0.0309
+  },
+  "country-value-reversal-ls": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "cpcv-gate-check": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "cpcv-gate-check-2026-11": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "credit-filter-post-holdout-era": {
+   "cash_rate": 0.0265,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-02",
+    "2026-10-22"
+   ],
+   "holdout_ann_return": 0.068407,
+   "holdout_excess_cash": 0.0419
+  },
+  "credit-spread-equity-filter": {
+   "cash_rate": 0.0067,
+   "cash_reason": null,
+   "cash_window": [
+    "2007-01-03",
+    "2017-12-29"
+   ],
+   "holdout_ann_return": 0.079368,
+   "holdout_excess_cash": 0.0727
+  },
+  "cross-venue-dislocation": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "cross-venue-funding-spread": {
+   "cash_rate": 0.0428,
+   "cash_reason": null,
+   "cash_window": [
+    "2024-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.018416,
+   "holdout_excess_cash": -0.0244
+  },
+  "crypto-fear-greed-bitcoin-carry": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-funding-carry-xs": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-funding-contrarian": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-intraday-momentum": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-momentum-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-momentum-volmanaged-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-perp-trend-ls-funding-filter": {
+   "cash_rate": 0.0448,
+   "cash_reason": null,
+   "cash_window": [
+    "2023-01-01",
+    "2026-10-08"
+   ],
+   "holdout_ann_return": 0.047858,
+   "holdout_excess_cash": 0.0031
+  },
+  "crypto-risk-regime": {
+   "cash_rate": 0.0448,
+   "cash_reason": null,
+   "cash_window": [
+    "2023-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.563716,
+   "holdout_excess_cash": 0.5189
+  },
+  "crypto-trend": {
+   "cash_rate": 0.0396,
+   "cash_reason": null,
+   "cash_window": [
+    "2022-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.153764,
+   "holdout_excess_cash": 0.1142
+  },
+  "crypto-trend-atr-stop": {
+   "cash_rate": 0.0396,
+   "cash_reason": null,
+   "cash_window": [
+    "2022-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.20243,
+   "holdout_excess_cash": 0.1628
+  },
+  "crypto-trend-basket": {
+   "cash_rate": 0.0448,
+   "cash_reason": null,
+   "cash_window": [
+    "2023-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.348692,
+   "holdout_excess_cash": 0.3039
+  },
+  "crypto-trend-basket-atr-stop": {
+   "cash_rate": 0.0448,
+   "cash_reason": null,
+   "cash_window": [
+    "2023-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.280158,
+   "holdout_excess_cash": 0.2354
+  },
+  "crypto-trend-basket-forward-demo-costs": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-trend-basket-voltarget": {
+   "cash_rate": 0.0448,
+   "cash_reason": null,
+   "cash_window": [
+    "2023-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.340481,
+   "holdout_excess_cash": 0.2957
+  },
+  "crypto-trend-ls-etf": {
+   "cash_rate": 0.0396,
+   "cash_reason": null,
+   "cash_window": [
+    "2022-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.009944,
+   "holdout_excess_cash": -0.0495
+  },
+  "crypto-trend-ls-perp": {
+   "cash_rate": 0.0396,
+   "cash_reason": null,
+   "cash_window": [
+    "2022-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.016498,
+   "holdout_excess_cash": -0.0231
+  },
+  "crypto-trend-presample-replication": {
+   "cash_rate": 0.0073,
+   "cash_reason": null,
+   "cash_window": [
+    "2016-07-01",
+    "2017-12-31"
+   ],
+   "holdout_ann_return": 2.664881,
+   "holdout_excess_cash": 2.6576
+  },
+  "crypto-weekend-reversal": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "crypto-xsmom": {
+   "cash_rate": 0.0448,
+   "cash_reason": null,
+   "cash_window": [
+    "2023-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.190307,
+   "holdout_excess_cash": 0.1455
+  },
+  "curve-slope-sector-tilt": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "desk-reality-check": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "discovery-null-calibration": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "dollar-cycle-em-equity": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "donchian-breakout-ls": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "dual-momentum": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.067189,
+   "holdout_excess_cash": 0.0408
+  },
+  "earnings-drift-large-caps": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "earnings-night-reaction": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "emerging-markets-momentum-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "emerging-markets-momentum-volmanaged-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "equity-perp-funding-carry": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "etf-pairs-statarb": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "etf-sma-trend": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.070629,
+   "holdout_excess_cash": 0.0442
+  },
+  "etf-sma-trend-atr-stop": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.042064,
+   "holdout_excess_cash": 0.0157
+  },
+  "etf-sma-trend-forecast-volmanaged": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "etf-sma-trend-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.037042,
+   "holdout_excess_cash": 0.0106
+  },
+  "etf-sma-trend-presample-replication": {
+   "cash_rate": 0.0202,
+   "cash_reason": null,
+   "cash_window": [
+    "2002-01-02",
+    "2006-05-31"
+   ],
+   "holdout_ann_return": 0.12765,
+   "holdout_excess_cash": 0.1075
+  },
+  "etf-sma-trend-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "etf-sma-trend-volmanaged": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.069944,
+   "holdout_excess_cash": 0.0435
+  },
+  "etf-sma-trend-volmanaged-presample-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "etf-tsmom": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.043404,
+   "holdout_excess_cash": 0.017
+  },
+  "etf-tsmom-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.026809,
+   "holdout_excess_cash": 0.0004
+  },
+  "etf-tsmom-ls-presample-replication": {
+   "cash_rate": 0.0202,
+   "cash_reason": null,
+   "cash_window": [
+    "2002-01-02",
+    "2006-05-31"
+   ],
+   "holdout_ann_return": 0.035096,
+   "holdout_excess_cash": 0.0149
+  },
+  "eth-btc-ratio-rotation": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "factor-etf-momentum": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "factor-etf-momentum-volmanaged-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "fed-implied-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "fed-implied-etf-timing": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "fed-net-liquidity-equity": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "fed-policy-stance-equity": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "fomc-cycle-even-weeks": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "fx-carry-etf-ls": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "gemini-8k-earnings-surprise": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "gold-momentum-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "gold-real-rate-timing": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "gold-real-rate-timing-replication-2": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "golden-cross-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "growth-trend-equity-timing": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "halloween": {
+   "cash_rate": 0.0226,
+   "cash_reason": null,
+   "cash_window": [
+    "2016-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.057921,
+   "holdout_excess_cash": 0.0353
+  },
+  "high-52w-trend-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "high-yield-credit-trend": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "hrp-allocator": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "ibs-international-replication": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.032367,
+   "holdout_excess_cash": 0.006
+  },
+  "ibs-reversion": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.109902,
+   "holdout_excess_cash": 0.0835
+  },
+  "ibs-sectors-replication": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.003818,
+   "holdout_excess_cash": -0.0302
+  },
+  "inflation-momentum-commodities": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-crypto-vol-fair": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-event-news-drift": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-hourly-spot-lag": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-inplay-scoring-response": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-long-horizon-favourite": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-maker-categories-forward": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-maker-longshot": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-polymarket-gap-fade": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-polymarket-parity-scorecard": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-range-density": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-weather-nws-pfm": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kalshi-weather-settlement-lag": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "kama-trend-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "llm-news-tone": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "low-52w-rebound-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "lowvol-sectors": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "macd-trend-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "macro-momentum-duration": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "momentum-turning-points": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.030705,
+   "holdout_excess_cash": 0.0043
+  },
+  "month-end-rebalancing-flow": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "multi-asset-trend-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.017077,
+   "holdout_excess_cash": -0.0093
+  },
+  "news-drift-big-names": {
+   "cash_rate": 0.0396,
+   "cash_reason": null,
+   "cash_window": [
+    "2022-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.198038,
+   "holdout_excess_cash": 0.1584
+  },
+  "oil-shock-equity-timing": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "okx-futures-basis-carry": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "options-sentiment-timing": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-10-07"
+   ],
+   "holdout_ann_return": 0.109059,
+   "holdout_excess_cash": 0.0827
+  },
+  "options-strategy-indices": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-10-07"
+   ],
+   "holdout_ann_return": 0.089997,
+   "holdout_excess_cash": 0.0636
+  },
+  "overnight-drift": {
+   "cash_rate": 0.0177,
+   "cash_reason": null,
+   "cash_window": [
+    "2013-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.020699,
+   "holdout_excess_cash": 0.003
+  },
+  "overnight-perp-lead": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "overnight-perp-session": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "perp-funding-carry": {
+   "cash_rate": 0.0428,
+   "cash_reason": null,
+   "cash_window": [
+    "2024-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.077911,
+   "holdout_excess_cash": 0.0351
+  },
+  "perp-funding-carry-hl1": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "perp-premarket-lead": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "pm-macro-regime-tilt": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "polymarket-favourite-taker": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "polymarket-ladder-monotonicity-arb": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "polymarket-maker-rebate": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "polymarket-negrisk-sum-arb": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "polymarket-smart-money-follow": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "polymarket-swing-maker": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "pre-fomc": {
+   "cash_rate": 0.0226,
+   "cash_reason": null,
+   "cash_window": [
+    "2016-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.010898,
+   "holdout_excess_cash": -0.0335
+  },
+  "rsi-divergence-crypto": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "rsi-divergence-etf": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "rsi2-pullback": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.006713,
+   "holdout_excess_cash": -0.0197
+  },
+  "sector-52w-high-rotation": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-momentum": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.076558,
+   "holdout_excess_cash": 0.0502
+  },
+  "sector-momentum-commodities": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-momentum-replication-bonds": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-momentum-replication-commodities": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-momentum-replication-emerging-markets": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-momentum-volmanaged-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-residual-momentum": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "sector-rs-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.007024,
+   "holdout_excess_cash": -0.0334
+  },
+  "sma-trend-broad-replication": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.055122,
+   "holdout_excess_cash": 0.0287
+  },
+  "spy-putwrite-vrp": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-25"
+   ],
+   "holdout_ann_return": 0.069074,
+   "holdout_excess_cash": 0.0427
+  },
+  "spy-vol-regime": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "spy-vrp-timing": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "stablecoin-supply-bitcoin": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "stablecoin-supply-ether": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "stock-52w-high-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.063438,
+   "holdout_excess_cash": -0.0898
+  },
+  "stock-bond-correlation-hedge": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "stock-ml-gbrt-rank": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "stock-momentum-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.016366,
+   "holdout_excess_cash": -0.01
+  },
+  "stock-reversal-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.081811,
+   "holdout_excess_cash": -0.1082
+  },
+  "stock-trend-247-price": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "three-pillar-score": {
+   "cash_rate": 0.0396,
+   "cash_reason": null,
+   "cash_window": [
+    "2022-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.100071,
+   "holdout_excess_cash": 0.0605
+  },
+  "tokenized-equity-weekend-lead": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "tokenized-gap-live-rule": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "tokenized-stock-gap-scorecard": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "treasury-auction-cycle": {
+   "cash_rate": null,
+   "cash_reason": "no holdout (NOT_RUN)",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "treasury-curve-duration": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "turn-of-month": {
+   "cash_rate": 0.0177,
+   "cash_reason": null,
+   "cash_window": [
+    "2013-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.035781,
+   "holdout_excess_cash": 0.0181
+  },
+  "us-m2-bitcoin": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "vix-term-regime-ls": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": 0.111243,
+   "holdout_excess_cash": 0.0848
+  },
+  "vol-carry": {
+   "cash_rate": 0.0264,
+   "cash_reason": null,
+   "cash_window": [
+    "2018-01-01",
+    "2026-09-24"
+   ],
+   "holdout_ann_return": -0.001314,
+   "holdout_excess_cash": -0.0277
+  },
+  "vol-managed-efa-replication": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  },
+  "vol-managed-spy": {
+   "cash_rate": null,
+   "cash_reason": "no holdout CAGR saved",
+   "cash_window": null,
+   "holdout_ann_return": null,
+   "holdout_excess_cash": null
+  }
+ },
+ "source": "^IRX via lab.data.bars"
+}

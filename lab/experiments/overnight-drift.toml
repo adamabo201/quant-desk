@@ -1,0 +1,11 @@
+hypothesis = "Index ETF returns accrue overnight (close to open); holding only overnight beats the intraday leg after costs."
+strategy = "overnight"
+universe = ["SPY", "QQQ"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2012-12-31"]
+holdout = ["2013-01-01"]
+cost_bps = 1
+stress_cost_bps = 2
+live = false
+[grid]
+trend_window = [0, 50, 200]

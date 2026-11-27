@@ -1,0 +1,37 @@
+hypothesis = "Crowded-leverage reversal in crypto perpetuals (funding as the price of leveraged trend-chasing demand: Schmeling, Schrimpf & Todorov 2023, 'Crypto carry', BIS WP 1087; funding mechanics: He, Manela, Ross & von Wachter 2022, 'Fundamentals of Perpetual Futures'): when a major coin's daily perpetual funding is extreme against its own trailing history and the crowded side is the one paying (positive funding: longs; negative: shorts), taking the other side of the perp for a few days earns the unwind of that leverage plus the funding it pays, net of stressed taker fees, spread and actual funding."
+strategy = "funding_contrarian"
+universe = ["BTC/USD", "ETH/USD", "SOL/USD", "XRP/USD", "DOGE/USD", "ADA/USD", "LINK/USD", "LTC/USD", "BCH/USD", "DOT/USD", "AVAX/USD"]
+instrument = "perp"
+benchmark = "BTC/USD"
+dev = ["2020-01-01", "2022-12-31"]
+holdout = ["2023-01-01"]
+cost_bps = 8
+stress_cost_bps = 15
+live = false
+notes = "Pre-registered 2026-10-07 (owner direction: more strategies, shorts where justified, use OKX/Bybit properly). The first strategy designed to trade natively on the OKX (or Bybit) demo USDT perps rather than mirror an Alpaca sleeve; nothing trades it, and a PASS would only make it eligible. NOT the perp-funding-carry study: that one is delta-neutral (spot long + perp short) and harvests the funding with no price exposure; this one is a naked directional perp position against the crowded side, so its return is mostly price (the reversal) and only partly the funding it receives. Evidence strength, honestly: the BIS paper ties high carry to leveraged trend-chasing by small investors and to boom-bust and liquidation dynamics, but no peer-reviewed study we know of shows a contrarian funding rule earning a net premium; the idea is mostly practitioner lore, and because funding rises in rallies the signal is partly anti-momentum, which the crypto time-series momentum evidence (Liu & Tsyvinski 2021) argues against. The prior is low. Universe: BTC, ETH and nine large-cap coins chosen before any result was seen: in lab.data.CRYPTO, Binance USDT perps live by end-2020 and USDT perps on both OKX and Bybit today. Data: Binance spot daily bars (UTC days; the perp-spot basis is ignored at daily resolution) and Binance USDT-perp funding (lab.data.funding, from Sept 2019 for BTC, 2020 for the others), used both for the signal and for the funding paid/received; OKX/Bybit funding correlates with Binance's (0.83 on BTC days) but is not identical, so a trade-ready check re-prices funding on the trading venue. A coin has no position until it has `lookback` days of funding, so pre-listing days (priced at the base rate by lab.registry) never carry exposure. Costs: OKX 5 bp / Bybit 5.5 bp base-tier taker plus ~2-2.5 bp half-spread and slippage on these coins = 8 bp/side base, stressed 2x to 15 bp/side; funding is the actual history, positive paid by longs and earned by shorts. Timing: next_open; the trigger uses only the day's funding prints (the last at 16:00 UTC, known 8 hours before the 00:00 UTC decision), only the inverse-vol sizing uses the day's close; live crypto would act from 00:10 UTC. Holdout runs once, and only if the selected dev DSR >= 0.90 (registry DEVELOP_BAR). The 2023+ holdout prices were seen by other crypto experiments (trend, funding carry from 2024), never with this signal. Promotion bar is the registry default, unchanged."
+
+# Signal (pre-registered; lab/strategies_funding.py implements exactly this):
+#   f[t]      = the coin's summed funding prints of UTC day t (lab.data.funding; positive = longs pay).
+#   mu, sd    = mean and std of f over the `lookback` days ending t-1 (all `lookback` days present).
+#   z[t]      = (f[t] - mu) / max(sd, sigma_floor). sigma_floor = 0.0003/day (3 x the 0.01%/8h base rate):
+#               Binance funding sits pinned at the base rate for weeks, so an unfloored sd near 0 would turn a
+#               trivial deviation into an "extreme"; the floor demands an economically material move.
+#   trigger   = -1 (short) where z > z_entry and f[t] > 0 (crowded longs paying);
+#               +1 (long)  where z < -z_entry and f[t] < 0 (crowded shorts paying); else none.
+#   position  = the latest trigger within the last `hold` days (a new trigger restarts the clock and may flip
+#               the side), else flat. Decided at the UTC close of t, filled at the next open (next_open).
+#   size      = position x the coin's inverse-vol share (std of `vol_window` daily returns) of all coins whose
+#               signal exists that day, so gross <= 1 (1x, fully collateralised) and a calm book is mostly cash.
+# Grid: 2 x 2 x 2 = 8 trials, every one recorded in lab/results/trials.jsonl.
+#   lookback: 30 (a month: adapts to regime shifts in the funding level) or 90 (a quarter: a steadier baseline).
+#   z_entry : 1.5 (moderately extreme) or 2.5 (rare extremes only).
+#   hold    : 3 (liquidation-cascade unwinds) or 10 days (slower mean reversion of positioning).
+
+[fixed]
+vol_window = 30
+sigma_floor = 0.0003
+
+[grid]
+lookback = [30, 90]
+z_entry = [1.5, 2.5]
+hold = [3, 10]

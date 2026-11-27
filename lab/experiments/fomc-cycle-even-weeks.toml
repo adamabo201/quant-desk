@@ -1,0 +1,52 @@
+# Research queue row 34 (lab/experiments/QUEUE.md), pre-registered 2026-10-24 and committed alone, before any data, code,
+# trial row or result for this file exists. From the queue refill of 2026-10-24 (PR #1300): pre-fomc (FAIL) tested only
+# the session before a statement; the rest of the FOMC cycle is untested here.
+#
+# Windows (ADR 0019 OD2, decided here before any result). SPY 1993+ was seen by many rules here, and its returns on
+# FOMC-cycle weeks over 1994-2016 were published by the cited paper; pre-fomc and turn-of-month read SPY on calendar days
+# through 2015 and 2012. No unseen pre-sample exists (the lab's FOMC calendar, lab.calendars.fomc_announcements, starts in
+# 2000), so, as dollar-cycle-em-equity (#1198) did, the holdout is a pinned forward window nobody has seen. Dev runs from
+# 2000-01-03 to the last close before registration (2026-10-22). BIL lists 2007-05-30, so its proxy VFISX stands in
+# before then.
+#
+# Signal data: the scheduled FOMC statement days, from lab.calendars.fomc_announcements (the Fed's calendar pages),
+# committed as a snapshot lab/data_snapshots/fomc_announcements.json in the next commit, before any code or result: data
+# only, as fetched. Statement dates are announced about a year ahead, so the calendar is known in advance.
+#
+# Grid, 2 trials: weeks = [0, 2, 4, 6] (all even weeks of the cycle) or [0, 2] (the two the paper finds strongest).
+# Everything else is frozen. Deflated together with pre-fomc's 4 trials, turn-of-month's 9 and halloween's 2
+# (trial_family): the same fund and the same calendar-timing form.
+#
+# Overlap kill-check, run before develop (study lab/studies/fomc_cycle_overlap.py, dev window only, no returns): for each
+# trial, the share of its in-market dev sessions that are also turn-of-month sessions (turn-of-month's dev-selected
+# window: the last 3 to the first 3 sessions of a month, lab/results/turn-of-month.json) or pre-FOMC sessions (the session
+# before a statement, pre-fomc's dev-selected config). If that share is above 60% for every trial, the row stops as a
+# re-run of those calendar rules and develop is not run. The study also records the mean 13-week T-bill over the dev
+# dates (the develop bar below).
+#
+# Seen-data disclosure (ADR 0019 OD1/OD2): Cieslak, Morse & Vissing-Jorgensen (2019) report the even-week pattern on
+# 1994-2016, which covers most of this dev, and that it is linked to Fed policy news; the researcher has read the paper
+# and its finding that the pattern is weaker after 2016 is part of the prior. SPY's crashes over dev (2000-02, 2008, 2020,
+# 2022) are known. Dev is a check that the rule is not dead on arrival; the forward holdout is the only test.
+hypothesis = "US stock returns are earned mostly in the even weeks of the FOMC cycle (weeks 0, 2, 4 and 6 counted from a scheduled statement), because Fed information and policy news reach the market on that schedule (Cieslak, Morse & Vissing-Jorgensen 2019 'Stock returns over the FOMC cycle', Journal of Finance 74(5)), so holding SPY on the sessions of even cycle weeks, else BIL, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold SPY."
+strategy = "fomc_cycle"
+universe = ["SPY", "BIL"]
+proxies = {BIL = "VFISX"}
+benchmark = "SPY"
+dev = ["2000-01-03", "2026-10-22"]
+# Pinned forward holdout: decision days 2026-10-26 (the first session after registration) through 2027-10-29, 255 NYSE
+# sessions (lab/nyse_calendar.py; >= the 250-day bar). The one look is on or after 2027-11-01, after one
+# research-review. A look before then needs --force, is recorded as holdout.early_look and fails the verdict. The 2027
+# FOMC calendar the holdout needs is published by the Fed before 2027 begins; the snapshot is refreshed once for it
+# before the look (data only: the statement days, no code or rule change).
+holdout = ["2026-10-26", "2027-10-29"]
+trial_family = ["pre-fomc", "turn-of-month", "halloween"]
+cost_bps = 3
+# Stressed: SPY and BIL trade billions and hundreds of millions of dollars a day at 1-cent spreads; 8 bp/side is the
+# desk's stress for liquid ETFs (month-end-rebalancing-flow). Long-only: no borrow.
+stress_cost_bps = 8
+live = false
+notes = "Cycle time, from the NYSE session calendar of the price panel (Cieslak, Morse & Vissing-Jorgensen's definition): t = 0 is a scheduled statement day; each session's cycle day is its session count from the latest statement day at or before it, except that the session right before a statement day is day -1 of that statement's cycle. Week k holds cycle days 5k-1 to 5k+3, so week 0 is days -1..3, week 1 days 4..8, week 2 days 9..13, and so on; a cycle longer than 7 weeks leaves its later days in no listed week. A statement day that is not a session of the panel (none expected) is skipped. Rule: SPY at 1.0 on sessions in the trial's weeks, else BIL at 1.0; the target for a session is set at the prior close, as pre_fomc does (the calendar is known in advance); a fund without a price that day gets 0 (cash). Unscheduled meetings and notation votes are not statement days. Grid: weeks = [0, 2, 4, 6] or [0, 2] (2 trials). DSR deflation: trial_family = pre-fomc (4), turn-of-month (9) and halloween (2). Gate: the registry bar at its defaults (no [promotion] table: dev DSR >= 0.90, holdout Sharpe >= 0.4, HAC t >= 1, alpha t >= 1 vs SPY, max DD better than -35%, >= 250 days). Develop bar: the holdout is looked at only if the overlap check did not stop the row AND the dev DSR is >= 0.90 AND the selected trial already meets both report bars below on the dev window (stressed CAGR minus the mean 13-week T-bill over the dev dates, cash_hurdle.cash_rate on Yahoo ^IRX, >= +0.02; stressed Sharpe above buy-and-hold SPY's, registry dev_benchmark); otherwise the verdict is FAIL at develop and the holdout is never looked at. Report bars, pre-registered here, that a registry PASS must also clear before anything could trade: (1) holdout stressed CAGR minus the mean 13-week T-bill over the same dates >= +0.02; (2) holdout stressed Sharpe above buy-and-hold SPY's over the same sessions. A registry PASS that misses either is recorded in QUEUE.md as FAIL-cash or FAIL-SPY and does not trade. A PASS is a study result only: nothing trades without a research-review, a risk verdict and the owner's decision. Prior: the paper reports the pattern weaker after 2016, about half of dev lies after the paper's own sample start and a third after its end, and switching in and out 16-32 times a year costs about 2.6-5.1%/yr at stress: expected FAIL. Capacity is not a constraint at paper size."
+
+[grid]
+weeks = [[0, 2, 4, 6], [0, 2]]

@@ -1,0 +1,14 @@
+hypothesis = "Lucca-Moench pre-FOMC drift: US equities earn outsized returns into scheduled FOMC statements."
+strategy = "pre_fomc"
+universe = ["SPY"]
+benchmark = "SPY"
+dev = ["2000-01-01", "2015-12-31"]
+holdout = ["2016-01-01"]
+cost_bps = 2
+stress_cost_bps = 5
+live = false
+[grid]
+days_before = [1, 2]
+hold_after = [0, 1]
+[promotion]
+min_holdout_days = 60

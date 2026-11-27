@@ -1,0 +1,83 @@
+{
+ "experiment": "inflation-momentum-commodities",
+ "hypothesis": "Commodities are the asset that gains when inflation surprises up, and inflation trends persist (Brooks 2017 'A half century of macro momentum', AQR, applies macro momentum to commodities as well as bonds; Gorton & Rouwenhorst 2006 'Facts and fantasies about commodity futures', Financial Analysts Journal 62(2), on commodities as an inflation hedge), so holding DBC while CPI year-on-year inflation is above its value 12 months earlier (optionally also requiring DBC's 210-session trend up), else BIL, checked monthly, earns at least 2%/yr over the 13-week T-bill after stressed costs with a higher Sharpe than buy-and-hold DBC.",
+ "strategy": "inflation_commodities",
+ "universe": [
+  "DBC",
+  "BIL"
+ ],
+ "benchmark": "DBC",
+ "dev": [
+  "2007-03-01",
+  "2026-10-22"
+ ],
+ "holdout_window": [
+  "2026-10-26",
+  "2027-10-29"
+ ],
+ "cost_bps": 5,
+ "stress_cost_bps": 12,
+ "developed_at": "2026-10-24T00:19:23+00:00",
+ "trials": 12,
+ "selected": {
+  "series": "CPIAUCNS",
+  "release_day": 20,
+  "sma": 210,
+  "rebalance": 21,
+  "filter": "trend"
+ },
+ "dev_stats": {
+  "start": "2007-03-01",
+  "end": "2026-10-22",
+  "days": 4944,
+  "cagr": 0.027611,
+  "vol": 0.116071,
+  "sharpe": 0.292934,
+  "sortino": 0.261954,
+  "max_dd": -0.454426,
+  "t_stat": 1.301746,
+  "psr": 0.900969,
+  "hit_rate": 0.607788,
+  "sr_per_period": 0.018453,
+  "calmar": 0.06076,
+  "turnover_per_year": 2.34466,
+  "cost_drag_per_year": 0.002814,
+  "avg_long": 1.0,
+  "avg_short": 0.0,
+  "borrow_drag_per_year": 0.0,
+  "funding_drag_per_year": 0.0,
+  "long_gross_per_year": 0.037019,
+  "short_gross_per_year": 0.0,
+  "avg_exposure": 1.0
+ },
+ "dev_dsr": 0.1668,
+ "dev_benchmark": {
+  "start": "2007-03-01",
+  "end": "2026-10-22",
+  "days": 4944,
+  "cagr": 0.025521,
+  "vol": 0.1925,
+  "sharpe": 0.227489,
+  "sortino": 0.309311,
+  "max_dd": -0.763626,
+  "t_stat": 1.001657,
+  "psr": 0.842428,
+  "hit_rate": 0.526023,
+  "sr_per_period": 0.01433,
+  "calmar": 0.033421
+ },
+ "grid_sharpes": [
+  0.293,
+  -0.098
+ ],
+ "deflation": {
+  "trial_family": [
+   "commodity-trend-carry-ls",
+   "macro-momentum-duration"
+  ],
+  "experiment_trials": 2,
+  "family_trials": 12,
+  "n_trials": 12,
+  "var_floor": 0.0003036880125
+ }
+}

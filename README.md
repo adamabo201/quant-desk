@@ -5,9 +5,9 @@ A paper- and demo-only automated trading research desk built on a lean single-VM
 > **Public Reference Snapshot (Archived Nov 27, 2026)**
 > This is a redacted, single-commit MIT snapshot of a private project that ran from September to November 2026 (~7,400 commits, ~3,695 PRs/issues, ~9,100 tests). Nothing is deployed today. Private account captures, third-party market data snapshots, and real cloud identifiers were removed before publishing—so tests that read those removed fixtures fail out of the box. Every removal and affected test is documented openly in [`docs/PUBLIC-SNAPSHOT.md`](docs/PUBLIC-SNAPSHOT.md). Nothing was rewritten to hide failed strategies or operational mistakes.
 
-![Quant Desk: Architecture & Trust Boundaries](docs/architecture/diagrams/quant-desk-overview.png)
+![Quant Desk: Production Architecture](docs/architecture/diagrams/architecture.svg)
 
-*Need every port, CIDR, and protocol? See the full network diagram in [`docs/architecture/diagrams/architecture.svg`](docs/architecture/diagrams/architecture.svg) and [`docs/architecture/overview.md`](docs/architecture/overview.md).*
+*Architecture breakdown and Mermaid runtime/delivery views: [`docs/architecture/overview.md`](docs/architecture/overview.md).*
 
 ---
 
